@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-03T19:36:15.968011</dc:date>
+    <dc:date>2026-12-03T19:48:37.277573</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -36,7 +36,7 @@ L 161.7 101.358856
 L 161.7 78.390471 
 L 7.2 78.390471 
 z
-" style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #172e4b; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_1">
      <!-- 对照 -->
@@ -174,7 +174,7 @@ L 316.2 101.358856
 L 316.2 78.390471 
 L 161.7 78.390471 
 z
-" style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #172e4b; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_2">
      <!-- 可核验覆盖 -->
@@ -513,7 +513,7 @@ L 470.7 101.358856
 L 470.7 78.390471 
 L 316.2 78.390471 
 z
-" style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #172e4b; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_3">
      <!-- 匹配粒度 -->
@@ -764,7 +764,7 @@ L 625.2 101.358856
 L 625.2 78.390471 
 L 470.7 78.390471 
 z
-" style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #172e4b; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_4">
      <!-- 证据用途 -->
@@ -1004,11 +1004,11 @@ L 161.7 124.32724
 L 161.7 101.358856 
 L 7.2 101.358856 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_5">
      <!-- 报告版 × 营销版 -->
-     <g style="fill: #173246" transform="translate(22.65 115.872345) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(22.65 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-62a5" d="M 2469 4984 
 L 5925 4984 
@@ -1332,11 +1332,11 @@ L 316.2 124.32724
 L 316.2 101.358856 
 L 161.7 101.358856 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_6">
      <!-- 105 月 -->
-     <g style="fill: #173246" transform="translate(177.15 115.872345) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(177.15 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-31" d="M 1781 0 
 L 1781 4141 
@@ -1430,11 +1430,11 @@ L 470.7 124.32724
 L 470.7 101.358856 
 L 316.2 101.358856 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_7">
      <!-- 按计划航班键 -->
-     <g style="fill: #173246" transform="translate(331.65 115.872345) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(331.65 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-6309" d="M 1763 -366 
 Q 3172 -25 3822 450 
@@ -1851,11 +1851,11 @@ L 625.2 124.32724
 L 625.2 101.358856 
 L 470.7 101.358856 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_8">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(486.15 115.872345) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(486.15 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-53ea" d="M 925 4909 
 L 5525 4909 
@@ -1998,11 +1998,11 @@ L 161.7 147.295625
 L 161.7 124.32724 
 L 7.2 124.32724 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_9">
      <!-- BTS × T-100 -->
-     <g style="fill: #173246" transform="translate(22.65 138.84073) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(22.65 138.84073) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-42" d="M 625 0 
 L 625 4841 
@@ -2100,11 +2100,11 @@ L 316.2 147.295625
 L 316.2 124.32724 
 L 161.7 124.32724 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_10">
      <!-- 33 月 -->
-     <g style="fill: #173246" transform="translate(177.15 138.84073) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(177.15 138.84073) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-33" d="M 447 809 
 Q 944 425 1569 425 
@@ -2144,11 +2144,11 @@ L 470.7 147.295625
 L 470.7 124.32724 
 L 316.2 124.32724 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_11">
      <!-- 同键执行量 -->
-     <g style="fill: #173246" transform="translate(331.65 138.84073) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(331.65 138.84073) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-540c" d="M 1013 -772 
 L 531 -772 
@@ -2374,11 +2374,11 @@ L 625.2 147.295625
 L 625.2 124.32724 
 L 470.7 124.32724 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_12">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(486.15 138.84073) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(486.15 138.84073) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
@@ -2393,11 +2393,11 @@ L 161.7 170.26401
 L 161.7 147.295625 
 L 7.2 147.295625 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_13">
      <!-- GHCNh × ISD -->
-     <g style="fill: #173246" transform="translate(22.65 161.809114) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(22.65 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-47" d="M 4284 331 
 Q 3559 -81 2647 -81 
@@ -2534,11 +2534,11 @@ L 316.2 170.26401
 L 316.2 147.295625 
 L 161.7 147.295625 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_14">
      <!-- 23,164 站点时次 -->
-     <g style="fill: #173246" transform="translate(177.15 161.809114) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(177.15 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-32" d="M 2666 3572 
 Q 2666 3963 2419 4186 
@@ -2828,11 +2828,11 @@ L 470.7 170.26401
 L 470.7 147.295625 
 L 316.2 147.295625 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_15">
      <!-- 同站同刻且通过质检 -->
-     <g style="fill: #173246" transform="translate(331.65 161.809114) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(331.65 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-523b" d="M 3175 3478 
 Q 2425 1747 413 272 
@@ -3161,11 +3161,11 @@ L 625.2 170.26401
 L 625.2 147.295625 
 L 470.7 147.295625 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_16">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(486.15 161.809114) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(486.15 161.809114) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
@@ -3180,11 +3180,11 @@ L 161.7 193.232394
 L 161.7 170.26401 
 L 7.2 170.26401 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_17">
      <!-- BTS × FAA 登机 -->
-     <g style="fill: #173246" transform="translate(22.65 184.777499) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(22.65 184.777499) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-46" d="M 3119 4284 
 L 1250 4284 
@@ -3348,11 +3348,11 @@ L 316.2 193.232394
 L 316.2 170.26401 
 L 161.7 170.26401 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_18">
      <!-- 2 年 -->
-     <g style="fill: #173246" transform="translate(177.15 184.777499) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(177.15 184.777499) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-5e74" d="M 119 1278 
 L 1125 1278 
@@ -3401,11 +3401,11 @@ L 470.7 193.232394
 L 470.7 170.26401 
 L 316.2 170.26401 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_19">
      <!-- 机场量级排序 -->
-     <g style="fill: #173246" transform="translate(331.65 184.777499) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(331.65 184.777499) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-573a" d="M 4800 4491 
 L 2363 4491 
@@ -3628,11 +3628,11 @@ L 625.2 193.232394
 L 625.2 170.26401 
 L 470.7 170.26401 
 z
-" style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #ffffff; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_20">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(486.15 184.777499) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(486.15 184.777499) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
@@ -3647,11 +3647,11 @@ L 161.7 216.200779
 L 161.7 193.232394 
 L 7.2 193.232394 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_21">
      <!-- BTS × OPSNET -->
-     <g style="fill: #173246" transform="translate(22.65 207.745884) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(22.65 207.745884) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-4f" d="M 313 2363 
 Q 313 3534 947 4228 
@@ -3730,11 +3730,11 @@ L 316.2 216.200779
 L 316.2 193.232394 
 L 161.7 193.232394 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_22">
      <!-- 288 机场月 -->
-     <g style="fill: #173246" transform="translate(177.15 207.745884) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(177.15 207.745884) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-38" d="M 306 1350 
 Q 306 1769 556 2122 
@@ -3795,11 +3795,11 @@ L 470.7 216.200779
 L 470.7 193.232394 
 L 316.2 193.232394 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_23">
      <!-- 发生地与出港口径 -->
-     <g style="fill: #173246" transform="translate(331.65 207.745884) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(331.65 207.745884) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-53d1" d="M 944 3909 
 L 2266 3909 
@@ -4143,11 +4143,11 @@ L 625.2 216.200779
 L 625.2 193.232394 
 L 470.7 193.232394 
 z
-" style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
+" style="fill: #d9e5f0; stroke: #dee6ed; stroke-linejoin: miter"/>
     </g>
     <g id="text_24">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(486.15 207.745884) scale(0.11 -0.11)">
+     <g style="fill: #172e4b" transform="translate(486.15 207.745884) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
@@ -4159,7 +4159,7 @@ z
    </g>
    <g id="text_25">
     <!-- F46 跨来源证据：共同支持与粒度 -->
-    <g style="fill: #173246" transform="translate(7.2 18.39125) scale(0.14 -0.14)">
+    <g style="fill: #172e4b" transform="translate(7.2 18.39125) scale(0.14 -0.14)">
      <defs>
       <path id="MicrosoftYaHei-Bold-46" d="M 3319 3997 
 L 1591 3997 

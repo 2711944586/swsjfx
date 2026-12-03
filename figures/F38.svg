@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-03T19:36:09.730296</dc:date>
+    <dc:date>2026-12-03T19:48:25.617381</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -41,17 +41,17 @@ z
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="m2539e56219" d="M 0 0 
+       <path id="mcfc7fc816f" d="M 0 0 
 L 0 3.5 
-" style="stroke: #5a6b72; stroke-width: 0.8"/>
+" style="stroke: #4b5968; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m2539e56219" x="48.3775" y="219.888594" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mcfc7fc816f" x="48.3775" y="219.888594" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
       <!-- 0.0 -->
-      <g style="fill: #5a6b72" transform="translate(42.016328 234.082969) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(42.016328 234.082969) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-30" d="M 284 2325 
 Q 284 3606 709 4264 
@@ -90,12 +90,12 @@ z
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#m2539e56219" x="140.869766" y="219.888594" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mcfc7fc816f" x="140.869766" y="219.888594" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
       <!-- 0.2 -->
-      <g style="fill: #5a6b72" transform="translate(134.508594 234.082969) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(134.508594 234.082969) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-32" d="M 2666 3572 
 Q 2666 3963 2419 4186 
@@ -133,12 +133,12 @@ z
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#m2539e56219" x="233.362031" y="219.888594" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mcfc7fc816f" x="233.362031" y="219.888594" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
       <!-- 0.4 -->
-      <g style="fill: #5a6b72" transform="translate(227.000859 234.082969) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(227.000859 234.082969) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-34" d="M 2906 4841 
 L 2906 1644 
@@ -171,12 +171,12 @@ z
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m2539e56219" x="325.854297" y="219.888594" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mcfc7fc816f" x="325.854297" y="219.888594" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
       <!-- 0.6 -->
-      <g style="fill: #5a6b72" transform="translate(319.493125 234.082969) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(319.493125 234.082969) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-36" d="M 3181 4219 
 Q 2803 4413 2391 4413 
@@ -216,12 +216,12 @@ z
     <g id="xtick_5">
      <g id="line2d_5">
       <g>
-       <use xlink:href="#m2539e56219" x="418.346563" y="219.888594" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mcfc7fc816f" x="418.346563" y="219.888594" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
       <!-- 0.8 -->
-      <g style="fill: #5a6b72" transform="translate(411.985391 234.082969) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(411.985391 234.082969) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-38" d="M 306 1350 
 Q 306 1769 556 2122 
@@ -276,12 +276,12 @@ z
     <g id="xtick_6">
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m2539e56219" x="510.838828" y="219.888594" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mcfc7fc816f" x="510.838828" y="219.888594" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
       <!-- 1.0 -->
-      <g style="fill: #5a6b72" transform="translate(504.477656 234.082969) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(504.477656 234.082969) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-31" d="M 1781 0 
 L 1781 4141 
@@ -1095,21 +1095,21 @@ z
      <g id="line2d_7">
       <path d="M 48.3775 211.229624 
 L 510.838828 211.229624 
-" clip-path="url(#pd20b91f19e)" style="fill: none; stroke: #d7e1de; stroke-width: 0.7; stroke-linecap: square"/>
+" clip-path="url(#p52d1020478)" style="fill: none; stroke: #dee6ed; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_8">
       <defs>
-       <path id="m7e6cef8c5a" d="M 0 0 
+       <path id="mec4b3aa0ea" d="M 0 0 
 L -3.5 0 
-" style="stroke: #5a6b72; stroke-width: 0.8"/>
+" style="stroke: #4b5968; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m7e6cef8c5a" x="48.3775" y="211.229624" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mec4b3aa0ea" x="48.3775" y="211.229624" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
       <!-- risk -->
-      <g style="fill: #5a6b72" transform="translate(26.479688 214.826811) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(26.479688 214.826811) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-72" d="M 2400 2850 
 Q 2247 2959 1978 2959 
@@ -1195,16 +1195,16 @@ z
      <g id="line2d_9">
       <path d="M 48.3775 124.639922 
 L 510.838828 124.639922 
-" clip-path="url(#pd20b91f19e)" style="fill: none; stroke: #d7e1de; stroke-width: 0.7; stroke-linecap: square"/>
+" clip-path="url(#p52d1020478)" style="fill: none; stroke: #dee6ed; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m7e6cef8c5a" x="48.3775" y="124.639922" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mec4b3aa0ea" x="48.3775" y="124.639922" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_9">
       <!-- uniform -->
-      <g style="fill: #5a6b72" transform="translate(7.2 128.237109) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(7.2 128.237109) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-75" d="M 3400 0 
 L 2784 0 
@@ -1324,16 +1324,16 @@ z
      <g id="line2d_11">
       <path d="M 48.3775 38.05022 
 L 510.838828 38.05022 
-" clip-path="url(#pd20b91f19e)" style="fill: none; stroke: #d7e1de; stroke-width: 0.7; stroke-linecap: square"/>
+" clip-path="url(#p52d1020478)" style="fill: none; stroke: #dee6ed; stroke-width: 0.7; stroke-linecap: square"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m7e6cef8c5a" x="48.3775" y="38.05022" style="fill: #5a6b72; stroke: #5a6b72; stroke-width: 0.8"/>
+       <use xlink:href="#mec4b3aa0ea" x="48.3775" y="38.05022" style="fill: #4b5968; stroke: #4b5968; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_10">
       <!-- volume -->
-      <g style="fill: #5a6b72" transform="translate(9.507656 41.647408) scale(0.09 -0.09)">
+      <g style="fill: #4b5968" transform="translate(9.507656 41.647408) scale(0.09 -0.09)">
        <defs>
         <path id="MicrosoftYaHei-76" d="M 3331 3456 
 L 1963 0 
@@ -1391,7 +1391,7 @@ z
    </g>
    <g id="PathCollection_1">
     <defs>
-     <path id="m07dd6baa97" d="M 0 4.743416 
+     <path id="mff1663c03f" d="M 0 4.743416 
 C 1.257969 4.743416 2.464584 4.24362 3.354102 3.354102 
 C 4.24362 2.464584 4.743416 1.257969 4.743416 0 
 C 4.743416 -1.257969 4.24362 -2.464584 3.354102 -3.354102 
@@ -1401,12 +1401,12 @@ C -4.24362 -2.464584 -4.743416 -1.257969 -4.743416 0
 C -4.743416 1.257969 -4.24362 2.464584 -3.354102 3.354102 
 C -2.464584 4.24362 -1.257969 4.743416 0 4.743416 
 z
-" style="stroke: #14645f"/>
+" style="stroke: #24618d"/>
     </defs>
-    <g clip-path="url(#pd20b91f19e)">
-     <use xlink:href="#m07dd6baa97" x="510.838828" y="211.229624" style="fill: #14645f; stroke: #14645f"/>
-     <use xlink:href="#m07dd6baa97" x="48.3775" y="124.639922" style="fill: #14645f; stroke: #14645f"/>
-     <use xlink:href="#m07dd6baa97" x="48.3775" y="38.05022" style="fill: #14645f; stroke: #14645f"/>
+    <g clip-path="url(#p52d1020478)">
+     <use xlink:href="#mff1663c03f" x="510.838828" y="211.229624" style="fill: #24618d; stroke: #24618d"/>
+     <use xlink:href="#mff1663c03f" x="48.3775" y="124.639922" style="fill: #24618d; stroke: #24618d"/>
+     <use xlink:href="#mff1663c03f" x="48.3775" y="38.05022" style="fill: #24618d; stroke: #24618d"/>
     </g>
    </g>
    <g id="patch_3">
@@ -1421,7 +1421,7 @@ L 510.838828 219.888594
    </g>
    <g id="text_11">
     <!-- F38 候选稳定性排序点阵 -->
-    <g style="fill: #173246" transform="translate(48.3775 18.39125) scale(0.14 -0.14)">
+    <g style="fill: #172e4b" transform="translate(48.3775 18.39125) scale(0.14 -0.14)">
      <defs>
       <path id="MicrosoftYaHei-Bold-46" d="M 3319 3997 
 L 1591 3997 
@@ -2016,7 +2016,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pd20b91f19e">
+  <clipPath id="p52d1020478">
    <rect x="48.3775" y="29.39125" width="462.461328" height="190.497344"/>
   </clipPath>
  </defs>

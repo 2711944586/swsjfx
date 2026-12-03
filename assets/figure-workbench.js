@@ -7,7 +7,7 @@ const specs = {
  F07:['month',['edges','no_tail','clock_scope','time_failed','cancelled','diverted','other'],'tier','stack','月份','纳入或排除记录数'], F08:['月','来源','口径','tiles','月份','来源'],
  F09:['flights','minutes_per_flight','','dot','报告记录数','晚到分钟／记录'], F10:['delay','flights','tier','ecdf','到港延误（分钟）','累计份额'],
  F11:['carrier','rate','','box','承运人','源表月晚到率'], F12:['daypart','dow','','heat','本地时段','星期','rate'],
- F13:['arrivals',['rate','lower','upper'],'','funnel','有效到港数（对数轴）','晚到率（%）'], F14:['year_b',['standardized_pp','mix_pp'],'','bar','比较结束年','变化（百分点）'],
+ F13:['arrivals',['rate','lower','upper'],'','funnel','有效到港数（对数轴）','晚到率（%）'], F14:['year_b',['standardized_pp','mix_pp'],'year_b','bar','比较结束年','变化（百分点）'],
  F15:['airport',['p50','p90','p95'],'','dot','机场','机场月晚到率分位数（%）'], F16:['airport',['rank_total','rank_rate'],'','dot','机场','名次'],
  F17:['outbound','inbound','','heat','后序出港延误级','前序到港延误级','conditional'], F18:['o_lon','o_lat','','route','经度','纬度'],
  F19:['iata',['gap','prior_delay','dep_delay'],'','bar','衔接机场','分钟'], F20:['inbound','outbound','','flow','前序等级','后序等级','edges'],
@@ -35,7 +35,9 @@ const specs = {
  G15:['efficiency','proxy_per_100','strategy','box','假设效率','代理吸收／百投入'], G16:['cap_pct','per_100','strategy','box','假设容量占比','代理吸收／百投入']
 };
 const names={arrivals_late:'到港晚到',cancellations:'取消',full_index:'全部',fixed_index:'固定覆盖',raw_diff_pp:'原始差',standardized_pp:'组内差',mix_pp:'构成差',edges:'边数',no_tail:'缺机尾',clock_scope:'时钟范围',time_failed:'校验失败',cancelled:'取消',diverted:'备降',other:'其他',p50:'P50',p90:'P90',p95:'P95',rank_total:'总分钟',rank_rate:'晚到率',event_late:'事件',control_late:'对照',same_delta_pp:'同机',other_delta_pp:'异机',excess_pp:'差上加差',model_minus_volume_pp:'强度目标',aligned_minus_volume_pp:'总分钟目标',cap_pct:'容量比例',efficiency:'效率',requested_rate:'请求强度',efficiency_proxy:'代理吸收',max_share:'最大份额',regret:'遗憾值',month:'月份',year:'年份',airport:'机场',carrier:'承运人',strategy:'策略',rule:'规则',tier:'样本层',metric:'指标',domain:'留出域',kind:'类别',slack:'计划余量',gap:'计划间隔',prior_delay:'前序晚到',dep_delay:'后序出港延误',event_type:'事件类型',budget_per_100:'每百机会预算',fraction:'名额比例'};
-const palette=['#176c66','#a54c23','#355b87','#8a4874','#716018','#396d35','#536677'];
+const palette=['#235481','#a24624','#376b56','#76518c','#806517','#516c86','#65444e'];
+const sequential=[[0,'#edf3f9'],[.28,'#cadaee'],[.58,'#739ac1'],[.82,'#395e91'],[1,'#213459']];
+const domainNames={year_2025:'2025 固定',year_2026:'2026 跨年',airport:'机场留出',carrier:'承运人留出',joint_2026:'联合留出',airport_split:'机场留出',carrier_split:'承运人留出',uniform:'均匀分配',volume:'按量分配',risk:'按风险分配'};
 const scripts=new Map(), datasets=new Map();
 const encode=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const esc=encode;
@@ -71,10 +73,10 @@ function traces(fid,selected,s,columns){
    const lines=selected.flatMap(o=>[o,o,null]);
    return [{type:'scatter',mode:'lines+markers',name:'起讫航线',x:lines.map((o,i)=>o?.row[ix(i%3===0?x:'d_lon')]),y:lines.map((o,i)=>o?.row[ix(i%3===0?y:'d_lat')]),customdata:lines.map(o=>o?.index),text:lines.map(o=>o?`${o.row[ix('origin')]} → ${o.row[ix('destination')]} · ${value(o.row[ix('minutes')])} 晚到分钟`:''),hovertemplate:'%{text}<extra></extra>',line:{color:palette[0],width:1.2},marker:{size:6}}];
  }
- if(mode==='heat')return [{type:'heatmap',x:rows.map(r=>r[ix(x)]),y:rows.map(r=>r[ix(y)]),z:rows.map(r=>r[ix(extra)]),customdata:hover(selected),hoverongaps:false,colorscale:[[0,'#edf5ee'],[.55,'#56a49c'],[1,'#153e56']],colorbar:{title:{text:label(extra)},thickness:12},hovertemplate:'%{x} / %{y}<br>%{z:.5g}<extra></extra>'}];
+ if(mode==='heat')return [{type:'heatmap',x:rows.map(r=>r[ix(x)]),y:rows.map(r=>r[ix(y)]),z:rows.map(r=>r[ix(extra)]),customdata:hover(selected),hoverongaps:false,colorscale:sequential,xgap:2,ygap:2,colorbar:{title:{text:label(extra)},thickness:12},hovertemplate:'%{x} / %{y}<br>%{z:.5g}<extra></extra>'}];
  let colorIndex=0;
  return Object.entries(series).flatMap(([group,items])=>allY.flatMap((k,j)=>{
-   const i=colorIndex++,color=palette[i%palette.length], suffix=g?`${group}${allY.length>1?' · ':''}`:'', name=suffix+(allY.length>1||!g?label(k):'');
+   const i=colorIndex++,color=palette[i%palette.length], suffix=g?`${group}${allY.length>1?' · ':''}`:'', name=mode==='calibration'?(group==='raw'?'原始':'校准后')+(j?'频数':'') : suffix+(allY.length>1||!g?label(k):'');
    let ordered=mode==='funnel'?[...items].sort((a,b)=>a.row[ix(x)]-b.row[ix(x)]):items, total=0;
    if(mode==='ecdf'){
      ordered=[...items].sort((a,b)=>a.row[ix(x)]-b.row[ix(x)]);
@@ -96,7 +98,11 @@ function traces(fid,selected,s,columns){
      return [{...entry,type:'scattergl',mode:'markers',marker:{size:5,color:weights.map(w=>Math.log10(w)),colorscale:[[0,'#bddbd3'],[1,'#153e56']],showscale:true,colorbar:{title:'log₁₀ 边数',thickness:12}},text:weights.map(value),hovertemplate:'前序 %{x} · 后序 %{y}<br>%{text} 条边<extra>%{fullData.name}</extra>'}];
    }
    if(mode==='box')return [{...entry,type:'box',boxpoints:'outliers',line:{color}}];
-   if(['bar','stack'].includes(mode)||(mode==='calibration'&&j===1))return [{...entry,type:'bar',...(mode==='calibration'?{yaxis:'y2',opacity:.28}:{})}];
+   if(mode==='calibration'&&j===1)return [{...entry,type:'bar',xaxis:'x2',yaxis:'y2',width:.041,
+     x:ordered.map(o=>(o.row[ix('bin')]+.5)/10),marker:{color:palette[i-1]},opacity:.66,
+     text:ordered.map(o=>{const lo=o.row[ix('bin')];return `${lo*10}–${(lo+1)*10}%`;}),
+     hovertemplate:'概率分箱 %{text}<br>%{y:,} 个场景<extra>%{fullData.name}</extra>'}];
+   if(['bar','stack'].includes(mode))return [{...entry,type:'bar'}];
    const connected=['line','ecdf','step','calibration'].includes(mode)||mode==='funnel'&&j>0;
    const scatter={...entry,type:xs.length>7000&&mode==='dot'?'scattergl':'scatter',mode:connected?(xs.length>150?'lines':'lines+markers'):'markers',connectgaps:false,line:{color,width:2,dash:['solid','dash','dot','dashdot'][i%4],shape:mode==='ecdf'||mode==='step'?'hv':'linear'}};
    if(mode==='interval'||['F23','F33','G14'].includes(fid)&&['excess_pp','proxy_per_100_difference'].includes(k)){
@@ -110,6 +116,50 @@ function traces(fid,selected,s,columns){
  }));
 }
 
+function detailed(fid, data, spec, columns){
+ const field=k=>columns.indexOf(k);
+ const get=(o,k)=>o.row[field(k)];
+ const [x,y,,mode,xTitle,yTitle]=spec;
+ const readable=k=>domainNames[k]||k;
+ if(['F06','F15','F16','F26'].includes(fid)){
+   const ys=data.map(o=>readable(get(o,x))), keys=[y].flat();
+   const ranges=data.map(o=>keys.map(k=>get(o,k)));
+   const tracks={type:'scatter',mode:'lines',showlegend:false,hoverinfo:'skip',line:{color:'#9aaebf',width:1.55},x:ranges.flatMap(r=>[Math.min(...r),Math.max(...r),null]),y:ys.flatMap(v=>[v,v,null])};
+   const points=keys.map((k,i)=>({type:'scatter',mode:'markers',name:label(k),x:ranges.map(r=>r[i]),y:ys,customdata:data.map(o=>o.index),
+     marker:{size:9,color:palette[i],symbol:['circle','diamond','triangle-up'][i],line:{color:'white',width:.75}},hovertemplate:'%{y}<br>%{x:.3f}<extra>%{fullData.name}</extra>'}));
+   return {traces:[tracks,...points],layout:{xaxis:{title:{text:yTitle}},yaxis:{type:'category',title:{text:''},autorange:'reversed'},height:Math.max(360,ys.length*25+145)}};
+ }
+ if(['F23','F32','F33','G14'].includes(fid)){
+   const key=fid==='F33'?y:fid==='F32'?y:'excess_pp', idx=data.map(o=>o.index);
+   const ys=data.map(o=>fid==='F23'?get(o,'domain'):readable(get(o,x)));
+   const center=data.map(o=>get(o,key));
+   const intervals=data.map(o=>{
+     if(fid==='F32')return [get(o,'ci_low_pct'),get(o,'ci_high_pct')];
+     try{return JSON.parse(get(o,fid==='F33'?'paired_month_ci':'ci_pp'));}catch{return null;}
+   });
+   const trace={type:'scatter',mode:'markers',x:center,y:ys,customdata:idx,marker:{size:9,color:palette[0]},
+      error_x:{type:'data',symmetric:false,array:intervals.map((b,i)=>b&&b[1]-center[i]),arrayminus:intervals.map((b,i)=>b&&center[i]-b[0]),thickness:1.35,width:4,color:palette[0]},
+      text:intervals.map(b=>b?b.map(v=>value(v)).join(' 至 '):'无区间'),hovertemplate:'%{y}<br>%{x:.3f} · [%{text}]<extra></extra>'};
+   const shadow=fid==='F23'?['same_delta_pp','other_delta_pp'].map((k,i)=>({type:'scatter',mode:'markers',name:label(k),x:data.map(o=>get(o,k)),y:ys,customdata:idx,marker:{size:8,color:palette[i+1],symbol:i?'square-open':'diamond-open'},hovertemplate:'%{y}<br>%{x:.3f}<extra>%{fullData.name}</extra>'})):[];
+   return {traces:[{...trace,name:fid==='F23'?'差上加差':'估计'},...shadow],layout:{xaxis:{title:{text:yTitle}},yaxis:{title:{text:''},type:'category',autorange:'reversed',...(fid==='F23'?{tickmode:'array',tickvals:ys,ticktext:ys}:{})},height:Math.max(360,ys.length*28+156)}};
+ }
+ if(fid==='F14')return {traces:data.map(o=>({type:'waterfall',name:String(get(o,x)),x:['组内','构成','合计'],measure:['relative','relative','total'],
+   y:[get(o,'standardized_pp'),get(o,'mix_pp'),get(o,'raw_diff_pp')],customdata:[o.index,o.index,o.index],connector:{line:{color:'#8fa2b8',dash:'dot'}},
+   increasing:{marker:{color:palette[0]}},decreasing:{marker:{color:palette[1]}},totals:{marker:{color:'#263f5e'}},hovertemplate:'%{fullData.name} · %{x}<br>%{y:+.2f} 个百分点<extra></extra>'})),layout:{xaxis:{title:{text:'变化项'}},waterfallmode:'group'}};
+ if(fid==='F40'){
+   const ys=data.map(o=>`${readable(get(o,'strategy'))} · ${get(o,x)}`), use=data.map(o=>100*get(o,y));
+   const common={type:'bar',orientation:'h',y:ys,customdata:data.map(o=>o.index),hovertemplate:'%{y}<br>%{x:.2f}%<extra>%{fullData.name}</extra>'};
+   return {traces:[{...common,name:'已投入',x:use,marker:{color:palette[0]}},{...common,name:'未投入',x:use.map(v=>Math.max(0,100-v)),marker:{color:'#DBE5EE',pattern:{shape:'/'}}}],
+      layout:{barmode:'stack',xaxis:{title:{text:'名义预算使用率（%）'},range:[0,100]},yaxis:{type:'category',title:{text:''},autorange:'reversed'}}};
+ }
+ if(['F02','F37','F38','F41','G08','G09','G10'].includes(fid)){
+   const ys=data.map(o=>readable(get(o,x))), xs=data.map(o=>get(o,y));
+   return {traces:[{type:'scatter',mode:'lines',showlegend:false,hoverinfo:'skip',line:{color:'#a9bacb',width:2},x:xs.flatMap(v=>[0,v,null]),y:ys.flatMap(v=>[v,v,null])},
+   {type:'scatter',mode:'markers',x:xs,y:ys,customdata:data.map(o=>o.index),marker:{size:10,color:palette[0]},hovertemplate:'%{y}<br>%{x:.5g}<extra></extra>'}],layout:{showlegend:false,xaxis:{title:{text:yTitle},rangemode:'tozero'},yaxis:{type:'category',title:{text:''},autorange:'reversed'}}};
+ }
+ return {traces:traces(fid,data,spec,columns),layout:{}};
+}
+
 function start(host,fid,data,spec){
  const {columns,rows}=data, mode=spec[3], canvas=host.querySelector('.wb-chart');
  const dataRows=rows.map((row,index)=>({row,index}));
@@ -121,10 +171,10 @@ function start(host,fid,data,spec){
    const options=[...new Set(rows.map(r=>r[i]).filter(v=>v!==null))].sort((a,b)=>String(a).localeCompare(String(b),'zh-CN',{numeric:true}));
    if(options.length<2||options.length>600)continue;
    const wrapper=document.createElement('label'), select=document.createElement('select');
-   const one=['F22','F28','F34','F43','F46','G02'].includes(fid)&&(field===spec[2]||['month','efficiency','airport','metric'].includes(field));
-   wrapper.append(label(field),select);if(!one)select.add(new Option('全部',''));
+   const one=['F14','F22','F28','F34','F43','F46','G02'].includes(fid)&&(field===spec[2]||['month','efficiency','airport','metric'].includes(field));
+   wrapper.append(field==='year_b'?'比较结束年':label(field),select);if(!one)select.add(new Option('全部',''));
    options.forEach((v,j)=>select.add(new Option(value(v),String(j))));
-   if(fid==='F28'&&field==='month')select.selectedIndex=options.length-1;
+   if((fid==='F28'&&field==='month')||(fid==='F14'&&field==='year_b'))select.selectedIndex=options.length-1;
    if(fid==='F34'&&field==='efficiency'&&options.includes(.7))select.value=String(options.indexOf(.7));
    by.append(wrapper);filterControls.set(i,{select,options});
  }
@@ -151,11 +201,20 @@ function start(host,fid,data,spec){
    if(!subset.length){if(canvas.data)Plotly.purge(canvas);canvas.hidden=true;return;}
    canvas.hidden=false;
    const narrow=host.clientWidth<580, xTitle=spec[4], yTitle=spec[5];
-   const tracesNow=traces(fid,subset,spec,columns);
+   const exhibit=detailed(fid,subset,spec,columns),tracesNow=exhibit.traces;
    const axis={automargin:true,nticks:narrow?5:10,gridcolor:'#e4ebe8',zerolinecolor:'#cddad5',tickfont:{size:narrow?11:12}};
-   const layout={height:narrow?420:500,margin:{l:fontMargin(fid,narrow),r:mode==='calibration'?50:16,t:22,b:64},plot_bgcolor:'#fcfdfc',paper_bgcolor:'#fff',font:{family:'Microsoft YaHei, Noto Sans SC, sans-serif',color:'#223841',size:13},legend:{orientation:'h',y:-.25},showlegend:tracesNow.length>1&&mode!=='parallel',barmode:mode==='stack'?'stack':'group',xaxis:{...axis,title:{text:xTitle},...(mode==='route'||fid==='F45'?{scaleanchor:'y',scaleratio:.8}:{})},yaxis:{...axis,title:{text:yTitle}},hovermode:'closest'};
+   const showLegend=(tracesNow.length>1||mode==='calibration')&&mode!=='parallel'&&mode!=='flow';
+   const layout={height:narrow?420:500,margin:{l:fontMargin(fid,narrow),r:16,t:showLegend?(narrow?75:52):22,b:64},plot_bgcolor:'#fcfdfc',paper_bgcolor:'#fff',font:{family:'Microsoft YaHei, Noto Sans SC, sans-serif',color:'#223841',size:13},legend:{orientation:'h',x:0,y:1.04,yanchor:'bottom',font:{size:narrow?11:12}},showlegend:showLegend,barmode:mode==='stack'?'stack':'group',xaxis:{...axis,title:{text:xTitle},...(mode==='route'||fid==='F45'?{scaleanchor:'y',scaleratio:.8}:{})},yaxis:{...axis,title:{text:yTitle}},hovermode:'closest'};
    if(mode==='funnel')layout.xaxis.type='log';
-   if(mode==='calibration')layout.yaxis2={overlaying:'y',side:'right',title:{text:'场景数'},showgrid:false};
+   if(mode==='calibration'){
+     layout.xaxis={...layout.xaxis,anchor:'y',matches:'x2',title:{text:''},tickformat:'.0%',showticklabels:false};
+     layout.xaxis2={...axis,anchor:'y2',title:{text:xTitle},tickformat:'.0%',range:[0,1]};
+     layout.yaxis={...layout.yaxis,domain:[.35,1],range:[0,1],tickformat:'.0%'};
+     layout.yaxis2={...axis,anchor:'x2',domain:[0,.25],title:{text:'场景数'},rangemode:'tozero',tickformat:'~s'};
+     layout.bargap=.12;
+     tracesNow.unshift({type:'scatter',mode:'lines',x:[0,1],y:[0,1],name:'完全校准',line:{color:'#6A7B8C',dash:'dot',width:1}});
+   }
+   for(const [k,v] of Object.entries(exhibit.layout))layout[k]=['xaxis','yaxis'].includes(k)?{...layout[k],...v}:v;
    if(mode==='parallel'||mode==='flow'){delete layout.xaxis;delete layout.yaxis;layout.margin={l:18,r:18,t:55,b:24};}
    if(mode==='flow')layout.annotations=[{x:0,y:1.04,xanchor:'left',text:'前序到港（分钟）'},{x:1,y:1.04,xanchor:'right',text:'后序出港（分钟）'}].map(o=>({...o,xref:'paper',yref:'paper',showarrow:false}));
    if(narrow&&mode==='parallel'){canvas.style.minWidth='580px';canvas.parentNode.tabIndex=0;}
