@@ -7,8 +7,8 @@ const specs = {
  F07:['month',['edges','no_tail','clock_scope','time_failed','cancelled','diverted','other'],'tier','stack','月份','纳入或排除记录数'], F08:['月','来源','口径','tiles','月份','来源'],
  F09:['flights','minutes_per_flight','','dot','报告记录数','晚到分钟／记录'], F10:['delay','flights','tier','ecdf','到港延误（分钟）','累计份额'],
  F11:['carrier','rate','','box','承运人','源表月晚到率'], F12:['daypart','dow','','heat','本地时段','星期','rate'],
- F13:['arrivals','rate','','interval','有效到港数','源表晚到率',['lower','upper']], F14:['year_b',['standardized_pp','mix_pp'],'','bar','比较结束年','变化（百分点）'],
- F15:['airport',['p50','p90','p95'],'','dot','机场','分位数（分钟）'], F16:['airport',['rank_total','rank_rate'],'','dot','机场','名次'],
+ F13:['arrivals',['rate','lower','upper'],'','funnel','有效到港数（对数轴）','晚到率（%）'], F14:['year_b',['standardized_pp','mix_pp'],'','bar','比较结束年','变化（百分点）'],
+ F15:['airport',['p50','p90','p95'],'','dot','机场','机场月晚到率分位数（%）'], F16:['airport',['rank_total','rank_rate'],'','dot','机场','名次'],
  F17:['outbound','inbound','','heat','后序出港延误级','前序到港延误级','conditional'], F18:['o_lon','o_lat','','route','经度','纬度'],
  F19:['iata',['gap','prior_delay','dep_delay'],'','bar','衔接机场','分钟'], F20:['inbound','outbound','','flow','前序等级','后序等级','edges'],
  F21:['k',['event_late','control_late'],'','rates','相对事件小时','晚到率（%）'], F22:['prior_delay','dep_delay','slack','density','前序到港延误（分钟）','后序出港延误（分钟）','edges'],
@@ -17,7 +17,7 @@ const specs = {
  F27:['recall','precision','rule','line','召回率','精确率'], F28:['fraction','coverage','rule','line','名额占比','负担覆盖比例'],
  F29:['predicted',['actual','n'],'rule','calibration','预测概率','实际频率'], F30:['daypart','size','','heat','时段','机场规模','mae'],
  F31:['month','difference_pp','variant','dot','测试月份','覆盖变化（百分点）'], F32:['domain','mean_pct','','interval','留出域','覆盖率（%）',['ci_low_pct','ci_high_pct']],
- F33:['strategy','proxy_per_100_difference','','dot','策略','代理收益差／百投入'], F34:['budget_per_100','proxy_per_100','strategy','line','每百机会预算（分钟）','代理吸收／百投入'],
+ F33:['strategy','proxy_per_100_difference','','dot','策略','相对均匀分配的代理分钟差／百投入'], F34:['budget_per_100','proxy_per_100','strategy','line','每百机会预算（分钟）','代理吸收／百投入'],
  F35:['efficiency','delta','cap_pct','bar','假设效率','代理吸收差／百投入'], F36:['strategy',['50','100','200'],'','bar','策略','按预算比较的代理吸收'],
  F37:['strategy','regret','','bar','策略','遗憾值'], F38:['strategy','入选比例','','dot','策略','月度第一占比'],
  F39:['efficiency','proxy_per_100','strategy','line','假设效率','代理吸收／百投入'], F40:['budget_per_100','使用率','strategy','bar','每百机会预算（分钟）','预算使用比例'],
@@ -75,7 +75,7 @@ function traces(fid,selected,s,columns){
  let colorIndex=0;
  return Object.entries(series).flatMap(([group,items])=>allY.flatMap((k,j)=>{
    const i=colorIndex++,color=palette[i%palette.length], suffix=g?`${group}${allY.length>1?' · ':''}`:'', name=suffix+(allY.length>1||!g?label(k):'');
-   let ordered=items, total=0;
+   let ordered=mode==='funnel'?[...items].sort((a,b)=>a.row[ix(x)]-b.row[ix(x)]):items, total=0;
    if(mode==='ecdf'){
      ordered=[...items].sort((a,b)=>a.row[ix(x)]-b.row[ix(x)]);
      total=ordered.reduce((v,o)=>v+(o.row[ix(k)]||0),0);
@@ -97,7 +97,7 @@ function traces(fid,selected,s,columns){
    }
    if(mode==='box')return [{...entry,type:'box',boxpoints:'outliers',line:{color}}];
    if(['bar','stack'].includes(mode)||(mode==='calibration'&&j===1))return [{...entry,type:'bar',...(mode==='calibration'?{yaxis:'y2',opacity:.28}:{})}];
-   const connected=['line','ecdf','step','calibration'].includes(mode);
+   const connected=['line','ecdf','step','calibration'].includes(mode)||mode==='funnel'&&j>0;
    const scatter={...entry,type:xs.length>7000&&mode==='dot'?'scattergl':'scatter',mode:connected?(xs.length>150?'lines':'lines+markers'):'markers',connectgaps:false,line:{color,width:2,dash:['solid','dash','dot','dashdot'][i%4],shape:mode==='ecdf'||mode==='step'?'hv':'linear'}};
    if(mode==='interval'||['F23','F33','G14'].includes(fid)&&['excess_pp','proxy_per_100_difference'].includes(k)){
      const bounds=mode==='interval'?ordered.map(o=>extra.map(t=>o.row[ix(t)])):ordered.map(o=>{
@@ -154,6 +154,7 @@ function start(host,fid,data,spec){
    const tracesNow=traces(fid,subset,spec,columns);
    const axis={automargin:true,nticks:narrow?5:10,gridcolor:'#e4ebe8',zerolinecolor:'#cddad5',tickfont:{size:narrow?11:12}};
    const layout={height:narrow?420:500,margin:{l:fontMargin(fid,narrow),r:mode==='calibration'?50:16,t:22,b:64},plot_bgcolor:'#fcfdfc',paper_bgcolor:'#fff',font:{family:'Microsoft YaHei, Noto Sans SC, sans-serif',color:'#223841',size:13},legend:{orientation:'h',y:-.25},showlegend:tracesNow.length>1&&mode!=='parallel',barmode:mode==='stack'?'stack':'group',xaxis:{...axis,title:{text:xTitle},...(mode==='route'||fid==='F45'?{scaleanchor:'y',scaleratio:.8}:{})},yaxis:{...axis,title:{text:yTitle}},hovermode:'closest'};
+   if(mode==='funnel')layout.xaxis.type='log';
    if(mode==='calibration')layout.yaxis2={overlaying:'y',side:'right',title:{text:'场景数'},showgrid:false};
    if(mode==='parallel'||mode==='flow'){delete layout.xaxis;delete layout.yaxis;layout.margin={l:18,r:18,t:55,b:24};}
    if(mode==='flow')layout.annotations=[{x:0,y:1.04,xanchor:'left',text:'前序到港（分钟）'},{x:1,y:1.04,xanchor:'right',text:'后序出港（分钟）'}].map(o=>({...o,xref:'paper',yref:'paper',showarrow:false}));
