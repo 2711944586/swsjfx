@@ -1,0 +1,1 @@
+window.registerFigure("8c153046166b","F33",["budget_per_100","efficiency","strategy","months","proxy_per_100_difference","paired_month_ci","label"],[[100,0.7,"volume",21,-2.508948328100794,"[-2.84538622824494, -2.193345130888196]","volume"],[100,0.7,"risk",21,9.373357096831686,"[8.0814958354891, 10.545489273613319]","risk"]]);

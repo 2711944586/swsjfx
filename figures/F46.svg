@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="558.72pt" height="226.67125pt" viewBox="0 0 558.72 226.67125" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="632.4pt" height="272.4pt" viewBox="0 0 632.4 272.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-03T19:05:41.449113</dc:date>
+    <dc:date>2026-12-03T19:27:12.124075</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,9 +21,9 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 226.67125 
-L 558.72 226.67125 
-L 558.72 0 
+   <path d="M 0 272.4 
+L 632.4 272.4 
+L 632.4 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
@@ -31,16 +31,16 @@ z
   <g id="axes_1">
    <g id="table_1">
     <g id="patch_2">
-     <path d="M 7.2 87.402679 
-L 143.28 87.402679 
-L 143.28 68.888393 
-L 7.2 68.888393 
+     <path d="M 7.2 101.358856 
+L 161.7 101.358856 
+L 161.7 78.390471 
+L 7.2 78.390471 
 z
 " style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_1">
      <!-- 对照 -->
-     <g style="fill: #ffffff" transform="translate(64.24 81.174833) scale(0.11 -0.11)">
+     <g style="fill: #ffffff" transform="translate(73.45 92.90396) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-5bf9" d="M 694 3691 
 Q 1234 2909 1741 2166 
@@ -169,16 +169,16 @@ z
      </g>
     </g>
     <g id="patch_3">
-     <path d="M 143.28 87.402679 
-L 279.36 87.402679 
-L 279.36 68.888393 
-L 143.28 68.888393 
+     <path d="M 161.7 101.358856 
+L 316.2 101.358856 
+L 316.2 78.390471 
+L 161.7 78.390471 
 z
 " style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_2">
      <!-- 可核验覆盖 -->
-     <g style="fill: #ffffff" transform="translate(183.82 81.174833) scale(0.11 -0.11)">
+     <g style="fill: #ffffff" transform="translate(211.45 92.90396) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-53ef" d="M 813 3409 
 L 3569 3409 
@@ -508,16 +508,16 @@ z
      </g>
     </g>
     <g id="patch_4">
-     <path d="M 279.36 87.402679 
-L 415.44 87.402679 
-L 415.44 68.888393 
-L 279.36 68.888393 
+     <path d="M 316.2 101.358856 
+L 470.7 101.358856 
+L 470.7 78.390471 
+L 316.2 78.390471 
 z
 " style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_3">
      <!-- 匹配粒度 -->
-     <g style="fill: #ffffff" transform="translate(325.4 81.174833) scale(0.11 -0.11)">
+     <g style="fill: #ffffff" transform="translate(371.45 92.90396) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-5339" d="M 581 4859 
 L 6119 4859 
@@ -759,16 +759,16 @@ z
      </g>
     </g>
     <g id="patch_5">
-     <path d="M 415.44 87.402679 
-L 551.52 87.402679 
-L 551.52 68.888393 
-L 415.44 68.888393 
+     <path d="M 470.7 101.358856 
+L 625.2 101.358856 
+L 625.2 78.390471 
+L 470.7 78.390471 
 z
 " style="fill: #173246; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_4">
      <!-- 证据用途 -->
-     <g style="fill: #ffffff" transform="translate(461.48 81.174833) scale(0.11 -0.11)">
+     <g style="fill: #ffffff" transform="translate(525.95 92.90396) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-8bc1" d="M 1681 -34 
 L 2550 -34 
@@ -999,16 +999,16 @@ z
      </g>
     </g>
     <g id="patch_6">
-     <path d="M 7.2 105.916964 
-L 143.28 105.916964 
-L 143.28 87.402679 
-L 7.2 87.402679 
+     <path d="M 7.2 124.32724 
+L 161.7 124.32724 
+L 161.7 101.358856 
+L 7.2 101.358856 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_5">
      <!-- 报告版 × 营销版 -->
-     <g style="fill: #173246" transform="translate(20.808 99.689118) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(22.65 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-62a5" d="M 2469 4984 
 L 5925 4984 
@@ -1327,16 +1327,16 @@ z
      </g>
     </g>
     <g id="patch_7">
-     <path d="M 143.28 105.916964 
-L 279.36 105.916964 
-L 279.36 87.402679 
-L 143.28 87.402679 
+     <path d="M 161.7 124.32724 
+L 316.2 124.32724 
+L 316.2 101.358856 
+L 161.7 101.358856 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_6">
      <!-- 105 月 -->
-     <g style="fill: #173246" transform="translate(156.888 99.689118) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(177.15 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-31" d="M 1781 0 
 L 1781 4141 
@@ -1425,16 +1425,16 @@ z
      </g>
     </g>
     <g id="patch_8">
-     <path d="M 279.36 105.916964 
-L 415.44 105.916964 
-L 415.44 87.402679 
-L 279.36 87.402679 
+     <path d="M 316.2 124.32724 
+L 470.7 124.32724 
+L 470.7 101.358856 
+L 316.2 101.358856 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_7">
      <!-- 按计划航班键 -->
-     <g style="fill: #173246" transform="translate(292.968 99.689118) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(331.65 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-6309" d="M 1763 -366 
 Q 3172 -25 3822 450 
@@ -1846,16 +1846,16 @@ z
      </g>
     </g>
     <g id="patch_9">
-     <path d="M 415.44 105.916964 
-L 551.52 105.916964 
-L 551.52 87.402679 
-L 415.44 87.402679 
+     <path d="M 470.7 124.32724 
+L 625.2 124.32724 
+L 625.2 101.358856 
+L 470.7 101.358856 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_8">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(429.048 99.689118) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(486.15 115.872345) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-53ea" d="M 925 4909 
 L 5525 4909 
@@ -1993,16 +1993,16 @@ z
      </g>
     </g>
     <g id="patch_10">
-     <path d="M 7.2 124.43125 
-L 143.28 124.43125 
-L 143.28 105.916964 
-L 7.2 105.916964 
+     <path d="M 7.2 147.295625 
+L 161.7 147.295625 
+L 161.7 124.32724 
+L 7.2 124.32724 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_9">
      <!-- BTS × T-100 -->
-     <g style="fill: #173246" transform="translate(20.808 118.203404) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(22.65 138.84073) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-42" d="M 625 0 
 L 625 4841 
@@ -2095,16 +2095,16 @@ z
      </g>
     </g>
     <g id="patch_11">
-     <path d="M 143.28 124.43125 
-L 279.36 124.43125 
-L 279.36 105.916964 
-L 143.28 105.916964 
+     <path d="M 161.7 147.295625 
+L 316.2 147.295625 
+L 316.2 124.32724 
+L 161.7 124.32724 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_10">
      <!-- 33 月 -->
-     <g style="fill: #173246" transform="translate(156.888 118.203404) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(177.15 138.84073) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-33" d="M 447 809 
 Q 944 425 1569 425 
@@ -2139,16 +2139,16 @@ z
      </g>
     </g>
     <g id="patch_12">
-     <path d="M 279.36 124.43125 
-L 415.44 124.43125 
-L 415.44 105.916964 
-L 279.36 105.916964 
+     <path d="M 316.2 147.295625 
+L 470.7 147.295625 
+L 470.7 124.32724 
+L 316.2 124.32724 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_11">
      <!-- 同键执行量 -->
-     <g style="fill: #173246" transform="translate(292.968 118.203404) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(331.65 138.84073) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-540c" d="M 1013 -772 
 L 531 -772 
@@ -2369,16 +2369,16 @@ z
      </g>
     </g>
     <g id="patch_13">
-     <path d="M 415.44 124.43125 
-L 551.52 124.43125 
-L 551.52 105.916964 
-L 415.44 105.916964 
+     <path d="M 470.7 147.295625 
+L 625.2 147.295625 
+L 625.2 124.32724 
+L 470.7 124.32724 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_12">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(429.048 118.203404) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(486.15 138.84073) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
@@ -2388,16 +2388,16 @@ z
      </g>
     </g>
     <g id="patch_14">
-     <path d="M 7.2 142.945536 
-L 143.28 142.945536 
-L 143.28 124.43125 
-L 7.2 124.43125 
+     <path d="M 7.2 170.26401 
+L 161.7 170.26401 
+L 161.7 147.295625 
+L 7.2 147.295625 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_13">
      <!-- GHCNh × ISD -->
-     <g style="fill: #173246" transform="translate(20.808 136.71769) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(22.65 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-47" d="M 4284 331 
 Q 3559 -81 2647 -81 
@@ -2529,16 +2529,16 @@ z
      </g>
     </g>
     <g id="patch_15">
-     <path d="M 143.28 142.945536 
-L 279.36 142.945536 
-L 279.36 124.43125 
-L 143.28 124.43125 
+     <path d="M 161.7 170.26401 
+L 316.2 170.26401 
+L 316.2 147.295625 
+L 161.7 147.295625 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_14">
      <!-- 未取得 -->
-     <g style="fill: #173246" transform="translate(156.888 136.71769) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(177.15 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-672a" d="M 6325 128 
 Q 6150 -84 5975 -334 
@@ -2700,16 +2700,16 @@ z
      </g>
     </g>
     <g id="patch_16">
-     <path d="M 279.36 142.945536 
-L 415.44 142.945536 
-L 415.44 124.43125 
-L 279.36 124.43125 
+     <path d="M 316.2 170.26401 
+L 470.7 170.26401 
+L 470.7 147.295625 
+L 316.2 147.295625 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_15">
      <!-- 没有同窗对账 -->
-     <g style="fill: #173246" transform="translate(292.968 136.71769) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(331.65 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-6ca1" d="M 2156 2116 
 L 2156 2547 
@@ -2936,16 +2936,16 @@ z
      </g>
     </g>
     <g id="patch_17">
-     <path d="M 415.44 142.945536 
-L 551.52 142.945536 
-L 551.52 124.43125 
-L 415.44 124.43125 
+     <path d="M 470.7 170.26401 
+L 625.2 170.26401 
+L 625.2 147.295625 
+L 470.7 147.295625 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_16">
      <!-- 不可计算 -->
-     <g style="fill: #173246" transform="translate(429.048 136.71769) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(486.15 161.809114) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-4e0d" d="M 225 4772 
 L 6181 4772 
@@ -3056,16 +3056,16 @@ z
      </g>
     </g>
     <g id="patch_18">
-     <path d="M 7.2 161.459821 
-L 143.28 161.459821 
-L 143.28 142.945536 
-L 7.2 142.945536 
+     <path d="M 7.2 193.232394 
+L 161.7 193.232394 
+L 161.7 170.26401 
+L 7.2 170.26401 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_17">
      <!-- BTS × FAA 登机 -->
-     <g style="fill: #173246" transform="translate(20.808 155.231975) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(22.65 184.777499) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-46" d="M 3119 4284 
 L 1250 4284 
@@ -3224,16 +3224,16 @@ z
      </g>
     </g>
     <g id="patch_19">
-     <path d="M 143.28 161.459821 
-L 279.36 161.459821 
-L 279.36 142.945536 
-L 143.28 142.945536 
+     <path d="M 161.7 193.232394 
+L 316.2 193.232394 
+L 316.2 170.26401 
+L 161.7 170.26401 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_18">
      <!-- 2 年 -->
-     <g style="fill: #173246" transform="translate(156.888 155.231975) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(177.15 184.777499) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-32" d="M 2666 3572 
 Q 2666 3963 2419 4186 
@@ -3303,16 +3303,16 @@ z
      </g>
     </g>
     <g id="patch_20">
-     <path d="M 279.36 161.459821 
-L 415.44 161.459821 
-L 415.44 142.945536 
-L 279.36 142.945536 
+     <path d="M 316.2 193.232394 
+L 470.7 193.232394 
+L 470.7 170.26401 
+L 316.2 170.26401 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_19">
      <!-- 机场量级排序 -->
-     <g style="fill: #173246" transform="translate(292.968 155.231975) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(331.65 184.777499) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-573a" d="M 4800 4491 
 L 2363 4491 
@@ -3530,16 +3530,16 @@ z
      </g>
     </g>
     <g id="patch_21">
-     <path d="M 415.44 161.459821 
-L 551.52 161.459821 
-L 551.52 142.945536 
-L 415.44 142.945536 
+     <path d="M 470.7 193.232394 
+L 625.2 193.232394 
+L 625.2 170.26401 
+L 470.7 170.26401 
 z
 " style="fill: #ffffff; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_20">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(429.048 155.231975) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(486.15 184.777499) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
@@ -3549,16 +3549,16 @@ z
      </g>
     </g>
     <g id="patch_22">
-     <path d="M 7.2 179.974107 
-L 143.28 179.974107 
-L 143.28 161.459821 
-L 7.2 161.459821 
+     <path d="M 7.2 216.200779 
+L 161.7 216.200779 
+L 161.7 193.232394 
+L 7.2 193.232394 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_21">
      <!-- BTS × OPSNET -->
-     <g style="fill: #173246" transform="translate(20.808 173.746261) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(22.65 207.745884) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-4f" d="M 313 2363 
 Q 313 3534 947 4228 
@@ -3632,16 +3632,16 @@ z
      </g>
     </g>
     <g id="patch_23">
-     <path d="M 143.28 179.974107 
-L 279.36 179.974107 
-L 279.36 161.459821 
-L 143.28 161.459821 
+     <path d="M 161.7 216.200779 
+L 316.2 216.200779 
+L 316.2 193.232394 
+L 161.7 193.232394 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_22">
      <!-- 288 机场月 -->
-     <g style="fill: #173246" transform="translate(156.888 173.746261) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(177.15 207.745884) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-38" d="M 306 1350 
 Q 306 1769 556 2122 
@@ -3697,16 +3697,16 @@ z
      </g>
     </g>
     <g id="patch_24">
-     <path d="M 279.36 179.974107 
-L 415.44 179.974107 
-L 415.44 161.459821 
-L 279.36 161.459821 
+     <path d="M 316.2 216.200779 
+L 470.7 216.200779 
+L 470.7 193.232394 
+L 316.2 193.232394 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_23">
      <!-- 发生地与出港口径 -->
-     <g style="fill: #173246" transform="translate(292.968 173.746261) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(331.65 207.745884) scale(0.11 -0.11)">
       <defs>
        <path id="MicrosoftYaHei-53d1" d="M 944 3909 
 L 2266 3909 
@@ -4045,16 +4045,16 @@ z
      </g>
     </g>
     <g id="patch_25">
-     <path d="M 415.44 179.974107 
-L 551.52 179.974107 
-L 551.52 161.459821 
-L 415.44 161.459821 
+     <path d="M 470.7 216.200779 
+L 625.2 216.200779 
+L 625.2 193.232394 
+L 470.7 193.232394 
 z
 " style="fill: #ddebe7; stroke: #d7e1de; stroke-linejoin: miter"/>
     </g>
     <g id="text_24">
      <!-- 只作交叉核验 -->
-     <g style="fill: #173246" transform="translate(429.048 173.746261) scale(0.11 -0.11)">
+     <g style="fill: #173246" transform="translate(486.15 207.745884) scale(0.11 -0.11)">
       <use xlink:href="#MicrosoftYaHei-53ea"/>
       <use xlink:href="#MicrosoftYaHei-4f5c" transform="translate(100 0)"/>
       <use xlink:href="#MicrosoftYaHei-4ea4" transform="translate(200 0)"/>
