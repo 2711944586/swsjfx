@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $xelatex = (Get-Command xelatex -CommandType Application -ErrorAction Stop).Source
 $docs = Join-Path (Split-Path -Parent $PSScriptRoot) 'docs'
-$source = Join-Path $docs 'outline.tex'
+$source = Join-Path $docs 'publication/outline.tex'
 $scratch = Join-Path ([System.IO.Path]::GetTempPath()) ('flight-delay-outline-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $scratch | Out-Null
 
@@ -13,7 +13,7 @@ try {
             throw "XeLaTeX failed on pass $pass (exit $LASTEXITCODE)."
         }
     }
-    Copy-Item -LiteralPath (Join-Path $scratch 'outline.pdf') -Destination (Join-Path $docs 'outline.pdf')
+    Copy-Item -LiteralPath (Join-Path $scratch 'outline.pdf') -Destination (Join-Path $docs 'supplements/outline.pdf')
 }
 finally {
     foreach ($name in 'outline.aux', 'outline.log', 'outline.out', 'outline.pdf', 'outline.xdv') {

@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>航班延误证据台</title>
+<script src="assets/figure-workbench.js" defer></script>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#1b2a33;--muted:#5a6b72;--teal:#0e6a5f;--teal-d:#0a5049;--nav:#0f2731;
+  --line:#dbe5e2;--line-soft:#eaf1ee;--paper:#f5f9f7;--white:#fff;
+  --amber:#a8632f;--amber-soft:#f6ece1;--shadow:0 1px 2px rgba(15,39,49,.05),0 12px 30px -18px rgba(15,39,49,.28);
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Noto Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+  --mono:ui-monospace,"SF Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+.wb-canvas{overflow:auto;min-width:0}.wb-chart{width:100%;min-height:320px}.wb-chart:focus-visible{outline:2px solid #176c66;outline-offset:-2px}
+.wb-filters,.wb-nav{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.wb-filters label{display:grid;font-size:13px;gap:4px;max-width:100%}.wb-filters select{max-width:100%}
+.wb-result dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}.wb-result dt{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.wb-result dd{margin:0;overflow-wrap:anywhere}
+.wb-nav{align-items:center;margin-top:8px}.wb-status{color:var(--muted)}.publication-preview{margin-top:16px}.publication-preview summary{cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#eef5f2 0,#f5f9f7 420px,#f5f9f7 100%);color:var(--ink);
+  font:15.5px/1.72 var(--sans);font-feature-settings:"tnum" 1;letter-spacing:.002em}
+header{background:radial-gradient(120% 160% at 12% -20%,#16404b 0,var(--nav) 58%,#0a1d25 100%);
+  color:#eaf3f0;border-bottom:3px solid #2f8b7d;box-shadow:0 10px 30px -22px rgba(0,0,0,.7)}
+header .inside,main{max-width:1180px;margin:auto;padding:0 32px}
+header .inside{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.brandwrap{display:flex;flex-direction:column;gap:3px}
+strong.brand{font-family:var(--serif);font-size:23px;font-weight:700;letter-spacing:.04em}
+.tagline{font-size:12.5px;color:#9dc3bb;letter-spacing:.06em}
+#snapshot{font:12.5px/1.4 var(--mono);color:#a9d3ca;background:rgba(255,255,255,.07);
+  border:1px solid rgba(164,211,202,.28);border-radius:999px;padding:6px 13px;white-space:nowrap}
+main{padding-bottom:56px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:26px 0 8px;position:sticky;top:0;z-index:20;
+  background:rgba(245,249,247,.9);backdrop-filter:blur(9px);padding:11px 0;border-bottom:1px solid var(--line)}
+button,select,input{font:inherit;color:var(--ink)}
+button,select{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:8px 14px;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease}
+button{cursor:pointer;font-weight:500}
+nav button{border-radius:999px;font-size:14px;color:var(--muted)}
+button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 6px 16px -8px var(--teal)}
+button:hover:not([aria-pressed=true]){background:#e9f2ef;border-color:#bcd3cc}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c8892f;outline-offset:2px}
+h1{font-family:var(--serif);font-size:clamp(26px,3.4vw,34px);line-height:1.28;margin:26px 0 6px;letter-spacing:.01em;color:var(--nav)}
+h2{font-family:var(--serif);font-size:20px;margin:0 0 12px;color:var(--teal-d);letter-spacing:.01em}
+p{margin:9px 0}
+.meta{color:var(--muted);max-width:66em;font-size:15px}
+.tag{display:inline-block;color:var(--teal);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.scope{display:flex;gap:14px;flex-wrap:wrap;margin:24px 0 26px}
+.scope div{flex:1;min-width:170px;background:var(--white);border:1px solid var(--line);border-radius:14px;
+  padding:16px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.scope div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--teal),#5bb3a3)}
+.scope b{font-size:clamp(22px,2.4vw,28px);display:block;font-variant-numeric:tabular-nums;color:var(--nav);font-weight:700;letter-spacing:.01em}
+.scope span{color:var(--muted);font-size:13px;letter-spacing:.02em}
+.toolbar{display:flex;gap:12px 18px;align-items:flex-end;flex-wrap:wrap;margin:20px 0 4px;
+  background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.toolbar label{display:grid;gap:5px;color:var(--muted);font-size:12.5px;letter-spacing:.02em}
+.toolbar select{min-width:110px;color:var(--ink);background:#fbfdfc}
+.pane{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:18px 0;box-shadow:var(--shadow)}
+.notice{border-left:4px solid var(--amber);background:var(--amber-soft);color:#5c3714;padding:12px 16px;margin:16px 0;border-radius:0 10px 10px 0;font-size:14.5px}
+.tablewrap{overflow:auto;max-height:460px;border:1px solid var(--line-soft);border-radius:12px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+thead th{position:sticky;top:0;background:#eef4f1;z-index:1;font-weight:600;color:var(--teal-d);
+  border-bottom:2px solid #cfe0db;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#fafcfb}
+tbody tr:hover{background:#f1f7f4}
+.value{text-align:right}
+svg.plot{display:block;width:100%;max-height:400px;color:var(--muted);font-size:13px;margin-top:6px}
+.series{stroke:var(--teal);fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.grid{stroke:#e2ebe7}
+.point{fill:var(--teal);stroke:#fff;stroke-width:2}
+.bars{display:grid;gap:9px;margin-top:6px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 8em;gap:12px;align-items:center;font-size:14px}
+.bar meter{width:100%;height:1.2em;accent-color:var(--teal)}
+small{color:var(--muted)}
+a{color:var(--teal);text-decoration:none;text-underline-offset:2px;border-bottom:1px solid rgba(14,106,95,.25)}
+a:hover{border-bottom-color:var(--teal)}
+footer{margin-top:34px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.fine{font-size:13px;line-height:1.7}
+.matrix{font:13px/1.4 var(--mono);font-size:12.5px}
+.matrix td,.matrix th{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line-soft)}
+.matrix thead th{border-bottom:2px solid #cfe0db}
+.yes{background:#c4e6d8;color:#12452e;border-radius:4px}
+.no{color:#8a9a97}
+.matrix .archive{background:#f4dcbd;color:#6f3612;border-radius:4px}
+input[type=search]{padding:8px 12px;border:1px solid var(--line);border-radius:9px;min-width:0;background:#fbfdfc}
+@media(max-width:680px){
+  header .inside,main{padding-left:16px;padding-right:16px}
+  .scope{gap:10px}.scope div{padding:12px 14px;min-width:140px}
+  nav{gap:4px}nav button{padding:6px 10px;font-size:13px}
+  h1{font-size:24px}.pane{padding:16px 15px;border-radius:13px}
+  .bar{grid-template-columns:4.5em minmax(0,1fr) 5.5em;gap:6px;font-size:13px}
+  .tagline{display:none}
+}
+@media print{header,nav,footer{display:none}.pane{box-shadow:none;break-inside:avoid}}
+.inside,main{max-width:1360px!important}
+body{background:#f6f7f4;letter-spacing:0}
+header{background:#15333a;box-shadow:none}
+nav{background:#f6f7f4;backdrop-filter:none}
+nav button,#snapshot{border-radius:4px}
+.pane{border:0;border-top:1px solid #c0cfca;border-radius:0;box-shadow:none;margin:20px 0;padding:16px 0;background:transparent}
+.scope{gap:0;border-block:1px solid #c0cfca;margin:18px 0}
+.scope div{background:transparent;border:0;border-right:1px solid #c0cfca;border-radius:0;box-shadow:none}
+.scope div::before{display:none}
+.scope b{font-size:25px;letter-spacing:0}
+.toolbar{border-radius:4px;box-shadow:none}
+.toolbar label{font-size:14px;letter-spacing:0}
+.toolbar select{max-width:100%}
+.chart-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+.figure-image{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+.data-map{display:block;width:100%;height:auto;background:#f7faf8}
+.data-map [data-route]{cursor:pointer}
+.data-map [data-route]:hover,.data-map [data-route]:focus{stroke:#a34c1b;stroke-width:6;opacity:1;outline:none}
+.file-actions{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+a{color:#0a5049;text-underline-offset:.2em}
+.tablewrap{border-radius:4px}
+@media(max-width:680px){.chart-layout{grid-template-columns:minmax(0,1fr)}.toolbar>*{max-width:100%}.scope b{font-size:20px}}
+
+</style>
+<header><div class="inside"><div class="brandwrap"><strong class="brand">航班延误证据台</strong><span class="tagline">BTS · ASA · NOAA · T-100 · FAA OPSNET　数据证据与交互核验</span></div><span id="snapshot"></span></div></header>
+<main>
+  <nav aria-label="证据视图" id="tabs"></nav>
+  <section id="view" aria-labelledby="page-title"></section>
+  <footer class="fine">证据台 · BTS / ASA / NOAA / T-100 / FAA OPSNET · 跨源机场月交叉核对不等于运营实测</footer>
+</main>
+<script>
+'use strict';
+const DATA = /* SNAPSHOT */ null;
+const SCENARIOS = /* SCENARIO CUBE */ null;
+const FIGURES = /* FIGURE REGISTRY */ [];
+const ROUTE_MAP = /* ROUTE MAP */ {};
+const TURN_HEX = /* TURN HEX */ null;
+const tabs = {coverage:'数据覆盖',burden:'到港风险',scenes:'出港场景',routes:'航线',mechanism:'同机对照',operations:'FAA 运行核验',weather:'跨源对照',ranking:'预测外检',replay:'预算沙盘',pilot:'试点准入',atlas:'图表档案',evidence:'证据导出'};
+const labels = {uniform:'均匀抽签',volume:'历史周转量',risk:'历史周转负担',all:'全部',airport_split:'留出机场分组',carrier_split:'留出承运人分组',joint_2026:'2026 联合域',year_2025:'2025 固定测试',year_2026:'2026 跨年',airport:'机场留出',carrier:'承运人留出'};
+const int = new Intl.NumberFormat('zh-CN',{maximumFractionDigits:0});
+const f = (x,d=2)=>Number.isFinite(x)?Number(x).toFixed(d):'—';
+const fmt = x=>Number.isFinite(x)?int.format(x):'—';
+const safe = x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id=>document.getElementById(id);
+const state = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+let exportRows=[];
+const selected=(value,current)=>String(value)===String(current)?' selected':'';
+const options=(items,cur)=>items.map(([value,name])=>`<option value="${safe(value)}"${selected(value,cur)}>${safe(name)}</option>`).join('');
+const select=(key,label,items)=>`<label>${label}<select data-key="${key}">${options(items,state[key])}</select></label>`;
+const scope=(items)=>`<div class="scope">${items.map(([v,k])=>`<div><b>${safe(v)}</b><span>${safe(k)}</span></div>`).join('')}</div>`;
+function table(head,rows){return `<div class="tablewrap" tabindex="0"><table><thead><tr>${head.map(v=>`<th scope="col">${safe(v)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${safe(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;}
+const title=(name,detail)=>`<h1 id="page-title">${name}</h1><p class="meta">${detail}</p>`;
+const panel=(name,body)=>`<div class="pane"><h2>${name}</h2>${body}</div>`;
+const controls=body=>`<div class="toolbar">${body}</div>`;
+const valueOr=(key,allowed,backup)=>{if(!allowed.map(String).includes(String(state[key])))state[key]=backup;return state[key];};
+const groupNames = {same_delta_pp:'同机条件差',other_delta_pp:'异机条件差',excess_pp:'同机相对异机差'};
+
+const scenarioLabels=['机场','报告承运人 DOT ID','当地时段','报告记录','有效出港','晚到记录','晚到分钟'];
+const hourLabel=t=>`${String(t*4).padStart(2,'0')}:00–${String((t+1)*4).padStart(2,'0')}:00`;
+const sceneData=new Map(), scenePending=new Set(), sceneFailed=new Set();
+window.loadFlightScenario=(year,rows)=>sceneData.set(year,rows);
+function requestScenes(year){
+  if(sceneData.has(year)||scenePending.has(year)||sceneFailed.has(year))return;
+  scenePending.add(year);
+  const script=document.createElement('script');
+  script.src=`scenarios/${year}.js`;
+  const done=()=>{
+    scenePending.delete(year);script.remove();
+    if(!sceneData.has(year))sceneFailed.add(year);
+    if(state.view==='scenes'&&state.sceneYear===year)render();
+  };
+  script.onload=done;script.onerror=done; document.head.append(script);
+}
+function scenes(){
+  if(!SCENARIOS){exportRows=[];return title('出港场景','此构建未打包场景月聚合。');}
+  const years=SCENARIOS;
+  const year=valueOr('sceneYear',years,years[0]);
+  const yearSelect=select('sceneYear','年份',years.map(y=>[y,y]));
+  const yearly=sceneData.get(year);
+  if(!yearly){
+    exportRows=[];requestScenes(year);
+    return title('出港场景账本','报告承运人 × 出港机场 × 四小时段。')+controls(yearSelect)+
+      (sceneFailed.has(year)?'<p role="alert">无法读取此年的聚合文件。<button id="retry-scenes" type="button">重试</button></p>':'<p role="status">正在读取场景聚合…</p>');
+  }
+  const airports=[...new Set(yearly.map(r=>r[1]))].sort();
+  const carriers=[...new Set(yearly.map(r=>r[2]))].sort((a,b)=>a-b);
+  const airport=valueOr('sceneAirport',['*',...airports],'*');
+  const carrier=valueOr('sceneCarrier',['*',...carriers],'*');
+  const period=valueOr('scenePeriod',['*','0','1','2','3','4','5'],'*');
+  const order=valueOr('sceneOrder',['minutes','intensity','volume'],'minutes');
+  const rows=yearly.filter(r=>(airport==='*'||r[1]===airport)&&(carrier==='*'||String(r[2])===String(carrier))&&(period==='*'||String(r[3])===period));
+  exportRows=rows.map(([m,...rest])=>[`${year}-${String(m).padStart(2,'0')}`,...rest]);
+  const grouped=new Map(), byMonth=new Map();
+  for(const [m,a,c,t,n,v,l,minutes] of rows){
+    const key=`${a}/${c}/${t}`, value=grouped.get(key)||[a,c,t,0,0,0,0];
+    [n,v,l,minutes].forEach((x,i)=>value[3+i]+=x); grouped.set(key,value);
+    const month=byMonth.get(m)||[0,0]; month[0]+=v;month[1]+=l;byMonth.set(m,month);
+  }
+  const totals=rows.reduce((arr,r)=>arr.map((x,i)=>x+r[i+4]),[0,0,0,0]);
+  const score=r=>order==='volume'?r[3]:order==='intensity'?r[6]/r[3]:r[6];
+  const ranked=[...grouped.values()].sort((a,b)=>score(b)-score(a));
+  const trend=[...byMonth].sort((a,b)=>a[0]-b[0]).filter(([,n])=>n[0]>0).map(([m,n])=>({m:`${year}-${String(m).padStart(2,'0')}`,y:100*n[1]/n[0]}));
+  return title('出港场景账本','报告承运人 × 出港机场 × 四小时段。晚到率以有效出港为分母；单位负担以全部入选报告记录为分母。')+
+    controls(yearSelect+select('sceneAirport','出港机场',[['*','全部机场'],...airports.map(a=>[a,a])])+
+      select('sceneCarrier','报告承运人',[['*','全部承运人'],...carriers.map(c=>[c,c])])+select('scenePeriod','当地计划时段',[['*','全时段'],...Array.from({length:6},(_,t)=>[t,hourLabel(t)])])+
+      select('sceneOrder','排序',[['minutes','晚到分钟'],['intensity','每记录晚到分钟'],['volume','报告量']]))+
+    scope([[fmt(rows.length),'场景月数'],[fmt(totals[0]),'报告记录'],[`${f(100*totals[2]/totals[1])}%`,'有效出港晚到率'],[fmt(totals[3]),'晚到分钟']])+ 
+    panel('出港晚到率（%）',spark(trend,'有效出港晚到率'))+
+    panel(`场景排行 · 前 ${Math.min(50,ranked.length)} / ${ranked.length}`,table([...scenarioLabels,'分钟 / 记录'],ranked.slice(0,50).map(r=>[r[0],r[1],hourLabel(r[2]),...r.slice(3).map(fmt),f(r[6]/r[3])] )));
+}
+function routeMap(all, rows){
+  if(!Object.keys(ROUTE_MAP).length)return '';
+  const project=(lon,lat)=>[26+(lon+129)*11.5,26+(51-lat)*12.2];
+  const selected=new Set(rows.map(r=>`${r.origin}/${r.destination}`));
+  const max=Math.max(1,...all.map(r=>r.minutes));
+  const lines=all.filter(r=>ROUTE_MAP[r.origin]&&ROUTE_MAP[r.destination]).map(r=>{
+    const [x,y]=project(...ROUTE_MAP[r.origin]),[u,v]=project(...ROUTE_MAP[r.destination]);
+    const id=`${r.origin}/${r.destination}`, show=selected.has(id);
+    return `<path data-route="${safe(id)}" role="button" tabindex="0" aria-label="${safe(r.origin+' 到 '+r.destination)}" d="M ${x} ${y} Q ${(x+u)/2} ${(y+v)/2-Math.abs(x-u)/8} ${u} ${v}" fill="none" opacity="${show?.8:.12}" stroke="${show?'#14645f':'#8ba09d'}" stroke-width="${1+4*Math.sqrt(r.minutes/max)}"><title>${safe(id)} · ${fmt(r.minutes)} 分钟</title></path>`;
+  }).join('');
+  const active=new Set(rows.flatMap(r=>[r.origin,r.destination]));
+  const labels=Object.entries(ROUTE_MAP).map(([code,coord])=>{
+    const [x,y]=project(...coord);
+    return `<circle cx="${x}" cy="${y}" r="3" fill="#173246" opacity="${active.has(code)?1:.35}"><title>${safe(code)}</title></circle>`;
+  }).join('');
+  const grid=[-120,-110,-100,-90,-80,-70].map(lon=>{const [x]=project(lon,51);return `<line x1="${x}" x2="${x}" y1="20" y2="360" stroke="#d7e1de"/><text x="${x}" y="382" text-anchor="middle">${lon}°</text>`;}).join('');
+  return `<svg class="data-map" viewBox="0 0 800 393" role="group" aria-label="航线地理分布，经纬度定位，不表示实际飞行轨迹">${grid}${lines}${labels}</svg>`;
+}
+function routes(){
+  const all=DATA.q1.routes||[];
+  const origins=[...new Set(all.map(r=>r.origin))].sort(), destinations=[...new Set(all.map(r=>r.destination))].sort();
+  const from=valueOr('routeOrigin',['*',...origins],'*'), to=valueOr('routeDestination',['*',...destinations],'*');
+  const order=valueOr('routeOrder',['minutes','late','flights'],'minutes');
+  const rows=all.filter(r=>(from==='*'||r.origin===from)&&(to==='*'||r.destination===to)).sort((a,b)=>b[order]-a[order]);
+  exportRows=rows.map(r=>[r.origin,r.destination,r.flights,r.late,r.minutes]);
+  return title('起讫航线','覆盖全期晚到分钟排名靠前的航线，未列航线不等于零；此表不提供按年航线截面。')+
+    controls(select('routeOrigin','起点',[['*','全部'],...origins.map(x=>[x,x])])+select('routeDestination','终点',[['*','全部'],...destinations.map(x=>[x,x])])+select('routeOrder','排序',[['minutes','晚到分钟'],['late','晚到班次'],['flights','报告量']]))+
+    panel('航线地理分布 · 线宽为晚到分钟',routeMap(all,rows))+
+    (rows.length?panel(`航线 · ${rows.length} 条`,table(['起点','终点','报告记录','晚到班次','晚到分钟'],exportRows.map(r=>[...r.slice(0,2),...r.slice(2).map(fmt)]))):'<p>该起讫组合不在已发布航线中。</p>');
+}
+function hexPanel(){
+  const band=valueOr('hexBand',TURN_HEX.panels.map(r=>r.band),TURN_HEX.panels[0].band);
+  const {n,bins}=TURN_HEX.panels.find(r=>r.band===band), px=x=>54+2*x, py=y=>280-y;
+  const hex=bins.map(([x,y,count])=>{
+    const p=Math.log(count)/Math.log(TURN_HEX.max), a=[238,248,241], b=[16,67,86];
+    const color=a.map((c,i)=>Math.round(c+(b[i]-c)*p)).join(',');
+    return `<path d="M ${px(x)-7} ${py(y)-6} h14 l8 6 -8 6 h-14 l-8 -6z" fill="rgb(${color})"><title>前序约 ${f(x,0)} 分钟 · 后序约 ${f(y,0)} 分钟 · ${fmt(count)} 条边</title></path>`;
+  }).join('');
+  const ticks=[0,60,120,180,240].map(v=>`<text x="${px(v)}" y="302" text-anchor="middle">${v}</text><text x="43" y="${py(v)+4}" text-anchor="end">${v}</text>`).join('');
+  return controls(select('hexBand','计划周转余量',TURN_HEX.panels.map(r=>[r.band,`${r.band} 分钟`])))+
+    `<p>同机边 ${fmt(n)} 条；图内 ${fmt(bins.reduce((a,b)=>a+b[2],0))} 条。所有余量层共用对数色阶。</p><svg class="data-map" viewBox="0 0 550 337" role="img" aria-label="前序到港与后序出港延误六边密度，颜色越深边数越多">${hex}${ticks}<text x="292" y="327" text-anchor="middle">前序到港延误（分钟）</text><text x="15" y="165" transform="rotate(-90 15 165)" text-anchor="middle">后序出港延误（分钟）</text></svg>`;
+}
+function atlas(){
+  exportRows=[];
+  if(!FIGURES.length)return title('图表档案','本构建尚未收录图集。');
+  const group=valueOr('figureGroup',['*','F','G'],'*');
+  const records=FIGURES.filter(r=>group==='*'||r.id.startsWith(group));
+  const fid=valueOr('figure',records.map(r=>r.id),records[0].id), r=records.find(r=>r.id===fid);
+  return title('图表档案','核心图位与诊断补图按证据状态登记。')+
+    controls(select('figureGroup','类型',[['*','全部'],['F','大纲图位'],['G','诊断补图']])+select('figure','图位',records.map(v=>[v.id,`${v.id} ${v.title}`])))+
+    panel(`${safe(r.id)} ${safe(r.title)}`,`<p><b>${safe(r.status)}</b> · ${safe(r.source)}</p><p>${safe(r.limit)}</p>`+
+      (r.vector?`<div class="figure-workbench" data-figure-id="${fid}"><p role="status">读取 ${fid} 的交互数据…</p></div>`+
+        (fid==='F22'&&TURN_HEX?`<details class="publication-preview"><summary>六边分箱对照</summary>${hexPanel()}</details>`:'')+
+        `<details class="publication-preview"><summary>出版图预览与完整源表</summary><img loading="lazy" class="figure-image" src="${safe(r.vector)}" alt="${safe(r.title)}"><div class="file-actions"><a download href="${safe(r.vector)}">下载 SVG</a><a download href="${safe(r.csv)}">下载源表 CSV</a></div></details>`:''));
+}
+
+function spark(values,axis) {
+  const W=850,H=230,L=58,R=22,T=18,B=37;
+  if (!values.length)return '<p>没有满足筛选的月份。</p>';
+  const maxY=Math.max(1,...values.map(v=>v.y))*1.13;
+  const xx=i=>L+i*(W-L-R)/Math.max(1,values.length-1);
+  const yy=v=>H-B-v*(H-T-B)/maxY;
+  const ticks=Array.from({length:5},(_,i)=>{const y=i*maxY/4;return `<line class="grid" x1="${L}" x2="${W-R}" y1="${yy(y)}" y2="${yy(y)}"/><text x="${L-8}" y="${yy(y)+4}" text-anchor="end">${f(y,1)}</text>`;}).join('');
+  const paths=[];
+  for(let i=0;i<values.length;i++){
+    const now=values[i].m, prev=values[i-1]?.m;
+    const key=s=>Number(s.slice(0,4))*12+Number(s.slice(5,7));
+    paths.push(`${i && key(now)-key(prev)===1?'L':'M'}${xx(i)} ${yy(values[i].y)}`);
+  }
+  const marks=values.map((p,i)=>`<circle class="point" cx="${xx(i)}" cy="${yy(p.y)}" r="${values.length>70?3:4}"><title>${safe(p.m)} · ${f(p.y)}%</title></circle>`).join('');
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="${safe(axis)}"><g fill="currentColor">${ticks}<path class="series" d="${paths.join(' ')}"/>${marks}<text x="${L}" y="${H-8}">${values[0].m}</text><text x="${W-R}" y="${H-8}" text-anchor="end">${values.at(-1).m}</text></g></svg>`;
+}
+function coverage(){
+  const rows=[...DATA.audit.map(r=>({...r,source:'reporting'})),...DATA.legacy.coverage].sort((a,b)=>a.month.localeCompare(b.month));
+  const audit=new Map(rows.map(r=>[r.month,r]));
+  const years=Array.from({length:40},(_,i)=>2026-i);
+  const heads=['年份',...Array.from({length:12},(_,i)=>String(i+1))];
+  const grid=years.map(y=>`<tr><th scope="row">${y}</th>${Array.from({length:12},(_,i)=>{const m=`${y}-${String(i+1).padStart(2,'0')}`;return m<'1987-10'||m>'2026-09'?'<td>·</td>':audit.has(m)?`<td class="${audit.get(m).source==='asa'?'archive':'yes'}" title="${fmt(audit.get(m).records)} 条">${audit.get(m).source==='asa'?'补档':'BTS'}</td>`:'<td class="no">—</td>';}).join('')}</tr>`).join('');
+  exportRows=rows.map(r=>[r.month,r.source,r.records,r.arrivals,r.arrivals_late,r.cancellations,r.diversions,r.sha256]);
+  return title('数据覆盖审计','两层历史分开计数。ASA 只进入总体历史描述；灰格未入库或未通过，点号表示目标窗之外。')+
+    scope([[fmt(DATA.archive_count),'两层历史记录'],[`${rows.length} / ${DATA.target}`,'已验证月 / 目标月'],[`${DATA.audit.length} + ${DATA.legacy.coverage.length}`,'BTS 月档 + ASA 补档']])+
+    panel('1987 年 10 月至 2026 年 9 月',`<div class="tablewrap" tabindex="0"><table class="matrix"><thead><tr>${heads.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${grid}</tbody></table></div>`);
+}
+function burden(){
+  const airports=[...new Set(DATA.q1.airports.map(r=>r.airport))].sort();
+  const ap=valueOr('airport',['*',...airports],'*');
+  const years=[...new Set(DATA.audit.map(r=>r.month.slice(0,4)))].sort().reverse();
+  const year=valueOr('year',['*',...years],years[0]);
+  const metric=valueOr('metric',['late','cancelled'],'late');
+  const selectedRows=DATA.q1.airports.filter(r=>(ap==='*'||r.airport===ap)&&(year==='*'||r.month.startsWith(year)));
+  const by=new Map();
+  const dest=new Map();
+  for(const a of selectedRows){const t=by.get(a.month)||[0,0,0,0,0]; t[0]+=a.flights;t[1]+=a.arrivals;t[2]+=a.late;t[3]+=a.cancelled;t[4]+=a.minutes;by.set(a.month,t);dest.set(a.airport,(dest.get(a.airport)||0)+a.minutes);}
+  const rs=[...by].sort(([a],[b])=>a.localeCompare(b));
+  const val=rs.filter(([,a])=>metric==='late'?a[1]:a[0]).map(([m,a])=>({m,y:100*(metric==='late'?a[2]/a[1]:a[3]/a[0])}));
+  const total=rs.reduce((a,[,r])=>a.map((v,i)=>v+r[i]),[0,0,0,0,0]);
+  const top = [...dest].sort((a,b)=>b[1]-a[1]).slice(0,9);
+  exportRows=rs.map(([m,a])=>[m,...a]);
+  return title('延误负担在哪里','用于区分总规模、条件晚到和取消。到港晚到率排除取消、备降及无到港延误时间的记录。')+
+    controls(select('year','年份',[['*','所有年'],...years.map(y=>[y,y])])+select('airport','目的机场',[['*','全部机场'],...airports.map(a=>[a,a])])+select('metric','趋势指标',[['late','正常到港晚到率'],['cancelled','取消率']]))+
+    scope([[fmt(total[0]),'报告记录'],[`${f(100*total[2]/total[1])}%`,'正常到港晚到率'],[fmt(total[4]),'累积晚到分钟']])+
+    panel(metric==='late'?'正常到港晚到率（%）':'全部报告航班取消率（%）',spark(val,metric))+
+    panel('主要目的机场 · 按晚到分钟',`<div class="bars">${top.map(([name,v])=>`<div class="bar"><b>${safe(name)}</b><meter value="${v}" min="0" max="${Math.max(1,top[0][1])}">${v}</meter><span>${fmt(v)} 分</span></div>`).join('')||'没有相符样本'}</div>`)+
+    panel('筛选后月度分母',table(['月份','记录','有效到港','晚到','取消','晚到分钟'],rs.map(([m,a])=>[m,...a.map(fmt)])));
+}
+function mechTable(rows){return table(['周转计划间隔（分）','可配对边',...Object.values(groupNames).map(s=>`${s}（pp）`),'95% 区块区间'],rows.map(r=>[labels[r.band]||r.band,fmt(r.edges),...Object.keys(groupNames).map(k=>f(r[k])),r.ci_pp?r.ci_pp.map(v=>f(v)).join(' 至 '):'不足']));}
+function mechanism(){
+  const domains=Object.keys(DATA.turns.mechanism);
+  const domain=valueOr('mech',domains,'all');
+  const rows=DATA.turns.mechanism[domain]||[];
+  exportRows=rows.map(r=>[domain,r.band,r.edges,r.same_delta_pp,r.other_delta_pp,r.excess_pp,...(r.ci_pp||['',''])]);
+  return title('同机传播与共同冲击','配对条件：同机场、运营日、承运人、计划时段及计划周转桶。异机信号不为零时，不能把同机关联全部归因于传播。')+
+    controls(select('mech','证据域',domains.map(k=>[k,labels[k]||k])))+panel('同机与异机的条件差',rows.length?mechTable(rows):'<p>没有满足条件的可配对边。</p>')+
+    panel('月度支持',table(['月份','报告记录','保留同机边','有异机对照'],DATA.turns.coverage.map(r=>[r.month,fmt(r.reporting_records),fmt(r.edges),fmt(r.placebo_edges)])));
+}
+function weather(){
+  const views=['noaa','t100','faa','marketing',...(DATA.storm_events?['storm']:[])];
+  const source=valueOr('source',views,'noaa');
+  const selector=controls(select('source','比较证据',[['noaa','NOAA 站点观测'],['t100','BTS T-100 运量'],['faa','FAA 登机量'],['marketing','报告版 / 营销版'],...(DATA.storm_events?[['storm','NOAA 天气事件']]:[])]));
+  if(source==='storm'){
+    const records=DATA.storm_events.events;
+    const choices=k=>[...new Set(records.map(k))].sort();
+    const rules={stormAirport:[r=>r.airport,'机场'],stormYear:[r=>r.utc.slice(0,4),'年份'],stormType:[r=>r.event_type,'事件类别']};
+    const filters=Object.entries(rules).map(([key,[get,name]])=>{
+      const sorted=choices(get);return [key,get,name,sorted,valueOr(key,['*',...sorted],'*')];
+    });
+    const rows=records.filter(r=>filters.every(([,get,,,value])=>value==='*'||get(r)===value))
+      .sort((a,b)=>a.utc.localeCompare(b.utc)||a.km-b.km);
+    exportRows=rows.map(r=>[r.event_id,r.airport,r.utc,r.event_type,r.km,r.lat,r.lon]);
+    return title('机场邻近天气事件','NOAA 2024–2025 事件起点与面板机场的距离不超过 50 km。地理邻近不等于受到运营影响。')+selector+
+      controls(filters.map(([key,,name,sorted])=>select(key,name,[['*','全部'],...sorted.map(v=>[v,v])])).join(''))+
+      scope([[fmt(rows.length),'机场—事件配对'],[fmt(new Set(rows.map(r=>r.event_id)).size),'不同事件']])+
+      panel(`事件索引 · ${Math.min(rows.length,120)} / ${rows.length}`,table(['事件编号','机场','起点 UTC','事件类别','距离 km','纬度','经度'],
+        rows.slice(0,120).map(r=>[r.event_id,r.airport,r.utc,r.event_type,f(r.km,1),f(r.lat,3),f(r.lon,3)])))+
+      `<p><a href="#view=atlas&figure=F21">F21 事件时点对照</a> · <a href="#view=atlas&figure=F45">F45 天气事件地图</a></p>`;
+  }
+  if(source==='t100'){
+    const r=DATA.t100?.comparison||[];
+    exportRows=r.map(z=>[z.month,z.common_pairs,z.bts_common,z.t100_common,z.reporting_only_pairs,z.t100_only_pairs]);
+    return title('BTS 与 T-100 执行量交集','共同键：月份、报告承运人 ID、起飞机场 ID、到达机场 ID。只比较同键的执行量，不验证延误结局。')+selector+
+       panel('逐月对账',table(['月份','共同键数','BTS 同键班次','T-100 同键班次','仅 BTS 键数','仅 T-100 键数'],r.map(z=>[z.month,fmt(z.common_pairs),fmt(z.bts_common),fmt(z.t100_common),fmt(z.reporting_only_pairs),fmt(z.t100_only_pairs)])));
+  }
+  if(source==='marketing'){
+    const records=(DATA.marketing?.months||[]).filter(r=>r.status==='passed');
+    if(!records.length){exportRows=[];return title('BTS 报告版 / 营销版键值对账','当前快照没有匹配月；不可将缺失当成零或推定相同总体。')+selector;}
+    const years=[...new Set(records.map(r=>r.month.slice(0,4)))].sort();
+    const year=valueOr('marketingYear',years,years.at(-1));
+    const rows=records.filter(r=>r.month.startsWith(year));
+    exportRows=rows.map(r=>[r.month,r.status,r.reporting_rows,r.marketing_rows,r.common_keys,r.one_to_one,
+      r.one_to_many,r.duplicate_reporting_keys,r.reporting_only,r.marketing_only]);
+    return title('报告版 / 营销版逐月对账','按本地计划时间、运营承运人和航班号、机场 ID 匹配；分歧保留，不将两个产品加总。')+selector+
+      controls(select('marketingYear','对照年',years.map(y=>[y,y])))+
+      scope([[fmt(rows.length),'可比月'],[fmt(rows.reduce((a,r)=>a+r.one_to_one,0)),'一对一共同键'],
+        [fmt(rows.reduce((a,r)=>a+r.marketing_only,0)),'仅营销版键'],[fmt(rows.reduce((a,r)=>a+r.reporting_only,0)),'仅报告版键']])+ 
+      panel('月度键值核对',table(['月份','匹配状态','报告版记录','营销版记录','共同键','一对一键','一对多键','重复报告键','仅报告版','仅营销版'],
+        rows.map(r=>[r.month,r.status,fmt(r.reporting_rows),fmt(r.marketing_rows),fmt(r.common_keys),fmt(r.one_to_one),fmt(r.one_to_many),fmt(r.duplicate_reporting_keys),fmt(r.reporting_only),fmt(r.marketing_only)])));
+  }
+  if(source==='faa'){
+    const years=DATA.faa.comparisons.filter(r=>r.status==='passed').map(r=>String(r.year));
+    if(!years.length){exportRows=[];return title('FAA 机场年度对照','同年度 BTS 尚无完整覆盖。')+selector;}
+    const year=valueOr('faaYear',years,years.at(-1));
+    const rows=DATA.faa.annual.filter(r=>String(r.year)===year);
+    const c=DATA.faa.comparisons.find(r=>String(r.year)===year);
+    exportRows=rows.map(r=>[r.year,r.airport,r.boardings,r.arrivals,r.minutes,r.arrival_late_pct,r.boardings_rank,r.minutes_rank]);
+    return title('FAA 登机量与 BTS 风险负担','限定共同 12 个机场。全年登机量是规模参照，不能证明旅客延误、机场限制或传播。')+selector+
+       controls(select('faaYear','日历年',years.map(y=>[y,y])))+
+       scope([[c.airports,'共同机场'],[f(c.rank_correlation_with_late_minutes),'与晚到分钟秩相关'],[f(c.rank_correlation_with_late_rate),'与晚到率秩相关']])+
+       panel('全年站点对照',table(['机场','FAA 登机人次','BTS 有效到港','BTS 晚到分钟','BTS 晚到率 %','登机量名次','晚到分钟名次'],
+          rows.map(r=>[r.airport,fmt(r.boardings),fmt(r.arrivals),fmt(r.minutes),f(r.arrival_late_pct),r.boardings_rank,r.minutes_rank])));
+  }
+  const z=DATA.turns.weather;
+  if(!z?.sources){exportRows=[];return title('天气与跨源对照','当前快照没有通过的 NOAA 联结，不能作天气条件分层。')+selector;}
+  exportRows=z.sources.files.map(r=>[r.airport,r.station,r.year,r.status,r.count??'',r.first??'',r.last??'',r.url]);
+  const tiers={isd_flagged:'ISD 有质量标志',ghcn_flagged:'GHCNh 良好码',ghcn_unflagged:'GHCNh 未标志'};
+  return title('NOAA 观测交集','只配计划时间前 90 分钟内的同站观测。无质量标志的 2026 年 METAR 单列；天气只用于事后分层。')+selector+
+    scope([[fmt(z.station_edge_candidates),'站点机场衔接'],[fmt(z.covered),'覆盖衔接'],[fmt(z.airports.length),'覆盖机场']])+
+    panel('高风或低能见度',mechTable(z.high_wind_or_low_visibility))+panel('其余覆盖窗口',mechTable(z.ordinary))+
+    panel('产品与质量分层',table(['年','观测分层','联结边','一般天气超额差 pp','高风或低能见度超额差 pp'],
+      (z.strata||[]).map(r=>[r.year,tiers[r.quality_tier],fmt(r.covered),f(r.ordinary[0]?.excess_pp),f(r.high_wind_or_low_visibility[0]?.excess_pp)])))+
+    panel('站点档案状态',table(['机场','年份','观测数','起点 UTC','终点 UTC','状态'],z.sources.files.map(r=>[r.airport,r.year,fmt(r.count),r.first||'—',r.last||'—',r.status==='passed'?'可用':'不可取'])));
+}
+function opsScatter(rows){
+  const W=850,H=330,L=64,R=24,T=28,B=52;
+  if(!rows.length)return '<p>该机场与年度没有完整匹配记录。</p>';
+  const xv=rows.map(r=>r.opsnet_occurrence_per_1000_operations),yv=rows.map(r=>r.bts_departure_late_rate);
+  const xmax=Math.max(1,...xv)*1.12,ymax=Math.max(1,...yv)*1.12;
+  const X=v=>L+v/xmax*(W-L-R),Y=v=>H-B-v/ymax*(H-T-B);
+  const grid=Array.from({length:5},(_,i)=>{
+    const x=i*xmax/4,y=i*ymax/4;
+    return `<line class="grid" x1="${X(x)}" x2="${X(x)}" y1="${T}" y2="${H-B}"/><text x="${X(x)}" y="${H-B+21}" text-anchor="middle">${f(x,1)}</text><line class="grid" x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${L-9}" y="${Y(y)+4}" text-anchor="end">${f(y,1)}</text>`;
+  }).join('');
+  const colors=['#14645f','#a34c1b','#4f5b9a','#647c45','#963c5f','#347d96','#8c6c36','#545d66','#4e7b6d','#7a557e','#a35b38','#526e9d'];
+  const dots=rows.map(r=>`<circle class="point" cx="${X(r.opsnet_occurrence_per_1000_operations)}" cy="${Y(r.bts_departure_late_rate)}" r="4" fill="${colors[['ATL','DFW','ORD','DEN','CLT','LAX','JFK','EWR','SFO','MIA','SEA','LGA'].indexOf(r.airport)%colors.length]}" opacity=".76"><title>${safe(r.month)} · ${safe(r.airport)} · FAA ${f(r.opsnet_occurrence_per_1000_operations,2)} / 1,000 ops · BTS ${f(r.bts_departure_late_rate,2)}%</title></circle>`).join('');
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="FAA OPSNET 月度延误发生率与 BTS 出港晚到率散点图"><g fill="currentColor">${grid}<line class="grid" x1="${L}" x2="${L}" y1="${T}" y2="${H-B}"/><line class="grid" x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}"/>${dots}<text x="${(W+L-R)/2}" y="${H-8}" text-anchor="middle">FAA 发生地延误次数 / 千次运行</text><text transform="translate(17 ${(H+T-B)/2}) rotate(-90)" text-anchor="middle">BTS 出港晚到率（%）</text></g></svg>`;
+}
+function operations(){
+  const years=['2024','2025'];
+  const year=valueOr('opsYear',years,'2025');
+  const airports=[...new Set(DATA.opsnet.panel.map(r=>r.airport))].sort();
+  const airport=valueOr('opsAirport',['*',...airports],'*');
+  const rows=DATA.opsnet.panel.filter(r=>r.month.startsWith(year)&&(airport==='*'||r.airport===airport));
+  const m=DATA.opsnet.metrics.annual.find(r=>r.year===year);
+  exportRows=rows.map(r=>[r.month,r.airport,r.operations,r.occurred_at_delays,r.opsnet_occurrence_per_1000_operations,
+    r.system_impact_delays,r.departure_system_impact,r.weather_system_impact,r.volume_system_impact,
+    r.total_system_impact_minutes,r.departures,r.departure_late,r.bts_departure_late_rate]);
+  return title('FAA OPSNET 机场运行压力 × BTS 出港晚到','独立来源、共同机场月；机场级交叉核对，不是逐航班外部结局验证。两套分母与定义分别保留。')+
+    controls(select('opsYear','对照年',years.map(y=>[y,y]))+select('opsAirport','机场', [['*','12 个机场'],...airports.map(a=>[a,a])] ))+
+    scope([[fmt(rows.length),'可视机场月'],[f(DATA.opsnet.metrics.within_airport_pearson_after_monthly_airport_demeaning,3),'机场内去均值月度 r'],[f(m.airport_mean_spearman,3),'机场年均跨机场秩相关']])+ 
+    panel('不同尺度并列观察',opsScatter(rows))+
+    panel('口径说明',`<p>FAA 的“发生地延误次数”按发生机场汇总；系统影响延误及其分钟是另一类归因口径。BTS 指该机场计划出港记录与晚到率。OPSNET 每千次运行的分母与 BTS 计划出港数不同，绝不换算成同一种航班概率。</p><p>跨机场机场年均 ρ=${f(m.airport_mean_spearman,3)}，不等同于${year}年的机场内月度变化；同源外检、同机传播因果识别和运营现场验证仍是不同证据。</p>`)+
+    panel('机场月原始聚合',table(['月份','机场','FAA OPSNET 操作数','FAA 发生地延误数','FAA 每千次发生延误','系统影响延误数','系统影响分钟','BTS 有效出港','BTS ≥15 分钟出港','BTS 出港晚到率 %'],
+      rows.map(r=>[r.month,r.airport,fmt(r.operations),fmt(r.occurred_at_delays),f(r.opsnet_occurrence_per_1000_operations,2),fmt(r.system_impact_delays),fmt(r.total_system_impact_minutes),fmt(r.departures),fmt(r.departure_late),f(r.bts_departure_late_rate)])));
+}
+function ranking(){
+  const domains=DATA.q3.map(r=>r.domain);
+  const domain=valueOr('domain',domains,'year_2025');
+  const d=DATA.q3.find(r=>r.domain===domain);
+  exportRows=d.monthly.map(r=>[r.month,r.candidates,r.k,r.observed_candidates,r.model,r.volume,r.historical,r.ridge_minutes,r.historical_minutes]);
+  return title('事前风险排序和外检','相同候选及任务名额下，对照岭回归、历史周转量和历史负担。发布时点未逐月证明；冷启动组使用事后候选，只反映离线诊断。')+
+   controls(select('domain','留出域',domains.map(k=>[k,labels[k]])))+
+   panel('固定 Top 10% 延误负担覆盖',table(['月','候选','名额','有观测','岭回归强度','按量','历史强度','岭回归总分钟','历史总分钟'],d.monthly.map(r=>[r.month,fmt(r.candidates),fmt(r.k),fmt(r.observed_candidates),...['model','volume','historical','ridge_minutes','historical_minutes'].map(k=>r[k]===null?'—':`${f(100*r[k])}%`)])));
+}
+function replay(){
+  const pressure=DATA.turns.stress_replay||[];
+  const sets=pressure.length?['basic','pressure']:['basic'];
+  const set=valueOr('replaySet',sets,'basic');
+  const switcher=controls(select('replaySet','证据集',sets.map(k=>[k,k==='basic'?'原始同分钟回放':'假设容量压力测试'])));
+  if(set==='pressure'){
+    const cap=Number(valueOr('cap',[25,40],25));
+    const eff=Number(valueOr('capEff',[.35,.7],.7));
+    const groups=new Map();
+    const names={uniform:labels.uniform,volume:labels.volume,mean_proxy:'历史平均代理',lower_proxy:'历史下四分位代理'};
+    for(const r of pressure.filter(r=>r.cap_pct===cap&&r.efficiency===eff)){
+      const t=groups.get(r.strategy)||[0,0,0,0,0];
+      t[0]+=r.eligible;t[1]+=r.capacity_blocks;t[2]+=r.requested;t[3]+=r.inserted;t[4]+=r.proxy;
+      groups.set(r.strategy,t);
+    }
+    exportRows=[...groups].map(([k,a])=>[cap,eff,k,...a,a[3]?100*a[4]/a[3]:null]);
+    return title('假设容量压力测试','每个管理单元的投放上限为当月合格边的指定比例。不是已核验的真实容量。')+switcher+
+      controls(select('cap','单元投放上限',[[25,'25%'],[40,'40%']])+select('capEff','吸收效率',[[.35,'35%'],[.7,'70%']]))+
+      panel('每百个周转 100 分钟 · 等实际投入',table(['策略','合格周转','总预算分钟','投放分钟','代理吸收分钟','每百分钟代理收益'],
+        [...groups].map(([k,[n,,b,i,s]])=>[names[k],fmt(n),fmt(b),fmt(i),f(s),f(100*s/i)])));
+  }
+  const months=DATA.turns.replay.map(r=>r.month);
+  const month=valueOr('budgetMonth',['*',...months],'*');
+  const slots=[50,100,200];const efficiencies=[0,.35,.7,1];
+  const b=Number(valueOr('budget',slots,100));const e=Number(valueOr('eff',efficiencies,.7));
+  const strategies=new Map();
+  for(const a of DATA.turns.replay.filter(r=>month==='*'||r.month===month))for(const r of a.scenarios.filter(z=>z.budget_per_100===b&&z.efficiency===e)){
+    const t=strategies.get(r.strategy)||[0,0,0];t[0]+=r.eligible;t[1]+=r.inserted;t[2]+=r.proxy;strategies.set(r.strategy,t);
+  }
+  exportRows=[...strategies].map(([k,a])=>[month,b,e,k,...a,a[1]?100*a[2]/a[1]:null,a[2]?a[1]/a[2]:null]);
+  return title('同分钟预算沙盘','回放仅保留事后可重建的周转，数值不是实测节省。不向缺档位外推。')+switcher+
+    controls(select('budgetMonth','回放期',[['*','全部测试期'],...months.map(v=>[v,v])])+select('budget','每百周转新增分钟',slots.map(v=>[v,v]))+select('eff','吸收效率情景',efficiencies.map(v=>[v,`${v*100}%`])) )+
+    panel('同实际下发分钟',table(['策略','合格周转','下发分钟','代理吸收分钟','每百分钟代理收益','成本下限比'],[...strategies].map(([k,[n,i,s]])=>[labels[k],fmt(n),fmt(i),f(s),f(100*s/i),s?`${f(i/s)} 倍`:'无有限阈值'])))+
+    '<div class="notice">成本下限比为分配分钟 ÷ 代理吸收分钟，尚未计入固定和机会成本。不开放未经核验的美元回报率。</div>';
+}
+function pilot(){ exportRows=[];return title('运营试点准入','当前结论：暂缓实际增配。以下是给运营方的核查材料，而不是已批准的试点。')+
+  panel('决策状态',table(['状态','须具备的证据','管理动作'],[['暂缓候选','同机可辨识且规则回放正向','补时刻、机位、人员与边际成本'],['不建议','共同冲击未区分，或保守情景无优势','优先复核错峰、天气或容量策略'],['现场验证','通过相同域留出、同预算、成本与容量','预登记对照、区间、停止与保护指标']]));}
+function offlineEvidence(){
+  const m=DATA.turns.mechanism.all[0];
+  const q=DATA.q3.find(r=>r.domain==='year_2025');
+  return [
+    ['数据覆盖',fmt(DATA.archive_count)+' 条历史记录；其中 BTS 报告月档 '+fmt(DATA.flight_count)+' 条。','research.json'],
+    ['同机与异机',m?'同机条件差 '+f(m.same_delta_pp)+' pp；异机条件差 '+f(m.other_delta_pp)+' pp。两者不等于因果识别。':'没有有效同机对照。','turns.json'],
+    ['排序与外检',Number.isFinite(q?.aligned_minus_volume_pp)?'2025 年总分钟模型减按量 '+f(q.aligned_minus_volume_pp)+' pp；仍是离线对照。':'没有有效固定测试年对照。','research.json'],
+    ['试点结论','不能给出真实节省：未验证价格、容量与现场干预效果，不批准增配。','turns.json']
+  ];
+}
+const localEvidence=/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(location.origin);
+function evidence(){
+  exportRows=[];
+  return title('证据文件与下载','以下结果随同一快照发布，不包含逐航班原始数据或机尾。')+
+    panel('证据摘要',offlineEvidence().map(([key,text,ref])=>'<details><summary>'+safe(key)+'</summary><p>'+safe(text)+' <a href="'+ref+'">证据</a></p></details>').join(''))+
+    panel('可复核记录','<p><a href="research.json" download>航班审计、来源和排序（JSON）</a></p><p><a href="turns.json" download>衔接、天气和预算回放（JSON）</a></p>'+ (DATA.t100?.snapshot?'<p><a href="t100.json" download>T-100 运量对账（JSON）</a></p><p><a href="faa.json" download>FAA 年度规模对照（JSON）</a></p>':'')+(DATA.marketing?.snapshot?'<p><a href="marketing.json" download>报告版与营销版（JSON）</a></p>':''))+
+    panel('查询冻结证据','<form id="ask-form" class="toolbar"><label>问题<input id="question" type="search" maxlength="240" required placeholder="例：同机和异机对照差多少？"></label><button type="submit">查询证据</button></form><p id="answer" aria-live="polite"></p>');}
+const views={coverage,burden,scenes,routes,mechanism,operations,weather,ranking,replay,pilot,atlas,evidence};
+const headers={coverage:['month','source','records','arrivals','late','cancelled','diverted','source_sha256'],burden:['month','flights','arrivals','late','cancelled','late_minutes'],mechanism:['domain','gap_band','edges','same_pp','other_pp','excess_pp','ci_lo','ci_hi'],weather:['airport','station','year','status','observations','first_utc','last_utc','source'],ranking:['month','candidates','k','observed_candidates','ridge','volume','historical','ridge_minutes','historical_minutes'],operations:['month','airport','operations','occurred_at_delays','opsnet_occurrence_per_1000_operations','system_impact_delays','departure_system_impact','weather_system_impact','volume_system_impact','total_system_impact_minutes','departures','departure_late','bts_departure_late_rate'],replay:['month','budget_per_100','efficiency','strategy','eligible','allocated_minutes','proxy_minutes','proxy_per_100']};
+headers.replay.push('cost_floor_ratio');
+headers.scenes=['month','airport','carrier_dot','daypart','flights','valid_departures','late','late_minutes'];
+headers.routes=['origin','destination','reporting_rows','late','late_minutes'];
+const t100Headers=['month','common_pairs','bts_common','t100_common','reporting_only_pairs','t100_only_pairs'];
+const faaHeaders=['year','airport','boardings','valid_arrivals','late_minutes','arrival_late_pct','boardings_rank','minutes_rank'];
+const pressureHeaders=['cap_pct','efficiency','strategy','eligible','capacity_blocks','requested_minutes','allocated_minutes','proxy_minutes','proxy_per_100'];
+function sync(){location.replace(`#${new URLSearchParams(state)}`);}
+function render(focusId){
+  const previous=document.querySelector('.wb-chart.js-plotly-plot');
+  if(previous&&window.Plotly)window.Plotly.purge(previous);
+  const active=Object.hasOwn(views,state.view)?state.view:'burden';state.view=active;
+  $('tabs').innerHTML=Object.entries(tabs).map(([v,name])=>`<button id="tab-${v}" data-view="${v}" aria-pressed="${v===active}">${name}</button>`).join('');
+  $('view').innerHTML=views[active]()+ (exportRows.length?'<div class="toolbar"><button id="export" type="button">↓ 导出当前结果 CSV</button></div>':'');
+  const workbench=$('view').querySelector('.figure-workbench');
+  if(workbench)window.FigureWorkbench?.mount(workbench,workbench.dataset.figureId,DATA.snapshot);
+  if (focusId)$(focusId)?.focus();
+  sync();
+}
+if (DATA){
+  $('snapshot').textContent=`快照 ${DATA.snapshot} · ${DATA.audit.length + DATA.legacy.coverage.length} 月通过`;
+  $('tabs').addEventListener('click',e=>{const key=e.target.dataset.view;if(key){state.view=key;render(`tab-${key}`);}});
+  $('view').addEventListener('change',e=>{const key=e.target.dataset.key;if(key){const label=e.target.parentElement.textContent;state[key]=e.target.value;render(); document.querySelector(`[data-key="${key}"]`)?.focus();}});
+  $('view').addEventListener('submit',async e=>{
+    if(e.target.id!=='ask-form')return;e.preventDefault();
+    const output=$('answer'), btn=e.target.querySelector('button'),question=$('question').value; btn.disabled=true;output.textContent='核对证据中…';
+    const respond=(text,ref)=>{
+      output.textContent=text;
+      if(ref){const link=document.createElement('a');link.textContent='来源';link.href=ref;output.append(link);}
+    };
+    try{
+      if(!localEvidence)throw new Error('static mode');
+      const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question}),signal:AbortSignal.timeout(30000)});
+      const z=await r.json();
+      if(!r.ok||z.snapshot!==DATA.snapshot||!['research.json','turns.json','t100.json','faa.json','opsnet.json'].includes(z.source))throw new Error('incompatible');
+      respond(`${z.answer}（${z.mode} · ${z.snapshot}） `,z.source);
+    }catch{
+      const idx=/美元|ROI|保证|实际节省|增配|试点|成本/i.test(question)?3:/同机|异机|传播|共同冲击/.test(question)?1:/模型|排序|预测|外检/.test(question)?2:/覆盖|样本|记录|月档/.test(question)?0:-1;
+      if(idx<0)respond('没有匹配的冻结证据。可查覆盖、同机与异机、排序和试点。');
+      else {const [,text,ref]=offlineEvidence()[idx];respond(`${text}（静态证据 · ${DATA.snapshot}） `,ref);}
+    }
+    finally{btn.disabled=false;}
+  });
+  $('view').addEventListener('click',e=>{
+    const route=e.target.closest('[data-route]')?.dataset.route;
+    if(route){[state.routeOrigin,state.routeDestination]=route.split('/');render();document.querySelector('[data-key="routeOrigin"]').focus();return;}
+    if(e.target.id==='retry-scenes'){sceneFailed.delete(state.sceneYear);render();return;}
+    if(e.target.id!=='export')return;
+    const fields=state.view==='weather'?({t100:t100Headers,faa:faaHeaders,storm:['event_id','airport','start_utc','event_type','distance_km','latitude','longitude'],marketing:['month','status','reporting_rows','marketing_rows','common_keys','one_to_one','one_to_many','duplicate_reporting_keys','reporting_only','marketing_only']}[state.source]||headers.weather):state.view==='replay'&&state.replaySet==='pressure'?pressureHeaders:headers[state.view];
+    const csvRows=[['snapshot',...fields],...exportRows.map(row=>[DATA.snapshot,...row])];
+    const csv='\ufeff'+csvRows.map(row=>row.map(v=>`"${String(v??'').replaceAll('"','""')}"`).join(',')).join('\r\n');
+    const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=`${state.view}-${DATA.snapshot}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  });
+  window.addEventListener('hashchange',()=>{
+    const next=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+    if(Object.keys(next).length===Object.keys(state).length&&Object.entries(next).every(([k,v])=>String(state[k])===v))return;
+    Object.keys(state).forEach(k=>delete state[k]);Object.assign(state,next);render();
+  });
+  $('view').addEventListener('keydown',e=>{
+    if(e.target.dataset.route&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
+  });
+  render();
+  window.addEventListener('DOMContentLoaded',()=>{
+    const workbench=$('view').querySelector('.figure-workbench');
+    if(workbench&&!workbench.querySelector('.wb-chart'))window.FigureWorkbench?.mount(workbench,workbench.dataset.figureId,DATA.snapshot);
+  });
+} else $('view').innerHTML=title('待生成证据快照','从项目根运行发布脚本后再打开发布目录。');
+</script>
+</html>

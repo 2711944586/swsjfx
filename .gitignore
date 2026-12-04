@@ -3,9 +3,14 @@
 /datasets/
 /raw/
 /warehouse/
-/artifacts/
+/.build/
 /dist/
-/docs/outline.pdf
+/docs/supplements/outline.pdf
+/docs/baseline/
+/docs/audit/release-manifest.json
+/docs/audit/traceability.json
+/docs/audit/*data-removal-receipt.json
+/docs/audit/final-signoff.json
 
 # Data files and archives accidentally placed outside those directories
 *.csv
