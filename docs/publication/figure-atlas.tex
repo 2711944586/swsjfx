@@ -1,0 +1,472 @@
+
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=19mm,top=20mm,bottom=19mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,tabularx,calc,fancyhdr,xcolor,caption,float,hyperref,multicol,tcolorbox,enumitem}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{Noto Serif SC}{\setCJKmainfont{Noto Serif SC}}{\setCJKmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{\setCJKsansfont{SimHei}}
+\setmainfont{Times New Roman}\setsansfont{Arial}
+\definecolor{navy}{HTML}{173246}\definecolor{teal}{HTML}{14645F}\definecolor{gray}{HTML}{5A6B72}\definecolor{mist}{HTML}{F2F6F4}\definecolor{ochre}{HTML}{A34C1B}\definecolor{lineg}{HTML}{CBD8D6}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={研究图集},pdfauthor={商务数据分析与应用课程项目}}
+\setlength{\parindent}{2\ccwd}\setlength{\parskip}{.25em}\setlength{\columnsep}{7mm}\setlength{\emergencystretch}{2em}\setlength{\headheight}{14pt}
+\linespread{1.16}\raggedbottom\setcounter{secnumdepth}{-1}
+\ctexset{section={format={\sffamily\bfseries\Large\color{navy}},beforeskip=.8em,afterskip=.4em},subsection={format={\sffamily\bfseries\large\color{teal}},beforeskip=.6em,afterskip=.25em},subsubsection={format={\sffamily\bfseries\normalsize\color{navy}},beforeskip=.45em,afterskip=.2em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{gray}研究图集}\fancyhead[R]{\small\sffamily\color{teal}核心图位与诊断补图}\fancyfoot[C]{\small\sffamily\color{gray}-- \thepage\ --}\renewcommand{\headrulewidth}{.35pt}
+\captionsetup{font={small},labelformat=empty,justification=raggedright,singlelinecheck=false,skip=3pt}
+\newtcolorbox{finding}{colback=mist,colframe=teal,boxrule=0pt,leftrule=3pt,arc=0pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=6pt}
+\newtcolorbox{limitation}{colback=white,colframe=lineg,boxrule=.4pt,arc=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=4pt,after skip=6pt}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\widefig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\statusfig}[4]{\begin{limitation}\textbf{#1\quad #2}\par\noindent#3\par\noindent{\color{gray}#4}\end{limitation}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}
+\begin{document}
+\section*{图表索引}
+\begin{multicols}{2}
+\noindent\hyperlink{F01}{\textbf{F01} 月度覆盖矩阵}\par
+\noindent\hyperlink{F02}{\textbf{F02} 数据筛选漏斗}\par
+\noindent\hyperlink{F03}{\textbf{F03} 延误率与取消率对齐图}\par
+\noindent\hyperlink{F04}{\textbf{F04} 季节子序列}\par
+\noindent\hyperlink{F05}{\textbf{F05} 固定覆盖指数折线}\par
+\noindent\hyperlink{F06}{\textbf{F06} 分组差值森林图}\par
+\noindent\hyperlink{F07}{\textbf{F07} 分组留存条}\par
+\noindent\hyperlink{F08}{\textbf{F08} 数据可用期甘特图}\par
+\noindent\hyperlink{F09}{\textbf{F09} 流量与风险四象限}\par
+\noindent\hyperlink{F10}{\textbf{F10} 经验累积分布}\par
+\noindent\hyperlink{F11}{\textbf{F11} 承运人箱线与离群点}\par
+\noindent\hyperlink{F12}{\textbf{F12} 星期×时段热力图}\par
+\noindent\hyperlink{F13}{\textbf{F13} 漏斗区间图}\par
+\noindent\hyperlink{F14}{\textbf{F14} 规模与构成瀑布分解}\par
+\noindent\hyperlink{F15}{\textbf{F15} 分位差图}\par
+\noindent\hyperlink{F16}{\textbf{F16} 排名变化斜率图}\par
+\noindent\hyperlink{F17}{\textbf{F17} 条件转移热力图}\par
+\noindent\hyperlink{F18}{\textbf{F18} 航线地理地图}\par
+\noindent\hyperlink{F19}{\textbf{F19} 同机航段时间轴}\par
+\noindent\hyperlink{F20}{\textbf{F20} 聚合传播路径流图}\par
+\noindent\hyperlink{F21}{\textbf{F21} 共同事件对齐时间带}\par
+\noindent\hyperlink{F22}{\textbf{F22} 二维密度六边图}\par
+\noindent\hyperlink{F23}{\textbf{F23} 同机与异机差值森林图}\par
+\noindent\hyperlink{F24}{\textbf{F24} 传播链长阶梯图}\par
+\noindent\hyperlink{F25}{\textbf{F25} 特征时点泳道}\par
+\noindent\hyperlink{F26}{\textbf{F26} 基线与模型哑铃图}\par
+\noindent\hyperlink{F27}{\textbf{F27} PR曲线}\par
+\noindent\hyperlink{F28}{\textbf{F28} Top-K累计负担覆盖曲线}\par
+\noindent\hyperlink{F29}{\textbf{F29} 校准曲线及频数}\par
+\noindent\hyperlink{F30}{\textbf{F30} 机场规模×时段误差矩阵}\par
+\noindent\hyperlink{F31}{\textbf{F31} 特征贡献与消融点图}\par
+\noindent\hyperlink{F32}{\textbf{F32} 滚动评估区间带}\par
+\noindent\hyperlink{F33}{\textbf{F33} 同预算配对收益差}\par
+\noindent\hyperlink{F34}{\textbf{F34} 预算与收益前沿}\par
+\noindent\hyperlink{F35}{\textbf{F35} 敏感性龙卷风图}\par
+\noindent\hyperlink{F36}{\textbf{F36} 策略资源分配矩阵}\par
+\noindent\hyperlink{F37}{\textbf{F37} 遗憾值阶梯图}\par
+\noindent\hyperlink{F38}{\textbf{F38} 候选稳定性点阵}\par
+\noindent\hyperlink{F39}{\textbf{F39} 仿真可信度压力带}\par
+\noindent\hyperlink{F40}{\textbf{F40} 资源约束填充条}\par
+\noindent\hyperlink{F41}{\textbf{F41} 报告版与营销版匹配组成}\par
+\noindent\hyperlink{F42}{\textbf{F42} BTS与T-100一致性散点}\par
+\noindent\hyperlink{F43}{\textbf{F43} GHCNh与ISD站点差值图}\par
+\noindent\hyperlink{F44}{\textbf{F44} FAA与BTS对齐小倍图}\par
+\noindent\hyperlink{F45}{\textbf{F45} 天气事件地图与索引}\par
+\noindent\hyperlink{F46}{\textbf{F46} 来源一致性矩阵}\par
+\noindent\hyperlink{F47}{\textbf{F47} 试点二维矩阵}\par
+\noindent\hyperlink{F48}{\textbf{F48} 多情景平行坐标图}\par
+\noindent\hyperlink{G01}{\textbf{G01} 机场延误负担帕累托分布}\par
+\noindent\hyperlink{G02}{\textbf{G02} 机场月风险分布与尾部}\par
+\noindent\hyperlink{G03}{\textbf{G03} 高流量机场年度风险热图}\par
+\noindent\hyperlink{G04}{\textbf{G04} 全期月份季节热图}\par
+\noindent\hyperlink{G05}{\textbf{G05} 星期晚到率与区间}\par
+\noindent\hyperlink{G06}{\textbf{G06} 到港与出港风险对应}\par
+\noindent\hyperlink{G07}{\textbf{G07} 航线流量与晚到负担}\par
+\noindent\hyperlink{G08}{\textbf{G08} 到港延误等级构成}\par
+\noindent\hyperlink{G09}{\textbf{G09} 延误原因分钟构成}\par
+\noindent\hyperlink{G10}{\textbf{G10} 取消原因结构}\par
+\noindent\hyperlink{G11}{\textbf{G11} OPSNET与BTS机场月对照}\par
+\noindent\hyperlink{G12}{\textbf{G12} BTS与T-100差异分布}\par
+\noindent\hyperlink{G13}{\textbf{G13} 报告版与营销版逐月匹配率}\par
+\noindent\hyperlink{G14}{\textbf{G14} 传播差异分层森林图}\par
+\noindent\hyperlink{G15}{\textbf{G15} 回放预算与吸收效率响应}\par
+\noindent\hyperlink{G16}{\textbf{G16} 容量压力情景热图}\par
+\end{multicols}\clearpage
+\hypertarget{F01}{}\section*{F01  月度覆盖矩阵}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F01.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 报告承运人版覆盖受官方月档实际可得性限制。\par\medskip
+\noindent\textbf{来源}\quad BTS PREZIP 官方目录、data/\allowbreak manifest/\allowbreak catalogue.json\par
+\clearpage
+\hypertarget{F02}{}\section*{F02  数据筛选漏斗}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F02.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 衔接边只用于机制与回放，不覆盖未配对航班。 各阶段分母不同，不能把同机边当作原始航班的随机子样本。\par\medskip
+\noindent\textbf{来源}\quad BTS 月度审计、turns.json\par
+\clearpage
+\hypertarget{F03}{}\section*{F03  延误率与取消率对齐图}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F03.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 两个指标使用不同分母，不能合并成单一服务质量率。\par\medskip
+\noindent\textbf{来源}\quad data/\allowbreak manifest/\allowbreak audit.json\par
+\clearpage
+\hypertarget{F04}{}\section*{F04  季节子序列}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F04.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 疫情期与不完整年度单独显示。 2026 年仅显示可用月份，不视为完整年度。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{F05}{}\section*{F05  固定覆盖指数折线}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F05.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 承运人按 2018–2026 每个审计月均有记录固定。保留疫情期；2026 只到 9 月。\par\medskip
+\noindent\textbf{来源}\quad BTS D01；flight-distributions.json\par
+\clearpage
+\hypertarget{F06}{}\section*{F06  分组差值森林图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F06.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 固定构成仅对共同支持样本成立。 橙点为原始差，青点为固定构成后的差；不是因果分解。\par\medskip
+\noindent\textbf{来源}\quad q1.standardization\par
+\clearpage
+\hypertarget{F07}{}\section*{F07  分组留存条}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F07.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 33 月按出港机场报告量三分组；排除原因互斥。时间、取消、备降及机尾缺失按筛选优先级归类。\par\medskip
+\noindent\textbf{来源}\quad BTS D01；turn-distributions.json\par
+\clearpage
+\hypertarget{F08}{}\section*{F08  数据可用期甘特图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F08.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 可用期表示取得和审计范围，不表示每条字段都完全可用。\par\medskip
+\noindent\textbf{来源}\quad 各来源 manifest 与 evidence JSON\par
+\clearpage
+\hypertarget{F09}{}\section*{F09  流量与风险四象限}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F09.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 保留全期有效到港不少于 1,000 条的机场；点面积随晚到总分钟单调增加。虚线为机场等权中位数，不是运营阈值。\par\medskip
+\noindent\textbf{来源}\quad BTS D01；research.json q1.airports\par
+\clearpage
+\hypertarget{F10}{}\section*{F10  经验累积分布}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F10.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 仅使用有效正常到港；保留负值和零。按目的机场总报告量三等分。坐标裁切仅影响绘图区，源表保留全尾。\par\medskip
+\noindent\textbf{来源}\quad BTS D01；flight-distributions.json\par
+\clearpage
+\hypertarget{F11}{}\section*{F11  承运人箱线与离群点}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F11.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad DOT ID 是稳定分析键，不直接当作商业品牌名。 离群点保留；不因极端值好看而删除。\par\medskip
+\noindent\textbf{来源}\quad scenario-monthly.csv\par
+\clearpage
+\hypertarget{F12}{}\section*{F12  星期×时段热力图}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F12.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 时间段按出发地当地计划时间分箱；星期按 FlightDate。 标注为晚到率与出港记录数；分母为未取消且有 DepDelay 的航班。\par\medskip
+\noindent\textbf{来源}\quad research.json q1.weekday\_daypart\par
+\clearpage
+\hypertarget{F13}{}\section*{F13  漏斗区间图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F13.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad Wilson 参考线假定独立同概率，仅显示样本量标尺；机场和日期相关性使越线不等于显著检验。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{F14}{}\section*{F14  规模与构成瀑布分解}
+\noindent{\sffamily\color{teal}部分完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F14.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 共同承运人月内的组内与构成变化可加总；此处不做总分钟的独立规模项。\par\medskip
+\noindent\textbf{来源}\quad q1.standardization\par
+\clearpage
+\hypertarget{F15}{}\section*{F15  分位差图}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F15.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 分位数描述分布，不代表单次航班风险。 尾部差距大的机场需要与流量、取消和共同天气条件并看。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{F16}{}\section*{F16  排名变化斜率图}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F16.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 仅展示共同有效到港口径。 总负担与单位负担排名方向可能不同。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{F17}{}\section*{F17  条件转移热力图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F17.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 条件占比按行计算，仅限有异机对照的同机边；不是因果概率。\par\medskip
+\noindent\textbf{来源}\quad 通过快照边数对账的同机配对表\par
+\clearpage
+\hypertarget{F18}{}\section*{F18  航线地理地图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F18.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 路线集合为累计晚到分钟靠前的 60 条，不是全网络；不解释为因果传播。 展示审计汇总中晚到分钟排名靠前的 60 条航线；线宽表示路线晚到分钟，节点面积表示路线端点负担。\par\medskip
+\noindent\textbf{来源}\quad research.json q1.routes; airportsdata IATA coordinates\par
+\clearpage
+\hypertarget{F19}{}\section*{F19  同机航段时间轴}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F19.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 选取单个连接样例，只保留相对时间，不用于推断总体效应。 单条通过连续性、时序和时钟核验的样例，仅说明时间结构；总体效应见 F17、F23。\par\medskip
+\noindent\textbf{来源}\quad 通过快照边数对账的同机配对表\par
+\clearpage
+\hypertarget{F20}{}\section*{F20  聚合传播路径流图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F20.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 边级样本受同机重建与异机匹配条件约束。 流宽按通过异机对照匹配的同机边数；描述性转移，不等于因果传播。\par\medskip
+\noindent\textbf{来源}\quad data/\allowbreak warehouse/\allowbreak turns/\allowbreak *.parquet; turns.py checked edges\par
+\clearpage
+\hypertarget{F21}{}\section*{F21  共同事件对齐时间带}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F21.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 距机场 50 km 内；对照剔除另一事件窗口重合时段。只比较观察到同机边的小时，不是事件因果估计。\par\medskip
+\noindent\textbf{来源}\quad NOAA Storm Events 2024–2025；BTS 冻结同机边\par
+\clearpage
+\hypertarget{F22}{}\section*{F22  二维密度六边图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F22.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 上游仅正延误，下游早发合并为零；每面板 n 含两轴超过 240 分钟的尾部，完整频数见源表。\par\medskip
+\noindent\textbf{来源}\quad BTS D01；冻结同机边 33 个月\par
+\clearpage
+\hypertarget{F23}{}\section*{F23  同机与异机差值森林图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F23.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 不能把差上加差直接写成因果传播效应。 区间为运营周区块重抽样；异机差不为零时仍需保留共同冲击解释。\par\medskip
+\noindent\textbf{来源}\quad turns.json mechanism\par
+\clearpage
+\hypertarget{F24}{}\section*{F24  传播链长阶梯图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F24.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 月内观测链长下界；前后各两天及其他未衔接出港记录单列。链可因月界、缺机尾和筛选而截断，不估计完整链分布。\par\medskip
+\noindent\textbf{来源}\quad BTS D01；turn-distributions.json\par
+\clearpage
+\hypertarget{F25}{}\section*{F25  特征时点泳道}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F25.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 主排序只使用登记为事前可得的字段。 事后字段不回流预测；模型失败结果保留。\par\medskip
+\noindent\textbf{来源}\quad 预测字段合约与research.json q3\par
+\clearpage
+\hypertarget{F26}{}\section*{F26  基线与模型哑铃图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F26.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 目标和留出域必须同时阅读。 不同目标（强度/\allowbreak 总分钟）不合并为“模型普遍胜出”。\par\medskip
+\noindent\textbf{来源}\quad research.json q3\par
+\clearpage
+\hypertarget{F27}{}\section*{F27  PR曲线}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F27.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 月度场景分类，仅对已观察且符合候选规则的场景评估；不是逐班 D-1。\par\medskip
+\noindent\textbf{来源}\quad ranking-diagnostics.json · 2025 固定测试\par
+\clearpage
+\hypertarget{F28}{}\section*{F28  Top-K累计负担覆盖曲线}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F28.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 各规则使用共同候选集；统计量按月等权。\par\medskip
+\noindent\textbf{来源}\quad ranking-diagnostics.json · 2025 固定测试\par
+\clearpage
+\hypertarget{F29}{}\section*{F29  校准曲线及频数}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F29.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 月度场景分类，仅对已观察且符合候选规则的场景评估；不是逐班 D-1。\par\medskip
+\noindent\textbf{来源}\quad ranking-diagnostics.json · 2025 固定测试\par
+\clearpage
+\hypertarget{F30}{}\section*{F30  机场规模×时段误差矩阵}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F30.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 仅含有观察记录的候选；每格少于 30 个场景月不显示。\par\medskip
+\noindent\textbf{来源}\quad ranking-diagnostics.json · 2025 固定测试\par
+\clearpage
+\hypertarget{F31}{}\section*{F31  特征贡献与消融点图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F31.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 保持训练窗、候选集和总分钟排序口径；不等同单条预测特征解释。\par\medskip
+\noindent\textbf{来源}\quad ranking-diagnostics.json · 2025 固定测试\par
+\clearpage
+\hypertarget{F32}{}\section*{F32  滚动评估区间带}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F32.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 重抽样单位为测试月份；未纳入逐班和机场内相关结构。 区间为测试月份均值的非参数重抽样区间，不代表单班概率校准或未来运营保证。\par\medskip
+\noindent\textbf{来源}\quad research.json q3 monthly\par
+\clearpage
+\hypertarget{F33}{}\section*{F33  同预算配对收益差}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F33.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 配对基线为均匀分配。价格、容量和机组约束未取得。 同分钟回放；代理收益不等于真实节省，也不转成美元 ROI。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\_contrasts\par
+\clearpage
+\hypertarget{F34}{}\section*{F34  预算与收益前沿}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F34.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 不外推真实成本收益。 效率 70\% 主情景；横轴是同分钟预算，不是货币预算。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{F35}{}\section*{F35  敏感性龙卷风图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F35.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 主设定容量 40\%、效率 70\%；按实投归一，仅改变一个假设，不是实际地面容量。\par\medskip
+\noindent\textbf{来源}\quad turns.json stress\_replay\par
+\clearpage
+\hypertarget{F36}{}\section*{F36  策略资源分配矩阵}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F36.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 实际使用量和未使用量需结合原始回放表阅读。 所有策略使用共同测试月份和同分钟预算。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{F37}{}\section*{F37  遗憾值阶梯图}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F37.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 不把遗憾值解释为真实货币损失。 遗憾值相对同月可行策略最佳值计算。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{F38}{}\section*{F38  候选稳定性点阵}
+\noindent{\sffamily\color{teal}部分完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F38.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 策略级胜出月份比例不是机场×承运人×时段的候选入选稳定性。缺少逐候选分配日志。 只在固定预算和效率情景下呈现，换参数需重新计算。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{F39}{}\section*{F39  仿真可信度压力带}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F39.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 不是概率仿真可信区间。 零效率被保留为边界校验；效率不是已观测运营参数。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{F40}{}\section*{F40  资源约束填充条}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F40.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 历史机会容量是代理约束。 预算顺延与容量限制按历史机会量构造，不等同真实机位上限。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{F41}{}\section*{F41  报告版与营销版匹配组成}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F41.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 共同键不等于独立航班样本。 营销版是口径核对，不与报告版相加。\par\medskip
+\noindent\textbf{来源}\quad marketing.json\par
+\clearpage
+\hypertarget{F42}{}\section*{F42  BTS与T-100一致性散点}
+\noindent{\sffamily\color{teal}已完成}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F42.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad T-100 与 BTS 定义和覆盖不同。 只在共同键和共同月份画点；两产品总量不直接相加。\par\medskip
+\noindent\textbf{来源}\quad t100.json\par
+\clearpage
+\hypertarget{F43}{}\section*{F43  GHCNh与ISD站点差值图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F43.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 点为中位数，条为 P05–P95（不是置信区间）；按源产品质量码筛选和去重，重合来源不构成独立外验。\par\medskip
+\noindent\textbf{来源}\quad D04/\allowbreak D05 2025 年同 WBAN、精确 UTC 配对\par
+\clearpage
+\hypertarget{F44}{}\section*{F44  FAA与BTS对齐小倍图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F44.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad FAA 登机量不是延误旅客或逐班外部验证。\par\medskip
+\noindent\textbf{来源}\quad faa.json + q1.airports\par
+\clearpage
+\hypertarget{F45}{}\section*{F45  天气事件地图与索引}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F45.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 事件起点距面板机场不超过 50 km；2,857 个不同事件、3,382 个机场—事件配对。源表保留时间、类别和距离。\par\medskip
+\noindent\textbf{来源}\quad D08 NOAA Storm Events 2024–2025\par
+\clearpage
+\hypertarget{F46}{}\section*{F46  来源一致性矩阵}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F46.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 覆盖表不自动判定方向一致；具体差异见 F41–F45。\par\medskip
+\noindent\textbf{来源}\quad marketing.json /\allowbreak  t100.json /\allowbreak  weather-overlap.json /\allowbreak  faa.json /\allowbreak  opsnet.json\par
+\clearpage
+\hypertarget{F47}{}\section*{F47  试点二维矩阵}
+\noindent{\sffamily\color{teal}数据不可得/\allowbreak 尚未执行}\par\medskip\hrule\medskip
+\begin{limitation}未形成可审计的机场×承运人×本地时段候选卡。当前只有聚合回放，真实成本、机位、机组和试点对照均待核验。\end{limitation}
+\noindent\textbf{来源}\quad turns.json 聚合回放 /\allowbreak  EC02–EC04 /\allowbreak  W32\par
+\clearpage
+\hypertarget{F48}{}\section*{F48  多情景平行坐标图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/F48.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 各线为策略×容量×效率，按月均值。预算轴固定；集中度用最重单元份额，不等于真实场站拥堵。\par\medskip
+\noindent\textbf{来源}\quad turns.json stress\_replay\par
+\clearpage
+\hypertarget{G01}{}\section*{G01  机场延误负担帕累托分布}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G01.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 按全期晚到分钟从高到低累积；虚线表示均等份额。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{G02}{}\section*{G02  机场月风险分布与尾部}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G02.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 有效到港至少 100 班；每个机场月等权，形状为核密度。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{G03}{}\section*{G03  高流量机场年度风险热图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G03.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 目的机场按全期有效到港选取，2026 为不完整年。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{G04}{}\section*{G04  全期月份季节热图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G04.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 只显示原生 BTS 月档，补档和原生分开；空格缺少原生月资料。\par\medskip
+\noindent\textbf{来源}\quad q1.airports\par
+\clearpage
+\hypertarget{G05}{}\section*{G05  星期晚到率与区间}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G05.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 独立二项近似只提供朴素参考区间，不处理机场、航空公司和日期相关。\par\medskip
+\noindent\textbf{来源}\quad q1.weekday\par
+\clearpage
+\hypertarget{G06}{}\section*{G06  到港与出港风险对应}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G06.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 同机场月对齐，不代表同一航班的联合结果。\par\medskip
+\noindent\textbf{来源}\quad q1.airports /\allowbreak  q1.departures\par
+\clearpage
+\hypertarget{G07}{}\section*{G07  航线流量与晚到负担}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G07.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 限累计晚到分钟最高的航线，单位负担用报告记录作分母。\par\medskip
+\noindent\textbf{来源}\quad q1.routes\par
+\clearpage
+\hypertarget{G08}{}\section*{G08  到港延误等级构成}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G08.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 早到、准点与重尾分组使用同一有效正常到港分母。\par\medskip
+\noindent\textbf{来源}\quad q1.arrival\_bands\par
+\clearpage
+\hypertarget{G09}{}\section*{G09  延误原因分钟构成}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G09.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 保留逐字段支持量；原因字段缺失不记作零，不用于识别因果。\par\medskip
+\noindent\textbf{来源}\quad q1.delay\_causes\par
+\clearpage
+\hypertarget{G10}{}\section*{G10  取消原因结构}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G10.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 原因未列单独保留，不与已观察原因合并。\par\medskip
+\noindent\textbf{来源}\quad q1.cancellation\_codes\par
+\clearpage
+\hypertarget{G11}{}\section*{G11  OPSNET与BTS机场月对照}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G11.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 这是机场月运行压力，不是天气事件或航班级因果证据。 NOAA Storm Events 未取得时，不把 OPSNET 机场月压力写成天气事件。\par\medskip
+\noindent\textbf{来源}\quad opsnet.json\par
+\clearpage
+\hypertarget{G12}{}\section*{G12  BTS与T-100差异分布}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G12.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 只对同键执行量作差，不合并不同来源总量。\par\medskip
+\noindent\textbf{来源}\quad t100.json comparison\par
+\clearpage
+\hypertarget{G13}{}\section*{G13  报告版与营销版逐月匹配率}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G13.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 分子计共同唯一键，分母计报告记录；不是承运量份额。\par\medskip
+\noindent\textbf{来源}\quad marketing.json months\par
+\clearpage
+\hypertarget{G14}{}\section*{G14  传播差异分层森林图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G14.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 各留出域支持量不同；同源外检不是独立数据复制。\par\medskip
+\noindent\textbf{来源}\quad turns.json mechanism\par
+\clearpage
+\hypertarget{G15}{}\section*{G15  回放预算与吸收效率响应}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G15.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 风险规则，按月效率中位数；零效率未排除。\par\medskip
+\noindent\textbf{来源}\quad turns.json replay\par
+\clearpage
+\hypertarget{G16}{}\section*{G16  容量压力情景热图}
+\noindent{\sffamily\color{teal}已完成但有限制}\par\medskip\hrule\medskip
+\begin{center}\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{../figures/G16.pdf}\end{center}
+\noindent\textbf{口径与限制}\quad 固定 70\% 效率，各格报告月度中位数；容量是情景设定。\par\medskip
+\noindent\textbf{来源}\quad turns.json stress\_replay\par
+\end{document}

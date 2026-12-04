@@ -1,0 +1,34 @@
+
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=19mm,top=20mm,bottom=19mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,tabularx,calc,fancyhdr,xcolor,caption,float,hyperref,multicol,tcolorbox,enumitem}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{Noto Serif SC}{\setCJKmainfont{Noto Serif SC}}{\setCJKmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{\setCJKsansfont{SimHei}}
+\setmainfont{Times New Roman}\setsansfont{Arial}
+\definecolor{navy}{HTML}{173246}\definecolor{teal}{HTML}{14645F}\definecolor{gray}{HTML}{5A6B72}\definecolor{mist}{HTML}{F2F6F4}\definecolor{ochre}{HTML}{A34C1B}\definecolor{lineg}{HTML}{CBD8D6}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={执行摘要},pdfauthor={商务数据分析与应用课程项目}}
+\setlength{\parindent}{2\ccwd}\setlength{\parskip}{.25em}\setlength{\columnsep}{7mm}\setlength{\emergencystretch}{2em}\setlength{\headheight}{14pt}
+\linespread{1.16}\raggedbottom\setcounter{secnumdepth}{-1}
+\ctexset{section={format={\sffamily\bfseries\Large\color{navy}},beforeskip=.8em,afterskip=.4em},subsection={format={\sffamily\bfseries\large\color{teal}},beforeskip=.6em,afterskip=.25em},subsubsection={format={\sffamily\bfseries\normalsize\color{navy}},beforeskip=.45em,afterskip=.2em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{gray}执行摘要}\fancyhead[R]{\small\sffamily\color{teal}中文交付 / 同一证据快照}\fancyfoot[C]{\small\sffamily\color{gray}-- \thepage\ --}\renewcommand{\headrulewidth}{.35pt}
+\captionsetup{font={small},labelformat=empty,justification=raggedright,singlelinecheck=false,skip=3pt}
+\newtcolorbox{finding}{colback=mist,colframe=teal,boxrule=0pt,leftrule=3pt,arc=0pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=6pt}
+\newtcolorbox{limitation}{colback=white,colframe=lineg,boxrule=.4pt,arc=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=4pt,after skip=6pt}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\widefig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\statusfig}[4]{\begin{limitation}\textbf{#1\quad #2}\par\noindent#3\par\noindent{\color{gray}#4}\end{limitation}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}
+\begin{document}
+\thispagestyle{empty}\section*{执行摘要}
+面向管理决策的短版摘要：先区分负担、机制、预警和配置，再明确哪些证据足以进入试点，哪些仍需现场补证。
+\begin{multicols}{2}
+\end{multicols}
+\widefig{../figures/F01.pdf}{F01 月度覆盖矩阵。报告承运人版覆盖受官方月档实际可得性限制。}{BTS PREZIP 官方目录、data/\allowbreak manifest/\allowbreak catalogue.json}
+\begin{multicols}{2}
+\fig{../figures/F09.pdf}{F09 流量与风险四象限。保留全期有效到港不少于 1,000 条的机场；点面积随晚到总分钟单调增加。虚线为机场等权中位数，不是运营阈值。}{BTS D01；research.json q1.airports}
+\fig{../figures/F23.pdf}{F23 同机与异机差值森林图。不能把差上加差直接写成因果传播效应。 区间为运营周区块重抽样；异机差不为零时仍需保留共同冲击解释。}{turns.json mechanism}
+\fig{../figures/F28.pdf}{F28 Top-K累计负担覆盖曲线。各规则使用共同候选集；统计量按月等权。}{ranking-diagnostics.json · 2025 固定测试}
+\fig{../figures/F33.pdf}{F33 同预算配对收益差。配对基线为均匀分配。价格、容量和机组约束未取得。 同分钟回放；代理收益不等于真实节省，也不转成美元 ROI。}{turns.json replay\_contrasts}
+\statusfig{F47}{试点二维矩阵}{未形成可审计的机场×承运人×本地时段候选卡。当前只有聚合回放，真实成本、机位、机组和试点对照均待核验。}{来源：turns.json 聚合回放 /\allowbreak  EC02–EC04 /\allowbreak  W32}
+\end{multicols}\end{document}
