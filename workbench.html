@@ -15,7 +15,7 @@
   <a class="skip" href="#main">跳至图表</a>
   <header class="masthead">
     <a class="brand" href="index.html" aria-label="航班延误研究首页">
-      <svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2V44M2 23H44M7 7L23 18L39 7M7 39L23 28L39 39" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"/><circle cx="23" cy="23" r="4" fill="currentColor"/></svg>
+      <svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><path d="M7 39 39 7M7 7l32 32M23 2v42" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M19 23h8" stroke="#dc4941" stroke-width="3.2"/></svg>
       <div><strong>航班延误研究</strong><span>美国国内航班 · 研究图录</span></div>
     </a>
     <div class="masthead-actions">
@@ -81,7 +81,7 @@
         <div class="intro-line"><div class="module-tag" id="module-tag"></div><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a></div>
         <div class="report-heading"><h1 id="report-title">航班延误与周转缓冲</h1>
         <p id="report-subtitle"></p></div>
-        <p id="report-abstract" class="report-abstract"></p>
+        <details class="report-overview"><summary>研究概述<span aria-hidden="true" class="reader-chevron"></span></summary><p id="report-abstract" class="report-abstract"></p></details>
         <dl class="metrics">
           <div><dt>航段报告</dt><dd id="total-records"></dd></div>
           <div><dt>已覆盖月</dt><dd id="total-months"></dd></div>
@@ -110,13 +110,6 @@
       <section class="figure" aria-labelledby="figure-title">
         <div class="figure-head">
           <div><div class="figure-code" id="figure-code"></div><h2 id="figure-title" tabindex="-1"></h2></div>
-          <div class="figure-actions">
-            <button type="button" class="icon" id="prev" title="上一幅" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-            <button type="button" class="icon" id="next" title="下一幅" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
-            <span class="rule"></span>
-            <button type="button" class="icon compare-button" id="pin" title="并列比较" aria-label="并列比较" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M12 5v14"/></svg></button>
-            <button type="button" class="icon" id="share" title="复制当前图链接" aria-label="复制当前图链接"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m5 2 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="rotate(-8 12 12) translate(0 -1)"/></svg></button>
-          </div>
         </div>
         <div class="viewbar">
           <div role="group" aria-label="查看方式" class="views">
@@ -124,8 +117,15 @@
             <button type="button" data-view="data" aria-pressed="false">数据</button>
             <button type="button" data-view="flat" id="flat-mode" aria-pressed="false" hidden>平面视图</button>
           </div>
+          <div class="figure-actions">
+            <button type="button" class="icon" id="prev" title="上一幅" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="icon" id="next" title="下一幅" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+            <span class="rule"></span>
+            <button type="button" class="icon compare-button" id="pin" title="并列比较" aria-label="并列比较" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M12 5v14"/></svg></button>
+            <button type="button" class="icon" id="share" title="复制当前图链接" aria-label="复制当前图链接"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m5 2 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="rotate(-8 12 12) translate(0 -1)"/></svg></button>
+          </div>
           <label class="select-series" id="series-wrap" hidden><span>系列</span><select id="series"></select></label>
-          <button type="button" class="reset" id="reset" title="重置视图"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 7m-3-7V6m0 6h6"/></svg><span>重置</span></button>
+          <button type="button" class="reset" id="reset" title="重置视图" aria-label="重置视图"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 7m-3-7V6m0 6h6"/></svg><span>重置</span></button>
         </div>
         <div class="plot-area" id="plot-area" aria-busy="true">
           <div id="plot" role="region" aria-labelledby="figure-title"></div>
