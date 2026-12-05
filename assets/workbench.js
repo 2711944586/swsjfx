@@ -257,7 +257,7 @@
     const column=narrow?source.column:null;
     const layout=structuredClone(column?.layout??source.layout);
     let data=structuredClone(activeData(column?.data??source.data));
-    layout.font.family='Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif';
+    layout.font.family='SG, SC, Microsoft YaHei UI, sans-serif';
     layout.autosize=true;layout.height=Math.max(height,column?.height??0);
     layout.margin={...layout.margin,pad:1};
     if(narrow){
@@ -398,6 +398,7 @@
     const p=match();const n=Number(p.get('report'))||5;
     $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('chart'));
     selectReport(n,p.get('chart')||'',false);
+    if(location.hash==='#photos')requestAnimationFrame(()=>$('airport-gallery').scrollIntoView({block:'center'}));
   }
   $('featured').replaceChildren(...['D02','D07','D13','D20','P36'].map((key,i)=>{
     const n=i+1,c=catalog.get(key),a=document.createElement('a');
@@ -441,7 +442,7 @@
     pinned=key;$('pin').setAttribute('aria-pressed','true');
     const c=catalog.get(key);set('compare-title',`${key}　${c.title}`);set('compare-reading',c.text);
     $('comparison').hidden=false;$('main').classList.add('has-compare');
-    const layout=structuredClone(source.layout);layout.height=Math.min(470,Math.max(345,c.height));layout.autosize=true;
+    const layout=structuredClone(source.layout);layout.font={...layout.font,family:'SG, SC, Microsoft YaHei UI, sans-serif'};layout.height=Math.min(470,Math.max(345,c.height));layout.autosize=true;
     let data=structuredClone(source.data);
     const cmp=$('compare-plot'), cmpSurface=$('compare-surface');
     if(data[0].type==='surface'){
@@ -492,5 +493,5 @@
     const link=document.createElement('a');link.href=url;link.download=`flight-${id}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   window.addEventListener('popstate',fromHash);
-  fromHash();
+  document.fonts.ready.then(fromHash);
 })();

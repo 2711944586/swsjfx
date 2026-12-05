@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>航班延误 · 数据研究工作台</title>
+  <link rel="stylesheet" href="assets/workbench.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/plotly.min.js"></script>
+  <script defer src="assets/surface.js"></script>
+  <script defer src="assets/workbench.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至图表</a>
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="航班延误研究首页">
+      <svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 2V44M2 23H44M7 7L23 18L39 7M7 39L23 28L39 39" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt"/><circle cx="23" cy="23" r="4" fill="currentColor"/></svg>
+      <div><strong>航班延误研究</strong><span>美国国内航班 · 研究图录</span></div>
+    </a>
+    <div class="masthead-actions">
+      <button type="button" id="open-photos" aria-controls="opening"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>机场实景</button>
+      <a class="workbench-jump" href="#main">数据图表</a>
+    </div>
+  </header>
+  <section class="opening" id="opening" aria-labelledby="opening-title">
+    <div class="opening-grid">
+      <div class="opening-copy">
+        <p class="opening-kicker">1987—2026 · 美国国内航班研究</p>
+        <h1 id="opening-title">航班延误与<br>周转缓冲研究</h1>
+        <p>一次晚到会怎样影响同一架飞机的下一程？从美国国内航班的延误分布出发，比较同机与异机的后序晚点，再检验有限的周转分钟应该加在哪里。</p>
+        <a class="opening-link" href="#report=5&chart=P21" data-story="P21">查看同机与异机对照 <span aria-hidden="true">↗</span></a>
+        <dl class="opening-facts"><div><dt>航段报告</dt><dd id="opening-records"></dd></div><div><dt>已覆盖月</dt><dd id="opening-months"></dd></div><div><dt>交互图表</dt><dd id="opening-charts"></dd></div></dl>
+      </div>
+      <figure id="airport-gallery" class="opening-photo" aria-label="机场实景">
+        <div class="photo-stage">
+          <img id="airport-photo" src="assets/ord-aerial.jpg" width="1041" height="694" alt="国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央" fetchpriority="high">
+          <span id="airport-code" aria-hidden="true">ORD</span>
+        </div>
+        <figcaption class="photo-credit" aria-live="polite">
+          <div class="photo-byline"><strong id="airport-name">芝加哥奥黑尔机场</strong><a id="airport-credit" href="https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/" target="_blank" rel="noopener">NASA / ISS · 2021</a></div>
+          <div class="photo-choices" role="group" aria-label="选择机场照片">
+            <button type="button" data-airport="ord" aria-pressed="true">ORD</button><button type="button" data-airport="dfw" aria-pressed="false">DFW</button><button type="button" data-airport="den" aria-pressed="false">DEN</button><button type="button" data-airport="den84" aria-pressed="false">DEN · 1984</button>
+            <button type="button" data-airport="bos" aria-pressed="false">BOS</button><button type="button" data-airport="lax" aria-pressed="false">LAX</button><button type="button" data-airport="sea" aria-pressed="false">SEA</button><button type="button" data-airport="atl" aria-pressed="false">ATL</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <nav class="story-index" aria-label="研究主线">
+      <a href="#report=5&chart=P05" data-story="P05"><span>01</span><strong>延误负担</strong></a>
+      <a href="#report=5&chart=P23" data-story="P23"><span>02</span><strong>同机周转</strong></a>
+      <a href="#report=5&chart=P29" data-story="P29"><span>03</span><strong>事前排序</strong></a>
+      <a href="#report=5&chart=P36" data-story="P36"><span>04</span><strong>等预算回放</strong></a>
+    </nav>
+  </section>
+  <section class="evidence-gallery" id="gallery" aria-labelledby="gallery-title">
+    <header><h2 id="gallery-title">五册研究图选</h2><p>从数据采集到等预算回放，选择图表进入对应报告。</p></header>
+    <div id="featured" class="featured"></div>
+  </section>
+  <div class="report-strip"><span class="report-index-label">卷目</span><nav class="reports" id="reports" aria-label="报告"></nav></div>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="图表索引">
+      <button id="directory-toggle" class="directory-toggle" type="button" aria-expanded="false" aria-controls="directory-panel">
+        <span>证据目录 <span id="mobile-count"></span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="directory-panel" id="directory-panel">
+      <div class="side-top">
+        <h2>证据目录 <span id="count"></span></h2>
+        <label class="search" for="query">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="query" type="search" placeholder="搜索图号、标题" autocomplete="off">
+        </label>
+        <label class="sr-only" for="kind">图表种类</label><select id="kind"><option value="">全部图种</option></select>
+      </div>
+      <nav class="chart-list" id="chart-list" aria-label="当前报告的图表"></nav>
+      </div>
+    </aside>
+    <main id="main" class="main">
+      <section class="intro" aria-labelledby="report-title">
+        <div class="intro-line"><div class="module-tag" id="module-tag"></div><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a></div>
+        <div class="report-heading"><h1 id="report-title">航班延误与周转缓冲</h1>
+        <p id="report-subtitle"></p></div>
+        <p id="report-abstract" class="report-abstract"></p>
+        <dl class="metrics">
+          <div><dt>航段报告</dt><dd id="total-records"></dd></div>
+          <div><dt>已覆盖月</dt><dd id="total-months"></dd></div>
+          <div><dt>晚到至少 15 分钟</dt><dd id="total-arr15"></dd></div>
+          <div><dt>图 / 图种</dt><dd id="total-charts"></dd></div>
+        </dl>
+      </section>
+      <details class="chapter-reader" id="chapter-reader">
+        <summary><span class="reader-index">按章读报告</span><strong id="reader-current"></strong><span class="reader-chevron" aria-hidden="true"></span></summary>
+        <div class="reader-body">
+          <nav id="reader-nav" class="reader-nav" aria-label="本册章节"></nav>
+          <article class="reader-article" aria-labelledby="reader-heading">
+            <div class="reader-kicker" id="reader-kicker"></div>
+            <h2 id="reader-heading" tabindex="-1"></h2>
+            <div id="reader-prose"></div>
+            <section id="reader-synthesis" class="reader-synthesis" aria-labelledby="synthesis-heading" hidden>
+              <h3 id="synthesis-heading"></h3><div id="synthesis-prose"></div>
+            </section>
+            <div class="reader-evidence">
+              <a id="reader-anchor" href="#" hidden></a>
+              <label id="reader-other" hidden>同章图表<select id="reader-figures"></select></label>
+            </div>
+          </article>
+        </div>
+      </details>
+      <section class="figure" aria-labelledby="figure-title">
+        <div class="figure-head">
+          <div><div class="figure-code" id="figure-code"></div><h2 id="figure-title" tabindex="-1"></h2></div>
+          <div class="figure-actions">
+            <button type="button" class="icon" id="prev" title="上一幅" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <button type="button" class="icon" id="next" title="下一幅" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+            <span class="rule"></span>
+            <button type="button" class="icon compare-button" id="pin" title="并列比较" aria-label="并列比较" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M12 5v14"/></svg></button>
+            <button type="button" class="icon" id="share" title="复制当前图链接" aria-label="复制当前图链接"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m5 2 1-1a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0" transform="rotate(-8 12 12) translate(0 -1)"/></svg></button>
+          </div>
+        </div>
+        <div class="viewbar">
+          <div role="group" aria-label="查看方式" class="views">
+            <button type="button" data-view="plot" aria-pressed="true">图形</button>
+            <button type="button" data-view="data" aria-pressed="false">数据</button>
+            <button type="button" data-view="flat" id="flat-mode" aria-pressed="false" hidden>平面视图</button>
+          </div>
+          <label class="select-series" id="series-wrap" hidden><span>系列</span><select id="series"></select></label>
+          <button type="button" class="reset" id="reset" title="重置视图"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 7m-3-7V6m0 6h6"/></svg><span>重置</span></button>
+        </div>
+        <div class="plot-area" id="plot-area" aria-busy="true">
+          <div id="plot" role="region" aria-labelledby="figure-title"></div>
+          <div id="surface" hidden></div>
+          <div id="data" hidden>
+            <div class="table-tools">
+              <label for="row-filter">筛选</label><input type="search" id="row-filter" autocomplete="off">
+              <button type="button" id="csv">导出 CSV</button>
+            </div>
+            <div class="scroll-table" tabindex="0"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+            <div class="pager"><button id="row-prev" type="button">上一页</button><span id="row-count"></span><button id="row-next" type="button">下一页</button></div>
+          </div>
+          <div id="loading" role="status">正在载入图表…</div>
+        </div>
+        <div class="picked" id="picked" role="status" hidden></div>
+        <div class="notes"><h3>结果</h3><p id="reading"></p></div>
+        <details class="interpretation" id="interpretation" hidden><summary>关联分析</summary><p id="argument"></p></details>
+        <nav id="related" class="related" aria-label="同节图表"></nav>
+        <details class="provenance"><summary>统计口径与数据来源</summary><p id="note"></p><p id="sources"></p><div id="links"></div></details>
+      </section>
+      <section id="comparison" aria-labelledby="compare-title" hidden>
+        <header><div><span class="module-tag">对照板</span><h2 id="compare-title"></h2></div><button id="unpin" type="button">移除对照</button></header>
+        <div id="compare-plot" role="region" aria-labelledby="compare-title"></div>
+        <div id="compare-surface" class="surface-plot" role="region" aria-labelledby="compare-title" hidden></div>
+        <p id="compare-reading"></p>
+      </section>
+      <footer>美国 BTS 报告承运人样本 <span id="snapshot"></span></footer>
+    </main>
+  </div>
+  <div id="message" class="toast" role="status" hidden></div>
+</body>
+</html>
