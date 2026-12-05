@@ -43,7 +43,7 @@
     link.hidden=!pdf;
     if(pdf){link.href=pdf.path;link.textContent=`阅读 PDF · ${pdf.pages} 页`;}
     else{link.removeAttribute('href');link.textContent='';}
-    set('report-title',reports[n].title);set('report-subtitle',reports[n].subtitle);
+    set('report-title',reports[n].title);set('report-subtitle',reports[n].subtitle);set('report-abstract',reports[n].summary||'');
     renderList();
     show(available.includes(preferred)?preferred:n===5?'P19':available[0],update);
   }
@@ -95,6 +95,10 @@
     const c=catalog.get(key);
     $('pin').setAttribute('aria-pressed',String(pinned===key));
     set('figure-code',`${key} · ${c.kinds.join(' / ')}`);set('figure-title',c.title);
+    const ch=reports[report].chapters.find(group=>group.ids.includes(key));
+    const argument=c.argument?.[report]||'';
+    $('interpretation').hidden=!argument;$('interpretation').open=Boolean(argument);set('argument',argument);
+    $('related').replaceChildren(...(ch?.ids||[]).filter(k=>k!==key).map(k=>btn(`${k} · ${catalog.get(k).title}`,()=>show(k))));
     set('reading',c.text);set('note',c.note);set('sources',`冻结源表：${c.sources.map(s=>s.replace(/^@/,'')).join('、')}`);
     $('links').replaceChildren(...c.reports.map(n=>btn(`报告 ${String(n).padStart(2,'0')} ${labels[n-1]}`,()=>selectReport(n,key))));
     busy(true);selectViewButtons();
@@ -164,6 +168,33 @@
     return layout;
   }
 
+  function mobileFacets(key,layout,data){
+    const panels=key==='P35'?2:3;
+    layout.height=panels*215+38;
+    layout.margin={l:48,r:key==='P10'?16:65,t:34,b:45};
+    const y=structuredClone(layout.yaxis);
+    const values=key==='P10'?data.flatMap(t=>t.y):null;
+    if(values){
+      const sums=data.flatMap(t=>[...t.y,t.y.slice(0,2).reduce((a,b)=>a+b,0)]);
+      y.range=[Math.min(0,...sums)*1.12-.1,Math.max(0,...sums)*1.12+.1];
+    }
+    for(let i=0;i<panels;i++){
+      const suffix=i===0?'':String(i+1),top=1-i/panels;
+      const x=layout['xaxis'+suffix];
+      Object.assign(x,{domain:[0,1],anchor:`y${suffix}`,nticks:4,tickfont:{size:13}});
+      layout['yaxis'+suffix]={...structuredClone(y),domain:[top-1/panels+.11,top],anchor:`x${suffix}`,nticks:4,
+        title:{text:key==='P10'?'差（点）':key==='P24'?'后序（分）':'预算'},tickfont:{size:13}};
+      if(i===panels-1&&key==='P24')x.title={text:'前序到港延误（分钟）'};
+      if(i<panels-1&&key!=='P10')x.title={text:''};
+      const a=layout.annotations[i];Object.assign(a,{x:0,y:top,yshift:5,xanchor:'left',yanchor:'bottom',font:{size:15}});
+      for(const t of data)if((t.xaxis||'x')===`x${suffix}`){
+        t.yaxis=`y${suffix}`;
+        if(t.texttemplate)t.textfont={size:12};
+      }
+    }
+    if(layout.coloraxis?.colorbar)Object.assign(layout.coloraxis.colorbar,{len:.76,thickness:8,tickfont:{size:12},nticks:4});
+  }
+
   async function render(){
     if(!spec)return;
     const token=++renderToken;
@@ -180,18 +211,32 @@
     const height=Math.max(narrow?330:390,Math.min(560,Math.round(c.height*(narrow?1.08:1.30))));
     const column=narrow?source.column:null;
     const layout=structuredClone(column?.layout??source.layout);
+    let data=structuredClone(activeData(column?.data??source.data));
     layout.autosize=true;layout.height=Math.max(height,column?.height??0);
     layout.margin={...layout.margin,pad:1};
     if(narrow){
       if(!column){layout.margin.l=Math.min(layout.margin.l,55);layout.margin.r=Math.min(layout.margin.r,22);}
-      layout.font.size=14;layout.legend.font.size=13;layout.legend.y=1.02;
+      layout.font.size=14;layout.legend.font.size=13;
+      if(!column)layout.legend.y=1.02;
       for(const [k,a] of Object.entries(layout))if(/^[xy]axis\d*$/.test(k)){
         a.tickfont={size:12};if(k.startsWith('x')&&!a.tickvals&&!a.dtick)a.nticks=Math.min(a.nticks||7,5);
       }
     }
     if(diagnostic(id))diagnosticLayout(layout,plot.clientWidth,id);
     if(id==='B01')qualityLayout(layout,plot.clientWidth);
-    let data=activeData(column?.data??source.data);
+    if(plot.clientWidth<540&&['P10','P24','P35'].includes(id))mobileFacets(id,layout,data);
+    if(plot.clientWidth<540&&id==='S08'){
+      layout.margin={l:24,r:26,t:53,b:68};
+      const t=data[0];t.labelfont={size:12};t.tickfont={size:10};
+      const short=['报告量','ARR15','排名值','中介性'];t.dimensions.forEach((v,i)=>{v.label=short[i];});
+      Object.assign(t.line.colorbar??={}, {orientation:'h',y:-.19,x:.5,xanchor:'center',len:.77,thickness:7,tickfont:{size:11},nticks:3});
+    }
+    if(plot.clientWidth<540&&id==='M03'){
+      layout.margin.l=55;layout.margin.r=55;
+      const a=layout.polar.angularaxis;
+      Object.assign(a,{tickmode:'array',tickvals:[...new Set(data[0].theta)],ticktext:['时间','机场','航司','联合'],tickfont:{size:13}});
+    }
+
     if(source.data[0].type==='surface'&&view==='plot'){
       try{
         surface.hidden=false;plot.hidden=true;surface.style.height=`${height}px`;
@@ -277,24 +322,35 @@
   const airportPhotos={
     ord:['芝加哥奥黑尔机场','2021','国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央','https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/'],
     dfw:['达拉斯－沃思堡机场','2006','国际空间站拍摄的达拉斯－沃思堡机场，可见平行跑道和周边道路','https://science.nasa.gov/earth/earth-observatory/dallas-fort-worth-international-airport-tx-6710/'],
+      den:['丹佛国际机场','2011','Landsat 5 记录 2011 年丹佛国际机场与周边农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN'],
+      den84:['丹佛国际机场建设前','1984','Landsat 5 记录 1984 年机场建设前的原址农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN · 1984'],
   };
   for(const button of document.querySelectorAll('[data-airport]')){
     button.onclick=()=>{
-      const key=button.dataset.airport,[name,date,alt,source]=airportPhotos[key];
+      const key=button.dataset.airport,[name,date,alt,source,agency="NASA / ISS",code=key.toUpperCase()]=airportPhotos[key];
       const img=$('airport-photo'),credit=$('airport-credit');
       img.src=`assets/${key}-aerial.jpg`;img.alt=alt;credit.href=source;
-      set('airport-credit',`${name} · NASA / ISS · ${date}`);set('airport-code',key.toUpperCase());
+      img.closest('.photo-stage').classList.toggle('satellite',key.startsWith('den'));
+      set('airport-credit',`${name} · ${agency} · ${date}`);set('airport-code',code);
       document.querySelectorAll('[data-airport]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
     };
   }
   function fromHash(){
     const p=match();const n=Number(p.get('report'))||5;
-    $('opening').hidden=Boolean(p.has('report')||p.has('chart'));
+    $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('chart'));
     selectReport(n,p.get('chart')||'',false);
   }
+  $('featured').replaceChildren(...['D02','D07','D13','D20','P36'].map((key,i)=>{
+    const n=i+1,c=catalog.get(key),a=document.createElement('a');
+    a.href=`#report=${n}&chart=${key}`;a.dataset.story=key;a.dataset.report=n;
+    const img=new Image();img.src=`assets/tile-${key}.webp`;img.alt='';img.loading='lazy';img.width=360;img.height=210;
+    const label=document.createElement('span');label.textContent=`0${n}　${labels[i]}`;
+    const title=document.createElement('strong');title.textContent=c.title;
+    a.append(img,label,title);return a;
+  }));
   for(const anchor of document.querySelectorAll('[data-story]'))anchor.onclick=event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
-    event.preventDefault();selectReport(5,anchor.dataset.story);
+    event.preventDefault();selectReport(Number(anchor.dataset.report)||5,anchor.dataset.story);
     $('figure-title').focus({preventScroll:true});$('figure-title').scrollIntoView({block:'start'});
   };
 
@@ -343,6 +399,7 @@
     }
     cmp.hidden=false;
     if(key==='B01')qualityLayout(layout,cmp.clientWidth);
+    if(cmp.clientWidth<540&&['P10','P24','P35'].includes(key))mobileFacets(key,layout,data);
       if(diagnostic(key))diagnosticLayout(layout,cmp.clientWidth,key);
     try{await Plotly.newPlot(cmp,data,layout,plotConfig(cmp));if(turn===compareTurn)toast(`已固定 ${key}，可继续选择其他图`);}
     catch{if(turn===compareTurn)$('unpin').click();}
