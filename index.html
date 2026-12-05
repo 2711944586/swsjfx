@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2eb">
+  <meta name="theme-color" content="#f6f5f2">
   <title>航班延误 · 数据研究工作台</title>
   <link rel="stylesheet" href="assets/workbench.css">
   <script defer src="assets/catalog.js"></script>
@@ -14,12 +14,40 @@
 <body>
   <a class="skip" href="#main">跳至图表</a>
   <header class="masthead">
-    <div class="brand">
+    <a class="brand" href="./" aria-label="航班延误研究首页">
       <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 21v-8l-5-3V4a2 2 0 0 0-4 0v6l-5 3v8l7-3 7 3Z" transform="translate(2 -1)" fill="currentColor"/><path d="M10 14v6m4-6v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-      <div><strong>航班延误研究</strong><span>航班运营数据专刊</span></div>
-    </div>
+      <div><strong>航班延误研究</strong><span>美国国内航班 · 研究图录</span></div>
+    </a>
     <div class="freeze"><span class="state-dot"></span><span>数据冻结</span><time datetime="2026-09">2026.09</time></div>
   </header>
+  <section class="opening" id="opening" aria-labelledby="opening-title">
+    <div class="opening-grid">
+      <div class="opening-copy">
+        <p class="opening-kicker">美国国内航班 · 研究专刊</p>
+        <h1 id="opening-title">一次晚到，<br>如何传到下一程？</h1>
+        <p>从机场和航线上的延误负担出发，追踪同一架飞机的连续航段，再比较有限的周转分钟应优先给谁。</p>
+        <a class="opening-link" href="#report=5&chart=P21" data-story="P21">查看同机与异机对照 <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="opening-photo" aria-label="国际空间站拍摄的美国机场实景">
+        <div class="photo-stage">
+          <img id="airport-photo" src="assets/ord-aerial.jpg" width="1041" height="694" alt="国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央" fetchpriority="high">
+          <span id="airport-code" aria-hidden="true">ORD</span>
+        </div>
+        <figcaption class="photo-credit" aria-live="polite">
+          <a id="airport-credit" href="https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/" target="_blank" rel="noopener">芝加哥奥黑尔机场 · NASA / ISS · 2021</a>
+          <div class="photo-choices" role="group" aria-label="选择机场照片">
+            <button type="button" data-airport="ord" aria-pressed="true">ORD</button><button type="button" data-airport="dfw" aria-pressed="false">DFW</button>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+    <nav class="story-index" aria-label="研究主线">
+      <a href="#report=5&chart=P05" data-story="P05"><span>01</span><strong>延误负担</strong><small>报告量、发生率与尾部</small></a>
+      <a href="#report=5&chart=P23" data-story="P23"><span>02</span><strong>同机周转</strong><small>按计划间隔比较</small></a>
+      <a href="#report=5&chart=P29" data-story="P29"><span>03</span><strong>事前排序</strong><small>同月、同名额看覆盖</small></a>
+      <a href="#report=5&chart=P36" data-story="P36"><span>04</span><strong>等预算回放</strong><small>三条规则的逐月比较</small></a>
+    </nav>
+  </section>
   <div class="report-strip"><span class="report-index-label">卷目</span><nav class="reports" id="reports" aria-label="报告"></nav></div>
   <div class="workspace">
     <aside class="sidebar" aria-label="图表索引">

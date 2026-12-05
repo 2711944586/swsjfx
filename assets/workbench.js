@@ -118,12 +118,12 @@
     $('series-wrap').hidden=view!=='plot'||$('series').options.length<=2;
   }
 
-  function activeData(){
+  function activeData(data=spec.data){
     if(!spec)return [];
     const selected=$('series').value;
-    if(selected==='')return spec.data;
+    if(selected==='')return data;
     const group=spec.data[Number(selected)]?.legendgroup;
-    return spec.data.filter((t,i)=> i===Number(selected)||
+    return data.filter((t,i)=> i===Number(selected)||
       (t.legendgroup!==undefined&&group!==undefined?t.legendgroup===group:!useSeries(t)));
   }
 
@@ -150,6 +150,20 @@
     return layout;
   }
 
+  function qualityLayout(layout,width){
+    if(width>=600)return layout;
+    layout.height=width<450?1080:690;
+    layout.margin={l:42,r:14,t:33,b:31,pad:1};
+    const cols=width<450?1:2,rows=6/cols;
+    for(let i=0;i<6;i++){
+      const suffix=i===0?'':String(i+1),top=1-Math.floor(i/cols)/rows,start=cols===1?0:(i%cols)*.55;
+      layout['xaxis'+suffix].domain=[start,start+(cols===1?1:.42)];
+      layout['yaxis'+suffix].domain=[top-1/rows+.055,top];
+      Object.assign(layout.annotations[i],{x:start,y:top,yshift:5,font:{size:14}});
+    }
+    return layout;
+  }
+
   async function render(){
     if(!spec)return;
     const token=++renderToken;
@@ -164,18 +178,20 @@
     busy(true);
     const narrow=window.innerWidth<740;
     const height=Math.max(narrow?330:390,Math.min(560,Math.round(c.height*(narrow?1.08:1.30))));
-    const layout=structuredClone(source.layout);
-    layout.autosize=true;layout.height=height;
+    const column=narrow?source.column:null;
+    const layout=structuredClone(column?.layout??source.layout);
+    layout.autosize=true;layout.height=Math.max(height,column?.height??0);
     layout.margin={...layout.margin,pad:1};
     if(narrow){
-      layout.margin.l=Math.min(layout.margin.l,55);layout.margin.r=Math.min(layout.margin.r,22);
+      if(!column){layout.margin.l=Math.min(layout.margin.l,55);layout.margin.r=Math.min(layout.margin.r,22);}
       layout.font.size=14;layout.legend.font.size=13;layout.legend.y=1.02;
       for(const [k,a] of Object.entries(layout))if(/^[xy]axis\d*$/.test(k)){
         a.tickfont={size:12};if(k.startsWith('x')&&!a.tickvals&&!a.dtick)a.nticks=Math.min(a.nticks||7,5);
       }
     }
     if(diagnostic(id))diagnosticLayout(layout,plot.clientWidth,id);
-    let data=activeData();
+    if(id==='B01')qualityLayout(layout,plot.clientWidth);
+    let data=activeData(column?.data??source.data);
     if(source.data[0].type==='surface'&&view==='plot'){
       try{
         surface.hidden=false;plot.hidden=true;surface.style.height=`${height}px`;
@@ -258,10 +274,29 @@
     set('message',message);$('message').hidden=false;
     clearTimeout(messageTimer);messageTimer=setTimeout(()=>{$('message').hidden=true;},3300);
   }
+  const airportPhotos={
+    ord:['芝加哥奥黑尔机场','2021','国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央','https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/'],
+    dfw:['达拉斯－沃思堡机场','2006','国际空间站拍摄的达拉斯－沃思堡机场，可见平行跑道和周边道路','https://science.nasa.gov/earth/earth-observatory/dallas-fort-worth-international-airport-tx-6710/'],
+  };
+  for(const button of document.querySelectorAll('[data-airport]')){
+    button.onclick=()=>{
+      const key=button.dataset.airport,[name,date,alt,source]=airportPhotos[key];
+      const img=$('airport-photo'),credit=$('airport-credit');
+      img.src=`assets/${key}-aerial.jpg`;img.alt=alt;credit.href=source;
+      set('airport-credit',`${name} · NASA / ISS · ${date}`);set('airport-code',key.toUpperCase());
+      document.querySelectorAll('[data-airport]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
+    };
+  }
   function fromHash(){
     const p=match();const n=Number(p.get('report'))||5;
+    $('opening').hidden=Boolean(p.has('report')||p.has('chart'));
     selectReport(n,p.get('chart')||'',false);
   }
+  for(const anchor of document.querySelectorAll('[data-story]'))anchor.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    event.preventDefault();selectReport(5,anchor.dataset.story);
+    $('figure-title').focus({preventScroll:true});$('figure-title').scrollIntoView({block:'start'});
+  };
 
   $('reports').replaceChildren(...labels.map((l,i)=>{
     const b=btn('',()=>selectReport(i+1));const number=document.createElement('span');number.textContent=`0${i+1}`;b.append(number,l);return b;
@@ -307,7 +342,8 @@
       }
     }
     cmp.hidden=false;
-    if(diagnostic(key))diagnosticLayout(layout,cmp.clientWidth,key);
+    if(key==='B01')qualityLayout(layout,cmp.clientWidth);
+      if(diagnostic(key))diagnosticLayout(layout,cmp.clientWidth,key);
     try{await Plotly.newPlot(cmp,data,layout,plotConfig(cmp));if(turn===compareTurn)toast(`已固定 ${key}，可继续选择其他图`);}
     catch{if(turn===compareTurn)$('unpin').click();}
   };
