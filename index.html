@@ -18,38 +18,41 @@
       <svg class="mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 21v-8l-5-3V4a2 2 0 0 0-4 0v6l-5 3v8l7-3 7 3Z" transform="translate(2 -1)" fill="currentColor"/><path d="M10 14v6m4-6v6" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
       <div><strong>航班延误研究</strong><span>美国国内航班 · 研究图录</span></div>
     </a>
-    <div class="freeze"><span class="state-dot"></span><span>数据冻结</span><time datetime="2026-09">2026.09</time></div>
+    <div class="masthead-actions">
+      <button type="button" id="open-photos" aria-controls="opening"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>机场实景</button>
+      <a class="workbench-jump" href="#main">数据图表</a>
+    </div>
   </header>
   <section class="opening" id="opening" aria-labelledby="opening-title">
     <div class="opening-grid">
       <div class="opening-copy">
-        <p class="opening-kicker">美国国内航班 · 研究专刊</p>
-        <h1 id="opening-title">一次晚到，<br><span>如何传到下一程？</span></h1>
-        <p>从全网延误负担追到同一架飞机的下一段航班。用异机对照检查共用机场环境，再检验事前排序与有限周转预算。</p>
+        <h1 id="opening-title">航班延误与<br>周转缓冲研究</h1>
+        <p>一次晚到会怎样影响同一架飞机的下一程？从美国国内航班的延误分布出发，比较同机与异机的后序晚点，再检验有限的周转分钟应该加在哪里。</p>
         <a class="opening-link" href="#report=5&chart=P21" data-story="P21">查看同机与异机对照 <span aria-hidden="true">↗</span></a>
       </div>
-      <figure class="opening-photo" aria-label="机场实景影像（非统计图）">
+      <figure id="airport-gallery" class="opening-photo" aria-label="机场实景">
         <div class="photo-stage">
           <img id="airport-photo" src="assets/ord-aerial.jpg" width="1041" height="694" alt="国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央" fetchpriority="high">
           <span id="airport-code" aria-hidden="true">ORD</span>
         </div>
         <figcaption class="photo-credit" aria-live="polite">
-          <a id="airport-credit" href="https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/" target="_blank" rel="noopener">芝加哥奥黑尔机场 · NASA / ISS · 2021</a>
+          <div class="photo-byline"><strong id="airport-name">芝加哥奥黑尔机场</strong><a id="airport-credit" href="https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/" target="_blank" rel="noopener">NASA / ISS · 2021</a></div>
           <div class="photo-choices" role="group" aria-label="选择机场照片">
             <button type="button" data-airport="ord" aria-pressed="true">ORD</button><button type="button" data-airport="dfw" aria-pressed="false">DFW</button><button type="button" data-airport="den" aria-pressed="false">DEN</button><button type="button" data-airport="den84" aria-pressed="false">DEN · 1984</button>
+            <button type="button" data-airport="bos" aria-pressed="false">BOS</button><button type="button" data-airport="lax" aria-pressed="false">LAX</button><button type="button" data-airport="sea" aria-pressed="false">SEA</button><button type="button" data-airport="atl" aria-pressed="false">ATL</button>
           </div>
         </figcaption>
       </figure>
     </div>
     <nav class="story-index" aria-label="研究主线">
-      <a href="#report=5&chart=P05" data-story="P05"><span>01</span><strong>延误负担</strong><small>报告量、发生率与尾部</small></a>
-      <a href="#report=5&chart=P23" data-story="P23"><span>02</span><strong>同机周转</strong><small>按计划间隔比较</small></a>
-      <a href="#report=5&chart=P29" data-story="P29"><span>03</span><strong>事前排序</strong><small>同月、同名额看覆盖</small></a>
-      <a href="#report=5&chart=P36" data-story="P36"><span>04</span><strong>等预算回放</strong><small>三条规则的逐月比较</small></a>
+      <a href="#report=5&chart=P05" data-story="P05"><span>01</span><strong>延误负担</strong></a>
+      <a href="#report=5&chart=P23" data-story="P23"><span>02</span><strong>同机周转</strong></a>
+      <a href="#report=5&chart=P29" data-story="P29"><span>03</span><strong>事前排序</strong></a>
+      <a href="#report=5&chart=P36" data-story="P36"><span>04</span><strong>等预算回放</strong></a>
     </nav>
   </section>
   <section class="evidence-gallery" id="gallery" aria-labelledby="gallery-title">
-    <header><div><p class="opening-kicker">实证图选</p><h2 id="gallery-title">沿五册进入数据</h2></div><p>从归档分区读到容量约束。点开任意图，查看原值、筛选系列或固定对照。</p></header>
+    <header><h2 id="gallery-title">五册图选</h2></header>
     <div id="featured" class="featured"></div>
   </section>
   <div class="report-strip"><span class="report-index-label">卷目</span><nav class="reports" id="reports" aria-label="报告"></nav></div>
@@ -80,7 +83,7 @@
         <dl class="metrics">
           <div><dt>航段报告</dt><dd id="total-records"></dd></div>
           <div><dt>已覆盖月</dt><dd id="total-months"></dd></div>
-          <div><dt>加权 ARR15</dt><dd id="total-arr15"></dd></div>
+          <div><dt>晚到至少 15 分钟</dt><dd id="total-arr15"></dd></div>
           <div><dt>图 / 图种</dt><dd id="total-charts"></dd></div>
         </dl>
       </section>
@@ -92,6 +95,9 @@
             <div class="reader-kicker" id="reader-kicker"></div>
             <h2 id="reader-heading" tabindex="-1"></h2>
             <div id="reader-prose"></div>
+            <section id="reader-synthesis" class="reader-synthesis" aria-labelledby="synthesis-heading" hidden>
+              <h3 id="synthesis-heading"></h3><div id="synthesis-prose"></div>
+            </section>
             <div class="reader-evidence">
               <a id="reader-anchor" href="#" hidden></a>
               <label id="reader-other" hidden>同章图表<select id="reader-figures"></select></label>
@@ -133,10 +139,10 @@
           <div id="loading" role="status">正在载入图表…</div>
         </div>
         <div class="picked" id="picked" role="status" hidden></div>
-        <div class="notes"><div><h3>结果</h3><p id="reading"></p></div><div><h3>口径</h3><p id="note"></p></div></div>
-        <details class="interpretation" id="interpretation" hidden><summary>本节如何串起证据</summary><p id="argument"></p></details>
+        <div class="notes"><h3>结果</h3><p id="reading"></p></div>
+        <details class="interpretation" id="interpretation" hidden><summary>关联分析</summary><p id="argument"></p></details>
         <nav id="related" class="related" aria-label="同节图表"></nav>
-        <details class="provenance"><summary>数据来源与报告位置</summary><div id="links"></div><p id="sources"></p></details>
+        <details class="provenance"><summary>统计口径与数据来源</summary><p id="note"></p><p id="sources"></p><div id="links"></div></details>
       </section>
       <section id="comparison" aria-labelledby="compare-title" hidden>
         <header><div><span class="module-tag">对照板</span><h2 id="compare-title"></h2></div><button id="unpin" type="button">移除对照</button></header>

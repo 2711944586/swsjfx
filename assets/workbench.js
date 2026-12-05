@@ -45,9 +45,13 @@
     set('reader-current',ch.title);
     set('reader-kicker',`第 ${String(index+1).padStart(2,'0')} 章 · ${ch.title}`);
     set('reader-heading',ch.heading);
-    $('reader-prose').replaceChildren(...ch.paragraphs.map(text=>{
+    const paragraph=text=>{
       const p=document.createElement('p');p.textContent=text;return p;
-    }));
+    };
+    $('reader-prose').replaceChildren(...ch.paragraphs.map(paragraph));
+    $('reader-synthesis').hidden=!ch.synthesis;
+    set('synthesis-heading',ch.synthesis?.heading||'');
+    $('synthesis-prose').replaceChildren(...(ch.synthesis?.paragraphs||[]).map(paragraph));
     const anchor=$('reader-anchor'), key=ch.anchor;
     anchor.hidden=!key;
     if(key){
@@ -138,7 +142,7 @@
     const ch=reports[report].chapters[index];
     readChapter(index);
     const argument=c.argument?.[report]||'';
-    $('interpretation').hidden=!argument;$('interpretation').open=Boolean(argument);set('argument',argument);
+    $('interpretation').hidden=!argument;$('interpretation').open=false;set('argument',argument);
     $('related').replaceChildren(...(ch?.ids||[]).filter(k=>k!==key).map(k=>btn(`${k} · ${catalog.get(k).title}`,()=>show(k))));
     set('reading',c.text);set('note',c.note);set('sources',`冻结源表：${c.sources.map(s=>s.replace(/^@/,'')).join('、')}`);
     $('links').replaceChildren(...c.reports.map(n=>btn(`报告 ${String(n).padStart(2,'0')} ${labels[n-1]}`,()=>selectReport(n,key))));
@@ -363,8 +367,12 @@
   const airportPhotos={
     ord:['芝加哥奥黑尔机场','2021','国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央','https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/'],
     dfw:['达拉斯－沃思堡机场','2006','国际空间站拍摄的达拉斯－沃思堡机场，可见平行跑道和周边道路','https://science.nasa.gov/earth/earth-observatory/dallas-fort-worth-international-airport-tx-6710/'],
-      den:['丹佛国际机场','2011','Landsat 5 记录 2011 年丹佛国际机场与周边农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN'],
-      den84:['丹佛国际机场建设前','1984','Landsat 5 记录 1984 年机场建设前的原址农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN · 1984'],
+    den:['丹佛国际机场','2011','Landsat 5 记录 2011 年丹佛国际机场与周边农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN'],
+    den84:['丹佛国际机场建设前','1984','Landsat 5 记录 1984 年机场建设前的原址农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN · 1984'],
+    bos:['波士顿洛根国际机场','2024','国际空间站拍摄的波士顿洛根国际机场，跑道沿马萨诸塞湾伸展','https://images.nasa.gov/details/iss072e311839'],
+    lax:['洛杉矶国际机场','2026','洛杉矶国际机场位于照片上部，紧邻太平洋海岸','https://images.nasa.gov/details/iss074e0622240','NASA / Chris Williams'],
+    sea:['西雅图－塔科马国际机场','2026','西雅图－塔科马国际机场位于画面左侧，三条平行跑道穿过城市中部','https://images.nasa.gov/details/iss074e0723701','NASA / Chris Williams'],
+    atl:['亚特兰大哈茨菲尔德－杰克逊国际机场','2025','国际空间站拍摄的亚特兰大夜景，机场位于画面中部偏左','https://images.nasa.gov/details/iss073e0982081'],
   };
   for(const button of document.querySelectorAll('[data-airport]')){
     button.onclick=()=>{
@@ -372,10 +380,19 @@
       const img=$('airport-photo'),credit=$('airport-credit');
       img.src=`assets/${key}-aerial.jpg`;img.alt=alt;credit.href=source;
       img.closest('.photo-stage').classList.toggle('satellite',key.startsWith('den'));
-      set('airport-credit',`${name} · ${agency} · ${date}`);set('airport-code',code);
+      img.closest('.photo-stage').dataset.airport=key;
+      set('airport-name',name);set('airport-credit',`${agency} · ${date}`);set('airport-code',code);
       document.querySelectorAll('[data-airport]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
     };
   }
+  $('open-photos').onclick=()=>{
+    $('opening').hidden=false;
+    $('airport-gallery').scrollIntoView({block:'center'});
+    document.querySelector('[data-airport][aria-pressed=true]').focus({preventScroll:true});
+  };
+  document.querySelector('.workbench-jump').onclick=event=>{
+    event.preventDefault();$('figure-title').focus({preventScroll:true});$('main').scrollIntoView({block:'start'});
+  };
   function fromHash(){
     const p=match();const n=Number(p.get('report'))||5;
     $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('chart'));
