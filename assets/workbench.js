@@ -257,6 +257,7 @@
     const column=narrow?source.column:null;
     const layout=structuredClone(column?.layout??source.layout);
     let data=structuredClone(activeData(column?.data??source.data));
+    layout.font.family='Microsoft YaHei UI, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif';
     layout.autosize=true;layout.height=Math.max(height,column?.height??0);
     layout.margin={...layout.margin,pad:1};
     if(narrow){
@@ -415,7 +416,7 @@
   $('reports').replaceChildren(...labels.map((l,i)=>{
     const b=btn('',()=>selectReport(i+1));const number=document.createElement('span');number.textContent=`0${i+1}`;b.append(number,l);return b;
   }));
-  for(const [k,v] of Object.entries({'total-records':records,'total-months':months,'total-arr15':`${arr15}%`,'total-charts':`${charts.length} / ${kinds}`,snapshot}))set(k,v);
+  for(const [k,v] of Object.entries({'opening-records':records,'opening-months':months,'opening-charts':charts.length,'total-records':records,'total-months':months,'total-arr15':`${arr15}%`,'total-charts':`${charts.length} / ${kinds}`,snapshot}))set(k,v);
   const resized=new WeakMap();
   const chartObserver=new ResizeObserver(items=>{
     for(const entry of items){

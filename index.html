@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7fb">
+  <meta name="theme-color" content="#112c3e">
   <title>航班延误 · 数据研究工作台</title>
   <link rel="stylesheet" href="assets/workbench.css">
   <script defer src="assets/catalog.js"></script>
@@ -26,9 +26,11 @@
   <section class="opening" id="opening" aria-labelledby="opening-title">
     <div class="opening-grid">
       <div class="opening-copy">
+        <p class="opening-kicker">1987—2026 · 美国国内航班研究</p>
         <h1 id="opening-title">航班延误与<br>周转缓冲研究</h1>
         <p>一次晚到会怎样影响同一架飞机的下一程？从美国国内航班的延误分布出发，比较同机与异机的后序晚点，再检验有限的周转分钟应该加在哪里。</p>
         <a class="opening-link" href="#report=5&chart=P21" data-story="P21">查看同机与异机对照 <span aria-hidden="true">↗</span></a>
+        <dl class="opening-facts"><div><dt>航段报告</dt><dd id="opening-records"></dd></div><div><dt>已覆盖月</dt><dd id="opening-months"></dd></div><div><dt>交互图表</dt><dd id="opening-charts"></dd></div></dl>
       </div>
       <figure id="airport-gallery" class="opening-photo" aria-label="机场实景">
         <div class="photo-stage">
@@ -52,7 +54,7 @@
     </nav>
   </section>
   <section class="evidence-gallery" id="gallery" aria-labelledby="gallery-title">
-    <header><h2 id="gallery-title">五册图选</h2></header>
+    <header><h2 id="gallery-title">五册研究图选</h2><p>从数据采集到等预算回放，选择图表进入对应报告。</p></header>
     <div id="featured" class="featured"></div>
   </section>
   <div class="report-strip"><span class="report-index-label">卷目</span><nav class="reports" id="reports" aria-label="报告"></nav></div>
