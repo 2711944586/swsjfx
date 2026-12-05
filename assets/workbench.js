@@ -30,6 +30,40 @@
     requests.set(key,promise);return promise;
   }
 
+  function jumpToFigure(key){
+    show(key);
+    $('figure-title').focus({preventScroll:true});
+    $('figure-title').scrollIntoView({block:'start'});
+  }
+
+  function readChapter(index){
+    const ch=reports[report].chapters[index];
+    if(!ch)return;
+    document.querySelectorAll('#reader-nav button').forEach((b,i)=>{
+      if(i===index)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+    });
+    set('reader-current',ch.title);
+    set('reader-kicker',`第 ${String(index+1).padStart(2,'0')} 章 · ${ch.title}`);
+    set('reader-heading',ch.heading);
+    $('reader-prose').replaceChildren(...ch.paragraphs.map(text=>{
+      const p=document.createElement('p');p.textContent=text;return p;
+    }));
+    const anchor=$('reader-anchor'), key=ch.anchor;
+    anchor.hidden=!key;
+    if(key){
+      anchor.href=`#report=${report}&chart=${key}`;
+      anchor.textContent=`${key} · ${catalog.get(key).title}`;
+      anchor.onclick=event=>{
+        if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();jumpToFigure(key);
+      };
+    }
+    $('reader-other').hidden=!ch.ids.length;
+    $('reader-figures').replaceChildren(option('','选择图表…'),...ch.ids.map(k=>option(k,`${k} · ${catalog.get(k).title}`)));
+  }
+
+  $('reader-figures').onchange=event=>{if(event.target.value)jumpToFigure(event.target.value);};
+
   function selectReport(n,preferred='',update=true){
     if(!reports[n])n=5;
     report=n;
@@ -44,6 +78,11 @@
     if(pdf){link.href=pdf.path;link.textContent=`阅读 PDF · ${pdf.pages} 页`;}
     else{link.removeAttribute('href');link.textContent='';}
     set('report-title',reports[n].title);set('report-subtitle',reports[n].subtitle);set('report-abstract',reports[n].summary||'');
+    $('reader-nav').replaceChildren(...reports[n].chapters.map((ch,i)=>{
+      const b=btn('',()=>readChapter(i));
+      const number=document.createElement('span');number.textContent=String(i+1).padStart(2,'0');
+      const label=document.createElement('span');label.textContent=ch.title;b.append(number,label);return b;
+    }));
     renderList();
     show(available.includes(preferred)?preferred:n===5?'P19':available[0],update);
   }
@@ -95,7 +134,9 @@
     const c=catalog.get(key);
     $('pin').setAttribute('aria-pressed',String(pinned===key));
     set('figure-code',`${key} · ${c.kinds.join(' / ')}`);set('figure-title',c.title);
-    const ch=reports[report].chapters.find(group=>group.ids.includes(key));
+    const index=reports[report].chapters.findIndex(group=>group.ids.includes(key));
+    const ch=reports[report].chapters[index];
+    readChapter(index);
     const argument=c.argument?.[report]||'';
     $('interpretation').hidden=!argument;$('interpretation').open=Boolean(argument);set('argument',argument);
     $('related').replaceChildren(...(ch?.ids||[]).filter(k=>k!==key).map(k=>btn(`${k} · ${catalog.get(k).title}`,()=>show(k))));

@@ -25,7 +25,7 @@
       <div class="opening-copy">
         <p class="opening-kicker">美国国内航班 · 研究专刊</p>
         <h1 id="opening-title">一次晚到，<br><span>如何传到下一程？</span></h1>
-        <p>从全网延误负担追到同一架飞机的下一段航班。用异机对照分离共同场景，再检验事前排序与有限周转预算。</p>
+        <p>从全网延误负担追到同一架飞机的下一段航班。用异机对照检查共用机场环境，再检验事前排序与有限周转预算。</p>
         <a class="opening-link" href="#report=5&chart=P21" data-story="P21">查看同机与异机对照 <span aria-hidden="true">↗</span></a>
       </div>
       <figure class="opening-photo" aria-label="机场实景影像（非统计图）">
@@ -75,7 +75,8 @@
       <section class="intro" aria-labelledby="report-title">
         <div class="intro-line"><div class="module-tag" id="module-tag"></div><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a></div>
         <h1 id="report-title">航班延误与周转缓冲</h1>
-        <p id="report-subtitle"></p><details class="volume-reading"><summary>本册研究问题</summary><p id="report-abstract"></p></details>
+        <p id="report-subtitle"></p>
+        <p id="report-abstract" class="report-abstract"></p>
         <dl class="metrics">
           <div><dt>航段报告</dt><dd id="total-records"></dd></div>
           <div><dt>已覆盖月</dt><dd id="total-months"></dd></div>
@@ -83,6 +84,21 @@
           <div><dt>图 / 图种</dt><dd id="total-charts"></dd></div>
         </dl>
       </section>
+      <details class="chapter-reader" id="chapter-reader">
+        <summary><span class="reader-index">按章读报告</span><strong id="reader-current"></strong><span class="reader-chevron" aria-hidden="true"></span></summary>
+        <div class="reader-body">
+          <nav id="reader-nav" class="reader-nav" aria-label="本册章节"></nav>
+          <article class="reader-article" aria-labelledby="reader-heading">
+            <div class="reader-kicker" id="reader-kicker"></div>
+            <h2 id="reader-heading" tabindex="-1"></h2>
+            <div id="reader-prose"></div>
+            <div class="reader-evidence">
+              <a id="reader-anchor" href="#" hidden></a>
+              <label id="reader-other" hidden>同章图表<select id="reader-figures"></select></label>
+            </div>
+          </article>
+        </div>
+      </details>
       <section class="figure" aria-labelledby="figure-title">
         <div class="figure-head">
           <div><div class="figure-code" id="figure-code"></div><h2 id="figure-title" tabindex="-1"></h2></div>
