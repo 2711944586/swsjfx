@@ -1,0 +1,344 @@
+(() => {
+  'use strict';
+  const {charts,reports,snapshot,records,months,arr15,kinds}=window.FLIGHT_EDITION;
+  const labels=['数据采集','预处理','统计分析','数据挖掘','期末研究'];
+  const catalog=new Map(charts.map(c=>[c.id,c]));
+  const specs=new Map(), requests=new Map();
+  const $=id=>document.getElementById(id);
+  const set=(id,value)=>{$(id).textContent=value;};
+  const match=()=>new URLSearchParams(location.hash.slice(1));
+  const btn=(text,action)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b;};
+  const diagnostic=key=>key==='P05'||key==='P36';
+  const useSeries=t=>t.name&&t.showlegend!==false&&Array.isArray(t.x)&&Array.isArray(t.y);
+  const format=v=>typeof v==='number'?new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4}).format(v):String(v??'');
+  const option=(value,text)=>new Option(text,value);
+  const cfg={displaylogo:false,responsive:true,scrollZoom:false,modeBarButtonsToRemove:['autoScale2d','toggleSpikelines']};
+  const plotConfig=node=>({...cfg,displayModeBar:node.clientWidth<560?false:'hover'});
+  let report=5,id='',spec=null,view='plot',shown=[],page=0,table=[],renderToken=0,scene=null,pinned=null,compareScene=null,compareTurn=0;
+
+  window.registerChart=(key,value)=>{if(catalog.has(key))specs.set(key,value);};
+
+  function load(key){
+    if(specs.has(key))return Promise.resolve(specs.get(key));
+    if(requests.has(key))return requests.get(key);
+    const promise=new Promise((res,rej)=>{
+      const script=document.createElement('script');script.src=`charts/${key}.js`;
+      script.onload=()=>{script.remove();specs.has(key)?res(specs.get(key)):rej(new Error('图表未登记'));};
+      script.onerror=()=>{script.remove();rej(new Error('图表文件未载入'));};
+      document.head.append(script);
+    }).finally(()=>requests.delete(key));
+    requests.set(key,promise);return promise;
+  }
+
+  function selectReport(n,preferred='',update=true){
+    if(!reports[n])n=5;
+    report=n;
+    $('query').value='';
+    const available=reports[n].chapters.flatMap(ch=>ch.ids);
+    const kinds=[...new Set(available.flatMap(k=>catalog.get(k).kinds))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+    $('kind').replaceChildren(option('','全部图种'),...kinds.map(k=>option(k,k)));
+    document.querySelectorAll('#reports button').forEach((b,i)=>b.setAttribute('aria-current',String(i+1===n)));
+    set('module-tag',`报告 ${String(n).padStart(2,'0')} / 05`);
+    const pdf=window.REPORT_FILES?.[n],link=$('report-pdf');
+    link.hidden=!pdf;
+    if(pdf){link.href=pdf.path;link.textContent=`阅读 PDF · ${pdf.pages} 页`;}
+    else{link.removeAttribute('href');link.textContent='';}
+    set('report-title',reports[n].title);set('report-subtitle',reports[n].subtitle);
+    renderList();
+    show(available.includes(preferred)?preferred:n===5?'P19':available[0],update);
+  }
+
+  function renderList(){
+    const needle=$('query').value.trim().toLowerCase(),kind=$('kind').value;
+    shown=[];const frag=document.createDocumentFragment();
+    for(const ch of reports[report].chapters){
+      const selected=ch.ids.filter(k=>{
+        const c=catalog.get(k);
+        return (!kind||c.kinds.includes(kind))&&`${c.id} ${c.title} ${c.kinds.join(' ')}`.toLowerCase().includes(needle);
+      });
+      if(!selected.length)continue;
+      const heading=document.createElement('div');heading.className='chapter-label';heading.textContent=ch.title;frag.append(heading);
+      for(const key of selected){
+        const b=btn('',()=>{
+          show(key);
+          if(matchMedia('(max-width: 740px)').matches){
+            $('directory-toggle').setAttribute('aria-expanded','false');
+            $('figure-title').focus({preventScroll:true});
+            $('figure-title').scrollIntoView({block:'nearest'});
+          }
+        });b.className='chart-link';b.dataset.id=key;
+        b.setAttribute('aria-current',String(key===id));
+        for(const text of [key,catalog.get(key).title]){const s=document.createElement('span');s.textContent=text;b.append(s);}
+        frag.append(b);shown.push(key);
+      }
+    }
+    if(!shown.length){const p=document.createElement('p');p.className='chapter-label';p.textContent='无匹配图表';frag.append(p);}
+    $('chart-list').replaceChildren(frag);set('count',`${shown.length} 幅`);set('mobile-count',`${shown.length} 幅`);arrows();
+  }
+
+  function arrows(){
+    const i=shown.indexOf(id);$('prev').disabled=i<=0;$('next').disabled=!shown.length||i===shown.length-1;
+  }
+
+  function syncUrl(){
+    const hash=`#report=${report}&chart=${id}`;
+    if(location.hash!==hash)history.pushState(null,'',hash);
+  }
+
+  async function show(key,update=true){
+    if(!catalog.has(key))return;
+    const token=++renderToken;
+    id=key;spec=null;view='plot';page=0;table=[];$('pin').disabled=true;
+    $('picked').hidden=true;$('flat-mode').hidden=true;$('series-wrap').hidden=true;$('row-filter').value='';
+    document.querySelectorAll('.chart-link').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===key)));
+    arrows();if(update)syncUrl();
+    const c=catalog.get(key);
+    $('pin').setAttribute('aria-pressed',String(pinned===key));
+    set('figure-code',`${key} · ${c.kinds.join(' / ')}`);set('figure-title',c.title);
+    set('reading',c.text);set('note',c.note);set('sources',`冻结源表：${c.sources.map(s=>s.replace(/^@/,'')).join('、')}`);
+    $('links').replaceChildren(...c.reports.map(n=>btn(`报告 ${String(n).padStart(2,'0')} ${labels[n-1]}`,()=>selectReport(n,key))));
+    busy(true);selectViewButtons();
+    try{
+      const value=await load(key);if(token!==renderToken)return;
+      spec=value;
+      $('pin').disabled=false;
+      $('flat-mode').hidden=spec.data[0].type!=='surface';
+      const series=diagnostic(key)?[]:spec.data.flatMap((t,i)=>useSeries(t)?[option(String(i),t.name)]:[]);
+      $('series').replaceChildren(option('','全部系列'),...series);
+      await render();
+    }catch(error){if(token===renderToken)busy(true,`图表载入失败：${error.message}`);}
+  }
+
+  function busy(value,message='正在载入图表…'){
+    $('plot-area').setAttribute('aria-busy',String(value));$('loading').hidden=!value;set('loading',message);
+  }
+
+  function selectViewButtons(){
+    document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+    $('series-wrap').hidden=view!=='plot'||$('series').options.length<=2;
+  }
+
+  function activeData(){
+    if(!spec)return [];
+    const selected=$('series').value;
+    if(selected==='')return spec.data;
+    const group=spec.data[Number(selected)]?.legendgroup;
+    return spec.data.filter((t,i)=> i===Number(selected)||
+      (t.legendgroup!==undefined&&group!==undefined?t.legendgroup===group:!useSeries(t)));
+  }
+
+  function flatSpec(t,s=spec.layout.scene){
+    return [{type:'heatmap',x:t.x,y:t.meta?.yLabels??t.y,z:t.z,colorscale:t.colorscale,colorbar:t.colorbar,zmin:t.cmin,zmax:t.cmax,
+      xgap:1,ygap:1,hovertemplate:`${s.xaxis.title} %{x}<br>${s.yaxis.title} %{y}<br>${s.zaxis.title} %{z:.3f}<extra></extra>`},
+    {xaxis:{title:{text:s.xaxis.title}},yaxis:{title:{text:s.yaxis.title}}}];
+  }
+
+  function diagnosticLayout(layout,width,key){
+    const stacked=width<560;
+    if(stacked){
+      layout.height=860;
+      layout.margin={l:48,r:16,t:key==='P36'?92:38,b:34,pad:1};
+      Object.assign(layout.legend,{x:0,y:1.10,entrywidthmode:'fraction',entrywidth:.48,font:{size:13}});
+      for(let i=0;i<4;i++){
+        const suffix=i===0?'':String(i+1),top=1-i*.25;
+        Object.assign(layout['xaxis'+suffix],{domain:[0,1],nticks:4,tickfont:{size:12}});
+        Object.assign(layout['yaxis'+suffix],{domain:[top-.173,top],tickfont:{size:12}});
+        const panel=layout.annotations.find(a=>a.name==='panel-title'&&a.text.startsWith(`<b>${'abcd'[i]}</b>`));
+        Object.assign(panel,{x:0,y:top,yshift:5,font:{size:14}});
+      }
+    }
+    return layout;
+  }
+
+  async function render(){
+    if(!spec)return;
+    const token=++renderToken;
+    const c=catalog.get(id),source=spec;
+    const plot=$('plot'),surface=$('surface');
+    scene?.dispose();scene=null;
+    $('data').hidden=view!=='data';surface.hidden=true;plot.hidden=view==='data';
+    $('picked').hidden=true;selectViewButtons();
+    if(view==='data'){
+      table=rowsFor(source.data);page=0;renderTable();busy(false);return;
+    }
+    busy(true);
+    const narrow=window.innerWidth<740;
+    const height=Math.max(narrow?330:390,Math.min(560,Math.round(c.height*(narrow?1.08:1.30))));
+    const layout=structuredClone(source.layout);
+    layout.autosize=true;layout.height=height;
+    layout.margin={...layout.margin,pad:1};
+    if(narrow){
+      layout.margin.l=Math.min(layout.margin.l,55);layout.margin.r=Math.min(layout.margin.r,22);
+      layout.font.size=14;layout.legend.font.size=13;layout.legend.y=1.02;
+      for(const [k,a] of Object.entries(layout))if(/^[xy]axis\d*$/.test(k)){
+        a.tickfont={size:12};if(k.startsWith('x')&&!a.tickvals&&!a.dtick)a.nticks=Math.min(a.nticks||7,5);
+      }
+    }
+    if(diagnostic(id))diagnosticLayout(layout,plot.clientWidth,id);
+    let data=activeData();
+    if(source.data[0].type==='surface'&&view==='plot'){
+      try{
+        surface.hidden=false;plot.hidden=true;surface.style.height=`${height}px`;
+        const next=await window.mountFlightSurface(surface,source.data[0],source.layout.scene);
+        if(token!==renderToken){next.dispose();return;}
+        scene=next;busy(false);return;
+      }catch{
+        if(token!==renderToken)return;
+        surface.hidden=true;plot.hidden=false;view='flat';selectViewButtons();
+        toast('此环境未启用 WebGL，已切换至平面视图');
+      }
+    }
+    if(view==='flat'){
+      const [trace,axes]=flatSpec(source.data[0]);data=[trace];Object.assign(layout,axes);
+      layout.margin={l:65,r:30,t:28,b:59}; delete layout.scene;
+    }
+    try{
+      await Plotly.newPlot(plot,structuredClone(data),layout,plotConfig(plot));
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(token!==renderToken)return;
+      plot.removeAllListeners?.('plotly_click');
+      plot.removeAllListeners?.('plotly_selected');
+      plot.on('plotly_click',e=>{
+        const p=e.points?.[0];if(!p)return;
+        const fields=[p.label,p.text,p.x,p.y,p.z,p.value].filter(v=>v!==undefined&&v!==null).map(format);
+        if(fields.length){set('picked',`${id}　${fields.join('　·　')}`);$('picked').hidden=false;}
+      });
+      plot.on('plotly_selected',e=>{if(e?.points?.length){set('picked',`已选中 ${e.points.length} 个绘图点`);$('picked').hidden=false;}});
+      busy(false);
+    }catch(error){if(token===renderToken)busy(true,`图表无法绘制：${error.message}`);}
+  }
+
+  function rowsFor(traces){
+    const rows=[];
+    for(const t of traces){
+      if(t.meta?.displayOnly)continue;
+      if(Array.isArray(t.meta?.rows)){rows.push(...t.meta.rows);continue;}
+      const name=t.name||'';
+      if(Array.isArray(t.z?.[0])){
+        t.z.forEach((r,j)=>r.forEach((v,i)=>{if(v!==null)rows.push([name,t.x[i],t.meta?.yLabels?.[j]??t.y[j],v]);}));
+      }else if(t.type==='sankey'){
+        t.link.value.forEach((v,i)=>rows.push([name,t.node.label[t.link.source[i]],t.node.label[t.link.target[i]],v]));
+      }else if(t.labels&&t.values){
+        t.values.forEach((v,i)=>rows.push([name,t.labels[i],t.parents?.[i]||'',v]));
+      }else if(t.dimensions){
+        t.dimensions.forEach(d=>d.values.forEach((v,i)=>rows.push([d.label,i+1,'',v])));
+      }else{
+        const x=t.x||t.theta||t.a||[], y=t.y||t.r||t.b||[];
+        for(let i=0;i<Math.max(x.length,y.length);i++){
+          const text=Array.isArray(t.text)?t.text[i]:t.text;
+          if(x[i]!==null&&y[i]!==null)rows.push([text||name,x[i],y[i],t.customdata?.[i]??'']);
+        }
+      }
+    }
+    return rows;
+  }
+
+  const headers=['系列 / 标签','横向值 / 来源','纵向值 / 去向','格值 / 补充量'];
+  const slice=()=>{
+    const filter=$('row-filter').value.trim().toLowerCase();
+    return filter?table.filter(r=>r.some(v=>String(v??'').toLowerCase().includes(filter))):table;
+  };
+  function renderTable(){
+    const rows=slice(),size=18,max=Math.max(0,Math.ceil(rows.length/size)-1);
+    page=Math.max(0,Math.min(max,page));
+    const tr=document.createElement('tr');
+    for(const h of headers){const th=document.createElement('th');th.scope='col';th.textContent=h;tr.append(th);}
+    $('thead').replaceChildren(tr);
+    const f=document.createDocumentFragment();
+    for(const row of rows.slice(page*size,(page+1)*size)){
+      const r=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=format(v);r.append(td);}f.append(r);
+    }
+    $('tbody').replaceChildren(f);
+    set('row-count',rows.length?`${page+1} / ${max+1} 页 · ${rows.length.toLocaleString('zh-CN')} 条`:'无匹配数据');
+    $('row-prev').disabled=page===0;$('row-next').disabled=page>=max;
+  }
+
+  let messageTimer;
+  function toast(message){
+    set('message',message);$('message').hidden=false;
+    clearTimeout(messageTimer);messageTimer=setTimeout(()=>{$('message').hidden=true;},3300);
+  }
+  function fromHash(){
+    const p=match();const n=Number(p.get('report'))||5;
+    selectReport(n,p.get('chart')||'',false);
+  }
+
+  $('reports').replaceChildren(...labels.map((l,i)=>{
+    const b=btn('',()=>selectReport(i+1));const number=document.createElement('span');number.textContent=`0${i+1}`;b.append(number,l);return b;
+  }));
+  for(const [k,v] of Object.entries({'total-records':records,'total-months':months,'total-arr15':`${arr15}%`,'total-charts':`${charts.length} / ${kinds}`,snapshot}))set(k,v);
+  const resized=new WeakMap();
+  const chartObserver=new ResizeObserver(items=>{
+    for(const entry of items){
+      const node=entry.target, width=entry.contentRect.width;
+      if(width>0&&node._fullLayout&&resized.get(node)!==width){
+        resized.set(node,width);Plotly.Plots.resize(node).catch(()=>{});
+      }
+    }
+  });
+  for(const key of ['plot','compare-plot'])chartObserver.observe($(key));
+  function clearComparison(){
+    clearTimeout(messageTimer);$('message').hidden=true;
+    ++compareTurn;
+    compareScene?.dispose();compareScene=null;
+    $('compare-surface').hidden=true;
+    Plotly.purge($('compare-plot'));
+  }
+  $('pin').onclick=async()=>{
+    const key=id;const source=spec;if(!key||!source)return;
+    if(pinned===key){$('unpin').click();return;}
+    clearComparison();const turn=compareTurn;
+    pinned=key;$('pin').setAttribute('aria-pressed','true');
+    const c=catalog.get(key);set('compare-title',`${key}　${c.title}`);set('compare-reading',c.text);
+    $('comparison').hidden=false;$('main').classList.add('has-compare');
+    const layout=structuredClone(source.layout);layout.height=Math.min(470,Math.max(345,c.height));layout.autosize=true;
+    let data=structuredClone(source.data);
+    const cmp=$('compare-plot'), cmpSurface=$('compare-surface');
+    if(data[0].type==='surface'){
+      cmp.hidden=true;cmpSurface.hidden=false;
+      try{
+        const rendered=await window.mountFlightSurface(cmpSurface,data[0],source.layout.scene);
+        if(turn!==compareTurn){rendered.dispose();return;}
+        compareScene=rendered;toast(`已固定 ${key}，可继续选择其他图`);return;
+      }catch{
+        if(turn!==compareTurn)return;
+        cmpSurface.hidden=true;const [chart,axes]=flatSpec(data[0],source.layout.scene);
+        data=[chart];Object.assign(layout,axes);delete layout.scene;
+      }
+    }
+    cmp.hidden=false;
+    if(diagnostic(key))diagnosticLayout(layout,cmp.clientWidth,key);
+    try{await Plotly.newPlot(cmp,data,layout,plotConfig(cmp));if(turn===compareTurn)toast(`已固定 ${key}，可继续选择其他图`);}
+    catch{if(turn===compareTurn)$('unpin').click();}
+  };
+  $('unpin').onclick=()=>{
+    clearComparison();pinned=null;$('comparison').hidden=true;$('main').classList.remove('has-compare');
+    $('pin').setAttribute('aria-pressed','false');
+  };
+  $('directory-toggle').onclick=()=>{
+    const b=$('directory-toggle'),open=b.getAttribute('aria-expanded')==='false';
+    b.setAttribute('aria-expanded',String(open));
+    if(open)$('chart-list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
+  };
+  $('query').oninput=renderList;$('kind').onchange=renderList;
+  $('prev').onclick=()=>show(shown[shown.indexOf(id)-1]);$('next').onclick=()=>show(shown[shown.indexOf(id)+1]);
+  $('share').onclick=async()=>{
+    try{syncUrl();await navigator.clipboard.writeText(location.href);toast('已复制当前图的地址');}
+    catch{toast(location.hash);}
+  };
+  for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;render();};
+  $('series').onchange=render;
+  $('reset').onclick=()=>{
+    $('series').value='';$('row-filter').value='';page=0;
+    if(view==='data')renderTable();else if(scene)scene.reset();else{Plotly.purge($('plot'));render();}
+  };
+  $('row-filter').oninput=()=>{page=0;renderTable();};
+  $('row-prev').onclick=()=>{--page;renderTable();};$('row-next').onclick=()=>{++page;renderTable();};
+  $('csv').onclick=()=>{
+    const cell=v=>{const s=String(v??'');return `"${(typeof v==='string'&&/^[=+\-@\t\r]/.test(s)?`'${s}`:s).replaceAll('"','""')}"`;};
+    const url=URL.createObjectURL(new Blob(['\ufeff',[headers,...slice()].map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');link.href=url;link.download=`flight-${id}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  window.addEventListener('popstate',fromHash);
+  fromHash();
+})();
