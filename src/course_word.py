@@ -192,7 +192,7 @@ def unit(doc,b,*,report_key=None,single_column=False):
         p=para(doc.add_paragraph(),13,6)
         p.paragraph_format.line_spacing=1.0
         p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True
-        img=p.add_run().add_picture(str(_figure_png(b['id'])),width=Pt(figure_width(b,available=FULL if single_column else COLUMN)))
+        img=p.add_run().add_picture(str(_figure_png(b['id'])),width=Pt(figure_width(b,available=FULL if single_column else COLUMN,native=True)))
         img._inline.docPr.set('descr',b['id'])
         title,note=split_caption(b['caption'])
         c=para(doc.add_paragraph(style='Caption'),14,3,7 if not note else 0)

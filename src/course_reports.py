@@ -119,8 +119,13 @@ def cover_files(key, mode, job):
         shutil.copyfile(source,job/f'{side}{source.suffix}')
 
 
-def figure_width(block, *, available=COLUMN):
-    return min(available, FIGURE_MAX_HEIGHT*block['width']/block['height'])*block.get('scale',1)
+def figure_width(block, *, available=COLUMN, native=False):
+    scale=block.get('scale',1)
+    if native and block.get('_chapter_index')==3:
+        # Word's PDF export downsamples inline raster images by display width;
+        # retain enough pixels while still making the charts modestly smaller.
+        scale=max(scale,.94)
+    return min(available, FIGURE_MAX_HEIGHT*block['width']/block['height'])*scale
 
 
 def table_widths(rows, *, wide=False, compact=False, available=None):
@@ -230,6 +235,12 @@ def units(report):
             elif backmatter:
                 b['wide']=True
                 b['single_column']=True
+            if chapter == 3:
+                # Reduce Chapter 3 exhibits to keep the final comparison chart
+                # with the surrounding analysis on a dense two-page spread.
+                b['_chapter_index']=chapter
+                if kind == 'figure':
+                    b['scale']=.82
         if kind == 'table' and first_report and chapter == 4 and not backmatter and len(b['rows']) > 15:
             # Long chapter-4 data tables continue in compact, header-repeating
             # segments so a short page remainder is not left unused.
@@ -533,6 +544,38 @@ def flow_layout(blocks):
                 pages[page_index]={'columns':groups[:2]}
                 pages[page_index+1]={'columns':groups[2:]}
         page_index+=1
+    # Reflow the first report's third chapter as one continuous sequence. The
+    # greedy pass can strand its final chart on a mostly empty page even when
+    # all content fits comfortably into four balanced columns.
+    chapter_pages=[]
+    for page_index,page in enumerate(pages):
+        blocks=(page.get('wide',[]) if 'wide' in page else
+                [b for column in page.get('columns',[]) for b in column])
+        if blocks and all(b.get('_chapter_index')==3 for b in blocks):
+            chapter_pages.append(page_index)
+    runs=[]
+    for page_index in chapter_pages:
+        if not runs or page_index!=runs[-1][-1]+1:runs.append([page_index])
+        else:runs[-1].append(page_index)
+    for run in reversed(runs):
+        if len(run)<2 or any('wide' in pages[i] for i in run):
+            continue
+        sequence=[b for i in run for column in pages[i]['columns'] for b in column]
+        allowed=[cut for cut in range(1,len(sequence))
+                 if sequence[cut-1]['kind'] not in HEADINGS
+                 and not sequence[cut].get('page_start')]
+        total=sum(b['h'] for b in sequence);best=None
+        for cuts in combinations(allowed,3):
+            bounds=(0,*cuts,len(sequence))
+            groups=[sequence[a:z] for a,z in zip(bounds,bounds[1:])]
+            heights=[sum(b['h'] for b in group) for group in groups]
+            if max(heights)>BODY_HEIGHT or min(heights)<BODY_HEIGHT*.35:
+                continue
+            score=(min(heights),-sum((height-total/4)**2 for height in heights))
+            if best is None or score>best[0]:best=(score,groups)
+        if best:
+            groups=best[1]
+            pages[run[0]:run[-1]+1]=[{'columns':groups[:2]},{'columns':groups[2:]}]
     return pages
 
 
