@@ -117,6 +117,11 @@ def cover_files(key, mode, job):
     for side in ('front', 'back'):
         source=cover_source(key,side,mode)
         shutil.copyfile(source,job/f'{side}{source.suffix}')
+    if key != '01':
+        background=ROOT/'封面封底'/'背景.png'
+        if not background.is_file():
+            raise FileNotFoundError(background)
+        shutil.copyfile(background,job/'background.png')
 
 
 def figure_width(block, *, available=COLUMN, native=False):
@@ -180,6 +185,7 @@ def units(report):
     """Normalize source headings to chapter.section order without altering exhibit IDs."""
     res = []
     first_report = report.get('title') == '商务数据采集实验报告'
+    main_chapters=sum(1 for item in report['body'] if item['kind']=='chapter' and item['text'].startswith('第'))
     backmatter = False
     chapter = section = 0
     for source in report['body']:
@@ -249,7 +255,9 @@ def units(report):
                 b['compact_table']=True
                 b['center_table']=True
                 b['native_grid']=True
-                b['wide']=len(b['rows'][0]) >= 5
+                # Compact five-column comparison grids still fit within one
+                # reading column; reserve full-width pages for genuinely wide tables.
+                b['wide']=len(b['rows'][0]) >= 6
                 if b['wide']:
                     b['single_column']=True
             elif kind == 'figure':
@@ -258,6 +266,12 @@ def units(report):
                 b['wide']=False
                 b.pop('single_column',None)
                 b['scale']=min(b.get('scale',1),.90)
+            b['_chapter_index']=chapter
+            if not backmatter and chapter==main_chapters:
+                # Keep the data-heavy closing chapter in one continuous page-width
+                # column, so its compact tables and short explanations share pages.
+                b['wide']=True
+                b['single_column']=True
             if backmatter:
                 # Appendix and references are one-column sections, each starting
                 # on a fresh page in both PDF and Word.
@@ -546,12 +560,17 @@ def flow_layout(blocks):
                 pages[page_index]={'columns':[sequence[:split],sequence[split:]]}
                 del pages[page_index+1]
                 continue
-        if not all(first_columns+second_columns):
+        # Only rebalance inside one chapter; never pull an appendix or a new
+        # chapter across its intentional page boundary. Empty trailing columns
+        # are allowed here so a lone figure can share the spread with preceding
+        # material rather than leave an otherwise blank half-page.
+        chapter_ids={b.get('_chapter_index') for b in sequence}
+        if len(chapter_ids)!=1 or any(b.get('page_start') for b in sequence):
             page_index+=1
             continue
-        # Otherwise keep both pages, but distribute their sequence over four
-        # similarly filled columns. Each heading remains attached to what it
-        # introduces and each table/figure remains an indivisible native block.
+        # Distribute the sequence over four similarly filled columns. Each
+        # heading remains attached to what it introduces; tables and figures
+        # remain indivisible native blocks.
         avg=total/4;best=None
         allowed=[cut for cut in range(1,len(sequence))
                  if sequence[cut-1]['kind'] not in HEADINGS]
@@ -611,8 +630,10 @@ def flow_layout(blocks):
 def write_job(job, report, pages):
     title = tex(report['title'])
     lines = [r'\input{layout}', r'\hypersetup{pdftitle={'+title+'}}',
-             r'\begin{document}', r'\Card{front'+Path(job/'front.png' if (job/'front.png').exists() else job/'front.jpg').suffix+r'}',
-             r'\Footer{2}\hypertarget{abstract}{}\pdfbookmark[0]{摘要}{abstract-nav}\FrontHeading{'+title+r'}{摘\enspace 要}']
+             r'\begin{document}', r'\Card{front'+Path(job/'front.png' if (job/'front.png').exists() else job/'front.jpg').suffix+r'}']
+    if report.get('title') != '商务数据采集实验报告':
+        lines.append(r'\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{background.png}}}')
+    lines.append(r'\Footer{2}\hypertarget{abstract}{}\pdfbookmark[0]{摘要}{abstract-nav}\FrontHeading{'+title+r'}{摘\enspace 要}')
     for p in report['abstract'][:-1]:
         lines.append(r'\AbstractParagraph{'+tex(p)+'}')
     lines.extend([r'\Keywords{'+tex(report['abstract'][-1])+r'}\newpage',
@@ -644,6 +665,8 @@ def write_job(job, report, pages):
                 lines.append('}')
                 if j==0: lines.append(r'\hskip\columnsep plus 1fil minus 8pt')
             lines.append(r'}\par\newpage')
+    if report.get('title') != '商务数据采集实验报告':
+        lines.append(r'\ClearShipoutPictureBG')
     lines.extend([r'\Card{back'+Path(job/'back.png' if (job/'back.png').exists() else job/'back.jpg').suffix+r'}',r'\end{document}'])
     (job/'report.tex').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
@@ -683,6 +706,7 @@ def main():
 
 
 if __name__=='__main__': main()
+
 
 
 

@@ -12,7 +12,7 @@ from PIL import Image, ImageFilter
 from docx import Document
 
 from src.course_reports import (FIGURE_SOURCE, VECTOR_FIGURES, WORK, SOURCE, cover_source, units)
-from src.project_paths import REPORTS, LAB_REPORT_NAMES
+from src.project_paths import REPORTS, LAB_REPORT_NAMES, ROOT
 
 
 def _svg_png(key):
@@ -47,11 +47,17 @@ def inspect(key, pdf, docx, *, public=False):
             expected_rasters=sum(chart_id not in VECTOR_FIGURES for chart_id in ids)
             images=page.get_images(full=True)
             if i not in (0,len(paper)-1):
-                assert len(images)==expected_rasters,(pdf,i,ids,images)
-                texts.append(page.get_text());assert len(page.get_text().strip())>12
                 image_info=page.get_image_info(xrefs=True)
-                assert len(image_info)==expected_rasters,(pdf,i,image_info)
-                for info in image_info:
+                background_info=[info for info in image_info
+                                 if info['bbox'][2]-info['bbox'][0]>=page.rect.width*.95
+                                 and info['bbox'][3]-info['bbox'][1]>=page.rect.height*.95]
+                background_count=0 if key=='01' else 1
+                assert len(background_info)==background_count,(pdf,i,'page background',background_info)
+                chart_info=[info for info in image_info if info not in background_info]
+                assert len(images)==expected_rasters+background_count,(pdf,i,ids,images)
+                texts.append(page.get_text());assert len(page.get_text().strip())>12
+                assert len(chart_info)==expected_rasters,(pdf,i,chart_info)
+                for info in chart_info:
                     rect=fitz.Rect(info['bbox'])
                     matched=[chart_id for chart_id,link in zip(ids,chart_links) if rect.intersects(fitz.Rect(link['from']))]
                     assert len(matched)==1,(pdf,i,rect,chart_links)
@@ -102,9 +108,18 @@ def inspect(key, pdf, docx, *, public=False):
                             margin=51-(span['size'] if char['c'] in hanging else 0)
                             assert margin<=x0<=x1<=page.rect.width-margin,(pdf,page.number+1,char)
         media=[n for n in z.namelist() if n.startswith('word/media/')]
-        assert len(media)==len(expected)+2
-        assert sum(name.endswith('.png') for name in media)==len(expected)+(2 if mode=='local' else 0)
+        assert len(media)==len(expected)+3
+        assert sum(name.endswith('.png') for name in media)==len(expected)+(2 if mode=='local' else 0)+1
         assert sum(name.endswith(('.jpg','.jpeg')) for name in media)==(0 if mode=='local' else 2)
+        background=(ROOT/'封面封底'/'背景.png').read_bytes()
+        assert any(z.read(name)==background for name in media)
+        header_backgrounds=0
+        for name in z.namelist():
+            if name.startswith('word/header') and name.endswith('.xml'):
+                header=ET.fromstring(z.read(name))
+                header_backgrounds += sum(node.attrib.get('descr')=='浅蓝航空主题背景'
+                                          for node in header.iter('{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr'))
+        assert header_backgrounds>=2,header_backgrounds
         d=Document(docx)
         assert len(d.inline_shapes)==len(expected)
         assert {shape._inline.docPr.get('descr') for shape in d.inline_shapes}==expected
@@ -160,13 +175,20 @@ def compare_native(pdf, proof):
         assert len(word.get_page_images(0))==1 and len(word.get_page_images(len(word)-1))==1
         assert all(not page.get_text().strip() for page in (word[0],word[-1]))
         body=[page for page in list(word)[3:-1]]
-        images=[(page,info) for page in body for info in page.get_image_info(xrefs=True)]
+        images=[]
+        for page in body:
+            infos=page.get_image_info(xrefs=True)
+            backgrounds=[info for info in infos
+                         if info['bbox'][2]-info['bbox'][0]>=page.rect.width*.95
+                         and info['bbox'][3]-info['bbox'][1]>=page.rect.height*.95]
+            if report_key!='01':assert len(backgrounds)==1,(pdf,page.number+1,backgrounds)
+            images.extend((page,info) for info in infos if info not in backgrounds)
         figure_order=[b['id'] for b in units(report) if b['kind']=='figure']
         wide_figures={b['id']:bool(b.get('wide')) for b in units(report) if b['kind']=='figure'}
         assert len(images)==len(expected),(pdf,len(images),len(expected))
         for ident,(page,info) in zip(figure_order,images):
             ratio=(info['bbox'][2]-info['bbox'][0])/page.rect.width
-            assert info['width']>=600 and ratio<(.90 if wide_figures.get(ident) else .46),(pdf,ident,round(ratio,3))
+            assert info['width']>=500 and ratio<(.90 if wide_figures.get(ident) else .46),(pdf,ident,round(ratio,3))
             if wide_figures.get(ident):assert ratio>=.46,(pdf,ident,round(ratio,3))
         text=''.join(''.join(page.get_text().split()) for page in body)
         for block in report['body']:

@@ -91,6 +91,26 @@ def cover(doc, path):
     inline.getparent().replace(inline,anchor)
 
 
+def page_background(section, path):
+    # Put the shared pale aviation artwork behind every page in this section.
+    from .course_reports import WIDTH, HEIGHT
+    p=section.header.paragraphs[0]
+    inline=p.add_run().add_picture(str(path),width=Pt(WIDTH),height=Pt(HEIGHT))._inline
+    anchor=OxmlElement('wp:anchor')
+    for key,value in dict(distT='0',distB='0',distL='0',distR='0',simplePos='0',
+                          relativeHeight='0',behindDoc='1',locked='0',layoutInCell='0',
+                          allowOverlap='1').items():
+        anchor.set(key,value)
+    origin=OxmlElement('wp:simplePos');origin.set('x','0');origin.set('y','0');anchor.append(origin)
+    for axis in ('H','V'):
+        pos=OxmlElement('wp:position'+axis);pos.set('relativeFrom','page')
+        offset=OxmlElement('wp:posOffset');offset.text='0';pos.append(offset);anchor.append(pos)
+    anchor.append(deepcopy(inline.extent));anchor.append(OxmlElement('wp:wrapNone'))
+    for child in list(inline)[1:]:anchor.append(deepcopy(child))
+    inline.getparent().replace(inline,anchor)
+    anchor.find(qn('wp:docPr')).set('descr','浅蓝航空主题背景')
+
+
 def folio(p):
     para(p,12);p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     f=xml(p._p,'w:fldSimple',instr=' PAGE ')
@@ -222,6 +242,9 @@ def word(result, report, pages):
     sect.different_first_page_header_footer=True
     folio(sect.footer.paragraphs[0])
     from .course_reports import cover_source
+    from src.project_paths import ROOT
+    if report.get('key') not in (None,'01'):
+        page_background(sect,ROOT/'封面封底'/'背景.png')
     cover(doc,cover_source(report['key'],'front',report.get('cover_mode','local')))
     def front(title):
         p=para(doc.add_paragraph(),13,6,8);p.paragraph_format.page_break_before=True
@@ -248,6 +271,8 @@ def word(result, report, pages):
     para(head,11);rule(head,5)
     head.paragraph_format.tab_stops.add_tab_stop(Pt(FULL),WD_TAB_ALIGNMENT.RIGHT)
     run(head,report['title']+'\t商务数据分析与应用',8.5,muted=True)
+    if report.get('key') not in (None,'01'):
+        page_background(body,ROOT/'封面封底'/'背景.png')
     cols=body._sectPr.find(qn('w:cols'))
     if cols is None:cols=xml(body._sectPr,'w:cols')
     cols.set(qn('w:num'),'2');cols.set(qn('w:space'),str(round(COLUMN_GAP*20)));cols.set(qn('w:equalWidth'),'1')

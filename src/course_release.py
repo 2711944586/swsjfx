@@ -50,7 +50,7 @@ def public_files(*, labs_only=False, report_only=None):
     files={} if report_only=='05' else site_files()
     if report_only and labs_only:
         raise ValueError('Choose either --labs-only or --report-only, not both')
-    if report_only=='01':
+    if report_only and report_only!='05':
         files={p:b for p,b in files.items() if p=='course-reports.html'}
     reports={}
     if labs_only:
@@ -157,7 +157,7 @@ def publish(files, reports, *, labs_only=False, report_only=None):
     old_files={row['path']:row['sha'] for row in old['tree'] if row['type']=='blob'}
     def read_old(p): return base64.b64decode(get(f'git/blobs/{old_files[p]}')['content'])
     manifest=json.loads(read_old('publication/manifest.json'))
-    if report_only=='01':
+    if report_only and report_only!='05':
         files['course-reports.html']=keep_report_section(read_old('course-reports.html'),files['course-reports.html'],report_only)
     elif labs_only:
         files['course-reports.html']=keep_final_gallery(read_old('course-reports.html'),files['course-reports.html'])
@@ -230,7 +230,7 @@ def publish(files, reports, *, labs_only=False, report_only=None):
     proof=get(f'git/trees/{target}?recursive=1'); observed={x['path']:x['sha'] for x in proof['tree']}
     if proof['truncated'] or any(observed.get(p)!=sha for p,sha in desired.items()):raise RuntimeError('Remote tree failed byte-for-byte verification')
     if get(branch)['object']['sha']!=head:raise RuntimeError('Remote main advanced; no files were replaced')
-    message=('Update the fifth report and its editable Word companion' if report_only=='05'
+    message=(f'Update report {report_only} and its editable Word companion' if report_only
              else 'Publish reflowed experiment reports and editable Word companions' if labs_only
              else 'Publish final study and synchronize all five report downloads')
     commit=post('git/commits',dict(message=message,tree=target,parents=[head]))['sha']
@@ -262,7 +262,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push',action='store_true')
     parser.add_argument('--labs-only',action='store_true',help='Use verified --public outputs for 01–04; retain the published 05')
-    parser.add_argument('--report-only',choices=['01','05'],help='Publish only the specified report without replacing interactive data')
+    parser.add_argument('--report-only',choices=['01','02','03','04','05'],help='Publish only the specified report without replacing other reports or interactive data')
     a=parser.parse_args()
     files,reports=public_files(labs_only=a.labs_only,report_only=a.report_only)
     if a.push:
