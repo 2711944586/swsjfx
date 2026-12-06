@@ -36,7 +36,10 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .ambience { position:absolute; inset:0; pointer-events:none; background:
   radial-gradient(ellipse at 82% 32%,#384035 0%,transparent 55%),
   linear-gradient(132deg,#181c18,#101310 68%); }
-.ambience::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(124deg,transparent 0 94px,#d8e4d608 95px,transparent 96px 142px); mask-image:linear-gradient(90deg,transparent 30%,#000); }
+.ambience-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right top; filter:url(#grade); opacity:0; mask-image:linear-gradient(90deg,transparent 11%,#000 85%); transition:opacity .85s var(--ease-out); }
+.ambience-video[data-playing] { opacity:.48; }
+.ambience::before { content:''; position:absolute; z-index:1; inset:0; background:linear-gradient(90deg,#101211 7%,#10121162 55%,transparent 100%),linear-gradient(0deg,#101211 2%,transparent 56%); }
+.ambience::after { content:''; position:absolute; inset:0; z-index:1; background:repeating-linear-gradient(124deg,transparent 0 94px,#d8e4d608 95px,transparent 96px 142px); mask-image:linear-gradient(90deg,transparent 30%,#000); }
 .frame { position: relative; z-index: 1; height: 100%; padding: 0 var(--g); display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); grid-template-rows: calc(98 * var(--s)) minmax(0, 1fr) calc(128 * var(--s)); column-gap: calc(54 * var(--s)); }
 header { grid-column: 1/-1; display: flex; align-items: center; justify-content: space-between; gap: calc(26 * var(--s)); border-bottom: 1px solid #ffffff24; position: relative; z-index: 4; }
 .logo { display: flex; align-items: center; gap: calc(13 * var(--s)); transform-origin: left center; white-space: nowrap; }
@@ -337,12 +340,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <svg class="svgdefs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
+<filter id="grade" color-interpolation-filters="sRGB"><feComponentTransfer>
+
+<feFuncR type="table" tableValues="0.0018 0.0105 0.0154 0.0228 0.0307 0.0404 0.0485 0.0585 0.0719 0.0923 0.1205 0.1466 0.1657 0.1866 0.2197 0.2405 0.2485 0.2921 0.3362 0.3465 0.3472 0.3781 0.3781 0.4078 0.4199 0.4391 0.4604 0.4763 0.4798 0.5197 0.5473 0.5720 0.5995 0.6048 0.6232 0.6322 0.6483 0.6734 0.7201 0.7201 0.7410 0.7707 0.7707 0.7790 0.8084 0.8084 0.8390 0.8595 0.8707 0.8870 0.8993 0.9085 0.9132 0.9132 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9238 0.9300"/>
+
+<feFuncG type="table" tableValues="0.0023 0.0106 0.0159 0.0250 0.0333 0.0445 0.0535 0.0620 0.0707 0.0827 0.0936 0.1063 0.1214 0.1402 0.1678 0.1727 0.2029 0.2176 0.2461 0.2757 0.2814 0.3050 0.3415 0.3692 0.3826 0.3884 0.4617 0.4617 0.4617 0.4643 0.4643 0.4808 0.5706 0.6005 0.6005 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6524 0.6664 0.6805 0.6945 0.7086 0.7227 0.7367 0.7508 0.7648 0.7789 0.7929 0.8070 0.8211 0.8351 0.8492 0.8632 0.8773 0.8913 0.9054 0.9195 0.9300"/>
+
+<feFuncB type="table" tableValues="0.0021 0.0110 0.0187 0.0311 0.0377 0.0466 0.0584 0.0706 0.0791 0.0924 0.1039 0.1145 0.1316 0.1464 0.1614 0.1719 0.1887 0.2014 0.2247 0.2458 0.2954 0.2954 0.3089 0.3938 0.3938 0.3988 0.3988 0.4581 0.4581 0.4762 0.4762 0.4763 0.5374 0.5560 0.5813 0.5813 0.5813 0.5813 0.5835 0.5969 0.6104 0.6238 0.6373 0.6507 0.6642 0.6777 0.6911 0.7046 0.7181 0.7315 0.7449 0.7584 0.7719 0.7853 0.7988 0.8123 0.8257 0.8391 0.8526 0.8661 0.8795 0.8930 0.9065 0.9199 0.9300"/>
+
+</feComponentTransfer></filter>
 <symbol id="flight-mark" viewBox="0 0 46 46"><path d="M7 39 39 7M7 7l32 32M23 2v42" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M19 23h8" stroke="#dc4941" stroke-width="3.2"/></symbol>
 <symbol id="arrow" viewBox="0 0 22 18"><path d="M0 9H20.1M12.1 1L20.1 9L12.1 17" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
 <symbol id="chev" viewBox="0 0 11 6"><path d="M1 1L5.5 5L10 1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
 </defs></svg>
 <div class="screen">
-  <div class="ambience" aria-hidden="true"></div>
+  <div class="ambience" aria-hidden="true"><video class="ambience-video" muted loop playsinline preload="none" data-src="assets/landing-ambient.mp4"></video></div>
   <div class="frame">
     <header>
       <a class="logo" href="index.html" aria-label="航班延误研究首页"><svg aria-hidden="true"><use href="#flight-mark"/></svg><b>航班延误研究</b></a>
@@ -356,14 +368,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div></div>
         <div class="nav-entry"><a href="workbench.html#photos">机场实景</a></div>
       </nav>
-      <a class="btn btn-top" href="workbench.html#report=5&chart=P36"><span>进入工作台</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="btn btn-top" href="workbench.html#report=5&chart=P01"><span>进入工作台</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </header>
     <div class="sp sp-a"></div>
     <main class="hero" aria-labelledby="hero-title">
       <p class="hero-kicker">1987—2026 · 美国国内航班</p>
       <h1 id="hero-title"><span class="ln"><span>航班延误传播</span></span><span class="ln"><span>与周转缓冲配置</span></span></h1>
       <p class="sub">追踪延误如何传到同一架飞机的下一程，<br>比较总预算不变时，周转缓冲加在哪里更有效。</p>
-      <div class="hero-actions"><a class="btn btn-cta" href="workbench.html#report=5&chart=P36"><span>探索研究图表</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="hero-secondary" href="course-reports.html#report-01">浏览五册报告 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="hero-actions"><a class="btn btn-cta" href="workbench.html#report=5&chart=P01"><span>探索研究图表</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="hero-secondary" href="course-reports.html#report-01">浏览五册报告 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </main>
     <figure class="visual" aria-label="机场实景轮播">
       <div class="visual-image">
@@ -400,7 +412,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div></div>
         <div class="menu-item"><a class="mrow" href="workbench.html#photos">机场实景</a></div>
       </nav>
-      <div class="menu-footer"><a class="btn btn-menu" href="workbench.html#report=5&chart=P36"><span>进入工作台</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div class="menu-footer"><a class="btn btn-menu" href="workbench.html#report=5&chart=P01"><span>进入工作台</span><svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </div>
   </section>
   <button class="burger" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -409,10 +421,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 (() => {
   const $=selector=>document.querySelector(selector);
   const burger=$('.burger'),menu=$('#menu'),frame=$('.frame');
+  const backdrop=$('.ambience-video'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const lowData=()=>navigator.connection?.saveData;
+  let afterHero=false;
+  function syncBackdrop(){
+    const autoplay=afterHero&&!motion.matches&&!lowData()&&!document.hidden&&!frame.inert;
+    if(!autoplay){backdrop.pause();if(motion.matches||lowData())backdrop.removeAttribute('data-playing');return;}
+    if(!backdrop.hasAttribute('src'))backdrop.src=backdrop.dataset.src;
+    backdrop.play().catch(()=>{});
+  }
+  backdrop.addEventListener('playing',()=>backdrop.setAttribute('data-playing',''));
+  backdrop.addEventListener('error',()=>backdrop.removeAttribute('data-playing'));
+  const prepareBackdrop=()=>setTimeout(()=>{afterHero=true;syncBackdrop();},1200);
+  const heroPhoto=$('.plate-images img');
+  if(heroPhoto.complete)prepareBackdrop();else{
+    heroPhoto.addEventListener('load',prepareBackdrop,{once:true});
+    heroPhoto.addEventListener('error',prepareBackdrop,{once:true});
+  }
+  document.addEventListener('visibilitychange',syncBackdrop);
+  motion.addEventListener('change',syncBackdrop);
   function setMenu(open,restoreFocus=true){
     document.body.classList.toggle('nav-open',open);
     burger.setAttribute('aria-expanded',String(open));burger.setAttribute('aria-label',open?'关闭菜单':'打开菜单');
-    menu.inert=!open;menu.setAttribute('aria-hidden',String(!open));frame.inert=open;
+    menu.inert=!open;menu.setAttribute('aria-hidden',String(!open));frame.inert=open;syncBackdrop();
     if(open)menu.querySelector('.mrow').focus({preventScroll:true});
     else{closeGroups(menu);if(restoreFocus&&getComputedStyle(burger).display!=='none')burger.focus({preventScroll:true});}
   }

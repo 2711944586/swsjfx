@@ -7,20 +7,20 @@
   <title>航班延误 · 数据研究工作台</title>
   <script>
     function editionRoute(){
-      document.documentElement.dataset.editionRoute=/^#(?:report|chart)=/.test(location.hash)?'chart':location.hash==='#photos'?'photos':'overview';
+      document.documentElement.dataset.editionRoute=/^#(?:report|atlas|chart)=/.test(location.hash)?'chart':location.hash==='#photos'?'photos':'overview';
     }
     editionRoute();
     const photoProject=document.documentElement.dataset.editionRoute==='photos';
     for(const [href,as] of photoProject ? [['assets/ord-plate.webp','image']] : [
-      ['assets/catalog.js','script'],['assets/workbench.js?v=4','script']]){
+      ['assets/catalog.js','script'],['assets/workbench.js?v=6','script']]){
       const hint=document.createElement('link');hint.rel='preload';hint.as=as;hint.href=href;
       if(as==='image')hint.fetchPriority='high';
       document.head.append(hint);
     }
     window.addEventListener('hashchange',editionRoute);
   </script>
-  <link rel="stylesheet" href="assets/workbench.css?v=4">
-  <script defer src="assets/airport.js?v=4"></script>
+  <link rel="stylesheet" href="assets/workbench.css?v=6">
+  <script defer src="assets/airport.js?v=5"></script>
   <script defer src="assets/course-routes.js"></script>
   <script defer src="assets/final-plates.js"></script>
 </head>
@@ -68,14 +68,14 @@
     </nav>
   </section>
   <section class="evidence-gallery" id="gallery" aria-labelledby="gallery-title">
-    <header><h2 id="gallery-title">五册研究图选</h2></header>
-    <div id="featured" class="featured"></div>
+    <header><h2 id="gallery-title">按册探索交互图表</h2></header>
+    <nav id="featured" class="featured" aria-label="五册交互图表入口"></nav>
   </section>
-  <div class="report-strip"><nav class="reports" id="reports" aria-label="五册研究报告"></nav></div>
+  <div class="report-strip"><nav class="reports" id="reports" aria-label="五册交互图表"></nav></div>
   <div class="workspace">
     <aside class="sidebar" aria-label="图表索引">
       <button id="directory-toggle" class="directory-toggle" type="button" aria-expanded="false" aria-controls="directory-panel">
-        <span class="directory-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v18"/></svg>图表目录</span><span class="directory-current" id="directory-current" aria-hidden="true"></span>
+        <span class="directory-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v18"/></svg>图表目录</span><span class="directory-current" id="directory-current"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="directory-panel" id="directory-panel">
@@ -102,7 +102,10 @@
     </aside>
     <main id="main" class="main">
       <section class="intro" aria-labelledby="report-title">
-        <div class="intro-line"><div class="module-tag" id="module-tag"></div><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a><a class="report-pdf" id="report-word" hidden>下载 Word</a><a class="report-pdf" id="report-gallery" href="course-reports.html#report-05" hidden>期末图册</a></div>
+        <div class="intro-line">
+          <div class="module-tag" id="module-tag"></div>
+          <div class="report-files" role="group" aria-label="报告原件与图册"><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a><a class="report-pdf" id="report-word" hidden>下载 Word</a><a class="report-pdf" id="report-gallery" href="course-reports.html#report-05" hidden>期末图册</a></div>
+        </div>
         <div class="report-heading"><h1 id="report-title">航班延误与周转缓冲</h1>
         <p id="report-subtitle">时空异质性、风险排序与等预算回放</p></div>
         <details class="report-overview">
@@ -155,10 +158,6 @@
           </div>
           <label class="select-series" id="series-wrap" hidden><span>系列</span><select id="series"></select></label>
         </div>
-        <details id="report-art" class="report-art" hidden>
-          <summary id="report-art-title">查看报告 SVG</summary>
-          <a id="report-art-link"><img id="report-art-svg" alt="对应研究图证的 SVG" loading="lazy"></a>
-        </details>
         <div class="plot-area" id="plot-area" aria-busy="true">
           <div id="plot" role="region" aria-labelledby="figure-title"></div>
           <div id="surface" hidden></div>
@@ -180,6 +179,9 @@
           <summary>同章图表<span id="related-count"></span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
           <nav id="related" class="related" aria-label="同章图表"></nav>
         </details>
+        <div class="figure-reference" id="figure-reference" hidden>
+          <span>报告出处</span><a id="figure-pdf-ref" hidden target="_blank" rel="noopener"></a><a id="figure-stage-ref" hidden></a>
+        </div>
         <details class="figure-detail provenance">
           <summary>统计口径与数据来源<span class="disclosure-chevron" aria-hidden="true"></span></summary>
           <p id="note"></p><p id="sources"></p><div id="links"></div>
@@ -207,7 +209,7 @@
       function startWorkbench(){
         if(started||location.hash==='#photos')return;
         started=true;
-        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=4')).catch(()=>{
+        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=6')).catch(()=>{
           started=false;
           document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';
         });

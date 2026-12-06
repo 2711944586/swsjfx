@@ -1,12 +1,14 @@
 (() => {
   'use strict';
-  const {charts,reports,snapshot,records,months,arr15,kinds}=window.FLIGHT_EDITION;
+  const {charts,reports,figureRefs,snapshot,records,months,arr15,kinds}=window.FLIGHT_EDITION;
   const labels=['数据采集','预处理','统计分析','数据挖掘','期末研究'];
   const catalog=new Map(charts.map(c=>[c.id,c]));
   const specs=new Map(), requests=new Map();
   const $=id=>document.getElementById(id);
   const set=(id,value)=>{$(id).textContent=value;};
   const match=()=>new URLSearchParams(location.hash.slice(1));
+  // #report links for volumes 1–4 remain publication bookmarks; #atlas is the interactive counterpart.
+  const chartRoute=(n,key)=>`#${n===5?'report':'atlas'}=${n}${key?`&chart=${key}`:''}`;
   const btn=(text,action)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b;};
   const diagnostic=key=>key==='P05'||key==='P36';
   const useSeries=t=>t.name&&t.showlegend!==false&&Array.isArray(t.x)&&Array.isArray(t.y);
@@ -95,7 +97,7 @@
     const anchor=$('reader-anchor'), key=ch.anchor;
     anchor.hidden=!key;
     if(key){
-      anchor.href=`#report=${report}&chart=${key}`;
+      anchor.href=chartRoute(report,key);
       anchor.textContent=`${key} · ${catalog.get(key).title}`;
       anchor.onclick=event=>{
         if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -109,14 +111,12 @@
   $('reader-figures').onchange=event=>{if(event.target.value)jumpToFigure(event.target.value);};
 
   function selectReport(n,preferred='',update=true){
-    const courseURL=window.courseReportURL?.(n,preferred);
-    if(courseURL){ if(update)location.assign(courseURL); return; }
     if(!reports[n])n=5;
     if(report!==n)chapterChoices.clear();
     report=n;
     $('query').value='';
     const available=reports[n].chapters.flatMap(ch=>ch.ids);
-    const key=available.includes(preferred)?preferred:n===5?'P19':available[0];
+    const key=available.includes(preferred)?preferred:available[0];
     const kinds=[...new Set(available.flatMap(k=>catalog.get(k).kinds))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
     $('kind').replaceChildren(option('','全部图种'),...kinds.map(k=>option(k,k)));
     setKindFilter(false);
@@ -125,9 +125,9 @@
     });
     set('module-tag',`第 ${String(n).padStart(2,'0')} 册`);
     const pdf=window.REPORT_FILES?.[n],link=$('report-pdf');
-    const word=$('report-word');word.hidden=n!==5||!pdf?.word;
+    const word=$('report-word');word.hidden=!pdf?.word;
     if(pdf?.word)word.href=pdf.word;else word.removeAttribute('href');
-    $('report-gallery').hidden=n!==5;
+    const gallery=$('report-gallery');gallery.hidden=!window.courseReportURL;gallery.textContent='报告图册';gallery.href=`course-reports.html#report-0${n}`;
     link.hidden=!pdf;
     if(pdf){link.href=pdf.path;link.textContent=`PDF · ${pdf.pages} 页`;link.setAttribute('aria-label',`阅读报告 PDF，共 ${pdf.pages} 页`);}
     else{link.removeAttribute('href');link.textContent='';}
@@ -164,7 +164,9 @@
       const number=document.createElement('span');number.className='chapter-number';number.setAttribute('aria-hidden','true');number.textContent=String(index+1).padStart(2,'0');
       const label=document.createElement('span');label.textContent=ch.title;
       const chevron=document.createElement('span');chevron.className='disclosure-chevron';chevron.setAttribute('aria-hidden','true');
-      heading.append(number,label,chevron);
+      const total=document.createElement('span');total.className='chapter-total';total.textContent=selected.length;
+      total.setAttribute('aria-label',`${selected.length} 幅`);
+      heading.append(number,label,total,chevron);
       heading.onclick=()=>{if(!filtering)chapterChoices.set(index,!group.open);};
       const links=document.createElement('div');links.className='chapter-charts';
       links.inert=!group.open;
@@ -224,7 +226,7 @@
   }
 
   function arrows(){
-    const i=shown.indexOf(id);$('prev').disabled=i<=0;$('next').disabled=!shown.length||i===shown.length-1;
+    const i=shown.indexOf(id);$('prev').disabled=i<=0;$('next').disabled=i<0||i===shown.length-1;
   }
 
   function syncUrl(){
@@ -237,20 +239,14 @@
     const token=++renderToken;
     id=key;spec=null;view='plot';page=0;table=[];$('pin').disabled=true;
     $('data').hidden=true;$('surface').hidden=true;scene?.dispose();scene=null;
-    workbenchJump.dataset.chartRoute=`#report=${report}&chart=${id}`;
+    workbenchJump.dataset.chartRoute=chartRoute(report,id);
     $('picked').hidden=true;$('flat-mode').hidden=true;$('series-wrap').hidden=true;$('row-filter').value='';
     selectDirectoryChart(key);
     arrows();if(update)syncUrl();
     const c=catalog.get(key);
     $('pin').setAttribute('aria-pressed',String(pinned===key));
     set('figure-code',`${key} · ${c.kinds.join(' / ')}`);set('figure-title',c.title);enter($('figure-title'));
-    const phase=report===5&&window.finalPlateIndex?.[key],art=$('report-art');
-    art.hidden=!phase;art.open=false;
-    if(phase){
-      set('report-art-title',window.finalPlateMain?.includes(key)?'查看正文 SVG（交互图见下）':'查看对应的阶段图证 SVG');
-      $('report-art-svg').src=`docs/publication/course-reports/figures/${phase}.svg`;
-      $('report-art-link').href=`course-reports.html#final-${phase}`;
-    }else $('report-art-svg').removeAttribute('src');
+    showReportReference(key);
     const index=reports[report].chapters.findIndex(group=>group.ids.includes(key));
     const ch=reports[report].chapters[index];
     readChapter(index);
@@ -265,7 +261,7 @@
     set('reading',c.text);set('note',c.note);set('sources',`冻结源表：${c.sources.map(s=>s.replace(/^@/,'')).join('、')}`);
     $('links').replaceChildren(...c.reports.map(n=>btn(`报告 ${String(n).padStart(2,'0')} ${labels[n-1]}`,()=>selectReport(n,key))));
     busy(true);selectViewButtons();
-    if(['P19','P36'].includes(key))engine(simpleEngine).catch(()=>{});
+    if(['P01','P19','P36'].includes(key))engine(simpleEngine).catch(()=>{});
     try{
       const value=await load(key);if(token!==renderToken)return;
       spec=value;
@@ -366,18 +362,24 @@
   }
 
   function styleWebPlot(layout){
+    // Keep the report's chart ink, series encodings and typography. Only the interactive tooltip is themed.
     const family='SG, Microsoft YaHei UI, PingFang SC, sans-serif';
-    layout.font={...layout.font,family,color:'#33433b'};
-    layout.paper_bgcolor='#fffdf9';
-    if(!layout.plot_bgcolor||['#fff','#ffffff','#f1f6ff','#f5f6f2'].includes(layout.plot_bgcolor.toLowerCase()))layout.plot_bgcolor='#f8f8f2';
-    for(const [key,axis] of Object.entries(layout)){
-      if(!/^[xy]axis\d*$/.test(key))continue;
-      if(axis.gridcolor)axis.gridcolor='#e0e5db';
-      if(axis.linecolor)axis.linecolor='#a0ada2';
-      if(axis.zerolinecolor)axis.zerolinecolor='#a4b0a7';
-    }
-    if(layout.legend)Object.assign(layout.legend,{bgcolor:'#fffdf9ec',borderwidth:0});
     layout.hoverlabel={...layout.hoverlabel,bgcolor:'#263930',bordercolor:'#263930',font:{family,color:'#fff',size:13}};
+  }
+
+  function showReportReference(key){
+    const dest=report===5?figureRefs?.[key]:null;
+    const pdf=window.REPORT_FILES?.[report],pdfLink=$('figure-pdf-ref');
+    pdfLink.hidden=!pdf||!dest;
+    if(!pdfLink.hidden){pdfLink.href=`${pdf.path}#nameddest=${dest}`;pdfLink.textContent=`期末报告 · 图 ${dest.slice(7)} ↗`;}
+    else pdfLink.removeAttribute('href');
+    const phase=report===5?window.finalPlateIndex?.[key]:null;
+    const route=phase?`course-reports.html#final-${phase}`:report===5?null:window.courseReportURL?.(report,key);
+    const stage=$('figure-stage-ref');
+    stage.hidden=!route||!/(?:#final-|#)\d\d-\d\d$/.test(route);
+    if(!stage.hidden){stage.href=route;stage.textContent=report===5?(window.finalPlateMain?.includes(key)?'报告同源图证 ↗':'相关阶段图证 ↗'):'本册报告相关图证 ↗';}
+    else stage.removeAttribute('href');
+    $('figure-reference').hidden=pdfLink.hidden&&stage.hidden;
   }
 
   function layoutMode(width){
@@ -525,22 +527,18 @@
     event.preventDefault();$('figure-title').focus({preventScroll:true});$('main').scrollIntoView({block:'start'});
   };
   function fromHash(){
-    const p=match();const n=Number(p.get('report'))||5;
-    $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('chart'));
+    const p=match();const n=Number(p.get('atlas')||p.get('report'))||5;
+    $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('atlas')||p.has('chart'));
     if(location.hash==='#photos')return;
     selectReport(n,p.get('chart')||'',false);
   }
-  $('featured').replaceChildren(...['D02','D07','D13','D20','P36'].map((key,i)=>{
-    const n=i+1,c=catalog.get(key),a=document.createElement('a');
-    const courseURL=window.courseReportURL?.(n,key);
-    a.href=courseURL || `#report=${n}&chart=${key}`;a.dataset.story=key;a.dataset.report=n;
-    const img=new Image();const courseId=courseURL?.split('#')[1];
-    img.alt='';img.loading='lazy';img.decoding='async';img.width=360;img.height=210;
-    img.src=courseId && /^\d{2}-\d{2}$/.test(courseId) ? `docs/publication/course-reports/figures/${courseId}.svg` : `assets/tile-${key}.webp`;
-    if(courseId)img.style.objectFit='contain';
-    const label=document.createElement('span');label.textContent=`0${n}　${labels[i]}`;
-    const title=document.createElement('strong');title.textContent=c.title;
-    a.append(img,label,title);return a;
+  $('featured').replaceChildren(...labels.map((label,i)=>{
+    const n=i+1,chapters=reports[n].chapters;
+    const a=document.createElement('a');a.href=chartRoute(n);a.dataset.report=n;
+    const order=document.createElement('span');order.className='featured-number';order.textContent=`0${n}`;
+    const title=document.createElement('strong');title.textContent=label;
+    const count=document.createElement('span');count.className='featured-count';count.textContent=`${chapters.flatMap(ch=>ch.ids).length} 幅交互图`;
+    a.append(order,title,count);return a;
   }));
   for(const anchor of document.querySelectorAll('[data-story]'))anchor.onclick=event=>{
     if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
