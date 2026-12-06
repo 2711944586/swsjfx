@@ -190,6 +190,10 @@ def units(report):
             b['number'], b['title'] = label.groups() if label else (b['text'], '')
             if b['number'].startswith('第'):
                 chapter += 1
+            if backmatter:
+                # Appendix and references each begin on a fresh page in both
+                # the print edition and the editable Word companion.
+                b['page_start'] = True
         elif kind in HEADINGS:
             section += 1
             b['number'] = f'{chapter}.{section}'
@@ -199,6 +203,14 @@ def units(report):
         if first_report:
             if kind == 'chapter' and not backmatter:
                 b['compact_heading']=True
+            # Chapter 4 contains a continuous run of compact comparison tables.
+            # Keep its headings, explanatory prose, and charts in the same
+            # single-column flow so captions are not stranded on sparse pages.
+            if not backmatter and chapter == 4:
+                b['wide']=True
+                b['single_column']=True
+                if kind == 'figure':
+                    b['scale']=.92
             if kind == 'table':
                 b['compact_table']=not backmatter
                 b['native_grid']=True
@@ -208,15 +220,29 @@ def units(report):
                 b['wide']=backmatter or b.get('wide',False)
                 b['single_column']=bool(b['wide'])
             elif kind == 'figure':
-                # Body figures occupy one column; appendices/references are
-                # single-column pages, not full-width figures in two columns.
-                b['wide']=backmatter
-                if backmatter:
+                # Third-chapter charts remain single-column figures in the
+                # two-column body; only chapter 4 and back matter span a page.
+                b['wide']=backmatter or (not backmatter and chapter==4)
+                if b['wide']:
                     b['single_column']=True
+                else:
+                    b.pop('single_column',None)
             elif backmatter:
                 b['wide']=True
                 b['single_column']=True
-        if kind == 'table' and len(b['rows']) > 25:
+        if kind == 'table' and first_report and chapter == 4 and not backmatter and len(b['rows']) > 15:
+            # Long chapter-4 data tables continue in compact, header-repeating
+            # segments so a short page remainder is not left unused.
+            step=8
+            for i in range(1,len(b['rows']),step):
+                piece={**b,'rows':[b['rows'][0],*b['rows'][i:i+step]],'continuation':i>1}
+                # Begin the U.S.-airport comparison on a clean continuation
+                # page after the Chinese-airport ranking table; Word and PDF
+                # then share the same native table break.
+                if b.get('caption','').startswith('表4.15') and i>1:
+                    piece['page_start']=True
+                res.append(piece)
+        elif kind == 'table' and len(b['rows']) > 25:
             step=20 if b['wide'] else 8
             for i in range(1, len(b['rows']), step):
                 res.append({**b, 'rows': [b['rows'][0], *b['rows'][i:i+step]], 'continuation': i > 1})
@@ -355,6 +381,8 @@ def flow_layout(blocks):
             group=[];group_height=0.0
             while i<len(blocks) and blocks[i].get('wide'):
                 nxt=blocks[i]
+                if group and nxt.get('page_start'):
+                    break
                 if group and group_height+nxt['h']>BODY_HEIGHT:
                     # Never leave a section/chapter label at the foot of a
                     # full-width page without the block it introduces.
@@ -428,21 +456,43 @@ def flow_layout(blocks):
         if best:
             split=best[1]
             page['columns']=[sequence[:split],sequence[split:]]
-    # Greedy column breaks can strand a short tail on a second page even when
-    # the two pages' blocks fit in one balanced spread. Repartition adjacent
-    # two-column pages at block boundaries before final pagination.
+    # Rebalance adjacent pages at block boundaries. This moves a small number
+    # of blocks across page/column boundaries instead of leaving a short final
+    # column or reserving a large blank area before a table continuation.
     page_index=0
     while page_index<len(pages)-1:
         first,second=pages[page_index:page_index+2]
+        if 'wide' in first and 'wide' in second:
+            if (first.get('single_column') and second.get('single_column')
+                    and not second['wide'][0].get('page_start')
+                    and not any(b.get('page_start') for b in first['wide']+second['wide'])):
+                sequence=[*first['wide'],*second['wide']]
+                n=len(sequence);total=sum(b['h'] for b in sequence)
+                candidates=[]
+                for split in range(1,n):
+                    if sequence[split-1]['kind'] in HEADINGS or sequence[split].get('page_start'):
+                        continue
+                    left=sum(b['h'] for b in sequence[:split]);right=total-left
+                    if max(left,right)>BODY_HEIGHT or min(left,right)<BODY_HEIGHT*.25:
+                        continue
+                    score=(min(left,right),-((left-total/2)**2+(right-total/2)**2))
+                    candidates.append((score,split))
+                if candidates:
+                    _,split=max(candidates)
+                    first['wide']=sequence[:split];second['wide']=sequence[split:]
+            page_index+=1
+            continue
         if 'wide' in first or 'wide' in second:
             page_index+=1
             continue
-        sequence=[*first.get('columns',[[],[]])[0],*first.get('columns',[[],[]])[1],
-                  *second.get('columns',[[],[]])[0],*second.get('columns',[[],[]])[1]]
-        heights=[b['h'] for b in sequence]
-        total=sum(heights)
-        best=None
+        first_columns=first.get('columns',[[],[]]);second_columns=second.get('columns',[[],[]])
+        if len(first_columns)!=2 or len(second_columns)!=2:
+            page_index+=1
+            continue
+        sequence=[b for column in (*first_columns,*second_columns) for b in column]
+        heights=[b['h'] for b in sequence];total=sum(heights)
         if BODY_HEIGHT*1.2<=total<=BODY_HEIGHT*2:
+            best=None
             for split in range(1,len(sequence)):
                 if sequence[split-1]['kind'] in HEADINGS:
                     continue
@@ -451,11 +501,37 @@ def flow_layout(blocks):
                     continue
                 score=min(left,right)
                 if best is None or score>best[0]:best=(score,split)
-        if best:
-            split=best[1]
-            pages[page_index]={'columns':[sequence[:split],sequence[split:]]}
-            del pages[page_index+1]
+            if best:
+                split=best[1]
+                pages[page_index]={'columns':[sequence[:split],sequence[split:]]}
+                del pages[page_index+1]
+                continue
+        if not all(first_columns+second_columns):
+            page_index+=1
             continue
+        # Otherwise keep both pages, but distribute their sequence over four
+        # similarly filled columns. Each heading remains attached to what it
+        # introduces and each table/figure remains an indivisible native block.
+        avg=total/4;best=None
+        allowed=[cut for cut in range(1,len(sequence))
+                 if sequence[cut-1]['kind'] not in HEADINGS]
+        for cuts in combinations(allowed,3):
+            bounds=(0,*cuts,len(sequence))
+            groups=[sequence[a:b] for a,b in zip(bounds,bounds[1:])]
+            hs=[sum(b['h'] for b in group) for group in groups]
+            if max(hs)>BODY_HEIGHT or min(hs)<BODY_HEIGHT*.25:
+                continue
+            score=(min(hs),-sum((h-avg)**2 for h in hs))
+            if best is None or score>best[0]:best=(score,cuts,groups)
+        if best:
+            groups=best[2]
+            current=[sum(b['h'] for b in col) for col in
+                     (first_columns[0],first_columns[1],second_columns[0],second_columns[1])]
+            old_spread=max(current)-min(current)
+            new_heights=[sum(b['h'] for b in col) for col in groups]
+            if max(new_heights)-min(new_heights)<old_spread:
+                pages[page_index]={'columns':groups[:2]}
+                pages[page_index+1]={'columns':groups[2:]}
         page_index+=1
     return pages
 
@@ -488,6 +564,10 @@ def write_job(job, report, pages):
             for j,column in enumerate(page['columns']):
                 column_box=r'\vtop' if report.get('title')=='商务数据采集实验报告' else r'\vbox'
                 lines.append(column_box+r'{\hsize=\CourseColumnWidth\linewidth=\CourseColumnWidth\offinterlineskip')
+                if report.get('title')=='商务数据采集实验报告':
+                    # A zero-height first box makes the top edges align even
+                    # when one column opens with a tall chart/table box.
+                    lines.append(r'\null\nointerlineskip')
                 lines.extend(box(b, navigation=True) for b in column)
                 lines.append('}')
                 if j==0: lines.append(r'\hskip\columnsep plus 1fil minus 8pt')

@@ -275,6 +275,8 @@ def word(result, report, pages):
                     and previous_single==single):
                 previous_para.paragraph_format.keep_with_next=True
             p=unit(doc,b,report_key=report.get('key'),single_column=single)
+            if b.get('page_start'):
+                p.paragraph_format.page_break_before=True
             if b['kind']=='chapter':
                 p.paragraph_format.page_break_before=False
                 if single and seen_chapter and not changed_section:
