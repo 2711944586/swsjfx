@@ -12,6 +12,8 @@
   const useSeries=t=>t.name&&t.showlegend!==false&&Array.isArray(t.x)&&Array.isArray(t.y);
   const format=v=>typeof v==='number'?new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4}).format(v):String(v??'');
   const option=(value,text)=>new Option(text,value);
+  const compactDirectory=matchMedia('(max-width: 740px)');
+  const chapterChoices=new Map();
   const cfg={displaylogo:false,responsive:true,scrollZoom:false,modeBarButtonsToRemove:['autoScale2d','toggleSpikelines']};
   const plotConfig=node=>({...cfg,displayModeBar:node.clientWidth<560?false:'hover'});
   let report=5,id='',spec=null,view='plot',shown=[],page=0,table=[],renderToken=0,scene=null,pinned=null,compareScene=null,compareTurn=0;
@@ -70,13 +72,17 @@
 
   function selectReport(n,preferred='',update=true){
     if(!reports[n])n=5;
+    if(report!==n)chapterChoices.clear();
     report=n;
     $('query').value='';
     const available=reports[n].chapters.flatMap(ch=>ch.ids);
+    const key=available.includes(preferred)?preferred:n===5?'P19':available[0];
     const kinds=[...new Set(available.flatMap(k=>catalog.get(k).kinds))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
     $('kind').replaceChildren(option('','全部图种'),...kinds.map(k=>option(k,k)));
-    document.querySelectorAll('#reports button').forEach((b,i)=>b.setAttribute('aria-current',String(i+1===n)));
-    set('module-tag',`报告 ${String(n).padStart(2,'0')} / 05`);
+    document.querySelectorAll('#reports button').forEach((b,i)=>{
+      if(i+1===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+    });
+    set('module-tag',`第 ${String(n).padStart(2,'0')} 册`);
     const pdf=window.REPORT_FILES?.[n],link=$('report-pdf');
     link.hidden=!pdf;
     if(pdf){link.href=pdf.path;link.textContent=`阅读 PDF · ${pdf.pages} 页`;}
@@ -87,36 +93,76 @@
       const number=document.createElement('span');number.textContent=String(i+1).padStart(2,'0');
       const label=document.createElement('span');label.textContent=ch.title;b.append(number,label);return b;
     }));
-    renderList();
-    show(available.includes(preferred)?preferred:n===5?'P19':available[0],update);
+    renderList(key);
+    show(key,update);
   }
 
-  function renderList(){
+  function chartLabel(key){
+    const code=document.createElement('span'),title=document.createElement('span');
+    code.textContent=key;title.textContent=catalog.get(key).title;
+    return [code,title];
+  }
+
+  function renderList(activeKey=id){
     const needle=$('query').value.trim().toLowerCase(),kind=$('kind').value;
+    const filtering=Boolean(needle||kind),list=$('chart-list');
     shown=[];const frag=document.createDocumentFragment();
-    for(const ch of reports[report].chapters){
+    for(const [index,ch] of reports[report].chapters.entries()){
       const selected=ch.ids.filter(k=>{
         const c=catalog.get(k);
         return (!kind||c.kinds.includes(kind))&&`${c.id} ${c.title} ${c.kinds.join(' ')}`.toLowerCase().includes(needle);
       });
       if(!selected.length)continue;
-      const heading=document.createElement('div');heading.className='chapter-label';heading.textContent=ch.title;frag.append(heading);
+      const group=document.createElement('details');group.className='chapter-group';group.dataset.index=index;
+      const current=selected.includes(activeKey);
+      group.toggleAttribute('data-current',current);group.open=filtering||(chapterChoices.get(index)??current);
+      const heading=document.createElement('summary');heading.className='chapter-label';
+      const label=document.createElement('span');label.textContent=ch.title;
+      const chevron=document.createElement('span');chevron.className='disclosure-chevron';chevron.setAttribute('aria-hidden','true');
+      heading.append(label,chevron);
+      heading.onclick=()=>{if(!filtering)chapterChoices.set(index,!group.open);};
+      const links=document.createElement('div');links.className='chapter-charts';
       for(const key of selected){
         const b=btn('',()=>{
-          show(key);
-          if(matchMedia('(max-width: 740px)').matches){
-            $('directory-toggle').setAttribute('aria-expanded','false');
-            $('figure-title').focus({preventScroll:true});
-            $('figure-title').scrollIntoView({block:'nearest'});
-          }
+          if(compactDirectory.matches){setDirectory(false);jumpToFigure(key);}
+          else show(key);
         });b.className='chart-link';b.dataset.id=key;
-        b.setAttribute('aria-current',String(key===id));
-        for(const text of [key,catalog.get(key).title]){const s=document.createElement('span');s.textContent=text;b.append(s);}
-        frag.append(b);shown.push(key);
+        if(key===activeKey)b.setAttribute('aria-current','true');
+        b.append(...chartLabel(key));links.append(b);shown.push(key);
       }
+      group.append(heading,links);frag.append(group);
     }
-    if(!shown.length){const p=document.createElement('p');p.className='chapter-label';p.textContent='无匹配图表';frag.append(p);}
-    $('chart-list').replaceChildren(frag);set('count',`${shown.length} 幅`);set('mobile-count',`${shown.length} 幅`);arrows();
+    if(!shown.length){
+      const empty=document.createElement('div');empty.className='directory-empty';
+      const text=document.createElement('p');text.textContent='无匹配图表';
+      const clear=btn('清除筛选',()=>{
+        $('query').value='';$('kind').value='';renderList();$('query').focus();
+      });
+      empty.append(text,clear);frag.append(empty);
+    }
+    list.replaceChildren(frag);list.scrollTop=0;
+    set('count',`${shown.length} 幅`);arrows();revealActiveChart();
+  }
+
+  function revealActiveChart(){
+    const list=$('chart-list'),active=list.querySelector('.chart-link[aria-current=true]');
+    const group=active?.closest('details');
+    if(!group?.open||!list.clientHeight)return;
+    const bounds=list.getBoundingClientRect(),row=active.getBoundingClientRect();
+    const heading=group.querySelector('summary').getBoundingClientRect();
+    if(row.top<heading.bottom||row.bottom>bounds.bottom)list.scrollTop+=row.top-bounds.top-Math.max(heading.height,list.clientHeight*.3);
+  }
+
+  function selectDirectoryChart(key){
+    const list=$('chart-list'),previous=list.querySelector('[data-current]');
+    const active=list.querySelector(`[data-id="${key}"]`),group=active?.closest('.chapter-group');
+    list.querySelector('.chart-link[aria-current=true]')?.removeAttribute('aria-current');
+    if(previous&&previous!==group){
+      previous.removeAttribute('data-current');
+      if(!$('query').value.trim()&&!$('kind').value&&!chapterChoices.get(Number(previous.dataset.index)))previous.open=false;
+    }
+    if(group){group.setAttribute('data-current','');group.open=true;active.setAttribute('aria-current','true');}
+    set('directory-current',key);revealActiveChart();
   }
 
   function arrows(){
@@ -133,13 +179,7 @@
     const token=++renderToken;
     id=key;spec=null;view='plot';page=0;table=[];$('pin').disabled=true;
     $('picked').hidden=true;$('flat-mode').hidden=true;$('series-wrap').hidden=true;$('row-filter').value='';
-    document.querySelectorAll('.chart-link').forEach(b=>b.setAttribute('aria-current',String(b.dataset.id===key)));
-    // Keep the active figure in view without moving the document scroll position.
-    const list=$('chart-list'),active=list.querySelector('.chart-link[aria-current=true]');
-    if(active && list.clientHeight){
-      const bounds=list.getBoundingClientRect(),row=active.getBoundingClientRect();
-      if(row.top<bounds.top || row.bottom>bounds.bottom)list.scrollTop+=row.top-bounds.top-list.clientHeight*.35;
-    }
+    selectDirectoryChart(key);
     arrows();if(update)syncUrl();
     const c=catalog.get(key);
     $('pin').setAttribute('aria-pressed',String(pinned===key));
@@ -149,7 +189,12 @@
     readChapter(index);
     const argument=c.argument?.[report]||'';
     $('interpretation').hidden=!argument;$('interpretation').open=false;set('argument',argument);
-    $('related').replaceChildren(...(ch?.ids||[]).filter(k=>k!==key).map(k=>btn(`${k} · ${catalog.get(k).title}`,()=>show(k))));
+    const related=(ch?.ids||[]).filter(k=>k!==key);
+    const relatedDetail=$('related-detail');relatedDetail.hidden=!related.length;relatedDetail.open=false;
+    set('related-count',`${related.length} 幅`);
+    $('related').replaceChildren(...related.map(k=>{
+      const b=btn('',()=>jumpToFigure(k));b.append(...chartLabel(k));return b;
+    }));
     set('reading',c.text);set('note',c.note);set('sources',`冻结源表：${c.sources.map(s=>s.replace(/^@/,'')).join('、')}`);
     $('links').replaceChildren(...c.reports.map(n=>btn(`报告 ${String(n).padStart(2,'0')} ${labels[n-1]}`,()=>selectReport(n,key))));
     busy(true);selectViewButtons();
@@ -437,7 +482,12 @@
   };
 
   $('reports').replaceChildren(...labels.map((l,i)=>{
-    const b=btn('',()=>selectReport(i+1));const number=document.createElement('span');number.textContent=`0${i+1}`;b.append(number,l);return b;
+    const b=btn('',()=>{
+      if(report!==i+1)selectReport(i+1);
+      setDirectory(false);$('main').scrollIntoView({block:'start'});
+    });
+    const number=document.createElement('span');number.textContent=`0${i+1}`;number.setAttribute('aria-hidden','true');
+    b.append(number,l);return b;
   }));
   for(const [k,v] of Object.entries({'opening-records':records,'opening-months':months,'opening-charts':charts.length,'total-records':records,'total-months':months,'total-arr15':`${arr15}%`,'total-charts':`${charts.length} / ${kinds}`,snapshot}))set(k,v);
   const resized=new WeakMap();
@@ -496,12 +546,18 @@
     clearComparison();pinned=null;$('comparison').hidden=true;$('main').classList.remove('has-compare');
     $('pin').setAttribute('aria-pressed','false');
   };
-  $('directory-toggle').onclick=()=>{
-    const b=$('directory-toggle'),open=b.getAttribute('aria-expanded')==='false';
-    b.setAttribute('aria-expanded',String(open));
-    if(open)$('chart-list').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
-  };
-  $('query').oninput=renderList;$('kind').onchange=renderList;
+  function setDirectory(open){
+    $('directory-toggle').setAttribute('aria-expanded',String(open));
+    if(open)revealActiveChart();
+  }
+  $('directory-toggle').onclick=()=>setDirectory($('directory-toggle').getAttribute('aria-expanded')==='false');
+  document.querySelector('.sidebar').addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&compactDirectory.matches&&$('directory-toggle').getAttribute('aria-expanded')==='true'){
+      event.preventDefault();setDirectory(false);$('directory-toggle').focus();
+    }
+  });
+  compactDirectory.addEventListener('change',()=>{setDirectory(false);revealActiveChart();});
+  $('query').oninput=()=>renderList();$('kind').onchange=()=>renderList();
   $('prev').onclick=()=>show(shown[shown.indexOf(id)-1]);$('next').onclick=()=>show(shown[shown.indexOf(id)+1]);
   $('share').onclick=async()=>{
     try{syncUrl();await navigator.clipboard.writeText(location.href);toast('已复制当前图的地址');}
