@@ -72,6 +72,8 @@
   $('reader-figures').onchange=event=>{if(event.target.value)jumpToFigure(event.target.value);};
 
   function selectReport(n,preferred='',update=true){
+    const courseURL=window.courseReportURL?.(n,preferred);
+    if(courseURL){ if(update)location.assign(courseURL); return; }
     if(!reports[n])n=5;
     if(report!==n)chapterChoices.clear();
     report=n;
@@ -125,6 +127,8 @@
       heading.append(number,label,chevron);
       heading.onclick=()=>{if(!filtering)chapterChoices.set(index,!group.open);};
       const links=document.createElement('div');links.className='chapter-charts';
+      links.inert=!group.open;
+      group.addEventListener('toggle',()=>{links.inert=!group.open;});
       for(const key of selected){
         const b=btn('',()=>{
           if(compactDirectory.matches){setDirectory(false);jumpToFigure(key);}
@@ -528,6 +532,7 @@
   };
   function setDirectory(open){
     const toggle=$('directory-toggle');
+    $('directory-panel').inert=compactDirectory.matches&&!open;
     if((toggle.getAttribute('aria-expanded')==='true')===open)return;
     toggle.setAttribute('aria-expanded',String(open));
     if(open){toggle.scrollIntoView({block:'start'});revealActiveChart();}
@@ -547,6 +552,7 @@
     if(compactDirectory.matches&&!event.target.closest('.sidebar'))setDirectory(false);
   });
   compactDirectory.addEventListener('change',()=>{setDirectory(false);revealActiveChart();});
+  setDirectory(false);
   $('query').oninput=()=>renderList();$('kind').onchange=()=>renderList();
   $('prev').onclick=()=>show(shown[shown.indexOf(id)-1]);$('next').onclick=()=>show(shown[shown.indexOf(id)+1]);
   $('share').onclick=async()=>{

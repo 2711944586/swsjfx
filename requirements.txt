@@ -18,3 +18,5 @@ Pillow>=11
 networkx>=3.4
 statsmodels>=0.14
 fonttools>=4.55
+CairoSVG>=2.7
+pywin32>=306; sys_platform == "win32"

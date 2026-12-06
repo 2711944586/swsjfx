@@ -28,7 +28,7 @@ BRANCH = 'main'
 SITE = BUILD / 'workbench'
 PACKAGE = BUILD / 'pages'
 AUDIT = BUILD / 'research' / 'editorial' / 'edition-audit.json'
-ALLOWED_ASSETS = ('catalog.js','plotly.min.js','surface.js','three-LICENSE.txt','three.min.js','workbench.css','workbench.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS,*(f'tile-{fid}.webp' for fid in FEATURED))
+ALLOWED_ASSETS = ('catalog.js','plotly.min.js','surface.js','three-LICENSE.txt','three.min.js','workbench.css','workbench.js','airport.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS,*(f'tile-{fid}.webp' for fid in FEATURED))
 API = 'https://api.github.com'
 WEB = 'https://2711944586.github.io/swsjfx/'
 
@@ -77,7 +77,7 @@ def public_report(path, pages, title):
     return result
 
 
-def prepare(*, from_build=False):
+def prepare(*, from_build=False, frontend_only=False):
     audit = json.loads(AUDIT.read_text(encoding='utf-8'))
     root = audit['snapshot']
     keys = [f['ident'] for f in audit['figures']]
@@ -94,14 +94,38 @@ def prepare(*, from_build=False):
         if any(x in data for x in (b'data/raw/', b'data/warehouse/', b'.parquet/', b'Authorization: Bearer ')):
             raise ValueError(f'Unexpected private path or credential in {path}')
         files[path] = data
+    deployed = None
+    if frontend_only:
+        with urlopen(WEB+'publication/manifest.json', timeout=20) as response:
+            deployed = json.load(response)
+        if deployed['snapshot']!=root or deployed['charts']!=len(keys) or (
+            {p:h for p,h in deployed['files'].items() if p.startswith('charts/')} !=
+            {p:checksum(data) for p,data in files.items() if p.startswith('charts/')}
+        ):
+            raise ValueError('Chart data changed; frontend-only publication stopped')
+    from src.course_release import public_files
+    course, course_reports = public_files()
+    files.update({p:data for p,data in course.items() if not (p.startswith('reports/') and p.endswith('.pdf'))})
     reports = {}
     for i,name in enumerate(REPORT_NAMES,1):
+        if i<5:
+            reports[str(i)]=course_reports[str(i)]
+            continue
         info = audit['reports'][f'{i:02}']
-        local = AUDIT.parent/f'{i:02}.pdf' if from_build else REPORTS/f'{name}.pdf'
-        if checksum(local.read_bytes())!=info['sha256'] or (i<5 and info['pages']<25):
-            raise ValueError(f'Report {i:02} is not the verified publication')
         public_path = f'publication/{i:02}.pdf'
-        files[public_path] = public_report(local, info['pages'], name.split('-',1)[1])
+        if deployed is not None:
+            report = deployed['reports'][str(i)]
+            if report['path']!=public_path or report['pages']!=info['pages'] or report['sha256']!=deployed['files'][public_path]:
+                raise ValueError(f'Deployed report does not match the publication manifest: {public_path}')
+            with urlopen(WEB+public_path+'?release='+deployed['release'], timeout=30) as response:
+                files[public_path] = response.read()
+            if checksum(files[public_path])!=report['sha256']:
+                raise ValueError(f'Deployed report digest differs: {public_path}')
+        else:
+            local = AUDIT.parent/f'{i:02}.pdf' if from_build else REPORTS/f'{name}.pdf'
+            if checksum(local.read_bytes())!=info['sha256'] or (i<5 and info['pages']<25):
+                raise ValueError(f'Report {i:02} is not the verified publication')
+            files[public_path] = public_report(local, info['pages'], name.split('-',1)[1])
         reports[str(i)] = dict(path=public_path,pages=info['pages'],sha256=checksum(files[public_path]))
     files['assets/catalog.js'] += b'\nwindow.REPORT_FILES=' + encoded(reports) + b';\n'
     manifest = dict(snapshot=root,reports=reports,charts=len(keys),files={k:checksum(v) for k,v in sorted(files.items())})
@@ -125,7 +149,7 @@ def credential():
     return fields['password']
 
 
-def publish(files, manifest):
+def publish(files, manifest, *, frontend_only=False):
     headers={'Authorization':'Bearer '+credential(),'Accept':'application/vnd.github+json','Content-Type':'application/json',
              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'Flight-study-release'}
 
@@ -150,9 +174,12 @@ def publish(files, manifest):
         raise RuntimeError('Remote tree could not be verified')
     current={t['path']:t for t in baseline['tree']}
     todo={path:data for path,data in files.items() if current.get(path,{}).get('sha')!=git_blob(data)}
+    if frontend_only and any(p.startswith('charts/') or p.endswith('.pdf') for p in todo):
+        raise RuntimeError('Remote chart data or PDFs changed; frontend-only publication stopped')
     if not todo:
         return head
-    binary = {path:data for path,data in todo.items() if path.endswith(('.pdf','.jpg','.webp','.woff2')) or len(data)>200000}
+    print(f"Updating {len(todo)} publication files: {', '.join(sorted(todo))}",flush=True)
+    binary = {path:data for path,data in todo.items() if path.endswith(('.pdf','.docx','.jpg','.webp','.woff2')) or len(data)>200000}
 
     def blob(pair):
         path,data=pair
@@ -176,7 +203,8 @@ def publish(files, manifest):
         raise RuntimeError('Publication tree failed byte verification')
     if api(f'git/ref/heads/{BRANCH}')['object']['sha']!=head:
         raise RuntimeError('The source branch advanced during preparation; no update performed')
-    commit=api('git/commits',dict(message=f"Publish expanded reports and workbench ({manifest['release']})",tree=target,parents=[head]))['sha']
+    title='Publish workbench frontend' if frontend_only else 'Publish expanded reports and workbench'
+    commit=api('git/commits',dict(message=f"{title} ({manifest['release']})",tree=target,parents=[head]))['sha']
     advanced=api(f'git/refs/heads/{BRANCH}',dict(sha=commit,force=False),method='PATCH')
     if advanced['object']['sha']!=commit:
         raise RuntimeError('Unexpected Pages source after ref update')
@@ -191,7 +219,7 @@ def verify_web(manifest, attempts=1):
             with urlopen(url,timeout=10) as res:
                 observed=json.load(res)
             if observed==manifest:
-                for name in ('index.html','workbench.html','assets/space-grotesk.woff2','assets/jetbrains-mono.woff2','assets/noto-sans-sc.woff2','assets/noto-serif-sc.woff2','assets/catalog.js','assets/workbench.css','assets/workbench.js','charts/P36.js','charts/D21.js','charts/D22.js',*(f'assets/{x}' for x in PHOTO_ASSETS),*(f'assets/tile-{fid}.webp' for fid in FEATURED),*(r['path'] for r in manifest['reports'].values())):
+                for name in ('index.html','workbench.html','assets/space-grotesk.woff2','assets/jetbrains-mono.woff2','assets/noto-sans-sc.woff2','assets/noto-serif-sc.woff2','assets/catalog.js','assets/workbench.css','assets/workbench.js','assets/airport.js','charts/P36.js','charts/D21.js','charts/D22.js',*(f'assets/{x}' for x in PHOTO_ASSETS),*(f'assets/tile-{fid}.webp' for fid in FEATURED),*(r['path'] for r in manifest['reports'].values())):
                     with urlopen(WEB+name+'?release='+manifest['release'],timeout=20) as res:
                         if checksum(res.read())!=manifest['files'][name]:
                             raise ValueError(f'Served file digest differs: {name}')
@@ -207,11 +235,13 @@ def verify_web(manifest, attempts=1):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push',action='store_true',help='Update the configured public Pages source')
-    parser.add_argument('--from-build',action='store_true',help='Use verified build proofs if a report file is open in Windows')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--from-build',action='store_true',help='Use verified build proofs if a report file is open in Windows')
+    mode.add_argument('--frontend-only',action='store_true',help='Keep the published chart data and public PDFs unchanged')
     args=parser.parse_args()
-    files,manifest=prepare(from_build=args.from_build)
+    files,manifest=prepare(from_build=args.from_build,frontend_only=args.frontend_only)
     if args.push:
-        commit=publish(files,manifest)
+        commit=publish(files,manifest,frontend_only=args.frontend_only)
         verified=verify_web(manifest,attempts=16)
         (PACKAGE.parent/'pages-release.json').write_bytes(encoded(dict(commit=commit,url=WEB,verified=verified,**manifest)))
         if not verified:

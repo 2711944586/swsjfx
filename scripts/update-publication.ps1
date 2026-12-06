@@ -8,6 +8,8 @@ function Invoke-Python([string[]]$Arguments) {
 try {
     if (-not $Legacy) {
         if ($RebuildFigures -or $RequireRelease) { throw 'RebuildFigures and RequireRelease are legacy-only switches.' }
+        Invoke-Python @('-m', 'src.course_reports')
+        Invoke-Python @('-m', 'src.course_reports', '--public')
         $edition = @('-m', 'src.research.edition')
         if ($Publish) { $edition += '--publish' }
         Invoke-Python $edition

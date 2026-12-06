@@ -1,0 +1,36 @@
+\documentclass[UTF8,a4paper,fontset=none,zihao=false]{ctexart}
+\usepackage[paperwidth=595.28bp,paperheight=841.89bp,left=52bp,right=52bp,top=63bp,bottom=62bp]{geometry}
+\usepackage{fontspec,xeCJK,graphicx,array,booktabs,xcolor,colortbl,eso-pic,hyperref,xurl}
+\setCJKmainfont{SimSun}
+\setCJKsansfont{SimHei}
+\providecommand{\heiti}{\sffamily}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\hypersetup{hidelinks,bookmarksopen=true,unicode=true}
+\pagestyle{empty}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{28bp}
+\renewcommand{\UrlFont}{\rmfamily}
+\definecolor{ink}{HTML}{18232C}
+\definecolor{note}{HTML}{3E4B55}
+\definecolor{rulegray}{HTML}{B8C2C9}
+\definecolor{tabfill}{HTML}{EEF2F4}
+\newcommand{\Unit}[2]{\vbox{\hsize=#1bp\linewidth=\hsize\lineskiplimit=.5bp\lineskip=1bp\parindent=0pt\color{ink}#2\par}}
+\newcommand{\Body}[1]{\parfillskip=0pt plus 1fil\tolerance=2800\relax \fontsize{10.5bp}{16.3bp}\selectfont\hangindent=0pt\noindent\hspace*{2em}#1\par\vskip5.2bp}
+\newcommand{\Minor}[1]{\vskip3bp\fontsize{11bp}{15.5bp}\selectfont\heiti\noindent#1\par\vskip4bp}
+\newcommand{\Section}[1]{\vskip5bp\fontsize{12bp}{17bp}\selectfont\heiti\noindent#1\par\vskip5bp}
+\newcommand{\Chapter}[1]{\vskip3bp\centerline{\fontsize{16bp}{21bp}\selectfont\heiti #1}\vskip13bp}
+\newcommand{\FigureCaption}[2]{\vskip5bp\fontsize{9bp}{13.1bp}\selectfont\color{note}\noindent{\heiti #1}\enspace#2\par\vskip10bp}
+\newcommand{\TableTitle}[2]{\fontsize{9.5bp}{13.2bp}\selectfont\noindent{\heiti #1}\enspace#2\par\vskip4bp}
+\newcommand{\TableNote}[1]{\vskip4bp\fontsize{8.8bp}{12.5bp}\selectfont\color{note}\noindent#1\par}
+\newcommand{\Reference}[1]{\fontsize{9bp}{13.4bp}\selectfont\hangindent=1.65em\noindent#1\par\vskip5bp}
+\newcommand{\Header}[1]{\AddToShipoutPictureFG*{\AtPageUpperLeft{\put(0,-39){\makebox[\paperwidth][c]{\color{note}\fontsize{8.5bp}{10bp}\selectfont\hbox to 491.28bp{#1\hfill 商务数据分析与应用}}}\put(0,-46){\makebox[\paperwidth][c]{\color{rulegray}\rule{491.28bp}{0.45bp}}}}}}
+\newcommand{\Footer}[1]{\AddToShipoutPictureFG*{\AtPageLowerLeft{\put(0,30){\makebox[\paperwidth][c]{\color{note}\fontsize{9bp}{11bp}\selectfont #1}}}}}
+\newcommand{\Card}[1]{\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}\null\newpage}
+\newcommand{\FrontHeading}[1]{\vspace*{5bp}\centerline{\fontsize{17bp}{22bp}\selectfont\heiti #1}\vskip21bp}
+\newcommand{\AbstractParagraph}[1]{\fontsize{11bp}{18.5bp}\selectfont\noindent\hspace*{2em}#1\par\vskip8bp}
+\newcommand{\ContentsRow}[3]{\noindent\hyperlink{#1}{\makebox[\linewidth][l]{#2\nobreak\hspace{0.6em}\dotfill\hspace{0.6em}\makebox[2em][r]{#3}}}\par\vskip5bp}
+
+
+

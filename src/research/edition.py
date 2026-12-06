@@ -410,7 +410,7 @@ def vendor_three(site):
 
 def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
     site.mkdir(parents=True,exist_ok=True); (site/'charts').mkdir(exist_ok=True); (site/'assets').mkdir(exist_ok=True)
-    for file in ('index.html','workbench.html','workbench.css','workbench.js','surface.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS):
+    for file in ('index.html','workbench.html','workbench.css','workbench.js','airport.js','surface.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS):
         target=site/file if file in ('index.html','workbench.html') else site/'assets'/file
         shutil.copyfile(ROOT/'web'/'edition'/file,target)
     (site/'.nojekyll').touch()
@@ -432,6 +432,8 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
             plot['column']={'layout':layout,'height':height}
             if ident in {'P03','P06','P13','B01','B06','S06'}:plot['column']['data']=data
         write(site/'charts'/f'{ident}.js',f'window.registerChart({json_text(ident)},{json_text(plot)});')
+    from src.course_site import generate_site
+    generate_site(site)
     write(site/'assets'/'catalog.js','window.FLIGHT_EDITION='+json_text(dict(charts=rows,reports=docs,
         snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'],kinds=len({k for row in rows for k in row['kinds']})))+';')
     print(f'Workbench {relative(site)}: {len(rows)} interactive figures',flush=True)
@@ -474,14 +476,14 @@ def main():
     dump(BUILD/'edition-audit.json',audit)
     if args.publish:
         staged=[]
-        for n,name in enumerate(REPORT_NAMES,1):
+        for n,name in [(5,REPORT_NAMES[4])]:
             target=REPORTS/(name+'.pdf'); tmp=target.with_suffix('.pdf.tmp')
             shutil.copyfile(BUILD/f'{n:02}.pdf',tmp); staged.append((tmp,target))
         for tmp,target in staged:tmp.replace(target)
         dump(AUDIT/'edition-publication.json',dict(snapshot=snapshot,pdfs=[
-            dict(name=name,path=relative(target),**qa[f'{n:02}'])
-            for n,(name,(_,target)) in enumerate(zip(REPORT_NAMES,staged),1)]))
-        print('Published all five verified reports',flush=True)
+            dict(name=REPORT_NAMES[4],path=relative(target),**qa['05'])
+            for _,target in staged]))
+        print('Published the final study (course reports are built independently)',flush=True)
 
 
 if __name__=='__main__':main()

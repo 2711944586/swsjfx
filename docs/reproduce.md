@@ -1,5 +1,10 @@
 # 本地复现
 
+## 前四册实验报告
+
+01–04册从[统一文字、TeX 与 SVG 源码](publication/course-reports/README.md)独立编译：在仓库根目录运行 `python -m src.course_reports`。运行 `python -m src.course_reports --public` 生成移除名单的公开副本，`python -m src.course_site` 构建图册；`python -m src.course_release --push` 更新四册公开下载与网页。以下冻结复算、旧刊登表和交互工作台说明服务期末研究，不用于重新覆盖这四份实验报告。
+
+
 从项目根目录执行。冻结号 `8c153046166b` 和 Git 提交保留在审计记录中，不编码到交付文件夹或报告文件名。本地课程封面的姓名、学号和班级可放在忽略的 `report-roster.local.json`（每一行依次为三个字符串）；无需这一文件即可使用公开材料。公开版封面不含学生信息。
 
 ## 首次克隆
@@ -25,6 +30,17 @@ Git 中的 `data/snapshot/research.json.gz` 和 `scenario-monthly.csv.gz` 是无
 将 `.build/workbench/` 整个目录放到静态站点。首页 `index.html` 内嵌字体、机场照片、样式与动画代码，动态视频使用远程地址，离线时显示机场照片。`workbench.html` 读取相对路径下的字体、图表和交互库，支持离线阅读。网站只需要 `assets/` 和 `charts/` 中的绘图数据及前端库，不需要 Python、Shiny 服务或源归档。可选用 `python -m http.server 8790 --bind 127.0.0.1 --directory .build/workbench` 测试 HTTP 访问。历史发布脚本 `scripts/publish-pages.ps1` 只支持 `.build/site/`，不用于新版工作台。
 
 ## GitHub Pages
+
+每轮网站修改都在本地验证后发布到 Pages。只改界面、交互或网站资源时，使用：
+
+```powershell
+python -m src.research.edition --site-only
+python tests/verify_landing.py
+python tests/verify_workbench.py
+python -m src.research.pages_release --frontend-only --push
+```
+
+前端发布沿用已上线的公开 PDF，并校验图表数据与远程版本一致。去掉 `--push` 可以只准备发布包，不更新远程。需要更新研究数据或正式 PDF 时，使用完整流程：
 
 ```powershell
 python -m src.research.edition --reuse-charts --publish
