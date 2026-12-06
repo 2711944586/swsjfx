@@ -11,16 +11,18 @@
     }
     editionRoute();
     const photoProject=document.documentElement.dataset.editionRoute==='photos';
-    for(const [href,as] of photoProject ? [['assets/ord-plate.webp','image']] : [
-      ['assets/catalog.js','script'],['assets/workbench.js?v=9','script']]){
+    for (const [href,as] of photoProject ? [['assets/ord-plate.webp','image'],['assets/noto-ui-sc.woff2','font']] : [
+      ['assets/noto-sans-sc.woff2','font'],['assets/noto-serif-sc.woff2','font'],
+      ['assets/catalog.js','script'],['assets/workbench.js?v=10','script']]) {
       const hint=document.createElement('link');hint.rel='preload';hint.as=as;hint.href=href;
       if(as==='image')hint.fetchPriority='high';
+      if(as==='font'){hint.type='font/woff2';hint.crossOrigin='anonymous';}
       document.head.append(hint);
     }
     window.addEventListener('hashchange',editionRoute);
   </script>
-  <link rel="stylesheet" href="assets/workbench.css?v=9">
-  <script defer src="assets/airport.js?v=7"></script>
+  <link rel="stylesheet" href="assets/workbench.css?v=10">
+  <script defer src="assets/airport.js?v=8"></script>
   <script defer src="assets/course-routes.js"></script>
   <script defer src="assets/final-plates.js"></script>
 </head>
@@ -93,11 +95,17 @@
             <div id="kind-filter" hidden><label class="sr-only" for="kind">图表种类</label><select id="kind"><option value="">全部图种</option></select></div>
           </div>
         </div>
-        <button class="directory-position" id="directory-position" type="button" title="定位当前图表" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="1"/></svg>
-          <span>定位当前图</span><span id="directory-step" class="sr-only"></span>
+        <div class="directory-navigation" id="directory-navigation">
+          <button id="chapter-index-toggle" type="button" aria-expanded="false" aria-controls="chapter-index" hidden>
+            跳至章节<span class="disclosure-chevron" aria-hidden="true"></span>
+          </button>
+          <button class="directory-position" id="directory-position" type="button" title="定位当前图表" aria-label="定位当前图表" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="1"/></svg>
+            <span id="directory-step" class="sr-only"></span>
+          </button>
           <span class="directory-progress" aria-hidden="true"><span></span></span>
-        </button>
+        </div>
+        <nav class="chapter-index" id="chapter-index" aria-label="章节索引" hidden></nav>
         <nav class="chart-list" id="chart-list" aria-label="当前报告的图表"></nav>
       </div>
     </aside>
@@ -213,7 +221,7 @@
       function startWorkbench(){
         if(started||location.hash==='#photos')return;
         started=true;
-        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=9')).catch(()=>{
+        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=10')).catch(()=>{
           started=false;
           document.getElementById('loading').setAttribute('data-error','');
           document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';

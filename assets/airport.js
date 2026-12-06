@@ -12,7 +12,7 @@
   };
   const $=id=>document.getElementById(id);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const ease='cubic-bezier(.2,.75,.25,1)';
+  const ease='cubic-bezier(.22,1,.36,1)';
   const caption=key=>{
     const [name,date,alt,source,agency='NASA / ISS',code=key.toUpperCase()]=photos[key];
     return {name,alt,source,code,credit:`${agency} · ${date}`};
@@ -32,7 +32,7 @@
     if(motion.matches)return;
     for(const node of nodes){
       captionMotion.get(node)?.cancel();
-      const animation=node.animate([{opacity:.55},{opacity:1}],{duration:420,easing:ease});
+      const animation=node.animate([{opacity:.82},{opacity:1}],{duration:235,easing:ease});
       captionMotion.set(node,animation);
       animation.onfinish=()=>{if(captionMotion.get(node)===animation)captionMotion.delete(node);};
     }
@@ -104,7 +104,7 @@
       if(pending.image&&pending.key!==stage.dataset.photo){
         const {key,image}=pending,{name,alt,source:href,credit}=caption(key);
         image.alt='';image.setAttribute('aria-hidden','true');
-        show(image,660,1.016);
+        show(image,560,1.008);
         stage.dataset.photo=key;stage.setAttribute('aria-label',alt);
         title.firstElementChild.textContent=name;title.title=name;
         source.href=href;source.textContent=`${credit} ↗`;
@@ -171,7 +171,7 @@
     try{
       const preview=await decodePhoto(key);
       if(turn!==request)return;
-      preview.alt=alt;showPhoto(preview,520);
+      preview.alt=alt;showPhoto(preview,440);
       stage.dataset.photo=key;
       $('airport-code').textContent=code;
       $('airport-name').textContent=name;
