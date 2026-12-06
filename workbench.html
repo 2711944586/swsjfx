@@ -13,7 +13,7 @@
     const photoProject=document.documentElement.dataset.editionRoute==='photos';
     for (const [href,as] of photoProject ? [['assets/ord-plate.webp','image'],['assets/noto-ui-sc.woff2','font']] : [
       ['assets/noto-sans-sc.woff2','font'],['assets/noto-serif-sc.woff2','font'],
-      ['assets/catalog.js','script'],['assets/workbench.js?v=12','script']]) {
+      ['assets/catalog.js','script'],['assets/workbench.js?v=13','script']]) {
       const hint=document.createElement('link');hint.rel='preload';hint.as=as;hint.href=href;
       if(as==='image')hint.fetchPriority='high';
       if(as==='font'){hint.type='font/woff2';hint.crossOrigin='anonymous';}
@@ -21,7 +21,7 @@
     }
     window.addEventListener('hashchange',editionRoute);
   </script>
-  <link rel="stylesheet" href="assets/workbench.css?v=12">
+  <link rel="stylesheet" href="assets/workbench.css?v=13">
   <link rel="stylesheet" href="assets/landscape.css">
   <script defer src="assets/landscape.js"></script>
   <script defer src="assets/airport.js?v=8"></script>
@@ -176,6 +176,7 @@
           </div>
           <div class="figure-actions">
             <button type="button" class="icon" id="prev" title="上一幅" aria-label="上一幅"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+            <span class="figure-position" id="figure-position" role="status" aria-atomic="true"></span>
             <button type="button" class="icon" id="next" title="下一幅" aria-label="下一幅"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
             <span class="rule" aria-hidden="true"></span>
             <button type="button" class="icon compare-button" id="pin" title="固定当前图为对照" aria-label="固定当前图为对照" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M12 5v14"/></svg></button>
@@ -193,6 +194,10 @@
         </div>
         <div class="plot-slot" id="plot-slot">
           <div class="current-stage" id="current-stage">
+            <div class="picked" id="picked" hidden>
+              <p id="picked-text" role="status" aria-atomic="true"></p>
+              <button type="button" id="clear-pick" aria-label="清除点选读数" title="清除点选读数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+            </div>
             <div class="plot-area" id="plot-area" aria-busy="true">
               <div id="plot" role="region" aria-labelledby="figure-title"></div>
               <div id="surface" hidden></div>
@@ -205,10 +210,6 @@
                 <div class="pager"><button id="row-prev" type="button">上一页</button><span id="row-count"></span><button id="row-next" type="button">下一页</button></div>
               </div>
               <div id="loading"><div class="loading-card"><span class="loading-mark" aria-hidden="true"></span><span id="loading-text" role="status">正在载入图表…</span><button type="button" id="retry-chart" hidden>重试</button></div></div>
-            </div>
-            <div class="picked" id="picked" hidden>
-              <p id="picked-text" role="status" aria-atomic="true"></p>
-              <button type="button" id="clear-pick" aria-label="清除点选读数" title="清除点选读数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
             </div>
             <div class="mobile-series-slot" id="mobile-series-slot"></div>
           </div>
@@ -236,11 +237,11 @@
       <section id="comparison" aria-labelledby="compare-title" hidden>
         <header><div><h2 id="compare-title"></h2></div><button id="unpin" type="button">移除对照</button></header>
         <div class="compare-stage" id="compare-stage">
+          <div class="picked" id="compare-picked" hidden><p id="compare-picked-text" role="status" aria-atomic="true"></p><button type="button" id="compare-clear-pick" aria-label="清除对照图读数" title="清除对照图读数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
           <div class="compare-area" id="compare-area" aria-busy="false">
             <div id="compare-plot" role="region" aria-labelledby="compare-title"></div>
             <div id="compare-surface" class="surface-plot" role="region" aria-labelledby="compare-title" hidden></div>
           </div>
-          <div class="picked" id="compare-picked" hidden><p id="compare-picked-text" role="status" aria-atomic="true"></p><button type="button" id="compare-clear-pick" aria-label="清除对照图读数" title="清除对照图读数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
         </div>
         <p id="compare-reading"></p>
       </section>
@@ -274,7 +275,7 @@
         if(started||location.hash==='#photos')return;
         started=true;
         Promise.all([loadScript('assets/catalog.js'),loadScript('assets/course-pdf-pages.js?v=1').catch(()=>{})])
-          .then(()=>loadScript('assets/workbench.js?v=12')).catch(()=>{
+          .then(()=>loadScript('assets/workbench.js?v=13')).catch(()=>{
           started=false;
           document.getElementById('loading').setAttribute('data-error','');
           document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';

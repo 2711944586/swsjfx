@@ -16,7 +16,9 @@
   const numberFormat=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4});
   const format=v=>typeof v==='number'?numberFormat.format(v):String(v??'');
   const option=(value,text)=>new Option(text,value);
-  const compactDirectory=matchMedia('(max-width: 740px)');
+  const landscapeQuery='(max-height: 460px) and (orientation: landscape) and (pointer: coarse)';
+  const shortLandscape=matchMedia(landscapeQuery);
+  const compactDirectory=matchMedia(`(max-width: 740px), ${landscapeQuery}`);
   const chapterChoices=new Map();
   const plotHeights=new WeakMap(),returnWidths=new WeakMap();
   let comparePane='current',pinnedSpec=null,compareInitial=null;
@@ -337,6 +339,7 @@
 
   function arrows(){
     const i=shown.indexOf(id);$('prev').disabled=i<=0;$('next').disabled=i<0||i===shown.length-1;
+    set('figure-position',i<0?'–':`${i+1} / ${shown.length}`);
     const onward=$('continue-volume'),next=volumeOrders.get(report+1);
     onward.hidden=isFiltering()||!next?.length||id!==volumeOrders.get(report).at(-1);
     if(onward.hidden){onward.removeAttribute('href');return;}
@@ -516,15 +519,17 @@
   }
 
   const complexTraces=new Set(['surface','heatmap','contour','parcoords','scattergeo','choropleth','scatterpolar','scatterternary','sankey']);
+  function isComplex(source){
+    const data=source?.data??[];
+    return Object.keys(source?.layout??{}).some(key=>/^xaxis[2-9]/.test(key))||data.length>5||
+      data.some(t=>complexTraces.has(t.type)||(t.x?.length??0)>24||(t.y?.length??0)>24);
+  }
   function syncFigureControls(){
     const isCompare=onPinned(),source=isCompare?pinnedSpec:spec;
     const area=$(isCompare?'compare-area':'plot-area');
     const busy=area.getAttribute('aria-busy')==='true';
-    const data=source?.data??[];
-    const complex=Object.keys(source?.layout??{}).some(key=>/^xaxis[2-9]/.test(key))||data.length>5||
-      data.some(t=>complexTraces.has(t.type)||(t.x?.length??0)>24||(t.y?.length??0)>24);
     const trigger=$('enlarge-plot');
-    trigger.hidden=!compactDirectory.matches||(!isCompare&&view==='data')||!complex;
+    trigger.hidden=!compactDirectory.matches||(!isCompare&&view==='data')||!source||(!shortLandscape.matches&&!isComplex(source));
     trigger.disabled=busy;
     $('reset').disabled=$('zoom-reset').disabled=busy;
     $('download-figure').disabled=!spec;
@@ -533,38 +538,52 @@
   function clearPicked(){
     $('picked').hidden=true;set('picked-text','');
   }
-  function showPicked(text){
-    $('picked').hidden=false;set('picked-text',text);
+  function showPicked(content,id='picked'){
+    const node=$(id),notice=$(`${id}-text`);
+    node.hidden=false;
+    if(typeof content==='string'){notice.textContent=content;return;}
+    notice.replaceChildren(...content.flatMap(([name,value])=>{
+      const field=document.createElement('span');field.className='readout-field';
+      if(name){const label=document.createElement('span');label.className='readout-label';label.textContent=name+' ';field.append(label);}
+      field.append(value);return [field,' '];
+    }));
   }
   $('clear-pick').onclick=()=>{
     const focus=$('plot-dialog').open?$('zoom-scroll'):$('figure-title');
     clearPicked();focus.focus({preventScroll:true});
   };
   function chartReadout(plot,p){
-    const plain=value=>String(value??'').replace(/<br\s*\/?\s*>/gi,' / ').replace(/<[^>]+>/g,'').trim();
-    // Prefer the report's own tooltip wording, including units and categorical values.
+    const plain=value=>String(value??'').replace(/<[^>]+>/g,'').trim();
+    const trace=p.fullData??p.data;
+    // Keep authored tooltips; default Plotly coordinates benefit from explicit axis labels.
     const hovering=plot._hoverdata?.[0],tip=plot.querySelectorAll('.hoverlayer .hovertext');
-    if(tip.length===1&&hovering?.curveNumber===p.curveNumber&&String(hovering?.pointNumber)===String(p.pointNumber)){
-      const lines=[...tip[0].querySelectorAll('text')].map(t=>plain(t.getAttribute('data-unformatted')??t.textContent)).filter(Boolean);
-      if(lines.length)return [...new Set(lines)].join('　·　');
+    if((trace?.hovertemplate||p.text)&&tip.length===1&&hovering?.curveNumber===p.curveNumber&&String(hovering?.pointNumber)===String(p.pointNumber)){
+      const lines=[...tip[0].querySelectorAll('text')].flatMap(t=>(t.getAttribute('data-unformatted')??t.textContent).split(/<br\s*\/?\s*>/gi)).map(plain).filter(Boolean);
+      if(lines.length)return [...new Set(lines)].map(line=>['',line]);
     }
     const info=[],add=(label,value)=>{
       if(value===undefined||value===null||value==='')return;
       const text=plain(format(value));
-      if(text)info.push(label?`${label} ${text}`:text);
+      if(text&&!info.some(([name,value])=>name===label&&value===text))info.push([label,text]);
     };
-    const trace=p.fullData??p.data;
-    if(trace?.name&&!/^trace \d+$/i.test(trace.name)&&trace.name!==p.label)add('',trace.name);
+    if(trace?.name&&!/^trace \d+$/i.test(trace.name)&&trace.name!==p.label)add('系列',trace.name);
     const axisLabel=(axis,fallback)=>plain(axis?.title?.text)||fallback;
     if(p.source?.label&&p.target?.label)add('',`${p.source.label} → ${p.target.label}`);
     add('',p.label??p.location??p.text);
     add(axisLabel(p.xaxis,'横轴'),p.x);
     add(axisLabel(p.yaxis,'纵轴'),p.y);
+    for(const axis of ['x','y']){
+      const error=trace?.[`error_${axis}`],value=p[axis];
+      const upper=error?.array?.[p.pointNumber],lower=error?.symmetric!==false?upper:error?.arrayminus?.[p.pointNumber];
+      if(error?.type==='data'&&error.visible&&[value,lower,upper].every(Number.isFinite)){
+        add(axis==='x'?'横向区间':'纵向区间',`${format(value-lower)}–${format(value+upper)}`);
+      }
+    }
     const scale=plot._fullLayout?.coloraxis?.colorbar??trace?.colorbar;
     add(axisLabel(scale,'数值'),p.z??p.value);
     add('角度',p.theta);add('径向值',p.r);
     add('纬度',p.lat);add('经度',p.lon);
-    return [...new Set(info)].join('　·　');
+    return info.length?info:null;
   }
 
   const zoomDialog=$('plot-dialog'),zoomScroll=$('zoom-scroll');
@@ -613,7 +632,7 @@
     if(!zoomed)return;
     const {node,area,picked,slot}=zoomed;
     zoomed=null;
-    slot.prepend(area,picked);slot.style.removeProperty('min-height');
+    slot.prepend(picked,area);slot.style.removeProperty('min-height');
     document.documentElement.removeAttribute('data-plot-expanded');
     if(zoomDialog.open)zoomDialog.close();
     const width=node.getBoundingClientRect().width;
@@ -647,13 +666,16 @@
   }
 
   function layoutMode(width){
-    return [innerWidth<740,width<450,width<540,width<560,width<600].join(':');
+    return [shortLandscape.matches,innerWidth<740,width<450,width<540,width<560,width<600].join(':');
   }
   let renderedLayoutMode='';
+  function plotHeight(height,source){
+    return shortLandscape.matches&&!isComplex(source)?Math.max(172,Math.min(height,innerHeight-146)):height;
+  }
 
   function prepareWebChart(key,source,width,height,{flat=false,selectData=data=>data}={}){
     const narrow=innerWidth<740;
-    const column=narrow?source.column:null;
+    const column=narrow&&!shortLandscape.matches?source.column:null;
     const layout=structuredClone(column?.layout??source.layout);
     let data=structuredClone(selectData(column?.data??source.data));
     layout.autosize=true;layout.height=Math.max(height,column?.height??0);
@@ -710,7 +732,7 @@
       cancelPrefetch();reveal(tableNode);table=rowsFor(source.data);page=0;renderTable();ready(tableNode);return;
     }
     const narrow=innerWidth<740;
-    const height=Math.max(narrow?330:365,Math.min(510,Math.round(c.height*(narrow?1.08:1.14))));
+    const height=plotHeight(Math.max(narrow?330:365,Math.min(510,Math.round(c.height*(narrow?1.08:1.14)))),source);
     if(source.data[0].type==='surface'&&view==='plot'){
       try{
         const next=await mountSurface(surface,source.data[0],source.layout.scene,current,()=>{
@@ -745,7 +767,7 @@
         plot.removeAllListeners?.('plotly_selected');
         plot.on('plotly_click',e=>{
           const p=e.points?.[0],text=p&&chartReadout(plot,p);
-          if(current()&&text)showPicked(text);
+          if(current()&&text){showPicked(text);if(shortLandscape.matches)api.Fx?.unhover(plot);}
         });
         plot.on('plotly_selected',e=>{if(current()&&e?.points?.length)showPicked(`已选中 ${e.points.length} 个绘图点`);});
         ready(plot);resizeExpandedPlot();
@@ -807,12 +829,16 @@
     if(location.hash==='#photos')return;
     event.preventDefault();$('figure-title').focus({preventScroll:true});$('main').scrollIntoView({block:'start'});
   };
+  function alignLandscapeChart(){
+    if(shortLandscape.matches&&!zoomDialog.open)$('figure-title').scrollIntoView({block:'start'});
+  }
   function fromHash(){
     restorePlot(false);cancelPrefetch();
     const p=match();const n=Number(p.get('atlas')||p.get('report'))||5;
     $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('atlas')||p.has('chart'));
     if(location.hash==='#photos')return;
     selectReport(n,p.get('chart')||'',false);
+    if(p.has('chart')||p.has('atlas')||p.has('report'))alignLandscapeChart();
   }
   $('featured').replaceChildren(...labels.map((label,i)=>{
     const n=i+1,chapters=reports[n].chapters;
@@ -895,8 +921,11 @@
   };
   function connectComparePicked(node,turn){
     node.removeAllListeners?.('plotly_click');node.removeAllListeners?.('plotly_selected');
-    const read=text=>{if(turn===compareTurn&&text){$('compare-picked').hidden=false;set('compare-picked-text',text);}};
-    node.on('plotly_click',event=>{const p=event.points?.[0];if(p)read(chartReadout(node,p));});
+    const read=content=>{if(turn===compareTurn&&content)showPicked(content,'compare-picked');};
+    node.on('plotly_click',event=>{
+      const p=event.points?.[0];if(!p)return;
+      read(chartReadout(node,p));if(shortLandscape.matches)renderedWith.get(node)?.Fx?.unhover(node);
+    });
     node.on('plotly_selected',event=>{if(event?.points?.length)read(`已选中 ${event.points.length} 个绘图点`);});
   }
   function compareBusy(value){
@@ -941,7 +970,7 @@
       }
     }
     cmp.hidden=false;
-    const height=compactDirectory.matches?Math.max(330,Math.min(510,Math.round(c.height*1.08))):Math.min(470,Math.max(345,c.height));
+    const height=plotHeight(compactDirectory.matches?Math.max(330,Math.min(510,Math.round(c.height*1.08))):Math.min(470,Math.max(345,c.height)),source);
     const {data,layout}=prepareWebChart(key,source,cmp.clientWidth,height,{flat});
     try{
       const api=await engineFor(data);if(turn!==compareTurn)return;
@@ -1025,9 +1054,16 @@
   compactDirectory.addEventListener('change',()=>{
     restorePlot(false);placeDirectory();setDirectory(false);revealActiveChart();placeComparison();
   });
+  shortLandscape.addEventListener('change',()=>{
+    syncFigureControls();
+    if(!scrollY&&document.documentElement.dataset.editionRoute==='chart')alignLandscapeChart();
+  });
   placeDirectory();setDirectory(false);
   $('query').oninput=()=>renderList();$('kind').onchange=()=>renderList();
-  $('prev').onclick=()=>show(shown[shown.indexOf(id)-1]);$('next').onclick=()=>show(shown[shown.indexOf(id)+1]);
+  function stepChart(offset){
+    show(shown[shown.indexOf(id)+offset]);alignLandscapeChart();
+  }
+  $('prev').onclick=()=>stepChart(-1);$('next').onclick=()=>stepChart(1);
   const more=$('figure-more'),moreTrigger=more.querySelector('summary');
   function dismissMore(focus=false){
     if(!more.open)return;
