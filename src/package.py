@@ -40,6 +40,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest-only', action='store_true', help='Refresh the delivery inventory without writing a ZIP')
     args = parser.parse_args()
+    if not args.manifest_only:
+        subprocess.run([sys.executable, '-m', 'src.research.qa', '--require-release'], check=True, cwd=ROOT)
     for test in ('verify_layout.py', 'verify_snapshot.py'):
         subprocess.run([sys.executable, str(ROOT/'tests'/test)], check=True, cwd=ROOT)
     research = read_json(OUT/'research.json')

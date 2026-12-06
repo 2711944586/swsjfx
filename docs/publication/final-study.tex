@@ -1,0 +1,87 @@
+\documentclass[UTF8,a4paper,12pt,fontset=none,oneside]{ctexrep}
+\usepackage[a4paper,left=19mm,right=19mm,top=22mm,bottom=21mm,headheight=15pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec,graphicx,booktabs,tabularx,array,multicol,caption,fancyhdr,xcolor,amsmath}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{\setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular}}
+\IfFontExistsTF{SimHei}{\setCJKsansfont[AutoFakeBold=2]{SimHei}}{\setCJKsansfont[BoldFont=FandolHei-Bold]{FandolHei-Regular}}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolSong-Regular}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\definecolor{navy}{HTML}{174A9B}
+\definecolor{muted}{HTML}{43556D}
+\definecolor{ruleblue}{HTML}{99BAF1}
+\definecolor{coral}{HTML}{D84F53}
+\ctexset{
+  chapter={format=\centering\sffamily\bfseries\fontsize{17bp}{23bp}\selectfont,
+    beforeskip=0pt,afterskip=12pt,aftername=\quad,pagestyle=fancy},
+  section={format=\raggedright\sffamily\bfseries\fontsize{14bp}{19bp}\selectfont,
+    beforeskip=6pt,afterskip=6pt},
+  subsection={format=\raggedright\sffamily\bfseries\fontsize{12bp}{17bp}\selectfont}}
+\pagestyle{fancy}
+\fancyhf{}
+\providecommand{\StudyShort}{航班延误传播与周转缓冲配置}
+\providecommand{\CoverName}{期末研究报告}
+\providecommand{\CoverTitle}{航班延误传播与周转缓冲配置}
+\providecommand{\CoverSubtitle}{美国国内航班的时空异质性、风险排序与等预算回放}
+\providecommand{\CoverEdition}{05}
+\providecommand{\CoverChart}{cover}
+\providecommand{\CoverMaxHeight}{96mm}
+\fancyhead[L]{\fontsize{11bp}{14bp}\selectfont\StudyShort}
+\fancyhead[R]{\fontsize{11bp}{14bp}\selectfont 商务数据分析与应用}
+\fancyfoot[C]{\fontsize{11bp}{14bp}\selectfont\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\columnsep}{8mm}
+\setlength{\multicolsep}{8pt}
+\setlength{\parskip}{1.5pt plus .5pt}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{17bp}\selectfont}
+\DeclareCaptionFont{study}{\fontsize{11bp}{15bp}\selectfont}
+\captionsetup{font=study,labelfont=bf,labelsep=quad,justification=centering,skip=5pt,hypcap=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Lead}[1]{\par\noindent\textbf{#1}\par\medskip}
+\newcommand{\Chart}[3]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}
+  \includegraphics[width=\linewidth]{charts/#1.pdf}\par
+  \captionof{figure}{\textcolor{navy}{#1}\enspace #2}\label{fig:#1}%
+  \par\noindent{\fontsize{11bp}{15bp}\selectfont\color{muted}#3\par}%
+  \end{minipage}\par\medskip}
+\newcommand{\ReportNote}[1]{\par\smallskip\noindent{\fontsize{11bp}{15bp}\selectfont\color{muted}#1\par}}
+\newcommand{\BodyCols}[1]{\begin{multicols}{2}\fontsize{12bp}{17bp}\selectfont #1\end{multicols}}
+\newcommand{\UseTable}[1]{\csname Evidence#1\endcsname}
+\newcommand{\PlatePage}[3]{%
+  \clearpage
+  \section{\csname Title#1\endcsname}
+  \Lead{#2}
+  \Chart{#1}{\csname Title#1\endcsname}{\csname Note#1\endcsname}
+  \BodyCols{#3}}
+\newcommand{\AuditPage}[3]{%
+  \clearpage\section{#1}\Lead{#2}\UseTable{#3}}
+\newcommand{\Cover}[1]{%
+  \begin{titlepage}\thispagestyle{empty}\setlength{\parindent}{0pt}
+  \vspace*{2mm}
+  {\sffamily\bfseries\fontsize{14bp}{20bp}\selectfont\color{navy} 东北大学\quad｜\quad{}商务数据分析与应用\par}
+  \medskip{\color{ruleblue}\rule{\linewidth}{0.65pt}}\par
+  \vspace{8mm}
+  {\sffamily\bfseries\fontsize{15bp}{21bp}\selectfont\color{coral} \CoverEdition\enspace /\enspace 05\par}
+  \vspace{3mm}
+  {\sffamily\bfseries\fontsize{30bp}{39bp}\selectfont\color{navy} \CoverName\par}
+  \vspace{3mm}
+  {\sffamily\bfseries\fontsize{23bp}{31bp}\selectfont \CoverTitle\par}
+  \smallskip
+  {\fontsize{14bp}{20bp}\selectfont \CoverSubtitle\par}
+  \vspace{5mm}
+  \includegraphics[width=\linewidth,height=\CoverMaxHeight,keepaspectratio]{charts/\CoverChart.pdf}\par
+  \vspace{5mm}
+  {\fontsize{12bp}{17bp}\selectfont\begin{tabular}{@{}lll@{}}
+     \textbf{姓名} & \textbf{学号} & \textbf{专业班级}\\\midrule
+     #1
+   \end{tabular}\par}
+  \vfill
+  {\color{muted}\rule{\linewidth}{0.55pt}\par
+    \fontsize{11bp}{16bp}\selectfont 数据冻结至 2026 年 9 月\hfill 快照 \SnapshotID\hfill 2026 年 12 月\par}
+  \end{titlepage}}

@@ -1,0 +1,46 @@
+{
+  "snapshot": "8c153046166b",
+  "model": "qwen2.5:3b",
+  "status": "stable_local_review",
+  "repeat_orders": [
+    [
+      "target_alignment",
+      "shared_shock",
+      "external_transport",
+      "measurement_tier",
+      "scale_vs_rate"
+    ],
+    [
+      "target_alignment",
+      "shared_shock",
+      "external_transport",
+      "measurement_tier",
+      "scale_vs_rate"
+    ],
+    [
+      "target_alignment",
+      "shared_shock",
+      "external_transport",
+      "measurement_tier",
+      "scale_vs_rate"
+    ]
+  ],
+  "stability": true,
+  "error": null,
+  "seconds": 4.73,
+  "review_order": [
+    "target_alignment",
+    "shared_shock",
+    "external_transport",
+    "measurement_tier",
+    "scale_vs_rate"
+  ],
+  "facts": {
+    "target_alignment": "2025 same-candidate Top 10%: intensity-model minus volume=-32.843 pp; direct total-minute model minus volume=2.586 pp.",
+    "shared_shock": "Matched turnover edges=9535483; same-aircraft contrast=65.260 pp; other-aircraft contrast=18.151 pp.",
+    "external_transport": "year_2025: 2.586 pp, 95% monthly CI [2.1090072756318823, 3.0641889252041605]; year_2026: 3.540 pp, 95% monthly CI [2.919002042890691, 4.065690780469935]; airport: 7.648 pp, 95% monthly CI [6.77505644471493, 8.503917577112686]; carrier: 0.133 pp, 95% monthly CI [-0.485644610340633, 0.7356306312294603]; joint_2026: 1.016 pp, 95% monthly CI [0.4391162586002319, 1.6445922602882699]",
+    "measurement_tier": "NOAA covered edges with coded-quality evidence=2884219; METAR screened but unflagged=809027. Unflagged values are not validated measurements.",
+    "scale_vs_rate": "2024: FAA boarding-rank vs BTS late-minutes Spearman=0.664; vs conditional late-rate=-0.329; 2025: FAA boarding-rank vs BTS late-minutes Spearman=0.510; vs conditional late-rate=-0.301"
+  },
+  "interpretation": "The model orders predefined audit questions only. It adds no data, causal interpretation, score, operating recommendation, or report statistic."
+}

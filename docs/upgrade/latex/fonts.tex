@@ -1,0 +1,21 @@
+% ---------------------------------------------------------------------------
+% fonts.tex -- the single font entry point for all five reports.
+% Static Regular/Bold instances are generated from the installed variable
+% fonts by src/visualization/fonts.py and described in font-config.tex.
+% ---------------------------------------------------------------------------
+\IfFileExists{font-config.tex}{%
+  \input{font-config.tex}%
+}{%
+  \PackageWarning{flight-fonts}{font-config.tex missing; falling back to system family names}%
+  \setmainfont{Libertinus Serif}%
+  \setsansfont{Noto Sans SC}%
+  \setCJKmainfont{Noto Serif SC}%
+  \setCJKsansfont{Noto Sans SC}%
+}
+
+% Math is typeset with the same Latin family so that symbols do not jump.
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Numeric tables and statistics use lining, tabular figures where available.
+\newcommand{\TabularFigures}{\addfontfeatures{Numbers={Lining,Tabular}}}

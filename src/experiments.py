@@ -13,7 +13,7 @@ from docx.shared import Cm, Pt, RGBColor
 from PIL import Image
 
 from evidence_snapshot import load
-from project_paths import FIGURES, LAB_REPORT_NAMES, REPORTS
+from project_paths import FIGURES, LAB_REPORT_NAMES, REPORTS, QA_CACHE
 from report_cover import add_team_table
 
 
@@ -119,8 +119,10 @@ def make_doc(row, key, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--soffice', default=os.getenv('SOFFICE'), help='LibreOffice command or executable path')
-    parser.add_argument('--output', type=type(REPORTS), default=REPORTS)
+    parser.add_argument('--output', type=type(REPORTS), default=QA_CACHE / 'historical-labs')
     args = parser.parse_args()
+    if args.output.resolve().is_relative_to(REPORTS.resolve()):
+        parser.error('Historical Word/PDF must not be written to the current reports directory')
     office = args.soffice or shutil.which('soffice')
     if not office and os.name == 'nt':
         from pathlib import Path

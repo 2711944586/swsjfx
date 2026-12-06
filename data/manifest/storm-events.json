@@ -1,0 +1,37 @@
+{
+  "listing": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/",
+  "sources": [
+    {
+      "year": 2024,
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz",
+      "sha256": "c8cd847ae2e0feaf6966b531e2d221cc0649f76393953ca3ba2d1443ff7a1cfb",
+      "bytes": 15978220,
+      "rows": 69802,
+      "event_types_selected": 45218,
+      "valid_location_time": 36767
+    },
+    {
+      "year": 2025,
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz",
+      "sha256": "dfa4627401446932774886035c4921f339ca74fe69d505bed319751553d739b9",
+      "bytes": 15571365,
+      "rows": 73505,
+      "event_types_selected": 49130,
+      "valid_location_time": 39252
+    }
+  ],
+  "airports": [
+    "ATL",
+    "CLT",
+    "DEN",
+    "DFW",
+    "EWR",
+    "JFK",
+    "LAX",
+    "LGA",
+    "MIA",
+    "ORD",
+    "SEA",
+    "SFO"
+  ]
+}

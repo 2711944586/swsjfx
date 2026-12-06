@@ -1,0 +1,49 @@
+% ---------------------------------------------------------------------------
+% typography.tex -- the type scale, paragraph rhythm and heading hierarchy.
+% Values mirror src/visualization/typography.py (points, final printed size).
+% ---------------------------------------------------------------------------
+\linespread{1.30}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0.36em plus 0.10em minus 0.06em}
+
+% Body: 10.5 pt on a 13.65 pt baseline (1.30).
+\AtBeginDocument{\fontsize{10.5}{13.65}\selectfont}
+
+% Avoid single-line widows/orphans and stranded headings.
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=1000
+\postdisplaypenalty=0
+
+\ctexset{
+  section = {
+    format = {\sffamily\bfseries\fontsize{19}{25}\selectfont\color{navy}},
+    beforeskip = 1.15em plus .2em minus .1em,
+    afterskip = .55em plus .1em,
+    fixskip = true
+  },
+  subsection = {
+    format = {\sffamily\bfseries\fontsize{15}{20}\selectfont\color{navy}},
+    beforeskip = .95em plus .15em minus .1em,
+    afterskip = .40em plus .05em,
+    fixskip = true
+  },
+  subsubsection = {
+    format = {\sffamily\bfseries\fontsize{12.5}{17}\selectfont\color{navy}},
+    beforeskip = .80em plus .1em,
+    afterskip = .32em,
+    fixskip = true
+  }
+}
+
+% Tables: 9 pt, tight but readable; numbers aligned by siunitx where used.
+\AtBeginEnvironment{tabular}{\fontsize{9.0}{12.2}\selectfont}
+\AtBeginEnvironment{tabularx}{\fontsize{9.0}{12.2}\selectfont}
+\AtBeginEnvironment{longtable}{\fontsize{9.0}{12.2}\selectfont}
+
+% Display mathematics keeps clear space above and below.
+\setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt plus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 1pt}

@@ -1,0 +1,448 @@
+{
+  "policy": "One count per empirical figure ID across five original PDFs (same ID in labs, print variants or Word not duplicated). Separately count results tables with additional detail. No credit for identity/cover tables, process schematics, or no-data cards.",
+  "git_commit": "b9632a6820768c848d24b9be14d671d76ee4ff1d",
+  "originals": [
+    {
+      "report": "01-商务数据采集实验报告",
+      "git_path": "reports/01-商务数据采集实验报告.pdf",
+      "sha256": "467cb347bf9f0b365b2fc587f55f072ba6378bfba1ef039faf0326984b1a7587",
+      "pages": 2
+    },
+    {
+      "report": "02-商务数据预处理实验报告",
+      "git_path": "reports/02-商务数据预处理实验报告.pdf",
+      "sha256": "4b716e972d79cd269a67bb160e3259f31e8b228167b780255118bcc69e31268b",
+      "pages": 2
+    },
+    {
+      "report": "03-商务数据统计分析实验报告",
+      "git_path": "reports/03-商务数据统计分析实验报告.pdf",
+      "sha256": "8fbfede1e23520f6abd5d88b32958e87b9383c2f112ea3bc36751a280435320c",
+      "pages": 2
+    },
+    {
+      "report": "04-商务数据挖掘分析实验报告",
+      "git_path": "reports/04-商务数据挖掘分析实验报告.pdf",
+      "sha256": "80d131c1903104797f995a55f17070c0223c8915e8502420d23dc46b0d10fed6",
+      "pages": 2
+    },
+    {
+      "report": "05-期末研究报告",
+      "git_path": "reports/05-期末研究报告.pdf",
+      "sha256": "3b62414d00e15283b8f2a93d615dafa2f9b7a1c8d37a0b2bf8ccb83799ea59a9",
+      "pages": 64
+    }
+  ],
+  "empirical_figures": {
+    "F08": [
+      {
+        "report": 1,
+        "page": 1
+      },
+      {
+        "report": 5,
+        "page": 6
+      }
+    ],
+    "F01": [
+      {
+        "report": 1,
+        "page": 2
+      },
+      {
+        "report": 5,
+        "page": 3
+      }
+    ],
+    "F02": [
+      {
+        "report": 2,
+        "page": 1
+      },
+      {
+        "report": 5,
+        "page": 4
+      }
+    ],
+    "F07": [
+      {
+        "report": 2,
+        "page": 2
+      },
+      {
+        "report": 5,
+        "page": 5
+      }
+    ],
+    "F09": [
+      {
+        "report": 3,
+        "page": 1
+      },
+      {
+        "report": 5,
+        "page": 12
+      }
+    ],
+    "F12": [
+      {
+        "report": 3,
+        "page": 2
+      },
+      {
+        "report": 5,
+        "page": 15
+      }
+    ],
+    "F28": [
+      {
+        "report": 4,
+        "page": 1
+      },
+      {
+        "report": 5,
+        "page": 34
+      }
+    ],
+    "F33": [
+      {
+        "report": 4,
+        "page": 2
+      },
+      {
+        "report": 5,
+        "page": 41
+      }
+    ],
+    "G04": [
+      {
+        "report": 5,
+        "page": 7
+      }
+    ],
+    "F03": [
+      {
+        "report": 5,
+        "page": 8
+      }
+    ],
+    "F04": [
+      {
+        "report": 5,
+        "page": 9
+      }
+    ],
+    "F05": [
+      {
+        "report": 5,
+        "page": 10
+      }
+    ],
+    "F06": [
+      {
+        "report": 5,
+        "page": 11
+      }
+    ],
+    "F10": [
+      {
+        "report": 5,
+        "page": 13
+      }
+    ],
+    "F11": [
+      {
+        "report": 5,
+        "page": 14
+      }
+    ],
+    "F13": [
+      {
+        "report": 5,
+        "page": 16
+      }
+    ],
+    "F14": [
+      {
+        "report": 5,
+        "page": 17
+      }
+    ],
+    "F15": [
+      {
+        "report": 5,
+        "page": 18
+      }
+    ],
+    "F16": [
+      {
+        "report": 5,
+        "page": 19
+      }
+    ],
+    "F18": [
+      {
+        "report": 5,
+        "page": 20
+      }
+    ],
+    "G01": [
+      {
+        "report": 5,
+        "page": 21
+      }
+    ],
+    "G08": [
+      {
+        "report": 5,
+        "page": 22
+      }
+    ],
+    "F17": [
+      {
+        "report": 5,
+        "page": 23
+      }
+    ],
+    "F19": [
+      {
+        "report": 5,
+        "page": 24
+      }
+    ],
+    "F20": [
+      {
+        "report": 5,
+        "page": 25
+      }
+    ],
+    "F21": [
+      {
+        "report": 5,
+        "page": 26
+      }
+    ],
+    "F22": [
+      {
+        "report": 5,
+        "page": 27
+      }
+    ],
+    "F23": [
+      {
+        "report": 5,
+        "page": 28
+      }
+    ],
+    "F24": [
+      {
+        "report": 5,
+        "page": 29
+      }
+    ],
+    "G14": [
+      {
+        "report": 5,
+        "page": 30
+      }
+    ],
+    "F26": [
+      {
+        "report": 5,
+        "page": 32
+      }
+    ],
+    "F27": [
+      {
+        "report": 5,
+        "page": 33
+      }
+    ],
+    "F29": [
+      {
+        "report": 5,
+        "page": 35
+      }
+    ],
+    "F30": [
+      {
+        "report": 5,
+        "page": 36
+      }
+    ],
+    "F31": [
+      {
+        "report": 5,
+        "page": 37
+      }
+    ],
+    "F32": [
+      {
+        "report": 5,
+        "page": 38
+      }
+    ],
+    "F34": [
+      {
+        "report": 5,
+        "page": 42
+      }
+    ],
+    "F35": [
+      {
+        "report": 5,
+        "page": 43
+      }
+    ],
+    "F36": [
+      {
+        "report": 5,
+        "page": 44
+      }
+    ],
+    "F37": [
+      {
+        "report": 5,
+        "page": 45
+      }
+    ],
+    "F38": [
+      {
+        "report": 5,
+        "page": 46
+      }
+    ],
+    "F39": [
+      {
+        "report": 5,
+        "page": 47
+      }
+    ],
+    "F40": [
+      {
+        "report": 5,
+        "page": 48
+      }
+    ],
+    "F48": [
+      {
+        "report": 5,
+        "page": 49
+      }
+    ],
+    "G15": [
+      {
+        "report": 5,
+        "page": 50
+      }
+    ],
+    "G16": [
+      {
+        "report": 5,
+        "page": 52
+      }
+    ],
+    "F41": [
+      {
+        "report": 5,
+        "page": 53
+      }
+    ],
+    "F42": [
+      {
+        "report": 5,
+        "page": 54
+      }
+    ],
+    "F43": [
+      {
+        "report": 5,
+        "page": 55
+      }
+    ],
+    "F44": [
+      {
+        "report": 5,
+        "page": 56
+      }
+    ],
+    "F45": [
+      {
+        "report": 5,
+        "page": 57
+      }
+    ],
+    "F46": [
+      {
+        "report": 5,
+        "page": 58
+      }
+    ],
+    "G11": [
+      {
+        "report": 5,
+        "page": 59
+      }
+    ]
+  },
+  "additional_results_tables": {
+    "T-F14": {
+      "report": 5,
+      "page": 17,
+      "additional_field": "共同组数"
+    },
+    "T-F23": {
+      "report": 5,
+      "page": 28,
+      "additional_field": "同机边"
+    },
+    "T-F26": {
+      "report": 5,
+      "page": 32,
+      "additional_field": "训练场景月"
+    },
+    "T-F29": {
+      "report": 5,
+      "page": 35,
+      "additional_field": "Brier"
+    },
+    "T-F32": {
+      "report": 5,
+      "page": 38,
+      "additional_field": "平均覆盖"
+    },
+    "T-F33": {
+      "report": 5,
+      "page": 41,
+      "additional_field": "配对月数"
+    },
+    "T-F40": {
+      "report": 5,
+      "page": 48,
+      "additional_field": "使用比例"
+    },
+    "T-F46": {
+      "report": 5,
+      "page": 58,
+      "additional_field": "支持量"
+    }
+  },
+  "excluded": [
+    {
+      "report": 5,
+      "page": 31,
+      "id": "F25",
+      "reason": "feature-timing schematic, not an observed result"
+    },
+    {
+      "report": 5,
+      "page": 62,
+      "id": "F47",
+      "reason": "status notice"
+    }
+  ],
+  "empirical_figure_count": 53,
+  "results_table_count": 8,
+  "n0": 61,
+  "target": 305
+}

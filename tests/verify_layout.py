@@ -1,4 +1,4 @@
-"""Check the five report pairs, portable links, and project-owned data paths."""
+"""Check the five current PDFs, portable links, and project-owned data paths."""
 
 import argparse
 import json
@@ -6,14 +6,12 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote
-from zipfile import ZipFile
 
 import fitz
-from docx import Document
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from project_paths import ROOT, EVIDENCE, PUBLICATION, REGISTRY, REPORTS, REPORT_NAMES, manifest_path
-from report_cover import FINAL_TEAM_COLUMNS, FINAL_TEAM_ROWS, TEAM, TEAM_COLUMNS
+from report_cover import TEAM
 
 
 def markdown_links():
@@ -31,28 +29,21 @@ def markdown_links():
 
 
 def reports(key):
-    expected = {name + ext for name in REPORT_NAMES for ext in ('.pdf', '.docx')}
-    assert {p.name for p in REPORTS.iterdir() if p.suffix in ('.pdf', '.docx')} == expected
+    expected = {name + '.pdf' for name in REPORT_NAMES}
+    assert {p.name for p in REPORTS.iterdir() if p.suffix.lower() in ('.pdf', '.docx', '.doc')} == expected
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
-    for i, name in enumerate(REPORT_NAMES, start=1):
-        for ext in ('.pdf', '.docx'):
-            assert f'(reports/{name}{ext})' in readme
+    for name in REPORT_NAMES:
+        assert f'(reports/{name}.pdf)' in readme
         with fitz.open(REPORTS / f'{name}.pdf') as pdf:
-            assert len(pdf) == (2 if i < 5 else 64), name
-            rows = (TEAM_COLUMNS, *TEAM) if i < 5 else (FINAL_TEAM_COLUMNS, *FINAL_TEAM_ROWS)
             cover = pdf[0].get_text(sort=True)
             assert key in cover, name
             compact = lambda text: re.sub(r'\s+', '', text)
-            cover_lines = {compact(line) for line in cover.splitlines()}
-            for row in rows:
-                assert compact(''.join(row)) in cover_lines, (name, row)
+            if '公开阅读版' in cover:
+                assert not any(compact(v) in compact(cover) for row in TEAM for v in row), name
+            elif TEAM:
+                for row in TEAM:
+                    assert compact(''.join(row)) in compact(cover), name
             assert all(p.get_text().strip() for p in pdf), name
-        path = REPORTS / f'{name}.docx'
-        with ZipFile(path) as word:
-            assert word.testzip() is None, name
-            assert key.encode() in word.read('word/document.xml'), name
-        table = Document(path).tables[0]
-        assert tuple(tuple(c.text for c in r.cells) for r in table.rows) == rows, name
 
 
 def figures(registry, has_snapshot):
@@ -111,7 +102,7 @@ def main():
     figures(registry, research.is_file())
     links = markdown_links()
     paths = data_paths(args.local_data)
-    print(f'PASS {key}: five PDF/Word pairs, {links} document links, figure paths, {paths} local manifest references')
+    print(f'PASS {key}: five current PDFs, {links} document links, figure paths, {paths} local manifest references')
 
 
 if __name__ == '__main__':

@@ -1,13 +1,25 @@
 """Shared group roster and cover formatting for the course reports."""
 
+import json
+from pathlib import Path
+
 from docx.shared import Cm, Pt, RGBColor
 
 
-TEAM = (
-    ('庄颂', '20241334', '信息 2402 班'),
-    ('胡又仁', '20241389', '信息 2401 班'),
-    ('范俊凯', '20241338', '信息 2401 班'),
-)
+def _team():
+    path = Path(__file__).resolve().parents[1] / 'report-roster.local.json'
+    if not path.is_file():
+        return ()
+    rows = json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(rows, list) or any(
+        not isinstance(row, list) or len(row) != 3 or not all(isinstance(value, str) for value in row)
+        for row in rows
+    ):
+        raise ValueError(f'Expected name, student ID and class columns in {path.name}')
+    return tuple(tuple(row) for row in rows)
+
+
+TEAM = _team()
 TEAM_COLUMNS = ('姓名', '学号', '专业班级')
 FINAL_TEAM_COLUMNS = (*TEAM_COLUMNS, '分工占比')
 FINAL_TEAM_ROWS = tuple((*member, '待填写') for member in TEAM)

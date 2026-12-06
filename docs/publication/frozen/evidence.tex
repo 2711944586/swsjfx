@@ -1,0 +1,439 @@
+\expandafter\def\csname NMonths\endcsname{348}
+\expandafter\def\csname NRecords\endcsname{183,494,601}
+\expandafter\def\csname NArrivals\endcsname{179,579,871}
+\expandafter\def\csname NLate\endcsname{35,859,936}
+\expandafter\def\csname ArrRate\endcsname{19.97}
+\expandafter\def\csname CancelRate\endcsname{1.898}
+\expandafter\def\csname NEdges\endcsname{9,535,483}
+\expandafter\def\csname SameDiff\endcsname{65.26}
+\expandafter\def\csname OtherDiff\endcsname{18.15}
+\expandafter\def\csname TurnEffect\endcsname{47.11}
+\expandafter\def\csname TurnCI\endcsname{[46.62, 47.72]}
+\expandafter\def\csname ModelEffect\endcsname{3.52}
+\expandafter\def\csname ModelCI\endcsname{[3.20, 3.93]}
+\expandafter\def\csname ModelAP\endcsname{0.9076}
+\expandafter\def\csname ReplayEffect\endcsname{11.33}
+\expandafter\def\csname ReplayCI\endcsname{[9.09, 13.86]}
+\expandafter\def\csname ChinaNormal\endcsname{91.09}
+\expandafter\def\csname ChinaDelay\endcsname{7}
+\expandafter\def\csname ChinaPassengers\endcsname{1,529,045,687}
+\expandafter\def\csname TopAirport\endcsname{DFW}
+\expandafter\def\csname TopMinutes\endcsname{18.3}
+\expandafter\def\csname TopShare\endcsname{36.2}
+\expandafter\def\csname SnapshotID\endcsname{8c153046166b}
+\expandafter\def\csname StudyTeam\endcsname{\multicolumn{3}{@{}l}{公开阅读版}\\}
+\expandafter\def\csname TitleA01\endcsname{两类月度归档的载荷分布}
+\expandafter\def\csname NoteA01\endcsname{每点一个已取得月度 ZIP；半小提琴近似显示分布，内部箱体标示中位和四分位。单位 MiB。}
+\expandafter\def\csname TitleA02\endcsname{压缩包与解压后 CSV 的尺寸关系}
+\expandafter\def\csname NoteA02\endcsname{只用具备两种长度的归档，双轴均为 MiB 对数刻度；参考线为不同解压倍数。}
+\expandafter\def\csname TitleA03\endcsname{两类已取得 ZIP 的百格构成}
+\expandafter\def\csname NoteA03\endcsname{100 个等面积单元近似表示取得份额，四舍五入只用于绘图；图例保留包数。}
+\expandafter\def\csname TitleA04\endcsname{分区行数、体积和每行存储开销}
+\expandafter\def\csname NoteA04\endcsname{每点为一个报告版分区；色深为每行字节数，点面积为 ZIP 大小。}
+\expandafter\def\csname TitleA05\endcsname{相同自然月的产品载荷配对}
+\expandafter\def\csname NoteA05\endcsname{冻结窗口内 ZIP 大小，按 2025 同月配对，两端均已取得。}
+\expandafter\def\csname TitleA06\endcsname{归档空间按产品和年代分配}
+\expandafter\def\csname NoteA06\endcsname{面积为已取得 ZIP 的压缩 MiB，父节点由子项加总。}
+\expandafter\def\csname TitleA07\endcsname{营销版与报告版：最近月计划键去向}
+\expandafter\def\csname NoteA07\endcsname{月份 2026-09；重复或多对一键不会混入已确认一对一。连接按行数编码。}
+\expandafter\def\csname TitleB01\endcsname{四项质量指标的成对月份密度}
+\expandafter\def\csname NoteB01\endcsname{点为报告月，两轴为各指标异常占比的百分位秩（并列取平均秩）；深色分箱内月份较多。各格标题按“纵轴／横轴”写。}
+\expandafter\def\csname TitleB02\endcsname{分母收缩与延误阈值的递进}
+\expandafter\def\csname NoteB02\endcsname{全部以第一层报告条数为 100\%；与到港晚点率的有效到港分母不同。}
+\expandafter\def\csname TitleB03\endcsname{缺尾号的分区时间分布}
+\expandafter\def\csname NoteB03\endcsname{2012 年至冻结边界；每月按全报告行计算。未覆盖月不填值。}
+\expandafter\def\csname TitleB04\endcsname{两类延误率的滚动分布带}
+\expandafter\def\csname NoteB04\endcsname{12 个连续月的经验 10 至 90 分位与中位；不是均值的置信区间。}
+\expandafter\def\csname TitleB05\endcsname{短间隔占比与异机匹配率的逐月位置}
+\expandafter\def\csname NoteB05\endcsname{每个点为一个月，线按时间相连，颜色从早至晚；分母均为源表同机候选边。}
+\expandafter\def\csname TitleB06\endcsname{天气状态与异机匹配的分流}
+\expandafter\def\csname NoteB06\endcsname{只在天气表列出的机场汇总；天气缺配与异机缺配是两件事。}
+\expandafter\def\csname TitleB07\endcsname{航班事实投影的字段类型构成}
+\expandafter\def\csname NoteB07\endcsname{按事实投影字段的存储类型归类，不按行数加权；HHMM 仍是当地时钟字段。}
+\expandafter\def\csname TitleD01\endcsname{归档大小的年内跨度}
+\expandafter\def\csname NoteD01\endcsname{每年一符号：竖线为最小至最大，左右刻度分别为第 25、75 分位；空年无归档。}
+\expandafter\def\csname TitleD02\endcsname{每份 ZIP 在尺寸分布中的位置}
+\expandafter\def\csname NoteD02\endcsname{一个点等于一个报告版实测归档；横轴以 2 MiB 分箱，悬停显示原始包长。}
+\expandafter\def\csname TitleD03\endcsname{ZIP 与列式分区的压缩比}
+\expandafter\def\csname NoteD03\endcsname{横纵轴同用解压后的 CSV 字节作分母（\%）；斜线为列式分区／ZIP 的固定倍数。}
+\expandafter\def\csname TitleD04\endcsname{同期两个产品的包长级差}
+\expandafter\def\csname NoteD04\endcsname{仅含两个产品都有实测包长的月份。每一竖棱为同月营销版减报告版，按差值排序。}
+\expandafter\def\csname TitleD05\endcsname{低频异常的数量级}
+\expandafter\def\csname NoteD05\endcsname{月计数为零的月份不进十进数量级分组；“10 起”一档为 10 至 99 条。}
+\expandafter\def\csname TitleD06\endcsname{字段异常的水平与变动}
+\expandafter\def\csname NoteD06\endcsname{横轴为当月每十万报告行的异常计数，纵轴为同一指标相对上月的差；双轴使用保留零点的反双曲正弦尺度，跨覆盖缺口不计算。}
+\expandafter\def\csname TitleD07\endcsname{可配比例的机场分位扇}
+\expandafter\def\csname NoteD07\endcsname{仅纳入同机边至少 100 条的机场月。带从第 5／95 分位向中位收拢；每月机场等权。}
+\expandafter\def\csname TitleD08\endcsname{天气层可配比例的对称跨距}
+\expandafter\def\csname NoteD08\endcsname{同一天气层按周汇总可配率；横轴为两端各去除的比例，纵轴为对称百分位之差。}
+\expandafter\def\csname TitleD09\endcsname{年代内的班量与月度风险}
+\expandafter\def\csname NoteD09\endcsname{年代内每月格宽为有效到港占比，色深为该月加权晚到率，按 1--12 月排序。}
+\expandafter\def\csname TitleD10\endcsname{晚到尾部在各分钟的退出率}
+\expandafter\def\csname NoteD10\endcsname{条件于延误至少到达横轴分钟，显示恰在该分钟结束的百分比；显示 15--359 分钟，分母含更长延误。}
+\expandafter\def\csname TitleD11\endcsname{中心至尾端的分位跨度}
+\expandafter\def\csname NoteD11\endcsname{各层厚度是两个相邻分位数之差，顶边为 P99 − P50。每条边用月度观测。}
+\expandafter\def\csname TitleD12\endcsname{高负担机场的累积次序}
+\expandafter\def\csname NoteD12\endcsname{仅排总晚到分钟最高的 15 座机场；角度等距表示秩，半径随十五机场内部累计占比增加。}
+\expandafter\def\csname TitleD13\endcsname{航线班量的秩与长尾}
+\expandafter\def\csname NoteD13\endcsname{2025 年有效到港至少 100 次的有向航线。实点为真实班量；浅线为对数坐标下的描述拟合。}
+\expandafter\def\csname TitleD14\endcsname{航线高负担来自哪个方向}
+\expandafter\def\csname NoteD14\endcsname{以航线班量、ARR15 和每报告行晚到分钟的各自百分位作权重，投影到三个固定端点。}
+\expandafter\def\csname TitleD15\endcsname{排序增量的累积偏离}
+\expandafter\def\csname NoteD15\endcsname{月增量为梯度模型覆盖减按量覆盖；先减各月增量的等权平均再依时间累加。}
+\expandafter\def\csname TitleD16\endcsname{名额增加后的覆盖斜率}
+\expandafter\def\csname NoteD16\endcsname{只用模型实际评估的名额。阶梯高度等于相邻名额格点的覆盖增量除以增加的名额百分点；不估计格点之间的形状。}
+\expandafter\def\csname TitleD17\endcsname{概率箱对校准偏差的贡献}
+\expandafter\def\csname NoteD17\endcsname{横轴为箱内平均预测风险，竖棱为观察率减预测率；箱按来源规则划分，不能跨模型逐箱相减。}
+\expandafter\def\csname TitleD18\endcsname{回放月差值偏离理论分布的位置}
+\expandafter\def\csname NoteD18\endcsname{每条点带对应一个正效率预算格；横轴是同样本大小下的理论正态次序位置。}
+\expandafter\def\csname TitleD19\endcsname{主设定各规则的共同波动}
+\expandafter\def\csname NoteD19\endcsname{预算 50、效率 0.7；各规则减各自留出期月中位数再并列。正负值互不抵消。}
+\expandafter\def\csname TitleD20\endcsname{三种规则的遗憾联合形状}
+\expandafter\def\csname NoteD20\endcsname{固定预算 50、效率 0.7；每月三个遗憾值各自中心化并除以全距，再投影到三项正交函数。横轴不是日期。}
+\expandafter\def\csname TitleD21\endcsname{二〇二五年尾部相对基准的偏离}
+\expandafter\def\csname NoteD21\endcsname{纳入至少晚到 15 分钟的到港；以 2019 年各档份额乘 2025 年全部晚到数求期望。柱从期望平方根向下悬垂，柱长为观察计数的平方根。}
+\expandafter\def\csname TitleD22\endcsname{配置优势在相邻格点间的变化方向}
+\expandafter\def\csname NoteD22\endcsname{每个箭头以实际预算和效率四角格均值为输入。两轴按试验范围归一，再计算同方向两侧均值差除以格宽；箭长以最大梯度归一。}
+\expandafter\def\csname TitleE01\endcsname{解压倍率的半倍分箱直方图}
+\expandafter\def\csname NoteE01\endcsname{报告版双尺寸归档；每格宽 0.5 倍，倍率为 CSV 字节除以 ZIP 字节。柱高为归档数。}
+\expandafter\def\csname TitleE02\endcsname{两版归档取得时间条码}
+\expandafter\def\csname NoteE02\endcsname{每一道竖划是一个有实测包长的自然月；无划线表示不在当前双产品归档调查内。}
+\expandafter\def\csname TitleE03\endcsname{高频航线的方向弧图}
+\expandafter\def\csname NoteE03\endcsname{22 条最大班量有向边；机场按字母排序，蓝灰弧从左到右，棕弧从右到左。跨度不是距离。}
+\expandafter\def\csname TitleE04\endcsname{本地时钟到合格周转边}
+\expandafter\def\csname NoteE04\endcsname{先还原服务日，再判定时区和连续性。不入边的航段仍可能计入月度分母。}
+\expandafter\def\csname TitleE05\endcsname{2019 与 2025 到港延误的分位对分位}
+\expandafter\def\csname NoteE05\endcsname{匹配两年经验分位；横轴 2019、纵轴 2025，单位分钟。对角参考为同一分位数相等。}
+\expandafter\def\csname TitleE06\endcsname{三规则月度代理构成的三元坐标}
+\expandafter\def\csname NoteE06\endcsname{每点一个冻结月，固定预算 50、效率 0.70；将三规则正代理分数除以其和作为坐标。三规则互为替代，和不具运行含义。}
+\expandafter\def\csname TitleE07\endcsname{月度质量分布的蜂群对照}
+\expandafter\def\csname NoteE07\endcsname{每点一个月；横向保留原始数值，纵向错位仅用于缓解重叠。组内不是按行数加权。}
+\expandafter\def\csname TitleE08\endcsname{月度指标的秩相关圆阵}
+\expandafter\def\csname NoteE08\endcsname{使用 2000 年起的完整字段对；圆面积表示 Spearman 秩相关绝对值，棕为负、蓝灰为正。主对角为 1。}
+\expandafter\def\csname TitleE09\endcsname{机场规模与晚点率的二维核密度}
+\expandafter\def\csname NoteE09\endcsname{对机场等权，横轴为 log10 到港数；二维高斯核估计，在样本包络内绘制，色阶为密度，不是按班量加权的风险率。}
+\expandafter\def\csname TitleE10\endcsname{三个完整年的环形季节轨迹}
+\expandafter\def\csname NoteE10\endcsname{角度是自然月，径向是 ARR15；每个点为月度观测。接回一月只表示月份周期，不是额外的下一年观测。}
+\expandafter\def\csname TitleE11\endcsname{一天内计划时段的晚到玫瑰}
+\expandafter\def\csname NoteE11\endcsname{各扇角等宽，半径平方与到港晚点率成比例，使面积可比。局部小时按机场时钟；悬停查率及有效到港数。}
+\expandafter\def\csname TitleE12\endcsname{机场班量四分组的字母值箱}
+\expandafter\def\csname NoteE12\endcsname{有效到港至少一万的机场按班量四等分。内至外为 25--75、12.5--87.5、6.25--93.75 分位，点为中位；机场等权。}
+\expandafter\def\csname TitleE13\endcsname{不同留出域的误差尾部点列}
+\expandafter\def\csname NoteE13\endcsname{四个留出域各一行，以共同数轴比较三规则的 RMSE/MAE。比值没有分钟单位；保留实际 MAE、RMSE。}
+\expandafter\def\csname TitleM01\endcsname{固定名额下各规则的逐月名次}
+\expandafter\def\csname NoteM01\endcsname{时间留出、选取 10\%；覆盖高者名次靠上，同值取平均名次。每月候选集合一致。}
+\expandafter\def\csname TitleM02\endcsname{各当地时段的预测偏差分布}
+\expandafter\def\csname NoteM02\endcsname{梯度提升、时间留出；每样本是已汇总诊断单元，误差为预测减实际分钟，不是逐航班残差。}
+\expandafter\def\csname TitleM03\endcsname{同一排名指标在四种留出域的轮廓}
+\expandafter\def\csname NoteM03\endcsname{四轴都使用 AP、范围 0 至 1；面积不作为性能统计量，域的正类占比可能不同。}
+\expandafter\def\csname TitleM04\endcsname{风险规则相对均匀规则的预算响应面}
+\expandafter\def\csname NoteM04\endcsname{节点是实际回放过的预算与效率组合，节点之间的面片不是额外的回放样本；与 P35 配对。}
+\expandafter\def\csname TitleM05\endcsname{给定效率与预算下的相同代理差}
+\expandafter\def\csname NoteM05\endcsname{色块及等值线为冻结网格的插值导览，黑点为实际回放组合；轴没有外推。}
+\expandafter\def\csname TitleM06\endcsname{和事后最优的差额：累积概率}
+\expandafter\def\csname NoteM06\endcsname{50 分钟／百边、效率 0.70；同月三策略最大值作为事后基准。每月等权。}
+\expandafter\def\csname TitleM07\endcsname{容量相对于请求投入的月度余量}
+\expandafter\def\csname NoteM07\endcsname{各月容量块除以请求投入块；点为月度中位，线为最小至最大，不是置信区间。}
+\expandafter\def\csname TitleP01\endcsname{从归档到配置的证据机制}
+\expandafter\def\csname NoteP01\endcsname{编号为正文的四段分析：航段、周转边、场景和分钟的分母依次改变。}
+\expandafter\def\csname TitleP02\endcsname{报告承运人版月度覆盖}
+\expandafter\def\csname NoteP02\endcsname{蓝格已纳入，灰格未纳入；灰格不表示零航班。}
+\expandafter\def\csname TitleP03\endcsname{全体报告记录的互斥状态}
+\expandafter\def\csname NoteP03\endcsname{连线宽度为记录数；零状态不绘连线。}
+\expandafter\def\csname TitleP04\endcsname{同机重建字段缺失的地平线图}
+\expandafter\def\csname NoteP04\endcsname{2000 年起的逐月记录率，以各字段中位数为零线，正偏米棕、负偏灰蓝；每行标明分层宽度，第三层封顶。}
+\expandafter\def\csname TitleP05\endcsname{航班量、晚点与取消的四联诊断}
+\expandafter\def\csname NoteP05\endcsname{a 报告行；b 以有效到港为分母；c 以报告行为分母；d 为晚点至少 60 分钟占晚点至少 15 分钟的比例。四格使用同一日期范围。}
+\expandafter\def\csname TitleP06\endcsname{同月参照下的逐年晚点点阵}
+\expandafter\def\csname NoteP06\endcsname{参照为 2000--2025 年各同月 ARR15 的中位数；圆面积随绝对率差增大。空心为低于参照，实心为达到或高于参照。}
+\expandafter\def\csname TitleP07\endcsname{近期月度到港率的季节分解}
+\expandafter\def\csname NoteP07\endcsname{2021 至 2025 年，稳健 STL，12 个月周期。 贯穿原始观测点的曲线采用保形分段插值；空缺不跨接。}
+\expandafter\def\csname TitleP08\endcsname{星期与时段的到港、起飞晚点}
+\expandafter\def\csname NoteP08\endcsname{2024 年 1 月至 2026 年 9 月，按计划起飞当地小时；两个面板分母不同。}
+\expandafter\def\csname TitleP09\endcsname{节日配对：逐年差与合计估计}
+\expandafter\def\csname NoteP09\endcsname{浅点为各年的配对差；实点和横臂为合计差及 95\% 区间，菱形通过 15 项 Holm 校正（p＜0.05）。}
+\expandafter\def\csname TitleP10\endcsname{同月窗口的年度差与构成分解}
+\expandafter\def\csname NoteP10\endcsname{构成差是原始差减标准化差，不是原因份额；2025 与 2026 只比较 1 至 9 月。}
+\expandafter\def\csname TitleP11\endcsname{超过延误阈值的概率}
+\expandafter\def\csname NoteP11\endcsname{有效到港；纵轴对数，超过 420 分钟的航班仍计入相应尾部概率。}
+\expandafter\def\csname TitleP12\endcsname{到港延误中心与极端尾部的年度分位}
+\expandafter\def\csname NoteP12\endcsname{完整自然年，各分位由该年有效正常到港延误分布计算。}
+\expandafter\def\csname TitleP13\endcsname{已填报的晚到原因与取消原因}
+\expandafter\def\csname NoteP13\endcsname{左环为已填报原因分钟，右环为取消记录；两环分母不同。}
+\expandafter\def\csname TitleP14\endcsname{高负担机场与机场间集中度}
+\expandafter\def\csname NoteP14\endcsname{2024 年 1 月至 2026 年 9 月；上图累计机场按负担从低到高，下图给出前十名的总分钟。}
+\expandafter\def\csname TitleP15\endcsname{机场规模、条件风险与尾部负担}
+\expandafter\def\csname NoteP15\endcsname{每点一个机场，有效到港至少 1 万；面积为累计晚到分钟，颜色为 60 分钟晚到率。}
+\expandafter\def\csname TitleP16\endcsname{总分钟与单位报告行分钟的排名变化}
+\expandafter\def\csname NoteP16\endcsname{图示同一批总负担靠前机场；右端在有效到港至少一万的机场中排序。}
+\expandafter\def\csname TitleP17\endcsname{高负担机场的同期风险差}
+\expandafter\def\csname NoteP17\endcsname{各机场与其余机场同周对比；四周块重采样区间，BY 在全部可检验机场中调整。}
+\expandafter\def\csname TitleP18\endcsname{共同机场月份上的承运人标准化}
+\expandafter\def\csname NoteP18\endcsname{2023 至 2025 年；左侧率为百分比，右侧变化为百分点，三个月块重采样。}
+\expandafter\def\csname TitleP19\endcsname{美国本土主要航线与机场量级}
+\expandafter\def\csname NoteP19\endcsname{经纬度投影，不绘行政边界；线宽随班量平方根变化，点面积随机场报告量变化。}
+\expandafter\def\csname TitleP20\endcsname{网络密度与延误不均等的年度位移}
+\expandafter\def\csname NoteP20\endcsname{三支箭头从 2000 年出发；圆大小随航线边数增加，颜色由浅至深为年份。只纳入完整自然年。}
+\expandafter\def\csname TitleP21\endcsname{同机与异机对照的构造}
+\expandafter\def\csname NoteP21\endcsname{两支都按前序是否晚到算后序率差；异机支路不继承前序飞机。}
+\expandafter\def\csname TitleP22\endcsname{前后序延误档的联合马赛克}
+\expandafter\def\csname NoteP22\endcsname{列宽为前序档的边数份额，每列高度为后序条件分布。格面积对应联合份额；每列由下到上依次为后序不足 15、15--59、至少 60 分钟。}
+\expandafter\def\csname TitleP23\endcsname{计划间隔与同机额外关联}
+\expandafter\def\csname NoteP23\endcsname{纳入有异机匹配的边；估计先序晚到与否的后序晚点率差，再做同机减异机。区间为四周块重采样。}
+\expandafter\def\csname TitleP24\endcsname{不同周转间隔的前后序延误联合分布}
+\expandafter\def\csname NoteP24\endcsname{10 分钟格、0 至 150 分钟窗口、共享对数边数色标；红虚线为前后序延误相等。}
+\expandafter\def\csname TitleP25\endcsname{飞机衔接链与连续晚到链的长度尾部}
+\expandafter\def\csname NoteP25\endcsname{2024 年至 2026 年 9 月；超过 26 边仍计入分母，纵轴为对数。}
+\expandafter\def\csname TitleP26\endcsname{机场天气匹配的三种观测状态}
+\expandafter\def\csname NoteP26\endcsname{起飞前不超过 90 分钟匹配；各机场独立归一，未匹配不是晴好。}
+\expandafter\def\csname TitleP27\endcsname{气象分组的额外关联极坐标点列}
+\expandafter\def\csname NoteP27\endcsname{半径为同机减异机的率差百分点，每一轴为产品与天气状态的组合；菱形为不利，圆点为其他观测。组号、区间和样本量见配表或悬停。}
+\expandafter\def\csname TitleP28\endcsname{训练窗口、隔离月与时序留出}
+\expandafter\def\csname NoteP28\endcsname{历史输入按滞后规则选取；实际数据发行日期未核验，不能称为现场可部署。}
+\expandafter\def\csname TitleP29\endcsname{同名额逐月覆盖的盈亏带}
+\expandafter\def\csname NoteP29\endcsname{每行采用本规则月度中位数为基线，灰蓝在上、陶棕在下；高度按本规则最大绝对偏离归一。原值通过点读或数据表获取。}
+\expandafter\def\csname TitleP30\endcsname{留出域的配对月覆盖增量：半密度与观测带}
+\expandafter\def\csname NoteP30\endcsname{同域同月 10\% 名额，梯度提升减按量。平滑为月度差的核密度，域内最高密度统一高度；点为原月差，不是区间端点。}
+\expandafter\def\csname TitleP31\endcsname{排序增量随有限名额的变化}
+\expandafter\def\csname NoteP31\endcsname{各名额均比较同名额按量规则；横向细微错位只为区分区间。}
+\expandafter\def\csname TitleP32\endcsname{高负担场景的排序与概率校准}
+\expandafter\def\csname NoteP32\endcsname{时间留出。左虚线为阳性占比，右虚线为完美校准。正类阈值由训练域确定。}
+\expandafter\def\csname TitleP33\endcsname{模型误差相对本域上限的子弹图}
+\expandafter\def\csname NoteP33\endcsname{每域最大 MAE 定为 100\%，细竖线标出共同参考 100\%；点读实际 MAE、RMSE，而非用跨域相对条长读绝对误差。}
+\expandafter\def\csname TitleP34\endcsname{三档预算下的回放效率分布}
+\expandafter\def\csname NoteP34\endcsname{效率参数为 0.70；每点为一个月。轮廓为样本范围内的核密度，峰高归一化，不表示月数。}
+\expandafter\def\csname TitleP35\endcsname{效率和预算双维度的配对差}
+\expandafter\def\csname NoteP35\endcsname{格内为配对月均差，单位分钟／百投入分钟。零效率是公式核验，不是现场处理组。}
+\expandafter\def\csname TitleP36\endcsname{等预算回放的四联诊断}
+\expandafter\def\csname NoteP36\endcsname{a--c 使用同一月份；纵轴为每百实际投入分钟对应的代理分钟。d 为风险减均匀在观测月份的直方图。预算 50 分钟／百边，效率 0.70。}
+\expandafter\def\csname TitleP37\endcsname{容量约束下的吸收与投入集中}
+\expandafter\def\csname NoteP37\endcsname{效率 0.70；每点对逐月代理效率与最大单位份额取等权平均，同色线连接同一策略的两个容量设定。}
+\expandafter\def\csname TitleP38\endcsname{计划键对账的中心河流}
+\expandafter\def\csname NoteP38\endcsname{厚度以万为单位：中央为一对一记录，外缘为两版分别独有的键，不同于报告行数。中心线为版式基准；月间为保形连接。}
+\expandafter\def\csname TitleP39\endcsname{两源执行量的均值—差值一致性图}
+\expandafter\def\csname NoteP39\endcsname{横轴为两源执行次数的均值，纵轴为 T-100 减报告版，均以万次计。零基准表示相同执行量；不将两套覆盖视作同一总体。}
+\expandafter\def\csname TitleP40\endcsname{FAA 登机量与 BTS 晚到分钟的机场排名}
+\expandafter\def\csname NoteP40\endcsname{2024 年；显示全部可对照机场。登机人次不是航段或延误分钟分母。}
+\expandafter\def\csname TitleP41\endcsname{机场月度两口径的协方差椭圆}
+\expandafter\def\csname NoteP41\endcsname{椭圆按各机场经验协方差画出一标准差尺度，中心为均值；标出三个对照位置：DFW、LAX 和 MIA；椭圆不是均值置信域。}
+\expandafter\def\csname TitleP42\endcsname{风暴锚点两侧：事件与配对时段}
+\expandafter\def\csname NoteP42\endcsname{同一相对小时的两侧长度分别为事件与对照晚起飞率；左边用镜像排版，不表示负比例。悬停保留有效样本量。}
+\expandafter\def\csname TitleP43\endcsname{中国头部机场旅客吞吐量的同比净增减}
+\expandafter\def\csname NoteP43\endcsname{按 2025 年排名取前十二，长度为 2025 减表列上年，左右使用同一零点；两年绝对值保留在数据。}
+\expandafter\def\csname TitleP44\endcsname{中国机场起降、旅客与货邮结构}
+\expandafter\def\csname NoteP44\endcsname{每点一个机场；起降与旅客采用对数轴，颜色表示变换后的货邮吨数。}
+\expandafter\def\csname TitleS01\endcsname{延误分布的年度山脊}
+\expandafter\def\csname NoteS01\endcsname{5 分钟格内占该年全部有效到港的比重，按年垂直偏移；图外尾部不删分母。}
+\expandafter\def\csname TitleS02\endcsname{同月跨年到港晚点的箱体分布}
+\expandafter\def\csname NoteS02\endcsname{每个观测为一个月的率，按三个年份窗和自然月分组。最后一组包含疫情冲击期。}
+\expandafter\def\csname TitleS03\endcsname{分位剖面：中位相近时尾部相差多少}
+\expandafter\def\csname NoteS03\endcsname{分位格按顺序等距绘出，不代表概率间隔等宽；纵轴为到港延误分钟。}
+\expandafter\def\csname TitleS04\endcsname{星期与计划时段的到港风险曲面}
+\expandafter\def\csname NoteS04\endcsname{格网值与 P08 到港热图完全相同；网格间连片只为读形状，星期是离散类别。}
+\expandafter\def\csname TitleS05\endcsname{感恩节周边年度差值的箱体}
+\expandafter\def\csname NoteS05\endcsname{每格一个相对天；中位点和中间 50\% 箱体，须为年度最小最大，而非 1.5 IQR 或置信区间。}
+\expandafter\def\csname TitleS06\endcsname{主要机场对的班量气泡矩阵}
+\expandafter\def\csname NoteS06\endcsname{横为终点，纵为起点；每格气泡面积表示班量，共用一套面积比例，空格不补零。}
+\expandafter\def\csname TitleS07\endcsname{航线网络的社区布局}
+\expandafter\def\csname NoteS07\endcsname{2025 年、节点之间至少 250 条报告的航线；坐标不是经纬度，点面积表示 PageRank。}
+\expandafter\def\csname TitleS08\endcsname{流量、风险与两类中心性}
+\expandafter\def\csname NoteS08\endcsname{绘前 95 个有完整数据的报告量较大节点，每条线为一个机场；轴量纲不共用。}
+\expandafter\def\csname TitleS09\endcsname{机场环上的班量弦图}
+\expandafter\def\csname NoteS09\endcsname{前 16 条有向边；同机场只占一个圆周位置，弦带按班量平方根缩放，方向悬停或查数据。}
+\expandafter\def\csname TitleS10\endcsname{中国机场旅客吞吐量：前七与其余}
+\expandafter\def\csname NoteS10\endcsname{圆面积与 2025 年旅客吞吐量成比，中央圆合计其余机场；周边位置不表示地理方位。}
+\expandafter\def\csname EvidenceEvidenceChain\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{四级证据可以支持什么}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\textbf{证据} & \textbf{直接支持} & \textbf{不直接支持}\\\midrule
+描述 & 负担规模与条件率 & 提前发出警报\\
+机制相容性 & 两类后序的同期关联 & 机械传播的因果百分点\\
+预测 & 留出时期的有限名额覆盖 & 新场景冷启动表现\\
+回放 & 等分钟约束下的代理优劣 & 实际利润与旅客福利\\
+\bottomrule\end{tabularx}
+\ReportNote{数值证据与局限应成对引用。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceStates\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{全期互斥状态账}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+\textbf{状态} & \textbf{报告条数} & \textbf{占全部（\%）}\\\midrule
+有效正常到港 & 179,579,871 & 97.8666\\
+取消 & 3,482,635 & 1.8979\\
+备降 & 431,725 & 0.2353\\
+缺到港 & 357 & 0.0002\\
+状态冲突 & 13 & 0.0000\\
+状态异常 & 0 & 0.0000\\
+\bottomrule\end{tabularx}
+\ReportNote{来源：月度汇总表，逐月分区闭合。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceRecent\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{近期描述统计的年度分母}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{年份} & \textbf{报告行} & \textbf{有效到港} & \textbf{ARR15（\%）} & \textbf{取消（\%）}\\\midrule
+2021 & 5,995,397 & 5,878,219 & 17.19 & 1.72\\
+2022 & 6,729,125 & 6,532,012 & 21.08 & 2.69\\
+2023 & 6,847,899 & 6,743,403 & 20.56 & 1.28\\
+2024 & 7,079,061 & 6,965,247 & 20.82 & 1.36\\
+2025 & 7,001,619 & 6,879,484 & 22.31 & 1.47\\
+2026（1 至 9 月） & 5,298,998 & 5,172,457 & 23.48 & 2.05\\
+\bottomrule\end{tabularx}
+\ReportNote{先合并频数，再求比率。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceDecompose\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{年度差与构成项}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{年份对} & \textbf{共同格} & \textbf{原始差} & \textbf{标准化差} & \textbf{构成差}\\\midrule
+2019 / 2020 & 201 & -9.28 & -10.39 & 1.11\\
+2024 / 2025 & 168 & 1.35 & 1.37 & -0.03\\
+2025 / 2026 & 113 & 1.18 & 1.35 & -0.17\\
+\bottomrule\end{tabularx}
+\ReportNote{单位：百分点。2025／2026 为 1 至 9 月。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceTailThresholds\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{同一分母下的各阈值超越率}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\textbf{年份} & \textbf{有效到港} & \textbf{≥15 分钟} & \textbf{≥60 分钟} & \textbf{≥180 分钟} & \textbf{≥420 分钟}\\\midrule
+2004 & 6,987,729 & 20.341 & 5.362 & 0.552 & 0.026\\
+2019 & 7,268,232 & 19.114 & 6.696 & 1.254 & 0.184\\
+2025 & 6,879,484 & 22.307 & 8.177 & 1.619 & 0.266\\
+\bottomrule\end{tabularx}
+\ReportNote{各率为百分比；超过绘图上限的记录仍纳入。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceAirportTop\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{总负担前六机场的三种指标}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{机场} & \textbf{到港次数} & \textbf{晚到（百万分钟）} & \textbf{ARR15（\%）} & \textbf{分钟／报告行}\\\midrule
+DFW & 839,181 & 18.30 & 23.74 & 21.15\\
+ORD & 864,019 & 18.28 & 24.43 & 20.64\\
+DEN & 855,229 & 13.37 & 21.30 & 15.42\\
+ATL & 876,954 & 12.58 & 18.28 & 14.10\\
+CLT & 536,128 & 9.81 & 20.66 & 17.93\\
+DCA & 375,207 & 7.90 & 25.82 & 20.28\\
+\bottomrule\end{tabularx}
+\ReportNote{2024 年 1 月至 2026 年 9 月。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceTurnMain\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{总体匹配周转结果}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{量} & \textbf{可配边} & \textbf{周数} & \textbf{差（百分点）} & \textbf{95\% 区间}\\\midrule
+同机差 & 9,535,483 & 144 & 65.26 & [64.66, 65.80]\\
+异机差 & 9,535,483 & 144 & 18.15 & [17.27, 18.86]\\
+两差之差 & 9,535,483 & 144 & 47.11 & [46.62, 47.72]\\
+\bottomrule\end{tabularx}
+\ReportNote{同一匹配集合上的三个估计，不可把边数相加。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceTurnContracts\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{衔接字段与不满足时的处理}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\textbf{核查项} & \textbf{入样要求} & \textbf{失败后的处理}\\\midrule
+机尾 & 非缺失、先后相同 & 仅保留航段描述\\
+机场 & 前序到港等于后序起飞 & 不建立同机边\\
+时间 & 计划周转 20 至 240 分钟 & 不进入主间隔样本\\
+对照 & 同期同站、异机且有效 & 不进入配对率差\\
+\bottomrule\end{tabularx}
+\ReportNote{同机与异机是两条结局路径。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceDomains\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{各测试域发行与结局量}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{测试域} & \textbf{训练行} & \textbf{发行候选} & \textbf{有结局} & \textbf{未解决}\\\midrule
+时间留出 & 96,460 & 46,489 & 46,041 & 448\\
+机场留出 & 84,915 & 5,690 & 5,627 & 63\\
+承运人留出 & 68,281 & 14,226 & 14,140 & 86\\
+联合留出 & 59,979 & 1,659 & 1,649 & 10\\
+\bottomrule\end{tabularx}
+\ReportNote{单元为机场\ensuremath{\times}承运人\ensuremath{\times}时段\ensuremath{\times}月；非独立航班。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceFeatures\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{发行特征与数据时间}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\textbf{特征族} & \textbf{取值时点} & \textbf{处理方式}\\\midrule
+历史量与单位晚起飞分钟 & 目标月前 2 月 & 至少 50 条报告；对数变换\\
+近季单位分钟 & 目标月前 3 月 & 缺失标记；回退至前 2 月\\
+同期单位分钟 & 目标月前 12 月 & 缺失标记；回退至前 2 月\\
+月份与时段 & 发行时可知 & 周期正弦与余弦\\
+\bottomrule\end{tabularx}
+\ReportNote{目标月的真实分钟只用于留出结局。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceClassification\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{时间留出域的分类指标}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{规则} & \textbf{有结局候选} & \textbf{正类} & \textbf{平均精确率} & \textbf{布赖尔分数}\\\midrule
+按量分类 & 46,041 & 5,642 & 0.7899 & 0.0515\\
+逻辑回归 & 46,041 & 5,642 & 0.8981 & 0.0334\\
+梯度提升 & 46,041 & 5,642 & 0.9076 & 0.0317\\
+\bottomrule\end{tabularx}
+\ReportNote{平均精确率衡量排序，布赖尔分数为概率与结局的均方误差（越小越好）。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceRegression\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{时间留出域的分钟预测误差}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{规则} & \textbf{候选数} & \textbf{MAE} & \textbf{RMSE} & \textbf{R²}\\\midrule
+历史分钟 & 46,041 & 1,837 & 4,522 & 0.685\\
+岭回归 & 46,041 & 1,490 & 3,586 & 0.802\\
+梯度提升 & 46,041 & 1,383 & 3,411 & 0.821\\
+\bottomrule\end{tabularx}
+\ReportNote{误差以分钟计。评价只使用发行且结局有观测的场景。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceReplayMain\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{固定预算的两项配对差}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{对照} & \textbf{回放月数} & \textbf{月均差} & \textbf{95\% 区间} & \textbf{负差月数}\\\midrule
+风险减均匀 & 21 & 11.33 & [9.09, 13.86] & 0\\
+风险减按量 & 21 & 14.96 & [12.53, 17.70] & 0\\
+\bottomrule\end{tabularx}
+\ReportNote{单位：代理分钟／百实际投入分钟；三个月块重采样。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceCrosswalk\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{来源匹配层级}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\textbf{来源} & \textbf{可以核验} & \textbf{不具备的同口径证据}\\\midrule
+BTS 营销版 & 计划键一对一及独有量 & 全样本延误完全一致\\
+T-100 & 共同键执行量 & ARR15 与取消对账\\
+FAA / OPSNET & 人次规模、机场月运行 & 逐航段延误\\
+NOAA & 站点观测与近邻事件 & 逐边因果暴露\\
+CAAC & 机场年规模与全国正常率 & 同机尾号、有效到港分母\\
+\bottomrule\end{tabularx}
+\ReportNote{只在可对照的键和粒度上核验。}
+\end{minipage}\par\medskip}
+\expandafter\def\csname EvidenceDecision\endcsname{\par\medskip\noindent\begin{minipage}{\linewidth}
+\captionof{table}{可执行的两阶段复核}
+\fontsize{11bp}{15bp}\selectfont
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule
+\textbf{阶段} & \textbf{需锁定的输入} & \textbf{主要回收指标}\\\midrule
+影子排序 & 发布日期、候选、名额与基线 & 覆盖、未解决率、审核工作量\\
+等预算试验 & 预算、容量、规则、例外条件 & 运营分钟、完成率、机队及旅客代价\\
+退出与复盘 & 异常事件、口径变更、冻结日志 & 实际投入、失配原因、改规则前后差\\
+\bottomrule\end{tabularx}
+\ReportNote{建议，不是已经实施的现场试验。}
+\end{minipage}\par\medskip}
+

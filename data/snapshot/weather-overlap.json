@@ -1,0 +1,596 @@
+{
+  "snapshot": "8c153046166b",
+  "stations": [
+    {
+      "airport": "ATL",
+      "isd": {
+        "airport": "ATL",
+        "station": "72219013874",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72219013874.csv",
+        "product": "ISD",
+        "sha256": "c838baf4b7eb8948b38ac4a678108519a6ebe686b8db8e096f9bb5a5476b71a1",
+        "bytes": 5562172,
+        "count": 8600,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T03:52:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "ATL",
+        "station": "USW00013874",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00013874_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "55b1bb70e91ccc76f9d9d8ddd2340228fbcd5e3f6b21ce42c69b254e7a785eb1",
+        "bytes": 1149247,
+        "input_rows": 13149,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6337
+        },
+        "count": 6337,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:52:00",
+        "status": "passed"
+      },
+      "pairs": 1984,
+      "ghcn_screened": 6337,
+      "isd_unique": 8590
+    },
+    {
+      "airport": "CLT",
+      "isd": {
+        "airport": "CLT",
+        "station": "72314013881",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72314013881.csv",
+        "product": "ISD",
+        "sha256": "adcc3944c448581f55f6f42ad6ef02508a8eb8c143184cdc0b30f170e18467d3",
+        "bytes": 5286002,
+        "count": 8752,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T03:52:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "CLT",
+        "station": "USW00013881",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00013881_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "15a0d15211071778773055a7eed8669cfbc8c0e15c15f0168f199e36d91ac786",
+        "bytes": 1121367,
+        "input_rows": 13250,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6249
+        },
+        "count": 6249,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:52:00",
+        "status": "passed"
+      },
+      "pairs": 1891,
+      "ghcn_screened": 6249,
+      "isd_unique": 8742
+    },
+    {
+      "airport": "DEN",
+      "isd": {
+        "airport": "DEN",
+        "station": "72565003017",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72565003017.csv",
+        "product": "ISD",
+        "sha256": "1b06184e38fc14492fdf3bcc57ad283db120941e0111a26df835290f8dab398e",
+        "bytes": 5533911,
+        "count": 8896,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T05:53:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "DEN",
+        "station": "USW00003017",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00003017_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "bfd16a67003463c61298e30a04ec449bfbbc35f785b31d49deefca9f7d7ae662",
+        "bytes": 1151026,
+        "input_rows": 13325,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6050
+        },
+        "count": 6050,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:53:00",
+        "status": "passed"
+      },
+      "pairs": 1884,
+      "ghcn_screened": 6050,
+      "isd_unique": 8864
+    },
+    {
+      "airport": "DFW",
+      "isd": {
+        "airport": "DFW",
+        "station": "72259003927",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72259003927.csv",
+        "product": "ISD",
+        "sha256": "0c44eb5cb212c209026a4bfcfd37bb70d2b42a740e082e046314fe5929de3cdd",
+        "bytes": 4981878,
+        "count": 8404,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T04:53:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "DFW",
+        "station": "USW00003927",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00003927_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "2c5f2b3507b12173ab57a37f136ca1c802b7f7f9ea7e26d164b5d4087e571020",
+        "bytes": 1061776,
+        "input_rows": 12892,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6171
+        },
+        "count": 6171,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:53:00",
+        "status": "passed"
+      },
+      "pairs": 1968,
+      "ghcn_screened": 6171,
+      "isd_unique": 8398
+    },
+    {
+      "airport": "EWR",
+      "isd": {
+        "airport": "EWR",
+        "station": "72502014734",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72502014734.csv",
+        "product": "ISD",
+        "sha256": "41d89aeb1d48c96124235e1cbafdb86978a361342a2e8b93e6c907767b341c98",
+        "bytes": 5256415,
+        "count": 8265,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-25T11:51:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "EWR",
+        "station": "USW00014734",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00014734_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "94e595f5a5a96fe4d0d0561e4047a76d354291bb08bfc5b73accbb25cf17c28f",
+        "bytes": 1109490,
+        "input_rows": 12713,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6287
+        },
+        "count": 6287,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:51:00",
+        "status": "passed"
+      },
+      "pairs": 1998,
+      "ghcn_screened": 6287,
+      "isd_unique": 8257
+    },
+    {
+      "airport": "JFK",
+      "isd": {
+        "airport": "JFK",
+        "station": "74486094789",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/74486094789.csv",
+        "product": "ISD",
+        "sha256": "551701affb29317fe29c9bb8c025e156e4348946f87635c94664346a405913bf",
+        "bytes": 5234331,
+        "count": 8244,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T03:51:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "JFK",
+        "station": "USW00094789",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00094789_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "2eb24b65c774309a89b1bbf52fa6d95fd70a879783f703f5577bcc1967f2fcdb",
+        "bytes": 1106713,
+        "input_rows": 12744,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6090
+        },
+        "count": 6090,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:51:00",
+        "status": "passed"
+      },
+      "pairs": 1951,
+      "ghcn_screened": 6090,
+      "isd_unique": 8228
+    },
+    {
+      "airport": "LAX",
+      "isd": {
+        "airport": "LAX",
+        "station": "72295023174",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72295023174.csv",
+        "product": "ISD",
+        "sha256": "2b7cce2eb330ba2754ac606644521ccc5fa2c236b209446917f53fc862457103",
+        "bytes": 5219474,
+        "count": 8816,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T06:53:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "LAX",
+        "station": "USW00023174",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00023174_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "9ba56d35728c3a43a1ed2856f34381ec8d5746ea6d3002d2a959f8628d4850b6",
+        "bytes": 1087121,
+        "input_rows": 13715,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6638
+        },
+        "count": 6638,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:53:00",
+        "status": "passed"
+      },
+      "pairs": 1915,
+      "ghcn_screened": 6638,
+      "isd_unique": 8812
+    },
+    {
+      "airport": "LGA",
+      "isd": {
+        "airport": "LGA",
+        "station": "72503014732",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72503014732.csv",
+        "product": "ISD",
+        "sha256": "e85bb1334dae65826142f6a944ef9803fe8369e3f087cb4f6f739e64c44805b0",
+        "bytes": 5226469,
+        "count": 8486,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T03:51:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "LGA",
+        "station": "USW00014732",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00014732_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "2e04d98efac1e93839731246c69ce1f20a6a3f0c6e9f035cf474720d7f315253",
+        "bytes": 1120393,
+        "input_rows": 12951,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6174
+        },
+        "count": 6174,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:51:00",
+        "status": "passed"
+      },
+      "pairs": 1904,
+      "ghcn_screened": 6174,
+      "isd_unique": 8476
+    },
+    {
+      "airport": "MIA",
+      "isd": {
+        "airport": "MIA",
+        "station": "72202012839",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72202012839.csv",
+        "product": "ISD",
+        "sha256": "fea7a9da67fa178f6eb3dfde46c61dae2dbd1906430095b382b3c6423d49971b",
+        "bytes": 5044880,
+        "count": 8298,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T03:53:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "MIA",
+        "station": "USW00012839",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00012839_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "9c624a4c0cebdac3caeb1ffb056e5bbb74165e3916d889fc0503f4b3cdafcc3b",
+        "bytes": 1062239,
+        "input_rows": 12778,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6089
+        },
+        "count": 6089,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:53:00",
+        "status": "passed"
+      },
+      "pairs": 1831,
+      "ghcn_screened": 6089,
+      "isd_unique": 8282
+    },
+    {
+      "airport": "ORD",
+      "isd": {
+        "airport": "ORD",
+        "station": "72530094846",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72530094846.csv",
+        "product": "ISD",
+        "sha256": "60f1c6e0adb451f200d95bcdc03e593bf1310f465ab8f73027d28969d365f142",
+        "bytes": 5474349,
+        "count": 8802,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-25T11:51:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "ORD",
+        "station": "USW00094846",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00094846_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "58b121484808eb05277c7ffc1edbad5b68fdb79c124dc4fb124cf3fdb4f8efa4",
+        "bytes": 1152194,
+        "input_rows": 13532,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6519
+        },
+        "count": 6519,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:57:00",
+        "status": "passed"
+      },
+      "pairs": 1932,
+      "ghcn_screened": 6519,
+      "isd_unique": 8794
+    },
+    {
+      "airport": "SEA",
+      "isd": {
+        "airport": "SEA",
+        "station": "72793024233",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72793024233.csv",
+        "product": "ISD",
+        "sha256": "45ba468f0919a207dec7d1dbb212e46b621fdefbe9498e4257e581912d3bc5a4",
+        "bytes": 5230941,
+        "count": 8790,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T06:53:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "SEA",
+        "station": "USW00024233",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00024233_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "b18ff4d4fec9489b1a2e75f799d8a71da7e5521c80c40c7c5f964d30c4626fc6",
+        "bytes": 1142233,
+        "input_rows": 13620,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6588
+        },
+        "count": 6588,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:53:00",
+        "status": "passed"
+      },
+      "pairs": 1952,
+      "ghcn_screened": 6588,
+      "isd_unique": 8752
+    },
+    {
+      "airport": "SFO",
+      "isd": {
+        "airport": "SFO",
+        "station": "72494023234",
+        "year": 2025,
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72494023234.csv",
+        "product": "ISD",
+        "sha256": "1221e6eb7256be93b1a3f82d1a0695e5d85c5398bbe87cfd9664855936278c54",
+        "bytes": 4903856,
+        "count": 8473,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-08-27T06:56:00",
+        "status": "passed"
+      },
+      "ghcnh": {
+        "airport": "SFO",
+        "station": "USW00023234",
+        "year": 2025,
+        "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2025/parquet/GHCNh_USW00023234_2025.parquet",
+        "product": "GHCNh",
+        "sha256": "5d98ca90da27f96716bf1e90ebf43ecdbd9d99008c206ee7357faf240a4a6fcb",
+        "bytes": 1018601,
+        "input_rows": 13127,
+        "conflicts_excluded": 0,
+        "quality_counts": {
+          "ghcn_flagged": 6475
+        },
+        "count": 6475,
+        "first": "2025-01-01T00:00:00",
+        "last": "2025-12-31T23:56:00",
+        "status": "passed"
+      },
+      "pairs": 1954,
+      "ghcn_screened": 6475,
+      "isd_unique": 8471
+    }
+  ],
+  "distributions": [
+    {
+      "airport": "ATL",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1984
+    },
+    {
+      "airport": "CLT",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1891
+    },
+    {
+      "airport": "DEN",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1884
+    },
+    {
+      "airport": "DFW",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1968
+    },
+    {
+      "airport": "EWR",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1998
+    },
+    {
+      "airport": "JFK",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1951
+    },
+    {
+      "airport": "LAX",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1915
+    },
+    {
+      "airport": "LGA",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1904
+    },
+    {
+      "airport": "MIA",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1831
+    },
+    {
+      "airport": "ORD",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1932
+    },
+    {
+      "airport": "SEA",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1952
+    },
+    {
+      "airport": "SFO",
+      "metric": "wind_diff_ms",
+      "difference": 0.0,
+      "pairs": 1954
+    },
+    {
+      "airport": "ATL",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1984
+    },
+    {
+      "airport": "CLT",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1891
+    },
+    {
+      "airport": "DEN",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1884
+    },
+    {
+      "airport": "DFW",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1968
+    },
+    {
+      "airport": "EWR",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1998
+    },
+    {
+      "airport": "JFK",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1951
+    },
+    {
+      "airport": "LAX",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1915
+    },
+    {
+      "airport": "LGA",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1904
+    },
+    {
+      "airport": "MIA",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1831
+    },
+    {
+      "airport": "ORD",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1932
+    },
+    {
+      "airport": "SEA",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1952
+    },
+    {
+      "airport": "SFO",
+      "metric": "vis_diff_m",
+      "difference": 0.0,
+      "pairs": 1954
+    }
+  ],
+  "contract": "Same WBAN, exact UTC minute, GHCNh source 223 good quality only; remove entire duplicated ISD timestamps; GHCNh minus ISD. Shared archival lineage does not establish independence."
+}

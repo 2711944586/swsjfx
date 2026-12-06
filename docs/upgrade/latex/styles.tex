@@ -1,0 +1,105 @@
+% ---------------------------------------------------------------------------
+% styles.tex -- page geometry, colour tokens, section and float behaviour.
+% A4, 162 mm text width, 24 mm symmetric vertical margins.
+% ---------------------------------------------------------------------------
+\usepackage[
+  a4paper,
+  top=24mm, bottom=24mm,
+  left=25mm, right=23mm,
+  headsep=6.5mm, footskip=11mm,
+  headheight=14pt
+]{geometry}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{threeparttable}
+\usepackage{siunitx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link]{hyperref}
+\usepackage{bookmark}
+\usepackage{cleveref}
+
+% --- colour tokens (mirror of src/visualization/palettes.py) ----------------
+\definecolor{navy}{HTML}{18324A}
+\definecolor{blue}{HTML}{3978A8}
+\definecolor{teal}{HTML}{168B83}
+\definecolor{orange}{HTML}{D99536}
+\definecolor{red}{HTML}{C45B55}
+\definecolor{purple}{HTML}{7566A7}
+\definecolor{gray}{HTML}{66717D}
+\definecolor{linegray}{HTML}{DDE5EA}
+\definecolor{ink}{HTML}{1F2A33}
+\definecolor{link}{HTML}{1D5A76}
+
+\urlstyle{same}
+\hypersetup{pdftitle={\FlightTitle},pdfauthor={航空运行数据研究}}
+
+% --- running heads ----------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\fontsize{8.8}{11.5}\selectfont\sffamily\color{gray}航空运行数据研究}
+\fancyhead[R]{\fontsize{8.8}{11.5}\selectfont\sffamily\color{gray}\FlightNumber\quad\FlightShort}
+\fancyfoot[R]{\fontsize{8.8}{11.5}\selectfont\sffamily\color{gray}\thepage}
+\fancyfoot[L]{\fontsize{8.8}{11.5}\selectfont\sffamily\color{gray}研究校样\quad·\quad\FlightSnapshot}
+\renewcommand\headrule{\hbox to\headwidth{\color{linegray}\leaders\hrule height .35pt\hfill}}
+
+% --- floats -----------------------------------------------------------------
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{16pt plus 1fil}
+\makeatother
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\raggedleft\arraybackslash}X}
+
+% --- figure caption protocol ------------------------------------------------
+\DeclareCaptionFont{evidence}{\fontsize{9.0}{12.6}\selectfont}
+\captionsetup{
+  font=evidence,
+  labelfont={bf,color=navy},
+  labelsep=quad,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=6pt
+}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[sub]{font=evidence,labelfont=bf}
+
+% --- evidence figure macro --------------------------------------------------
+% #1 figure id, #2 title, #3 research question, #4 data & sample,
+% #5 denominator, #6 uncertainty / limitation
+\newcommand{\FigurePath}{../../../docs/figures}
+\newcommand{\Evidence}[6]{%
+  \begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{\FigurePath/#1.pdf}
+  \caption[#1\quad #2]{%
+    \textbf{#1\quad #2}\par\vspace{2pt}%
+    {\fontsize{8.6}{11.8}\selectfont
+      \textsf{\color{gray}研究问题：}\enspace #3\quad
+      \textsf{\color{gray}数据与样本：}\enspace #4\quad
+      \textsf{\color{gray}统计口径：}\enspace #5\quad
+      \textsf{\color{gray}区间与限制：}\enspace #6}}
+  \label{fig:#1}
+  \end{figure}%
+}
+
+% Table note and source line share the caption type scale.
+\newcommand{\TableNote}[1]{\par\vspace{2pt}{\fontsize{8.6}{11.6}\selectfont\color{gray}#1\par}}
+\newcommand{\SourceNote}[1]{\par\vspace{1pt}{\fontsize{8.5}{11.5}\selectfont\color{gray}#1\par}}

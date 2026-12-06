@@ -1,0 +1,60 @@
+{
+  "snapshot": "8c153046166b",
+  "pdfs": [
+    {
+      "name": "01-商务数据采集实验报告",
+      "path": "reports/01-商务数据采集实验报告.pdf",
+      "pages": 27,
+      "figures": 16,
+      "tables": 25,
+      "sparse": [],
+      "small_spans": [],
+      "small_span_count": 0,
+      "sha256": "99d6154a03cbcaad62ac03fb316218fb151e7f5ce0f380f7a613b667dae05be0"
+    },
+    {
+      "name": "02-商务数据预处理实验报告",
+      "path": "reports/02-商务数据预处理实验报告.pdf",
+      "pages": 27,
+      "figures": 15,
+      "tables": 30,
+      "sparse": [],
+      "small_spans": [],
+      "small_span_count": 0,
+      "sha256": "7b0e9e81f5700ded71d7ffe9ec10013cfd905399131e1f266fdbd3c96c351184"
+    },
+    {
+      "name": "03-商务数据统计分析实验报告",
+      "path": "reports/03-商务数据统计分析实验报告.pdf",
+      "pages": 33,
+      "figures": 29,
+      "tables": 21,
+      "sparse": [],
+      "small_spans": [],
+      "small_span_count": 0,
+      "sha256": "444acdded0079978bf402c2e6b0368c0771c7c8bb01394203202e453ddb96abd"
+    },
+    {
+      "name": "04-商务数据挖掘分析实验报告",
+      "path": "reports/04-商务数据挖掘分析实验报告.pdf",
+      "pages": 30,
+      "figures": 22,
+      "tables": 22,
+      "sparse": [],
+      "small_spans": [],
+      "small_span_count": 0,
+      "sha256": "ca3fa134c84174d1fe5bdf0076bb405abc9c364309556f94d2e381828e162891"
+    },
+    {
+      "name": "05-期末研究报告",
+      "path": "reports/05-期末研究报告.pdf",
+      "pages": 136,
+      "figures": 94,
+      "tables": 107,
+      "sparse": [],
+      "small_spans": [],
+      "small_span_count": 0,
+      "sha256": "09fa909b35a774d24fad63a7aa47e1a5004376da52aca8071585b0e6a20eff65"
+    }
+  ]
+}

@@ -1,0 +1,3178 @@
+{
+  "snapshot": "8c153046166b",
+  "files": [
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1987_10.zip",
+      "source": "reporting",
+      "month": "1987-10",
+      "compressed_bytes": 8162125,
+      "sha256": "087a272a6272117b45d581407cfa7069f0993b3b61d547e6c61e4633790c3c89"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1987_11.zip",
+      "source": "reporting",
+      "month": "1987-11",
+      "compressed_bytes": 8045560,
+      "sha256": "1e84e90ae6e5a2a78b22ecb2af0489541238ac5216c965936e9c6dcf8f038409"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1987_12.zip",
+      "source": "reporting",
+      "month": "1987-12",
+      "compressed_bytes": 9147154,
+      "sha256": "74263d67d91936ec2bbcb331cf20e8d9f32ffe0c5e69ef91357a29f779ca549d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_1.zip",
+      "source": "reporting",
+      "month": "1988-01",
+      "compressed_bytes": 8865605,
+      "sha256": "d3dbeb8674c179d83689f78ba8cdc2fc730e598e4cc1ed80717e3f40ce4bd284"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_2.zip",
+      "source": "reporting",
+      "month": "1988-02",
+      "compressed_bytes": 8050454,
+      "sha256": "3092c446fa21a60b25d776cf7e019a5e24ef3e6db00c58a3228cff4278d1548c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_3.zip",
+      "source": "reporting",
+      "month": "1988-03",
+      "compressed_bytes": 8358645,
+      "sha256": "029b68e39d58dd5644bf230f6c5c5609985ba371403f3231f4bf97e1778fa67d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_4.zip",
+      "source": "reporting",
+      "month": "1988-04",
+      "compressed_bytes": 8136795,
+      "sha256": "e2d872ed318679e3709e6a598f1281c9593acbdfe7151953e687cb8f412be4d9"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_5.zip",
+      "source": "reporting",
+      "month": "1988-05",
+      "compressed_bytes": 8165958,
+      "sha256": "9fd619463b817cceb7800b8dcc4fb652fe105e8e042c13d431dde630bb11a436"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_6.zip",
+      "source": "reporting",
+      "month": "1988-06",
+      "compressed_bytes": 7909172,
+      "sha256": "9ee4d032a9f994e2494deaf179e8e66f731c91f7919b3dea46df148539773dda"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_7.zip",
+      "source": "reporting",
+      "month": "1988-07",
+      "compressed_bytes": 8204478,
+      "sha256": "e22c6752823990e4d97be01b3a88d7559c1abcdf9ccd7f231cc91e731168f019"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_8.zip",
+      "source": "reporting",
+      "month": "1988-08",
+      "compressed_bytes": 8209281,
+      "sha256": "073a3f9dfcb858b70bac313fff0772d485fa5962fe2ffad0b0ecb6a225270c43"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_9.zip",
+      "source": "reporting",
+      "month": "1988-09",
+      "compressed_bytes": 8091123,
+      "sha256": "cfdec6134219b39d623cd247720f770a33b7dbdb98a5e5c6ae12336da46cff69"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_10.zip",
+      "source": "reporting",
+      "month": "1988-10",
+      "compressed_bytes": 8103993,
+      "sha256": "5923e4b439107e1524401b30a2412b8d9efe536a2902383be5550b306fd5b052"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_11.zip",
+      "source": "reporting",
+      "month": "1988-11",
+      "compressed_bytes": 8083137,
+      "sha256": "1e96158395beb63765841078bee77f05f0db665886767323b78cea3852e63f08"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1988_12.zip",
+      "source": "reporting",
+      "month": "1988-12",
+      "compressed_bytes": 8807894,
+      "sha256": "2be37fa47ecae979ece9fb95f2b267c7b73af6eac10536f5a989fc18f8872d15"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_1.zip",
+      "source": "reporting",
+      "month": "1989-01",
+      "compressed_bytes": 8703479,
+      "sha256": "3cfaf988728b611dd27c4f18eadde047d5a8ace4639c2336ae46ec06af737257"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_2.zip",
+      "source": "reporting",
+      "month": "1989-02",
+      "compressed_bytes": 7988031,
+      "sha256": "ea6c2eac8b4893b9bffbee3433bd5c266cadeadaf8a1a0d366578e08d843f812"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_3.zip",
+      "source": "reporting",
+      "month": "1989-03",
+      "compressed_bytes": 8526348,
+      "sha256": "40ff3038e09b18cd1671356db2c12bb7a200f37badefb4f09942fb8569372b95"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_4.zip",
+      "source": "reporting",
+      "month": "1989-04",
+      "compressed_bytes": 7715196,
+      "sha256": "69a3892ab5681152fcc9d65f160e9270f1fb423d921eec35eb296fd47cde7f8b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_5.zip",
+      "source": "reporting",
+      "month": "1989-05",
+      "compressed_bytes": 7962689,
+      "sha256": "1e2de065c43add1b1b63d0f3ae56a7d59430f16b3b552d8bf710f11782abd756"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_6.zip",
+      "source": "reporting",
+      "month": "1989-06",
+      "compressed_bytes": 8179631,
+      "sha256": "fa30318ea979729a078adb36c5dc8e3cbf64a539258902cb6c7409dbbd3e75a8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_7.zip",
+      "source": "reporting",
+      "month": "1989-07",
+      "compressed_bytes": 8050684,
+      "sha256": "01f87136410d46e65a027591497dbc301fbf2809a47f1216213a538ce1cbd20c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_8.zip",
+      "source": "reporting",
+      "month": "1989-08",
+      "compressed_bytes": 8260440,
+      "sha256": "17b7ce2e149f024e2c7a95ea12662b3b91ebb67e5db6a4266225e5cac96e1eea"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_9.zip",
+      "source": "reporting",
+      "month": "1989-09",
+      "compressed_bytes": 8200559,
+      "sha256": "0ad67c9eb85ed2c31eba287cce9365a4bab307decf595f41e7060259936c21bb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_10.zip",
+      "source": "reporting",
+      "month": "1989-10",
+      "compressed_bytes": 8338535,
+      "sha256": "3040238c6b76baf9fcfada2e75a2c4071a892f9769d2cd6127fc582b18c7d475"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_11.zip",
+      "source": "reporting",
+      "month": "1989-11",
+      "compressed_bytes": 8124892,
+      "sha256": "b92929dd59bdeba01466921eb2d58ff41424c716d4032facad619baa972ab802"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_1989_12.zip",
+      "source": "reporting",
+      "month": "1989-12",
+      "compressed_bytes": 9043987,
+      "sha256": "ceb0d69969a1c2e71cc1ff48dd43e5b56e7836aa2fe561f71aa1fc21c71086a4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_1.zip",
+      "source": "reporting",
+      "month": "2000-01",
+      "compressed_bytes": 14406016,
+      "sha256": "dae5c34b7e1d438536c1381084bb0ba0989bad28b884ac6512cec6b746a02b3c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_2.zip",
+      "source": "reporting",
+      "month": "2000-02",
+      "compressed_bytes": 13740000,
+      "sha256": "8c69f180b3e2f758bea956304f26fca98fffd9dc2abcf96b89e61eb5b03ed512"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_3.zip",
+      "source": "reporting",
+      "month": "2000-03",
+      "compressed_bytes": 14722062,
+      "sha256": "5bf33369f58480f70ace75daa26c492486092d8bd8956799259e18287b1f3a0d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_4.zip",
+      "source": "reporting",
+      "month": "2000-04",
+      "compressed_bytes": 14342064,
+      "sha256": "9441b1815030fe4f047f21303c564d351a749ea77a267a9b350a7473e524fd51"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_5.zip",
+      "source": "reporting",
+      "month": "2000-05",
+      "compressed_bytes": 14680813,
+      "sha256": "1d128d2c5eb19136120d27e6c8c6ffda1153a83fde92a4d85e4d5613d27bf482"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_6.zip",
+      "source": "reporting",
+      "month": "2000-06",
+      "compressed_bytes": 15093359,
+      "sha256": "e7e647afc71d2046cc1c239d1fc0f3979c4a376baebca3e687959919fdb38723"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_7.zip",
+      "source": "reporting",
+      "month": "2000-07",
+      "compressed_bytes": 14982169,
+      "sha256": "cebd98865b65005fbbd8d0781e4e570ce3733b74ee194e68aa03640e0ae820f1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_8.zip",
+      "source": "reporting",
+      "month": "2000-08",
+      "compressed_bytes": 15122628,
+      "sha256": "24f25d183e8e5d1ef115c01919f5ff3e31510d61a900264f9ae1d2be3d3f6ccb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_9.zip",
+      "source": "reporting",
+      "month": "2000-09",
+      "compressed_bytes": 14326289,
+      "sha256": "29363274c2c1dff3cccf1a84061e592535a6b60df035ee29acd9cc252531acb6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_10.zip",
+      "source": "reporting",
+      "month": "2000-10",
+      "compressed_bytes": 14942678,
+      "sha256": "c3da05707b0e77a53e5b0c6596e68245699f278d7912b8f55d6a887017bee054"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_11.zip",
+      "source": "reporting",
+      "month": "2000-11",
+      "compressed_bytes": 14610875,
+      "sha256": "5843e28de8c6ecd2885f2290757a3bc1617f07bf9f672154f20829770fd4b7df"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2000_12.zip",
+      "source": "reporting",
+      "month": "2000-12",
+      "compressed_bytes": 15464811,
+      "sha256": "42db0eb219476db74c0104ee2dc24d0fcbcf065164222d03786d7bd4813cd6da"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_1.zip",
+      "source": "reporting",
+      "month": "2001-01",
+      "compressed_bytes": 17284202,
+      "sha256": "09759ad0379e9af1e9f04bf6874f17ca9b96d187c8f73e58df6f3495a143cc1d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_2.zip",
+      "source": "reporting",
+      "month": "2001-02",
+      "compressed_bytes": 15690644,
+      "sha256": "eea6cebf3a05821727ef10b7789d9fc243cf7de3c6320250c985be014dfe141b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_3.zip",
+      "source": "reporting",
+      "month": "2001-03",
+      "compressed_bytes": 16873954,
+      "sha256": "2ee035934b20ef12c94cfcac4efd89a2cf10005dad26fcf0bd09abd9fee04c6d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_4.zip",
+      "source": "reporting",
+      "month": "2001-04",
+      "compressed_bytes": 16203566,
+      "sha256": "0dfd3ee462225b68abe2a605d78128a813740373020c562e000020e65beaaa99"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_5.zip",
+      "source": "reporting",
+      "month": "2001-05",
+      "compressed_bytes": 16461401,
+      "sha256": "b5da6ac8c573693f15251a29b80dea575f3c83ae098116752f6c413a250f304e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_6.zip",
+      "source": "reporting",
+      "month": "2001-06",
+      "compressed_bytes": 16968161,
+      "sha256": "0e378dff801e4ff778e39bbaa146eceab9ec4a6917fa0c1e3532be833d99ad1e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_7.zip",
+      "source": "reporting",
+      "month": "2001-07",
+      "compressed_bytes": 16987448,
+      "sha256": "aaf12373773cd894cc4aadf85aba61b202b3f817c7ff0fee1eb9b479cd7d5625"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_8.zip",
+      "source": "reporting",
+      "month": "2001-08",
+      "compressed_bytes": 17187236,
+      "sha256": "bcfe34abb71e448ec65cc8a938174faf79cc7d867a472ce20b8645a8af78444c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_9.zip",
+      "source": "reporting",
+      "month": "2001-09",
+      "compressed_bytes": 14464687,
+      "sha256": "e4e79cb907634d426bed2bb553e1f399956c653de60172255d12a443b975ac92"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_10.zip",
+      "source": "reporting",
+      "month": "2001-10",
+      "compressed_bytes": 13841686,
+      "sha256": "912a7e59801ce3ac8a847825317abf3458b118408de8f4c2ea983d744e825926"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_11.zip",
+      "source": "reporting",
+      "month": "2001-11",
+      "compressed_bytes": 13063612,
+      "sha256": "01c2ff5bcebd5d7cbca82e87a314274685c69870c88191bfdff2f31c65455162"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2001_12.zip",
+      "source": "reporting",
+      "month": "2001-12",
+      "compressed_bytes": 14041957,
+      "sha256": "9d0ca3093a38220529fbbcffaf292e421419dd512f3f61dbf0638e824ffa3152"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_1.zip",
+      "source": "reporting",
+      "month": "2002-01",
+      "compressed_bytes": 14205734,
+      "sha256": "55a2994271b7283ed1585ab63eeb9ae51d6f04c6ac16f1b54a1645a08c3f2554"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_2.zip",
+      "source": "reporting",
+      "month": "2002-02",
+      "compressed_bytes": 12883888,
+      "sha256": "9609492f35fa0bca0048528ffd4eadf49120f6b34335af3b3d4e0dab87e16852"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_3.zip",
+      "source": "reporting",
+      "month": "2002-03",
+      "compressed_bytes": 14350248,
+      "sha256": "e0e0ae55d5287b6372ad9c34604e321a0163a8bea70386358fef36577d012282"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_4.zip",
+      "source": "reporting",
+      "month": "2002-04",
+      "compressed_bytes": 16015899,
+      "sha256": "970e0b03f035736f0ed8280259fc73c002f67051511b754ec619df4c5ca81f17"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_5.zip",
+      "source": "reporting",
+      "month": "2002-05",
+      "compressed_bytes": 16040124,
+      "sha256": "7022d0666a1ca24d172c3303ea680e6c29a5d77a1905b6fc0917a1955b03c99d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_6.zip",
+      "source": "reporting",
+      "month": "2002-06",
+      "compressed_bytes": 16652070,
+      "sha256": "a26b47e8efe0cb03cc35c4150154380789c9c92ef32aca29da16b7987ab21f8a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_7.zip",
+      "source": "reporting",
+      "month": "2002-07",
+      "compressed_bytes": 16750143,
+      "sha256": "0c4a119ef6d59483c8d788c1fe309a782d491ecf4bfb50e090b755392be329b3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_8.zip",
+      "source": "reporting",
+      "month": "2002-08",
+      "compressed_bytes": 16547252,
+      "sha256": "c7640b14953a356d313275c25dbc5f232f16bf4997c84a6ce87ef71b733dd497"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_9.zip",
+      "source": "reporting",
+      "month": "2002-09",
+      "compressed_bytes": 15464163,
+      "sha256": "a3c1e09e73b5d89b6b9377b9b18d58a628dbc7586ee6a046b2ce1fd6c1aaeaca"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_10.zip",
+      "source": "reporting",
+      "month": "2002-10",
+      "compressed_bytes": 15992848,
+      "sha256": "5a215349b37fc77cd0b1af82c7aa9f1223a40f0217c0d7e1fa8f4f5c20ecc5a4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_11.zip",
+      "source": "reporting",
+      "month": "2002-11",
+      "compressed_bytes": 14854341,
+      "sha256": "35339b3e5293013b819562bb99cbf32633f3a76ea08c6e401d03a11ed6649610"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2002_12.zip",
+      "source": "reporting",
+      "month": "2002-12",
+      "compressed_bytes": 15948310,
+      "sha256": "86e61900a3a6d760d088a14e6038fb96814f9acdc645b0678de00250b4591705"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_1.zip",
+      "source": "reporting",
+      "month": "2003-01",
+      "compressed_bytes": 20709030,
+      "sha256": "ff6990372cb37996d9ce8ebe9d7887c7764bddc33ddacc625a13d194199d5c52"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_2.zip",
+      "source": "reporting",
+      "month": "2003-02",
+      "compressed_bytes": 19000038,
+      "sha256": "20e838c38498a4382d03236c5358804d8ce78eecef72494287664128ce6264ac"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_3.zip",
+      "source": "reporting",
+      "month": "2003-03",
+      "compressed_bytes": 20406532,
+      "sha256": "0b4674bac7ebf612b4ebc04ae872cc9a7aac111cc055728fd140694f6026d9f1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_4.zip",
+      "source": "reporting",
+      "month": "2003-04",
+      "compressed_bytes": 19864150,
+      "sha256": "a673c61d5612f40e191ab9c3d8d933e4a970bf4282ac826e380003c7452be6df"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_5.zip",
+      "source": "reporting",
+      "month": "2003-05",
+      "compressed_bytes": 19873750,
+      "sha256": "7838c251f014403f39ae0d3fdcf8188305eddd85d397ef0b2d89c4c7aa989b22"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_6.zip",
+      "source": "reporting",
+      "month": "2003-06",
+      "compressed_bytes": 20955522,
+      "sha256": "6325f2f2652d3f374566bdf616ae898eb12fa3f93305f4ae88523573b80fb20e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_7.zip",
+      "source": "reporting",
+      "month": "2003-07",
+      "compressed_bytes": 23120032,
+      "sha256": "257845fbbb088723099600fd61ebb0fad7457197b31de276bfbffacd515d9cda"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_8.zip",
+      "source": "reporting",
+      "month": "2003-08",
+      "compressed_bytes": 23017009,
+      "sha256": "8645e86709fb3c768e320e963b142e728139191dd3f77077e5ef5af55d253248"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_9.zip",
+      "source": "reporting",
+      "month": "2003-09",
+      "compressed_bytes": 21506698,
+      "sha256": "a99eea5beccdfeae65b092352daa05c053b625a75e4d8439f50480995ad24bd9"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_10.zip",
+      "source": "reporting",
+      "month": "2003-10",
+      "compressed_bytes": 22453345,
+      "sha256": "153e2b43cb6011fe95520a80bcde1ed03d3300bf1af3a6014f31c40611ffadb4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_11.zip",
+      "source": "reporting",
+      "month": "2003-11",
+      "compressed_bytes": 21290386,
+      "sha256": "5589641ae2fc6b6ae5d2346fda672419aac94f1161e977a0ac2daa55c0fd55a3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2003_12.zip",
+      "source": "reporting",
+      "month": "2003-12",
+      "compressed_bytes": 22265069,
+      "sha256": "a62d27fe28ff5e91fa8769425841ee2a438d1ac8ffe7fe1913d28ab03853296b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_1.zip",
+      "source": "reporting",
+      "month": "2004-01",
+      "compressed_bytes": 25149529,
+      "sha256": "c0d747ecb85bf49b2fdeae90e1fed82aefe06340aa72d618be857ca4fd8f741c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_2.zip",
+      "source": "reporting",
+      "month": "2004-02",
+      "compressed_bytes": 23822248,
+      "sha256": "33af213e14862cb4171a6b39c605bee30bab8b42468e01953f32808503747c88"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_3.zip",
+      "source": "reporting",
+      "month": "2004-03",
+      "compressed_bytes": 26763733,
+      "sha256": "46bddef6fa147eeba6ed1d6b9e3da614dcd86a9e424cdc50d4ea0e00b66f2653"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_4.zip",
+      "source": "reporting",
+      "month": "2004-04",
+      "compressed_bytes": 25996780,
+      "sha256": "04f62c8395b69a3ae389e7cadae5083fe28cf06f9990b01696575727e70f9b0a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_5.zip",
+      "source": "reporting",
+      "month": "2004-05",
+      "compressed_bytes": 27034571,
+      "sha256": "b53dcbcafe3e445e58c54ea909acd69e7661ee9e5caa714bc2e33e39629c4d87"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_6.zip",
+      "source": "reporting",
+      "month": "2004-06",
+      "compressed_bytes": 27185538,
+      "sha256": "3a023ab3ef454379d5a8b02ed1bb977377f12b7bfc114d5adbd750ef32684b37"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_7.zip",
+      "source": "reporting",
+      "month": "2004-07",
+      "compressed_bytes": 28139919,
+      "sha256": "9e3fb99e3864176ef2d1b4b93fe57f5c5de8594f42d5f01a5a952ec46561b84e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_8.zip",
+      "source": "reporting",
+      "month": "2004-08",
+      "compressed_bytes": 27521447,
+      "sha256": "159f3ad9fa39ec328fde549812397ce276fa2d063dd6a996fa32e64c5a6809b2"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_9.zip",
+      "source": "reporting",
+      "month": "2004-09",
+      "compressed_bytes": 25915350,
+      "sha256": "7c2df68bc8b8b980780f6275d1cbd09e2666229a52259895cbd19360efdf55ef"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_10.zip",
+      "source": "reporting",
+      "month": "2004-10",
+      "compressed_bytes": 27485681,
+      "sha256": "6da503644f3119fa2d27329ed52ac62bd991a58652b4e3d0092b10c89da16819"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_11.zip",
+      "source": "reporting",
+      "month": "2004-11",
+      "compressed_bytes": 26729900,
+      "sha256": "77d455bc981a6052ff1fe2e368453cb4cd08bb81f28c91b90ab967396a81a8a6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2004_12.zip",
+      "source": "reporting",
+      "month": "2004-12",
+      "compressed_bytes": 28049933,
+      "sha256": "6d7d6acb08a6401d6ff3c55b2665283f7c1c0cb06393617b84f2e665e2e17068"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_1.zip",
+      "source": "reporting",
+      "month": "2005-01",
+      "compressed_bytes": 27863967,
+      "sha256": "905b3e3c5a8dd4e0b80308fb7da6138b91697e1e949ffb5aef98e95bed222c94"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_2.zip",
+      "source": "reporting",
+      "month": "2005-02",
+      "compressed_bytes": 25145050,
+      "sha256": "630e8bd3a654ff46f4413bbef2bba75a39caebd75da15cf6968379882dd6cce8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_3.zip",
+      "source": "reporting",
+      "month": "2005-03",
+      "compressed_bytes": 28494732,
+      "sha256": "cec358bfe5d5bd54992e2d2ec3b46945c3d72ba62133177230c8e755c7ee28fb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_4.zip",
+      "source": "reporting",
+      "month": "2005-04",
+      "compressed_bytes": 26400729,
+      "sha256": "9012d6ccb974fa44fd079bb8c276c7895d478b60afb5b163f59a226d4e2453ed"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_5.zip",
+      "source": "reporting",
+      "month": "2005-05",
+      "compressed_bytes": 27995366,
+      "sha256": "9bab741600db7e77e67f37c27c67acb87647202258f830f994319a4da6a1e47a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_6.zip",
+      "source": "reporting",
+      "month": "2005-06",
+      "compressed_bytes": 28717788,
+      "sha256": "e2478fa7ce6266c88066ea317fe788367dbf314a172bdfa5ce9803547ba570aa"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_7.zip",
+      "source": "reporting",
+      "month": "2005-07",
+      "compressed_bytes": 28979196,
+      "sha256": "d0126c8122279c373491d3c09febb35c29df914c65bc30c78cfea8b34a28575f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_8.zip",
+      "source": "reporting",
+      "month": "2005-08",
+      "compressed_bytes": 29576785,
+      "sha256": "3cc006df16d3be0d6f351f5795607422894b918028d65c7fd6c0e3076494e066"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_9.zip",
+      "source": "reporting",
+      "month": "2005-09",
+      "compressed_bytes": 26022980,
+      "sha256": "0a21fc244ddad59c6cbf40203263be480da688207be2af21e20e6a613375c9f8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_10.zip",
+      "source": "reporting",
+      "month": "2005-10",
+      "compressed_bytes": 27168578,
+      "sha256": "baac1fb86d6c565810a81c85ffed8bbd90d41cd4802720e1c4212652c83427c3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_11.zip",
+      "source": "reporting",
+      "month": "2005-11",
+      "compressed_bytes": 26167528,
+      "sha256": "b269ba614c5750ffa796c09ec77b9ac13f47d85a2e3db855fb11d40c598b9ccc"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2005_12.zip",
+      "source": "reporting",
+      "month": "2005-12",
+      "compressed_bytes": 27390273,
+      "sha256": "3c703aa9eef19be7f3b83ad3a3d3a745950ff9d289f2fa5109f965e35378e11d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_1.zip",
+      "source": "reporting",
+      "month": "2006-01",
+      "compressed_bytes": 28061177,
+      "sha256": "23bbe66a8db46bf9ceb4cd920bc1b135b51a7fda99e13beb3bc822cafbd05e56"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_2.zip",
+      "source": "reporting",
+      "month": "2006-02",
+      "compressed_bytes": 25387823,
+      "sha256": "1c920911486ffdbdb8738d69449c3e4c03ba588fba2244e29998595ec519eaac"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_3.zip",
+      "source": "reporting",
+      "month": "2006-03",
+      "compressed_bytes": 29448634,
+      "sha256": "e0c833c0b622a07bc5546ae53b44ca9f83ddd38c825e3a9975f12cda832bbd3b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_4.zip",
+      "source": "reporting",
+      "month": "2006-04",
+      "compressed_bytes": 27826181,
+      "sha256": "095785e6786a50cf18b27db82b4937244b50b774c1dc1cf45b43f8e62e5a9355"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_5.zip",
+      "source": "reporting",
+      "month": "2006-05",
+      "compressed_bytes": 28494877,
+      "sha256": "4dc98d3026140e0557eb3883216310800fbf17f258ff5d90a19dcd9bdd59b135"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_6.zip",
+      "source": "reporting",
+      "month": "2006-06",
+      "compressed_bytes": 29141401,
+      "sha256": "dad1bc7c51bdbec453299b18800a0a85929b6e29ad12a9e4862fde0c0155e358"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_7.zip",
+      "source": "reporting",
+      "month": "2006-07",
+      "compressed_bytes": 29922514,
+      "sha256": "c13d90aca472aab197183b179dfc7c38f908241bc7be573381036f690a597def"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_8.zip",
+      "source": "reporting",
+      "month": "2006-08",
+      "compressed_bytes": 30171655,
+      "sha256": "269465322499c38b8db66b5298617ecf20aeb54d220a13f57fbf4252a0be5616"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_9.zip",
+      "source": "reporting",
+      "month": "2006-09",
+      "compressed_bytes": 28181620,
+      "sha256": "ddbc9a0bb585837c5797527f30392e3baaa8f36fd83966aabf59859411d6b264"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_10.zip",
+      "source": "reporting",
+      "month": "2006-10",
+      "compressed_bytes": 29532955,
+      "sha256": "ae095d19bc5b3e7f65c173596d02ecc31dfd10101966f8edfdefad95c34aecdb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_11.zip",
+      "source": "reporting",
+      "month": "2006-11",
+      "compressed_bytes": 28040671,
+      "sha256": "b801a5e8d5bacdb08778323417daffd9797c90ed1cb060f87da90db5c71207ca"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2006_12.zip",
+      "source": "reporting",
+      "month": "2006-12",
+      "compressed_bytes": 29673522,
+      "sha256": "f389915f396ebdc5922844b07775e1e454baa554fae2704657bf5649398b5ffa"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_1.zip",
+      "source": "reporting",
+      "month": "2007-01",
+      "compressed_bytes": 30332694,
+      "sha256": "7b247ab10b8dab9a75786aa8e6d16c05b9d548fff2267ab72e63edca7fc54dec"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_2.zip",
+      "source": "reporting",
+      "month": "2007-02",
+      "compressed_bytes": 27924509,
+      "sha256": "b08b0119d7a619d0ac7862a169572ea3ad2d77cb6a239406c8778ad7c7d240e6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_3.zip",
+      "source": "reporting",
+      "month": "2007-03",
+      "compressed_bytes": 30265000,
+      "sha256": "9e9fecb4da33bcbcfeba615515f0b36e73d48f13349cf94856c319eba9b0246d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_4.zip",
+      "source": "reporting",
+      "month": "2007-04",
+      "compressed_bytes": 30001686,
+      "sha256": "3485ecdd9ae7e79b8f091c90b86681cc5d06e481ce25042b14caab84b695f1ed"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_5.zip",
+      "source": "reporting",
+      "month": "2007-05",
+      "compressed_bytes": 30237694,
+      "sha256": "8e6affae393346e96edeacb73f0c332a0c97ffe52311477cb944e366decbd4a5"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_6.zip",
+      "source": "reporting",
+      "month": "2007-06",
+      "compressed_bytes": 31274739,
+      "sha256": "1a1bba0a90d19d41d140ba051f235edc55438aced0e321f5d44cefc616197fcb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_7.zip",
+      "source": "reporting",
+      "month": "2007-07",
+      "compressed_bytes": 31814934,
+      "sha256": "4b1c7063b381d77600b448c6602dc32017b3b8992e266b4c741b4a83474d7765"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_8.zip",
+      "source": "reporting",
+      "month": "2007-08",
+      "compressed_bytes": 31163852,
+      "sha256": "2ce8ff1ef48fb7964bbc2db22b9c8387862983cd076d195e1275535e308031f8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_9.zip",
+      "source": "reporting",
+      "month": "2007-09",
+      "compressed_bytes": 27985729,
+      "sha256": "8be04114c182d51bd186d9cd26863598b3c24e662a7d29bce0ea62dbeec441cf"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_10.zip",
+      "source": "reporting",
+      "month": "2007-10",
+      "compressed_bytes": 29313903,
+      "sha256": "b6c1c6cd91ca1f3a4e2dd90b1e977ddaf229d145fb4a91557718bd0163b4bf55"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_11.zip",
+      "source": "reporting",
+      "month": "2007-11",
+      "compressed_bytes": 28804371,
+      "sha256": "c532b8fa37c7353b57019aadfc1c42a385e2e1958e2bb68d8790fa385e3165c7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2007_12.zip",
+      "source": "reporting",
+      "month": "2007-12",
+      "compressed_bytes": 30737830,
+      "sha256": "c09142d3a94bf2998d06e54353d8045af0e29bd8920fa19b408a90ce9a9aebed"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_1.zip",
+      "source": "reporting",
+      "month": "2008-01",
+      "compressed_bytes": 29609520,
+      "sha256": "d49dbe5105a6b25d817f097e357aa8687a3c662792f06621f43bf2304a63748f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_2.zip",
+      "source": "reporting",
+      "month": "2008-02",
+      "compressed_bytes": 28123682,
+      "sha256": "17cdd8d5eefb25c3caf2c3fbc094a20bd9a9129fdf625fcb7bcdbf2fe78da8a0"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_3.zip",
+      "source": "reporting",
+      "month": "2008-03",
+      "compressed_bytes": 29665988,
+      "sha256": "030f2ff0abb4536a801196ccbdd5c73fe897663487fa8b1e75909063e0c23173"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_4.zip",
+      "source": "reporting",
+      "month": "2008-04",
+      "compressed_bytes": 29086356,
+      "sha256": "612ecf9a2cbe7e275e7834176cb375e155015aa3a8cff5f2e467f050354739b3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_5.zip",
+      "source": "reporting",
+      "month": "2008-05",
+      "compressed_bytes": 29162170,
+      "sha256": "510192b539648292fb940a7060d722421ea42beeaa36274b8afdf698eb5a3521"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_6.zip",
+      "source": "reporting",
+      "month": "2008-06",
+      "compressed_bytes": 30067040,
+      "sha256": "cc94eb1cb2eaed9b7ce81f099c7b42e575ca780cd3238f8d074bdb8aa53928d4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_7.zip",
+      "source": "reporting",
+      "month": "2008-07",
+      "compressed_bytes": 30328261,
+      "sha256": "e31453c1a365a8ec85c628ad3e3405954fae0b4751b04860c3e80659d1b852cf"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_8.zip",
+      "source": "reporting",
+      "month": "2008-08",
+      "compressed_bytes": 29605439,
+      "sha256": "dc0533b6210ea584cd9b7b4f6a4d64d4871c7c4e3f41822d95cd6554b1a7a695"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_9.zip",
+      "source": "reporting",
+      "month": "2008-09",
+      "compressed_bytes": 26034048,
+      "sha256": "fe24f6b6f53cbeeb44cdb75ea8c8e8087e2e7e8d6427c2433f57c3792cb7f921"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_10.zip",
+      "source": "reporting",
+      "month": "2008-10",
+      "compressed_bytes": 25115257,
+      "sha256": "7663f6432eebde11cd25a145598f9352c4b543e2696c850f3e11617dc341223d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_11.zip",
+      "source": "reporting",
+      "month": "2008-11",
+      "compressed_bytes": 24262333,
+      "sha256": "53555f5b5ff97b355282f2d6b15bc635db6b22a4fa0e765c8bf2e58cfac6dea4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2008_12.zip",
+      "source": "reporting",
+      "month": "2008-12",
+      "compressed_bytes": 26602195,
+      "sha256": "534a7f8bfa1ec71b3aae4ccd4a9accafa7ac7c26b4e2685f497ecaa96e863364"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_1.zip",
+      "source": "reporting",
+      "month": "2009-01",
+      "compressed_bytes": 24963105,
+      "sha256": "e2e4a9adea12fa82343ec4aa531d2774e0d924f3e68f83b5b9f1a8b7a5a8b4f6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_2.zip",
+      "source": "reporting",
+      "month": "2009-02",
+      "compressed_bytes": 22569853,
+      "sha256": "572409dc1860d87769a6b87c1b94582a6c97cb7c11aa210dad093a7ff1622c5c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_3.zip",
+      "source": "reporting",
+      "month": "2009-03",
+      "compressed_bytes": 25825390,
+      "sha256": "2a3f14f49b1b0a719407ad7ddf330df8a60ccaf4df5398490797e24cbe019706"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_4.zip",
+      "source": "reporting",
+      "month": "2009-04",
+      "compressed_bytes": 25052316,
+      "sha256": "f3e0441faf9b3ff555050ad47ea5ff54f058ca0eba471467d8dd1b6779737e92"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_5.zip",
+      "source": "reporting",
+      "month": "2009-05",
+      "compressed_bytes": 25292462,
+      "sha256": "979a8b5385832766a8686602d31a4254af3dc8c91876135d205f39d5fd275d12"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_6.zip",
+      "source": "reporting",
+      "month": "2009-06",
+      "compressed_bytes": 26386440,
+      "sha256": "802335a9805daf688f18895875b507f70cd8e938261f4790a1815ea6db01b45e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_7.zip",
+      "source": "reporting",
+      "month": "2009-07",
+      "compressed_bytes": 26983169,
+      "sha256": "eafce2b118d0748c146ab7fe9ef547a4b6c3c2af836e4da67f3598a8e7d6c1b9"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_8.zip",
+      "source": "reporting",
+      "month": "2009-08",
+      "compressed_bytes": 26642136,
+      "sha256": "261efbe0ef18efe0cc5ef857a3d97de6c0ba12a897a609a29004c68c89f9823a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_9.zip",
+      "source": "reporting",
+      "month": "2009-09",
+      "compressed_bytes": 23211880,
+      "sha256": "616cd5b99ba340fc1a6eafb7d1d1966af516428531675a396cf9c86927fe8095"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_10.zip",
+      "source": "reporting",
+      "month": "2009-10",
+      "compressed_bytes": 24988217,
+      "sha256": "ca81ef7cff7c85de8a887053e4dd4e3fe6883a253706185809274f551e7be2a7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_11.zip",
+      "source": "reporting",
+      "month": "2009-11",
+      "compressed_bytes": 23321825,
+      "sha256": "fc9533feeab104ca5e001e3fc941c869db5ccdd54138317a17cccfe7657cf8d4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2009_12.zip",
+      "source": "reporting",
+      "month": "2009-12",
+      "compressed_bytes": 25494769,
+      "sha256": "3bcda9616df2af1f91b2dcaa0796a5607dcacbedf8645781ec4985ef3873f917"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_1.zip",
+      "source": "reporting",
+      "month": "2010-01",
+      "compressed_bytes": 24094499,
+      "sha256": "f2d3d68b49d72eae1aee3db6e0b832c5a125e0c4122274318ebd69ce514ea721"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_2.zip",
+      "source": "reporting",
+      "month": "2010-02",
+      "compressed_bytes": 22726383,
+      "sha256": "b0ee5b217ea64403e390c02526225e042d9801fa7a0158b8136b3308612c7a85"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_3.zip",
+      "source": "reporting",
+      "month": "2010-03",
+      "compressed_bytes": 25646572,
+      "sha256": "4de62a8128f636f255a7f72d08916e766f99ff3d32c46c0612f42f46de834911"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_4.zip",
+      "source": "reporting",
+      "month": "2010-04",
+      "compressed_bytes": 25042495,
+      "sha256": "d7ce2893764cd60c4060cb71d8719e1783b03bb352e1d8af92d55e7fe8723c67"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_5.zip",
+      "source": "reporting",
+      "month": "2010-05",
+      "compressed_bytes": 26066308,
+      "sha256": "77673e7eeb147915cbd23c67afdb880256d82c6cca852f47252503ec102b4745"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_6.zip",
+      "source": "reporting",
+      "month": "2010-06",
+      "compressed_bytes": 27259599,
+      "sha256": "9cb6117e2121ae848007a79cd8bdeb0b0f38b11679964fb49520f4e70a5f47fb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_7.zip",
+      "source": "reporting",
+      "month": "2010-07",
+      "compressed_bytes": 27774086,
+      "sha256": "5b6e428dde23e8baf75f6afc0f4ed7dbe52be694ae14517fe40dbb99ad04c22d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_8.zip",
+      "source": "reporting",
+      "month": "2010-08",
+      "compressed_bytes": 27622136,
+      "sha256": "e61c265de334a2e65688de3a9ffc6c5c67394a9ea2ef8f7524cbd6fc2b00b0d3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_9.zip",
+      "source": "reporting",
+      "month": "2010-09",
+      "compressed_bytes": 25044579,
+      "sha256": "6799feffd3aa900d2771f61c7ccbf1d492d03366649870ef3dad5e01bbea4d86"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_10.zip",
+      "source": "reporting",
+      "month": "2010-10",
+      "compressed_bytes": 25917429,
+      "sha256": "68f016f353755d58f1b0136d470fe8dc343ba8c50d3182c8fde5e0d8add3aead"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_11.zip",
+      "source": "reporting",
+      "month": "2010-11",
+      "compressed_bytes": 25258559,
+      "sha256": "44940d877a2da9c07ad089a1fcd418600bfdc3b209a52f52af227400b29dc92e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2010_12.zip",
+      "source": "reporting",
+      "month": "2010-12",
+      "compressed_bytes": 26627342,
+      "sha256": "e9b15dc1f96262271bbb73eb9429e83766b0989466352bb9746acbdf4432ef30"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_1.zip",
+      "source": "reporting",
+      "month": "2011-01",
+      "compressed_bytes": 23912955,
+      "sha256": "11ed3089e2daf421832df4e85828c3b805c7109531c8f0f13df80f83aa3ac012"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_2.zip",
+      "source": "reporting",
+      "month": "2011-02",
+      "compressed_bytes": 21911198,
+      "sha256": "f06bf009a635651dfe5976503698c55e4dd149d6bb4762cc8c00c01bf4bc24b8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_3.zip",
+      "source": "reporting",
+      "month": "2011-03",
+      "compressed_bytes": 25000357,
+      "sha256": "76e1ef1020df73cf858d021f0f1a1715eff4ba801bf0b1ed892c9852027a2ffc"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_4.zip",
+      "source": "reporting",
+      "month": "2011-04",
+      "compressed_bytes": 24232101,
+      "sha256": "c8d5793387fdad8fdc8705dc5b924e2fcf1e885d1b2cd66755e2c40332fdbd11"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_5.zip",
+      "source": "reporting",
+      "month": "2011-05",
+      "compressed_bytes": 24866866,
+      "sha256": "378431dfe92b4d6340d9a8522ccb4df3211af3817552073ff157610e0c82200b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_6.zip",
+      "source": "reporting",
+      "month": "2011-06",
+      "compressed_bytes": 25634553,
+      "sha256": "6af8b294b53316f49b6af9938e8d0956aba09c3333a50e0fc6441e1d93ed1ef7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_7.zip",
+      "source": "reporting",
+      "month": "2011-07",
+      "compressed_bytes": 26105790,
+      "sha256": "277fda336bb5a1593a708d5e6da1c2c50e553e419c2923b8a0cd69fab77c1205"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_8.zip",
+      "source": "reporting",
+      "month": "2011-08",
+      "compressed_bytes": 25846986,
+      "sha256": "f68df0789a8f8fff50fe4743cdbaa03a3acb9bf30b15b1940f614ba333f138b7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_9.zip",
+      "source": "reporting",
+      "month": "2011-09",
+      "compressed_bytes": 23005105,
+      "sha256": "5a7ad1603b48c974ecb815a8fe98a3faf074c7409ce004a86b7661106d39f5f7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_10.zip",
+      "source": "reporting",
+      "month": "2011-10",
+      "compressed_bytes": 23558765,
+      "sha256": "f1a25ce3388cc903a4184d5670cd331cc3f73a1b0d891152048079708c636dba"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_11.zip",
+      "source": "reporting",
+      "month": "2011-11",
+      "compressed_bytes": 23020406,
+      "sha256": "f02e810a3d8c525fdb74ecfb3b966faea85c1cb4fdcba051a2d0f10c1eda85bf"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2011_12.zip",
+      "source": "reporting",
+      "month": "2011-12",
+      "compressed_bytes": 23594838,
+      "sha256": "ceb4ee0e2534d83e1b2e6db5245737c8f88687411ca3862556cf56a1015b34f8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_1.zip",
+      "source": "reporting",
+      "month": "2012-01",
+      "compressed_bytes": 22834251,
+      "sha256": "a74f25479537a7bd8ab6f74a69a2b14b4b3c9b630bd5ba75ee00fc8cc469974d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_2.zip",
+      "source": "reporting",
+      "month": "2012-02",
+      "compressed_bytes": 21907621,
+      "sha256": "73768e4bee10ed04d6ad8ce677242a17dd7a845d16284da92ac33a43d17366a1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_3.zip",
+      "source": "reporting",
+      "month": "2012-03",
+      "compressed_bytes": 25155682,
+      "sha256": "454d757d4f6c6dfba16c3f17de940015337d72ecc908067ee369461916e2188f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_4.zip",
+      "source": "reporting",
+      "month": "2012-04",
+      "compressed_bytes": 24119225,
+      "sha256": "9da209bc308f93e0a7a5694072260aa9b35a6be690036d4134cf9d981eca905f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_5.zip",
+      "source": "reporting",
+      "month": "2012-05",
+      "compressed_bytes": 24918761,
+      "sha256": "ef8085eb45f13696f08c8bcc5a1c9de6318435f6c4fc597ccf8fc2ae2486280c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_6.zip",
+      "source": "reporting",
+      "month": "2012-06",
+      "compressed_bytes": 25862389,
+      "sha256": "6a94d01a6cab3186729f145a3bbd99ef41d4419bf313fc466f5572d622695491"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_7.zip",
+      "source": "reporting",
+      "month": "2012-07",
+      "compressed_bytes": 26938852,
+      "sha256": "84132fb23cd38e7132deb2efb5fba49e03d4ccf61b1c882f440185b886bc871a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_8.zip",
+      "source": "reporting",
+      "month": "2012-08",
+      "compressed_bytes": 26772788,
+      "sha256": "64180103cd16d14c57a62bfef6a7fc2798275ab899bf02ab6879deb79bd2f151"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_9.zip",
+      "source": "reporting",
+      "month": "2012-09",
+      "compressed_bytes": 23762763,
+      "sha256": "9d99baa02d3b1a29b979f4d3fb7399680087c05af96acffac906c37c59005e43"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_10.zip",
+      "source": "reporting",
+      "month": "2012-10",
+      "compressed_bytes": 24737118,
+      "sha256": "0e388f1890697fa4f9c8b42addb41daeceb8a44b2b22bbece4cb4b09c05ee7da"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_11.zip",
+      "source": "reporting",
+      "month": "2012-11",
+      "compressed_bytes": 23960157,
+      "sha256": "422398fdbcd3a5aa9df754877e9fe2d0da528fcd67629e3122f088822ceb17df"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2012_12.zip",
+      "source": "reporting",
+      "month": "2012-12",
+      "compressed_bytes": 24580116,
+      "sha256": "2ae796254f8309e1b9854c4f01b0db1dece60c6a61f3dd29fe3dc2bdb26be0ca"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_1.zip",
+      "source": "reporting",
+      "month": "2013-01",
+      "compressed_bytes": 24575155,
+      "sha256": "9bbb9e38d585de5b9d57ade404d6b5518ce24595e4456152ce52245607c0d1d2"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_2.zip",
+      "source": "reporting",
+      "month": "2013-02",
+      "compressed_bytes": 22924516,
+      "sha256": "2d80d120b9c6827be1019ae4ec15a62efe3ea5b7314592e5c9d4928922e55023"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_3.zip",
+      "source": "reporting",
+      "month": "2013-03",
+      "compressed_bytes": 26603046,
+      "sha256": "9a75d717d0cac7b610eccc8ab13c6e1356bf16fc58531ae1761f965c463c6000"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_4.zip",
+      "source": "reporting",
+      "month": "2013-04",
+      "compressed_bytes": 26330253,
+      "sha256": "453443fdda5901c4d06367cb4881dfbcc840b6660011612305601541d6b4547c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_5.zip",
+      "source": "reporting",
+      "month": "2013-05",
+      "compressed_bytes": 26563332,
+      "sha256": "96a5f9da0f3cf4c180c5ee312b6acd5c6fc0b71f8b48cbb5d3a816a27504f48d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_6.zip",
+      "source": "reporting",
+      "month": "2013-06",
+      "compressed_bytes": 27690084,
+      "sha256": "5b1b54e6704781dff73482aaef898186ef63530b3a310aa5974826ca58d15fd0"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_7.zip",
+      "source": "reporting",
+      "month": "2013-07",
+      "compressed_bytes": 28069733,
+      "sha256": "bf68141864cff4ff531d91959499d4ab5019fb4b3883839c93e658cef9055346"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_8.zip",
+      "source": "reporting",
+      "month": "2013-08",
+      "compressed_bytes": 27589246,
+      "sha256": "0cb787b1f9985199ac5c66e948850af1bb24d522bfe8dc4a1af482f8cfa8be02"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_9.zip",
+      "source": "reporting",
+      "month": "2013-09",
+      "compressed_bytes": 24413224,
+      "sha256": "9a8775712a0e5e8e6bb2648bcece386077d952d10bca5633277b610ab2dedddd"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_10.zip",
+      "source": "reporting",
+      "month": "2013-10",
+      "compressed_bytes": 25246274,
+      "sha256": "67b41dcf3985b510dc9d3d04a090141bdfd3211be4fc72ccff13d9cb78dc4ef0"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_11.zip",
+      "source": "reporting",
+      "month": "2013-11",
+      "compressed_bytes": 24325811,
+      "sha256": "ad2542165aef5f70cbcc3605c087be96a9718099b1943698983a39abb1b01eeb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_12.zip",
+      "source": "reporting",
+      "month": "2013-12",
+      "compressed_bytes": 25988245,
+      "sha256": "b678e1816044a143e6176c6b1beb29eaf37214d7f49dc2a7a7eae4fac96b4079"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_1.zip",
+      "source": "reporting",
+      "month": "2014-01",
+      "compressed_bytes": 23154887,
+      "sha256": "da503579c25a04b837d60fd168671a324a3ceaf256a3f6d6be70102d44487d52"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_2.zip",
+      "source": "reporting",
+      "month": "2014-02",
+      "compressed_bytes": 21227290,
+      "sha256": "60a2a4980bf005d781a833261d2dcb9c7d02db04362f74c2e087878c0c9899c7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_3.zip",
+      "source": "reporting",
+      "month": "2014-03",
+      "compressed_bytes": 24777414,
+      "sha256": "54401c8a4df07b8ec0666d8452125a6b83aef09ae5a5476e560bf8f41bed9b07"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_4.zip",
+      "source": "reporting",
+      "month": "2014-04",
+      "compressed_bytes": 23547434,
+      "sha256": "91d774fd866dd1046c3e9c492b43fc25c9a06e50ef8f89d82eb636ebe0d6da54"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_5.zip",
+      "source": "reporting",
+      "month": "2014-05",
+      "compressed_bytes": 24703166,
+      "sha256": "2a3bd6494c5c86642c107c9e5b4d63760de5d5d0c90bc976e70c3e33417f4ea6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_6.zip",
+      "source": "reporting",
+      "month": "2014-06",
+      "compressed_bytes": 25333082,
+      "sha256": "5ba8d981c86fbf51c9b0c81c516bf4ffbe4cefb96be218aa21b7484062fa510f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_7.zip",
+      "source": "reporting",
+      "month": "2014-07",
+      "compressed_bytes": 25715449,
+      "sha256": "bde5f2c417d54102389cbc5d1bc5bb9e9e67b16cc12a70f61efff681d8e5e521"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_8.zip",
+      "source": "reporting",
+      "month": "2014-08",
+      "compressed_bytes": 24787310,
+      "sha256": "a68a0cd721f0e02d0a54b7c1366f4587084f114dfb005eefe76f58d8da9f46b2"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_9.zip",
+      "source": "reporting",
+      "month": "2014-09",
+      "compressed_bytes": 22611275,
+      "sha256": "359dfadf176aafdfb93ac030853b84a2a0ec20e58f840d79af66041acde811cb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_10.zip",
+      "source": "reporting",
+      "month": "2014-10",
+      "compressed_bytes": 24053472,
+      "sha256": "b28b064520b376cce2afd7626ba3bc6c6a9b5df97d63f316c27aa01288e48e19"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_11.zip",
+      "source": "reporting",
+      "month": "2014-11",
+      "compressed_bytes": 22941862,
+      "sha256": "4eba9345e808e35121965282b78027315282e54056aeb7ebea673c63af8ce1eb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2014_12.zip",
+      "source": "reporting",
+      "month": "2014-12",
+      "compressed_bytes": 24192753,
+      "sha256": "8884ae0ca2377b889b38fd065e6d70edfeda447af53085d4bc6a6bb25e4c72a8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_1.zip",
+      "source": "reporting",
+      "month": "2015-01",
+      "compressed_bytes": 23061477,
+      "sha256": "8868b27abf89df0440c74701f915240617be3c64302e8de4a3f577dd4708ae76"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_2.zip",
+      "source": "reporting",
+      "month": "2015-02",
+      "compressed_bytes": 21229556,
+      "sha256": "2a68ad83560b5ba5560cd4ea3eb53ab776bf3b43f3f5b259b6e8adb88837bfd1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_3.zip",
+      "source": "reporting",
+      "month": "2015-03",
+      "compressed_bytes": 24808787,
+      "sha256": "7cd3568901d5eb57ee5ed444924979e52ece01f1df99f186bfa97a782d5b5a01"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_4.zip",
+      "source": "reporting",
+      "month": "2015-04",
+      "compressed_bytes": 23625575,
+      "sha256": "ed518452e9c630d587a7774ea74ca88e5127d758c9bc969ad22a11171146f698"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_5.zip",
+      "source": "reporting",
+      "month": "2015-05",
+      "compressed_bytes": 24332076,
+      "sha256": "b0679c955296b26cb787f4648636842a1ccfbdaa2473fcb3bbed296aac986198"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_6.zip",
+      "source": "reporting",
+      "month": "2015-06",
+      "compressed_bytes": 25759795,
+      "sha256": "792c315d7737a1186388ede08bb6f2a0c2d2e9a6efc2d2dd0c1a26fb511a82c0"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_7.zip",
+      "source": "reporting",
+      "month": "2015-07",
+      "compressed_bytes": 26205185,
+      "sha256": "b675ccf0b763c6e181d1797da61b35b313657e4e6c16a0b9f91c4056e78f546d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_8.zip",
+      "source": "reporting",
+      "month": "2015-08",
+      "compressed_bytes": 25727968,
+      "sha256": "75d5d8c9bf30b0dcc9b3c681ed79216e127c4033a6c889f2e68b549153f481c0"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_9.zip",
+      "source": "reporting",
+      "month": "2015-09",
+      "compressed_bytes": 22575111,
+      "sha256": "a2f1d7c2203e7c94429326cdae64607fbd11b144cf1376f55a42ac70fc0690de"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_10.zip",
+      "source": "reporting",
+      "month": "2015-10",
+      "compressed_bytes": 23879320,
+      "sha256": "4f689e7b9e6410bcfd5ab91235e57523087e53ef4952d7261d1f164f244f08f7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_11.zip",
+      "source": "reporting",
+      "month": "2015-11",
+      "compressed_bytes": 23598907,
+      "sha256": "a0be321e409219daccf4e15e5caf993181b1ce47fd68e1e3e65998a8159f9ff7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2015_12.zip",
+      "source": "reporting",
+      "month": "2015-12",
+      "compressed_bytes": 24458072,
+      "sha256": "463af4e59bcdbc166a841280f3c26859b36af141c9c4c0d482ff15bda874b368"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_1.zip",
+      "source": "reporting",
+      "month": "2016-01",
+      "compressed_bytes": 22645736,
+      "sha256": "b43b3fc96070a8611525e8afffc13ebe9611cb1f5e5dd60a038af7890cad1ca6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_2.zip",
+      "source": "reporting",
+      "month": "2016-02",
+      "compressed_bytes": 21625501,
+      "sha256": "5d970bde6fd575308c446d88321ed3f7ce948a065631b025fb52c55e488bb0d6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_3.zip",
+      "source": "reporting",
+      "month": "2016-03",
+      "compressed_bytes": 24478430,
+      "sha256": "e1470fa6fd0ccea8918c1bf40df24cd1ed3b50324cd92f2f49888f8a15dedc25"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_4.zip",
+      "source": "reporting",
+      "month": "2016-04",
+      "compressed_bytes": 23347686,
+      "sha256": "d8da8ca68cfa9073e15f95bc71f9a1f781a8d02519b9ceb2fff3970eab9ccc3f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_5.zip",
+      "source": "reporting",
+      "month": "2016-05",
+      "compressed_bytes": 23828963,
+      "sha256": "410798763940aea213aff4b87d51e72807e4589f8ca2aa7a64ea2fb70a241832"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_6.zip",
+      "source": "reporting",
+      "month": "2016-06",
+      "compressed_bytes": 24791926,
+      "sha256": "1265d9c22b2c3e3803424fc47b6836f9cad50060e6fe445590c26fc02451790e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_7.zip",
+      "source": "reporting",
+      "month": "2016-07",
+      "compressed_bytes": 27269670,
+      "sha256": "1c54e91116cd8809a58708e23c9f44902f6098f06c033c9fa358c1998421dd07"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_8.zip",
+      "source": "reporting",
+      "month": "2016-08",
+      "compressed_bytes": 26997150,
+      "sha256": "3d50251088a6cd09e1ffae71207665a13e1e1d6d48505ee646f9a4838656b346"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_9.zip",
+      "source": "reporting",
+      "month": "2016-09",
+      "compressed_bytes": 24130587,
+      "sha256": "bd8827b519c2f103a8cb60a19db0d96e0837466b4b863039aa1160e4721385f1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_10.zip",
+      "source": "reporting",
+      "month": "2016-10",
+      "compressed_bytes": 24343522,
+      "sha256": "b8e0b3e2c97a4b45a40e1c94970b369eb401d5b6b755d356cf831605e33db78e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_11.zip",
+      "source": "reporting",
+      "month": "2016-11",
+      "compressed_bytes": 23494141,
+      "sha256": "54fc94f0abcb2207c3f36b3067d870bb3f32c08c0647b4eb21abb8bedf65bbed"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2016_12.zip",
+      "source": "reporting",
+      "month": "2016-12",
+      "compressed_bytes": 24065817,
+      "sha256": "42bdb4ee36dbdc2888ca2e1a85ea7f6a3bf65cc58e7206629dc42bf5d3127735"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_1.zip",
+      "source": "reporting",
+      "month": "2017-01",
+      "compressed_bytes": 23377636,
+      "sha256": "b324cc73e75733c22f06305381a5986ceeb59343979536c53f580fbfb859bb92"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_2.zip",
+      "source": "reporting",
+      "month": "2017-02",
+      "compressed_bytes": 20985199,
+      "sha256": "be95630d0a5602d0e7376596d84e871faa193cfdf4858a28a33851d5e3716363"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_3.zip",
+      "source": "reporting",
+      "month": "2017-03",
+      "compressed_bytes": 25582475,
+      "sha256": "91abd03a7b162dc0a27786c72cea813fc5366694dc4ed503bbde06531fd76102"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_4.zip",
+      "source": "reporting",
+      "month": "2017-04",
+      "compressed_bytes": 24777834,
+      "sha256": "75380f433c63f5924b2cc1152cac3c1cc14c551ec5adc1fd6dad5f9eacd0d9c8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_5.zip",
+      "source": "reporting",
+      "month": "2017-05",
+      "compressed_bytes": 25724973,
+      "sha256": "bdda27c302ef696510dcb737b0ece2d76f4ade8f23d2672c77ae71e2528ed28c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_6.zip",
+      "source": "reporting",
+      "month": "2017-06",
+      "compressed_bytes": 26590778,
+      "sha256": "1b3f1ed15862872e76645567314aac2259e478d7e9d9c58cd26ef4735371922e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_7.zip",
+      "source": "reporting",
+      "month": "2017-07",
+      "compressed_bytes": 26793154,
+      "sha256": "1fcdffe88c8c8d1d2e6c6179b36afe9b9f0dd23bba90af650b73f4c6791914a7"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_8.zip",
+      "source": "reporting",
+      "month": "2017-08",
+      "compressed_bytes": 27330600,
+      "sha256": "f9bb54f2297e40382f78f6443882f300e8a97db3e80ddc1a34e416f3efa50cf9"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_9.zip",
+      "source": "reporting",
+      "month": "2017-09",
+      "compressed_bytes": 23799967,
+      "sha256": "68530e9355bf3fd4500d43eaf0ce6cd8ed433fdac5666bfb7d21144c02918802"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_10.zip",
+      "source": "reporting",
+      "month": "2017-10",
+      "compressed_bytes": 25213844,
+      "sha256": "1b59a7486e5fad4464951934144e61c329bc36195498158020cea02e69328921"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_11.zip",
+      "source": "reporting",
+      "month": "2017-11",
+      "compressed_bytes": 23400520,
+      "sha256": "ca171bcb94f835369d68af28134bf3fc7673e52bece885e5c824d544b8bce9e2"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2017_12.zip",
+      "source": "reporting",
+      "month": "2017-12",
+      "compressed_bytes": 24829541,
+      "sha256": "9f84e7a0022766463dc580cc8d1f7fe041724f39e471032dbb2aba517f464a84"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_1.zip",
+      "source": "reporting",
+      "month": "2018-01",
+      "compressed_bytes": 29202589,
+      "sha256": "d9722f0134287273bfb3c4a44e17fe9ad330ee8aecf14fc0e0f7b9312f793fa3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_2.zip",
+      "source": "reporting",
+      "month": "2018-02",
+      "compressed_bytes": 26783225,
+      "sha256": "8f7f283402b784f61d33e91788a637ded6db296bda41a88536cfd8a2929b86fa"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_3.zip",
+      "source": "reporting",
+      "month": "2018-03",
+      "compressed_bytes": 30193999,
+      "sha256": "8f39974ed7886cb8c1b54ce22867a50167bd4aa65922dd263135da88515ab52b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_4.zip",
+      "source": "reporting",
+      "month": "2018-04",
+      "compressed_bytes": 30781043,
+      "sha256": "d35e81cfce45a634a7cbee24762549d6c1d2812c457ecf5663a61b558c84112b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_5.zip",
+      "source": "reporting",
+      "month": "2018-05",
+      "compressed_bytes": 31736637,
+      "sha256": "2dc7e1aaf04e2decab5c16ff6120c9e6d74e432220ab4748e7ed70c2952f0bcc"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_6.zip",
+      "source": "reporting",
+      "month": "2018-06",
+      "compressed_bytes": 32226333,
+      "sha256": "0e7a70532dac2088ab565cfc2d2cc6ce44e3c0df812445ecb3370855aa1a7638"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_7.zip",
+      "source": "reporting",
+      "month": "2018-07",
+      "compressed_bytes": 32887569,
+      "sha256": "d3fcf16100dd59ed2f1a789dd52b0dd78050c341aaa46e40422b6618f360e271"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_8.zip",
+      "source": "reporting",
+      "month": "2018-08",
+      "compressed_bytes": 33006511,
+      "sha256": "6aae45cee01d6dda1cb0612939ddcc5fe41371cf81b8a0ef42382b9f6a11607b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_9.zip",
+      "source": "reporting",
+      "month": "2018-09",
+      "compressed_bytes": 29882599,
+      "sha256": "32b9423c827b45ffe4569fce650d1e181982be246afa4c478b8ce885bf24908d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_10.zip",
+      "source": "reporting",
+      "month": "2018-10",
+      "compressed_bytes": 31418901,
+      "sha256": "fbe490583915f3fc715ac33ee2c5f467e29facef37be4d9ae6b4b7f36bcdf796"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_11.zip",
+      "source": "reporting",
+      "month": "2018-11",
+      "compressed_bytes": 29969446,
+      "sha256": "409d05a88e646c21b635a7332bf4cc9eb570f62b376b11bfd81049218d1367f8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2018_12.zip",
+      "source": "reporting",
+      "month": "2018-12",
+      "compressed_bytes": 30387123,
+      "sha256": "c5269bc44df690600221d62b31614ad96799bb81e20693d9e9b976f9deefdcde"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_1.zip",
+      "source": "reporting",
+      "month": "2019-01",
+      "compressed_bytes": 29527308,
+      "sha256": "e0d43e9fca6a298a0f67886e15ad3c2a6641fd0e064e7c93a826e827190ace2d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_2.zip",
+      "source": "reporting",
+      "month": "2019-02",
+      "compressed_bytes": 27392090,
+      "sha256": "f875de8d70c18229d0e0d1b2e8d7da83b8cfdf4daa10772256e74586859f5003"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_3.zip",
+      "source": "reporting",
+      "month": "2019-03",
+      "compressed_bytes": 31992570,
+      "sha256": "cacf26234b805c20aa6fe6195616b4e4cdc64d190b684474171b9b045b2e670c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_4.zip",
+      "source": "reporting",
+      "month": "2019-04",
+      "compressed_bytes": 31115601,
+      "sha256": "6da5230e97bfa1fff7526f7100d3075a0872766ddf117a096dc9d2d2b409ae3e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_5.zip",
+      "source": "reporting",
+      "month": "2019-05",
+      "compressed_bytes": 32950743,
+      "sha256": "31ba30855fa8e1633e4d2da04a506f7076276b8b684ef553f756a31297d5b15e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_6.zip",
+      "source": "reporting",
+      "month": "2019-06",
+      "compressed_bytes": 33597362,
+      "sha256": "22baf5bd22a7ecb94d853b4c99563ff076a9262d62c6f137124d1e056a17172d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_7.zip",
+      "source": "reporting",
+      "month": "2019-07",
+      "compressed_bytes": 34226844,
+      "sha256": "60cc698891cc7a074e226d0c2765fab7186884381ee5bb7f8fd120a14a7fcce4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_8.zip",
+      "source": "reporting",
+      "month": "2019-08",
+      "compressed_bytes": 34112844,
+      "sha256": "bfe19fa8fd705998288952234375401909c3a6f4b16aa71431940183120b0f50"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_9.zip",
+      "source": "reporting",
+      "month": "2019-09",
+      "compressed_bytes": 30508709,
+      "sha256": "7673b6d53aa11ea08ae03a74e05c8453301c32d6ba77b62a4f3b93a0e28359fb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_10.zip",
+      "source": "reporting",
+      "month": "2019-10",
+      "compressed_bytes": 32419572,
+      "sha256": "6da37bf93019ac332754da90d440da2c9e8b2c20372eaf32db78bc736cab34ce"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_11.zip",
+      "source": "reporting",
+      "month": "2019-11",
+      "compressed_bytes": 31005144,
+      "sha256": "6ec48d19a3d4813c96b4a96c0cdf9385ade530cc20b193b63ec607bb032de916"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2019_12.zip",
+      "source": "reporting",
+      "month": "2019-12",
+      "compressed_bytes": 33113829,
+      "sha256": "e146e2068c0608622adb028a145efa8abc918c5b7b77a004dd438e9ba11e6a8b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_1.zip",
+      "source": "reporting",
+      "month": "2020-01",
+      "compressed_bytes": 30636034,
+      "sha256": "51a1c727d71039822139e3c507c25a49fb94b31c2a025e8a1c5ffea7577d37d1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_2.zip",
+      "source": "reporting",
+      "month": "2020-02",
+      "compressed_bytes": 29495988,
+      "sha256": "6596cd3c1ff9cb9cfd51dbe60012b79167d89c72ba20918ded71b8b830608853"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_3.zip",
+      "source": "reporting",
+      "month": "2020-03",
+      "compressed_bytes": 30370031,
+      "sha256": "c3f6a248d2d16a805c8108d88563fa95e841c67d9626756c34e67c9bc12e4c7c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_4.zip",
+      "source": "reporting",
+      "month": "2020-04",
+      "compressed_bytes": 12878743,
+      "sha256": "5f8b91120234f4298e59d159a26f9d10df6503707f6c0c83bd4fedf60456cdb6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_5.zip",
+      "source": "reporting",
+      "month": "2020-05",
+      "compressed_bytes": 8640843,
+      "sha256": "7ea09b2420fcdc3106292c396019c7992072844674e069080d9d2b2bf293c899"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_6.zip",
+      "source": "reporting",
+      "month": "2020-06",
+      "compressed_bytes": 10599043,
+      "sha256": "1ad82d56670b360d02a22567b333d82ce0a72ba0c5fc4433c985f3a1fa1ec25a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_7.zip",
+      "source": "reporting",
+      "month": "2020-07",
+      "compressed_bytes": 16735556,
+      "sha256": "3307d8a06f3f10610e2bf2bf1d4a60a74f53c5340d490c8d0487d8854d96a04e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_8.zip",
+      "source": "reporting",
+      "month": "2020-08",
+      "compressed_bytes": 18096690,
+      "sha256": "3670b6c598f5af4452051261ba05094a67c83a3fd72efe309a5afeeb993902b0"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_9.zip",
+      "source": "reporting",
+      "month": "2020-09",
+      "compressed_bytes": 15606322,
+      "sha256": "e2f708c5acd4fceaeb4de528061703bac632727d0a3d714bb4fcc10007515a52"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_10.zip",
+      "source": "reporting",
+      "month": "2020-10",
+      "compressed_bytes": 16897944,
+      "sha256": "084f98e07f9cbe77d8fdbdc983ed6a4333b71f5782d6be9dfe7dbe349a3ddc3b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_11.zip",
+      "source": "reporting",
+      "month": "2020-11",
+      "compressed_bytes": 17835131,
+      "sha256": "f1c4ab06ffb77f39286010f689cc3f274b45a7e8243a4f8c451be037299252b3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2020_12.zip",
+      "source": "reporting",
+      "month": "2020-12",
+      "compressed_bytes": 18544493,
+      "sha256": "f83766cf64df6a7c9868eae409187babc48d63358136989387f0589a90d7c30e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_1.zip",
+      "source": "reporting",
+      "month": "2021-01",
+      "compressed_bytes": 17937103,
+      "sha256": "058bc6f1f017824ebdbbd2ce3da4d5eafd6f4ca58ad823bcce8511434cbdb864"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_2.zip",
+      "source": "reporting",
+      "month": "2021-02",
+      "compressed_bytes": 16566293,
+      "sha256": "d3cd897cf27c0c082abc3f45483e3bc8ceec86241c3569b575d3d0a86b1d75ca"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_3.zip",
+      "source": "reporting",
+      "month": "2021-03",
+      "compressed_bytes": 22052696,
+      "sha256": "9ca9cab885ac61e2a7d61541474f5d302dab56aca5049ce79f5147608daf105e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_4.zip",
+      "source": "reporting",
+      "month": "2021-04",
+      "compressed_bytes": 22456535,
+      "sha256": "24801da98cf769b61dc3e6ed7a978d6891124f38a2b6d4965d791664753be163"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_5.zip",
+      "source": "reporting",
+      "month": "2021-05",
+      "compressed_bytes": 24793587,
+      "sha256": "f7c1bc0e3f8fca8236dd1b19920d9f4240b1bff1f582b1576fab08b81372b037"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_6.zip",
+      "source": "reporting",
+      "month": "2021-06",
+      "compressed_bytes": 28441672,
+      "sha256": "6fd695a0fb6fced47d1a0f046088fe38b19ae88e5627266a7d509a596d827a99"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_7.zip",
+      "source": "reporting",
+      "month": "2021-07",
+      "compressed_bytes": 30524039,
+      "sha256": "756b7b741cfce3d7531435e5a67005241688b591cb7281994fd189685ddd43bd"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_8.zip",
+      "source": "reporting",
+      "month": "2021-08",
+      "compressed_bytes": 30286200,
+      "sha256": "c46387fe04caed6a3a5118962499c32a02552edac3986f305ebbb994e89b169b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_9.zip",
+      "source": "reporting",
+      "month": "2021-09",
+      "compressed_bytes": 27453392,
+      "sha256": "6c883fa9768260f8d3cb65bcb5c9a19e5ba62ba74d69a281200ac9e49d22c369"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_10.zip",
+      "source": "reporting",
+      "month": "2021-10",
+      "compressed_bytes": 29062376,
+      "sha256": "0cf734917438db10c46ddaea5af565f6ce9d01efd5f7f7dd58b506ed46a3a1e1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_11.zip",
+      "source": "reporting",
+      "month": "2021-11",
+      "compressed_bytes": 28360983,
+      "sha256": "2a809f9c05610a5d88fd1d8c0186028a7cafe1feb2dc0de1f92cbe501fa9888f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2021_12.zip",
+      "source": "reporting",
+      "month": "2021-12",
+      "compressed_bytes": 29177719,
+      "sha256": "7d2a51f0b91ac0e6ebcfd1fdc6003033e0c1db177a9ee94949763fa1c28f5e32"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_1.zip",
+      "source": "reporting",
+      "month": "2022-01",
+      "compressed_bytes": 27656931,
+      "sha256": "ca1ae860eaa54f1f5dca6764ae594359bd13bee5a98a9e1d39082733e2fffeeb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_2.zip",
+      "source": "reporting",
+      "month": "2022-02",
+      "compressed_bytes": 24207473,
+      "sha256": "e9124a0af49f69fdf3354de28c929ed03ddf3e685b86820d08bff5230e786b8b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_3.zip",
+      "source": "reporting",
+      "month": "2022-03",
+      "compressed_bytes": 27939418,
+      "sha256": "90ed43e200ba70e19c9817c7e08125245518fd083815b348ec0799aff0fd00c5"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_4.zip",
+      "source": "reporting",
+      "month": "2022-04",
+      "compressed_bytes": 27701512,
+      "sha256": "a6ebfb5e37929860fcb447a24b516972585bc922e459f9cb0c12b40ff1e22b60"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_5.zip",
+      "source": "reporting",
+      "month": "2022-05",
+      "compressed_bytes": 28677421,
+      "sha256": "cf67d5b1da3fbdcea72a969ff3276a9eda8db6d03089e7704be1747ed8dce054"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_6.zip",
+      "source": "reporting",
+      "month": "2022-06",
+      "compressed_bytes": 28846680,
+      "sha256": "c92a18dc11037422eab8131029e3f45c63509f1d491a0bc0d1212ab298b85265"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_7.zip",
+      "source": "reporting",
+      "month": "2022-07",
+      "compressed_bytes": 29564713,
+      "sha256": "edcdae5b306b609ea0b821389e293ae04f3ff9d99fecee623b88e111ce4e9f1a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_8.zip",
+      "source": "reporting",
+      "month": "2022-08",
+      "compressed_bytes": 29039357,
+      "sha256": "e8903c63285608c34578805a33c66b96215d191ec3c350be4f4dc019d94c5b3e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_9.zip",
+      "source": "reporting",
+      "month": "2022-09",
+      "compressed_bytes": 27239747,
+      "sha256": "f158ff276b75d42e4e81a95a27ac7a452bf736269fd7012d3d2736bfb8954810"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_10.zip",
+      "source": "reporting",
+      "month": "2022-10",
+      "compressed_bytes": 27884935,
+      "sha256": "4133e6e526a038cebeadb7858a5dc3711e859801ba78aacd0c51d2c0da14715e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_11.zip",
+      "source": "reporting",
+      "month": "2022-11",
+      "compressed_bytes": 27124951,
+      "sha256": "3a4343f5a2e59d000a9e69bda1888fbc0be6ab18d48076d20b44fb15b1895499"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2022_12.zip",
+      "source": "reporting",
+      "month": "2022-12",
+      "compressed_bytes": 27855593,
+      "sha256": "93ef0f6ede001547b748ca3b20cabc26d7360d728fa73c32242a385a80688bd1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_1.zip",
+      "source": "reporting",
+      "month": "2023-01",
+      "compressed_bytes": 27068766,
+      "sha256": "327924faa362d360747e9e4cf37f461c877441916321754f1789fadd61fd403a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_2.zip",
+      "source": "reporting",
+      "month": "2023-02",
+      "compressed_bytes": 24730977,
+      "sha256": "bfa6eb7bebb53f10603110aa11bdebf00a89f51d870b331f6565181bb943ddbf"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_3.zip",
+      "source": "reporting",
+      "month": "2023-03",
+      "compressed_bytes": 28954576,
+      "sha256": "1a61dce7c50e5c4f074ebff69a833840f4c6be4e71d4a4707be540ace9e6d58b"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_4.zip",
+      "source": "reporting",
+      "month": "2023-04",
+      "compressed_bytes": 27994592,
+      "sha256": "adf3ecf6e3763a55c2acfc1fcf1c0ee0ac5a7ca079cb16cf15be5e39b921f7b4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_5.zip",
+      "source": "reporting",
+      "month": "2023-05",
+      "compressed_bytes": 28333534,
+      "sha256": "aec2e926b11e55f88dd0ac48b649492048b4eba0983f1a564e746546568185b4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_6.zip",
+      "source": "reporting",
+      "month": "2023-06",
+      "compressed_bytes": 29075972,
+      "sha256": "67dc6b993ba2e7c2175a874da7a8fbf12081c23c87523c0a5cd7d2f3e50450a1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_7.zip",
+      "source": "reporting",
+      "month": "2023-07",
+      "compressed_bytes": 30208166,
+      "sha256": "b1b73635dcb2add363bb001d95c3f951e0ce4fc32130cbc76b565a531ced2146"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_8.zip",
+      "source": "reporting",
+      "month": "2023-08",
+      "compressed_bytes": 29539237,
+      "sha256": "d374aa3ec2b844d47c675d17cf71f2ade0af07b20670f9b8a2c6c1f5fe5d57bd"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_9.zip",
+      "source": "reporting",
+      "month": "2023-09",
+      "compressed_bytes": 28047499,
+      "sha256": "4e7bc3f76857accd1d4e493f03fb5ba2c1f68e82496cf16fd61addf4d8464cfa"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_10.zip",
+      "source": "reporting",
+      "month": "2023-10",
+      "compressed_bytes": 29452902,
+      "sha256": "a92cc51c6bb1e7fcf2732e27ac36ebbc92293acf8e3c0b33126abe28698ecf51"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_11.zip",
+      "source": "reporting",
+      "month": "2023-11",
+      "compressed_bytes": 27573257,
+      "sha256": "9ad54595568704a1cb7d821908611c220cf36da4d9a5ccea03b4deb9053b5025"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2023_12.zip",
+      "source": "reporting",
+      "month": "2023-12",
+      "compressed_bytes": 28818502,
+      "sha256": "c8391a3f06749b6ee4dec493fb7974f398b9d066a4e731c4cbb8932eddb774ce"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_1.zip",
+      "source": "reporting",
+      "month": "2024-01",
+      "compressed_bytes": 27573265,
+      "sha256": "fe089b45523f9d4ac0ccd0e176a543d274e914ee5ae5bd384dbaafc7dc06ebfd"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+      "source": "reporting",
+      "month": "2024-02",
+      "compressed_bytes": 25086854,
+      "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_3.zip",
+      "source": "reporting",
+      "month": "2024-03",
+      "compressed_bytes": 29313663,
+      "sha256": "e2c5021406f480e813a52a2ed795c251eb1169613da6a416daf88236db8c9013"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_4.zip",
+      "source": "reporting",
+      "month": "2024-04",
+      "compressed_bytes": 28540589,
+      "sha256": "d8b1e88626a7375d351962917fe5ec132660c1636dc8b91f778627c769e0e15a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_5.zip",
+      "source": "reporting",
+      "month": "2024-05",
+      "compressed_bytes": 31139902,
+      "sha256": "03e4ae26c2d1247de02d0b9a4d87160f8021718abf475a1421de9c45b7d68b04"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_6.zip",
+      "source": "reporting",
+      "month": "2024-06",
+      "compressed_bytes": 31226761,
+      "sha256": "4f329439fd6892aaf89b32908191b2a007e70f775e2551181a22e704ef28a0ab"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_7.zip",
+      "source": "reporting",
+      "month": "2024-07",
+      "compressed_bytes": 34427174,
+      "sha256": "4d992fee134137b3fa43094d7e8cf4a8e6feaa6a422cffb4063f1ed6c7f3f731"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_8.zip",
+      "source": "reporting",
+      "month": "2024-08",
+      "compressed_bytes": 30854511,
+      "sha256": "58d651379af90cc44635657e95fe098567ff954046aec21d6d2cd18424a317f9"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_9.zip",
+      "source": "reporting",
+      "month": "2024-09",
+      "compressed_bytes": 28433978,
+      "sha256": "c0df7503b0050ca46099dab1edfffa33464a0a1031ad712c542af6a4ecece24c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_10.zip",
+      "source": "reporting",
+      "month": "2024-10",
+      "compressed_bytes": 29418453,
+      "sha256": "a417136d6c1663736437dfeeacefa5b93b82e9db322c863c2f57b19bdd3f04fb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_11.zip",
+      "source": "reporting",
+      "month": "2024-11",
+      "compressed_bytes": 28149354,
+      "sha256": "26b6e89e7c1f66163a412380c743c648eb470a9017074de4efbd209f1e09860a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_12.zip",
+      "source": "reporting",
+      "month": "2024-12",
+      "compressed_bytes": 30150370,
+      "sha256": "a324577aa76d1f0aa36239f8010b6b5270fea0ff5ac846177753b76a42c5d01c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_1.zip",
+      "source": "reporting",
+      "month": "2025-01",
+      "compressed_bytes": 27108664,
+      "sha256": "868387dcedaef1b8d8392e608e642219fde50d594c3cf2094aec858167629ccf"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_2.zip",
+      "source": "reporting",
+      "month": "2025-02",
+      "compressed_bytes": 25302583,
+      "sha256": "12dc8dbdb3c8b3c20d4c00a8b188196ae202f781a8760871ae502a9c733d0ecd"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_3.zip",
+      "source": "reporting",
+      "month": "2025-03",
+      "compressed_bytes": 30544825,
+      "sha256": "9c80fbc2112cdbf3f0613ec2001ba019b3ad75511cd69657080736e7eda9cef4"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_4.zip",
+      "source": "reporting",
+      "month": "2025-04",
+      "compressed_bytes": 29369186,
+      "sha256": "f3718431e988e2afd53a1714dfca37f67355b6fc06b02eb506bffa39300d608c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_5.zip",
+      "source": "reporting",
+      "month": "2025-05",
+      "compressed_bytes": 30830593,
+      "sha256": "17c3419d7169b313b2bc8ddd3fd57e1e2d4d959c35f2da17f6a5610d4bac7d63"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_6.zip",
+      "source": "reporting",
+      "month": "2025-06",
+      "compressed_bytes": 31131411,
+      "sha256": "087b75e4e059516ca1181e58955d062f341933adb2706e5b2404ed10c9ecbdc6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_7.zip",
+      "source": "reporting",
+      "month": "2025-07",
+      "compressed_bytes": 32208704,
+      "sha256": "74309a3a734d5104b4c212390c06eb3acacff15124b9cea49ba7d69a609a0d19"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_8.zip",
+      "source": "reporting",
+      "month": "2025-08",
+      "compressed_bytes": 30864245,
+      "sha256": "405668b8a807266236a635efbc1e9364abfb756db1a5c895e45abc9c7b7684f1"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_9.zip",
+      "source": "reporting",
+      "month": "2025-09",
+      "compressed_bytes": 28151630,
+      "sha256": "adc722b1c14944451b20ddcdbeec69bbc092310ab8044f758b8f4b82fde8d017"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_10.zip",
+      "source": "reporting",
+      "month": "2025-10",
+      "compressed_bytes": 30723803,
+      "sha256": "05d14d3fd67fa3e04b97c4d6bc7386f4a6c1cda13d2506cf0e9f0a6c620ed111"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_11.zip",
+      "source": "reporting",
+      "month": "2025-11",
+      "compressed_bytes": 28847755,
+      "sha256": "6d5b68eea3ebb25f3cb2843e701a6c809b5455301b3bbd7802a20d522ed770c8"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2025_12.zip",
+      "source": "reporting",
+      "month": "2025-12",
+      "compressed_bytes": 30337431,
+      "sha256": "a2af96d186bc9997fef47382b8589198281c9a722286d88f30032af8ee7dcd0f"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_1.zip",
+      "source": "reporting",
+      "month": "2026-01",
+      "compressed_bytes": 27312195,
+      "sha256": "9ff58f560519dbc8fbd1b8b9fd2a172ca46d0a9e80f1df4fd48891efca41e89c"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_2.zip",
+      "source": "reporting",
+      "month": "2026-02",
+      "compressed_bytes": 25811524,
+      "sha256": "a18b6de822a63bb881b55983ef039bf02a7cac046e9624e5c1b19b470a5e05cb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_3.zip",
+      "source": "reporting",
+      "month": "2026-03",
+      "compressed_bytes": 31150791,
+      "sha256": "c0864d5dabd522517976e29bb81f0c094d114e3e0e40cd51bc5a238ae4292b9d"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_4.zip",
+      "source": "reporting",
+      "month": "2026-04",
+      "compressed_bytes": 30504623,
+      "sha256": "70e685ffa6042e6c851c4f1e821d774dfe7318d3eb212ac5bfc6a53ea23f3cfb"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_5.zip",
+      "source": "reporting",
+      "month": "2026-05",
+      "compressed_bytes": 31716693,
+      "sha256": "4e7b96999440afec8c92dd23bfbc68a5852e14d9a56c3d0d366f884542ea80b3"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_6.zip",
+      "source": "reporting",
+      "month": "2026-06",
+      "compressed_bytes": 31606062,
+      "sha256": "acd9d03e223e079e54b77065015f0ce9b6de92f1f46148048600cc9813a47a6e"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_7.zip",
+      "source": "reporting",
+      "month": "2026-07",
+      "compressed_bytes": 33075361,
+      "sha256": "61d657eb17f5b6f800ed2f05262a2223c5edf66fe7d9cfb3598c6664a34ed0b6"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_8.zip",
+      "source": "reporting",
+      "month": "2026-08",
+      "compressed_bytes": 32030583,
+      "sha256": "203509350f574f81728ca51175a17360d0413aa990512f8e0c8f1342f5baf23a"
+    },
+    {
+      "path": "data/raw/reporting/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9.zip",
+      "source": "reporting",
+      "month": "2026-09",
+      "compressed_bytes": 28110802,
+      "sha256": "df860a15cf6fa004db86f9449bd17650492b10f0e3854a55acfcb517186f87b0"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_1.zip",
+      "source": "marketing",
+      "month": "2018-01",
+      "compressed_bytes": 33600393,
+      "sha256": "f70e8e248c1ba3f25b29cf1ba81261a6e05ffa21d2779f492a5e646e5450ef52"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_2.zip",
+      "source": "marketing",
+      "month": "2018-02",
+      "compressed_bytes": 30804962,
+      "sha256": "1d1140ac2b439f1bbab46631064ede25be7b8635861871f5ecfe137e9655d398"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_3.zip",
+      "source": "marketing",
+      "month": "2018-03",
+      "compressed_bytes": 34733152,
+      "sha256": "3a493a8163c739052a8bdfda14a796244946c3496aa05c8cec85f64c7c99f64d"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_4.zip",
+      "source": "marketing",
+      "month": "2018-04",
+      "compressed_bytes": 35394422,
+      "sha256": "e1e6bea22013068274704a996b950e85d29c10d7af89789e25498adda630628f"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_5.zip",
+      "source": "marketing",
+      "month": "2018-05",
+      "compressed_bytes": 36528017,
+      "sha256": "868dc3ec5c39a0b87b5738af941135e68ed8aba7f873720147fc939734cf1f4b"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_6.zip",
+      "source": "marketing",
+      "month": "2018-06",
+      "compressed_bytes": 37103201,
+      "sha256": "32ea0e186b842bc1ef845a469c5b65331c78daed3e52bacb1aa3f8a15684f7c3"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_7.zip",
+      "source": "marketing",
+      "month": "2018-07",
+      "compressed_bytes": 37770116,
+      "sha256": "7a8d367d2a7998f40f4cdeab25a431489b12d71836e235c80290025d572528b1"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_8.zip",
+      "source": "marketing",
+      "month": "2018-08",
+      "compressed_bytes": 37985771,
+      "sha256": "80b6a405969737f1f2c21686901d249233810a12ef7066ee399ca73dbc114747"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_9.zip",
+      "source": "marketing",
+      "month": "2018-09",
+      "compressed_bytes": 34398921,
+      "sha256": "cd0408bcc995af7fc38d8947aa247193330072d27ebf49736aeb96061659e05d"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_10.zip",
+      "source": "marketing",
+      "month": "2018-10",
+      "compressed_bytes": 36130068,
+      "sha256": "8f1041410347a409ffe2acb4251255a6aad0dcac9e6cc6a4e1f46a63550a6cbd"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_11.zip",
+      "source": "marketing",
+      "month": "2018-11",
+      "compressed_bytes": 34567105,
+      "sha256": "90e575dfd63c559782a67b670dfdfa0ab14e0185aedb1af348ad21cdb44b7ba6"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2018_12.zip",
+      "source": "marketing",
+      "month": "2018-12",
+      "compressed_bytes": 35175384,
+      "sha256": "221bac4fe61e0e1cbe26c4ac3349c77a5b84bfee26cd04942ad279e826dc93d4"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_1.zip",
+      "source": "marketing",
+      "month": "2019-01",
+      "compressed_bytes": 34217271,
+      "sha256": "c8cc2c6e365d2f48a4e772de7e8d0df0e2cd80d42379c6c03ca81d96d65d501b"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_2.zip",
+      "source": "marketing",
+      "month": "2019-02",
+      "compressed_bytes": 31738702,
+      "sha256": "120efb1842674840a9a63c56388f21b1e060ced58f26191a57f0edbdf6d636df"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_3.zip",
+      "source": "marketing",
+      "month": "2019-03",
+      "compressed_bytes": 36914261,
+      "sha256": "94b81ffc7bae866f319d5ac31b0c87d072b07efefe2cc51ebed464944647573c"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_4.zip",
+      "source": "marketing",
+      "month": "2019-04",
+      "compressed_bytes": 35919647,
+      "sha256": "087833213f34abaef862677d2537fb7afe106df874a6a24a829663d4d0cec794"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_5.zip",
+      "source": "marketing",
+      "month": "2019-05",
+      "compressed_bytes": 37980415,
+      "sha256": "ee9d9902e252c7b07fbe2f0750ef60c692c3d2d637983e0a02969d8a03313feb"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_6.zip",
+      "source": "marketing",
+      "month": "2019-06",
+      "compressed_bytes": 38681632,
+      "sha256": "84f85b4cb0b0acdd11dfcb07feac37d34d996b84cda5bfe85c6a6f6716ac9974"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_7.zip",
+      "source": "marketing",
+      "month": "2019-07",
+      "compressed_bytes": 39372652,
+      "sha256": "f631f81a21b793513a06647b328ffac90f58f61f7c91e8909e3a4cf0b1fdeb93"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_8.zip",
+      "source": "marketing",
+      "month": "2019-08",
+      "compressed_bytes": 39270221,
+      "sha256": "3ca4a0c0876cd7d392c225bb5008907d63f91c4d5d9e54bd1d7ab6a9b759fe1e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_9.zip",
+      "source": "marketing",
+      "month": "2019-09",
+      "compressed_bytes": 35204345,
+      "sha256": "b0b27cdc40cb4bd76e8e78c5c86ee9b13268104c25519786a4f29ed06c5c487f"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_10.zip",
+      "source": "marketing",
+      "month": "2019-10",
+      "compressed_bytes": 37373006,
+      "sha256": "eec336946aff36262c4ee1279fcc102c6478c51c7a8c088c370779548ba7eb80"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_11.zip",
+      "source": "marketing",
+      "month": "2019-11",
+      "compressed_bytes": 35687715,
+      "sha256": "dc222f1df5600e14ab96b94fd37b041878f18af5a718f22e8365902066ff065d"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2019_12.zip",
+      "source": "marketing",
+      "month": "2019-12",
+      "compressed_bytes": 38055647,
+      "sha256": "b903c67cbd156714ba728b79d2c954e1774d7cc7bd5cf6a39ec9473d5a8499dc"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_1.zip",
+      "source": "marketing",
+      "month": "2020-01",
+      "compressed_bytes": 35288718,
+      "sha256": "a92f77e4966aceb79eb88c7f62d5565496b26602ebd5640e3ff0dbac7c7362b4"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_2.zip",
+      "source": "marketing",
+      "month": "2020-02",
+      "compressed_bytes": 33868724,
+      "sha256": "ec779f92633622817956e943d19369ac6cf959a07ddba29b6395eacf33518aa4"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_3.zip",
+      "source": "marketing",
+      "month": "2020-03",
+      "compressed_bytes": 34789585,
+      "sha256": "0c0c855a553bb64e082ab65752dfc5d1774bb77288643ce18800c34b12e1667a"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_4.zip",
+      "source": "marketing",
+      "month": "2020-04",
+      "compressed_bytes": 14443870,
+      "sha256": "8c4684c24469af7f6b6b34c6bf75244d5feaf72795427818e1ce5b70bd350abe"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_5.zip",
+      "source": "marketing",
+      "month": "2020-05",
+      "compressed_bytes": 9807351,
+      "sha256": "2acce24ac4eeee10c6d46bb7d91f1ce7d71b1268adf7b7a43e4d56a02857ac62"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_6.zip",
+      "source": "marketing",
+      "month": "2020-06",
+      "compressed_bytes": 11937688,
+      "sha256": "4cb30e72eb946ee27800f731718dee32eda4818add44dae8ba1916fd91313e94"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_7.zip",
+      "source": "marketing",
+      "month": "2020-07",
+      "compressed_bytes": 18683195,
+      "sha256": "82221cfabf6b46c2385500a350653ae6f057475423a677f6ef42d02fe7b4d2e7"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_8.zip",
+      "source": "marketing",
+      "month": "2020-08",
+      "compressed_bytes": 20312627,
+      "sha256": "825bd2e39505cc34bc1334763d018272f9d7737d6ba241c5c31556b9303a5231"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_9.zip",
+      "source": "marketing",
+      "month": "2020-09",
+      "compressed_bytes": 17755167,
+      "sha256": "b22f2aee53144e2ea2346cc5a8b36ab14dad344b025454ae22c850d57cbc0117"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_10.zip",
+      "source": "marketing",
+      "month": "2020-10",
+      "compressed_bytes": 19207433,
+      "sha256": "be49a9e21d50469bded99ed519473dd262e2baa40af40189a9886156c9e956b8"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_11.zip",
+      "source": "marketing",
+      "month": "2020-11",
+      "compressed_bytes": 20327189,
+      "sha256": "e2872740f779fc3380902b65c958a2686ac2ae71bbe79d578c64beb82cfea7d4"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2020_12.zip",
+      "source": "marketing",
+      "month": "2020-12",
+      "compressed_bytes": 21151304,
+      "sha256": "951af5f567a01c26bf674d06f3eadc005ff3d2f776036796c689245cb9552bea"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_1.zip",
+      "source": "marketing",
+      "month": "2021-01",
+      "compressed_bytes": 20028205,
+      "sha256": "6a74f5a23bd5664449dc7497a81a24362d0fe92379e342339759371ae6115d9d"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_2.zip",
+      "source": "marketing",
+      "month": "2021-02",
+      "compressed_bytes": 18587034,
+      "sha256": "052d36c5c87a1856ca610c9f2e416bc0dc08d0d4c1c06090cb8a88a4d308ed29"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_3.zip",
+      "source": "marketing",
+      "month": "2021-03",
+      "compressed_bytes": 24675708,
+      "sha256": "a032ff7b5b32349387085602aa656129c83b708875946ec23a4fa696188e7239"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_4.zip",
+      "source": "marketing",
+      "month": "2021-04",
+      "compressed_bytes": 25110468,
+      "sha256": "6152b11b31f00be7a76807fc279b986aaa5f4d576d58fa9e3363bda616adaf9c"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_5.zip",
+      "source": "marketing",
+      "month": "2021-05",
+      "compressed_bytes": 27646582,
+      "sha256": "b0ad04910f74d43a01983d92b68bc3b294ecc3ea5c331f2d3b5540b7943577b2"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_6.zip",
+      "source": "marketing",
+      "month": "2021-06",
+      "compressed_bytes": 31778700,
+      "sha256": "27620fef259c6e99901053cee9c784c456f3ce762698701a7e371b501fca7480"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_7.zip",
+      "source": "marketing",
+      "month": "2021-07",
+      "compressed_bytes": 34170650,
+      "sha256": "e1a7644f0340b7999b1179b8cc6c60df7cc14c284af5d35af050b6e836a4921a"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_8.zip",
+      "source": "marketing",
+      "month": "2021-08",
+      "compressed_bytes": 33974411,
+      "sha256": "e5b7b1745851150978334ff9bddd9b2ff63aec747ddb403f5c08c9c58800bb5e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_9.zip",
+      "source": "marketing",
+      "month": "2021-09",
+      "compressed_bytes": 30825390,
+      "sha256": "9e37c1ea29370022aa146ae6b85ad80c3feee64f343894eef09f8a0037dad9fa"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_10.zip",
+      "source": "marketing",
+      "month": "2021-10",
+      "compressed_bytes": 32549012,
+      "sha256": "fecc9127be867ec9fb352cf96cabfd40603647e84338e61fcad2f6a21f6e1f72"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_11.zip",
+      "source": "marketing",
+      "month": "2021-11",
+      "compressed_bytes": 31703015,
+      "sha256": "57aa8fe2498355dd6e7e805b0f423b48be1dd3d3f0b5f5d8e0ca2c604b10a6da"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2021_12.zip",
+      "source": "marketing",
+      "month": "2021-12",
+      "compressed_bytes": 32519798,
+      "sha256": "7be310f46728f2e518098ec0cc3f68734ce3c297a352caca261c7b6772468604"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_1.zip",
+      "source": "marketing",
+      "month": "2022-01",
+      "compressed_bytes": 30752387,
+      "sha256": "e8d70150decd6b0df05c7b1ad27897d1a76ca0bc3779b6881904545a44c22c9b"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_2.zip",
+      "source": "marketing",
+      "month": "2022-02",
+      "compressed_bytes": 26945325,
+      "sha256": "5e36679e1e58121b581319017c15c93ecf7f6d239add06c9f77c9c2950034b63"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_3.zip",
+      "source": "marketing",
+      "month": "2022-03",
+      "compressed_bytes": 30963923,
+      "sha256": "d9faddd43547ac23b2b9dff120a5d9ce5b9c5c2575fa8175acc505e82e1f58e2"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_4.zip",
+      "source": "marketing",
+      "month": "2022-04",
+      "compressed_bytes": 30635513,
+      "sha256": "6425a8c9514bfbbb1a285ec3000527554f31655327cdf9644a6ec36a051dbb80"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_5.zip",
+      "source": "marketing",
+      "month": "2022-05",
+      "compressed_bytes": 31709063,
+      "sha256": "37a188cdbc4dc9218d6a6377197b43bda166d46d7a88ab5f96f163258416a6ec"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_6.zip",
+      "source": "marketing",
+      "month": "2022-06",
+      "compressed_bytes": 31882537,
+      "sha256": "8255c4d9ad46db637c129e0564223d107dfe099f161c6c3776cedfb85c9fc804"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_7.zip",
+      "source": "marketing",
+      "month": "2022-07",
+      "compressed_bytes": 32557278,
+      "sha256": "146ba816b3d440d7a39904752cea9e8b767e9b7e4e0f20cde846af3920d03624"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_8.zip",
+      "source": "marketing",
+      "month": "2022-08",
+      "compressed_bytes": 31985697,
+      "sha256": "8af8747f4ff2062ed38cf96fcd4ec5a2d763c9fd8b296da7c1ddd956491ff08c"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_9.zip",
+      "source": "marketing",
+      "month": "2022-09",
+      "compressed_bytes": 30119040,
+      "sha256": "d6c914abe6c340f054bd5339e2fed3a274c19814163bcef9c87871cacf8031e1"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_10.zip",
+      "source": "marketing",
+      "month": "2022-10",
+      "compressed_bytes": 30771989,
+      "sha256": "01fc3eb2089715df7187bc95a21a015ba01b2224d257fef810475e53d65f4a99"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_11.zip",
+      "source": "marketing",
+      "month": "2022-11",
+      "compressed_bytes": 29861948,
+      "sha256": "50f579b0fcc9f2fce1606322ca57ddd703a4090b8ff2ee0fd2b00f072b7c2659"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2022_12.zip",
+      "source": "marketing",
+      "month": "2022-12",
+      "compressed_bytes": 30639907,
+      "sha256": "c1fdafef25136e65330fe8050dade52413eec238acb0a7bb3478b5c933ac3e14"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_1.zip",
+      "source": "marketing",
+      "month": "2023-01",
+      "compressed_bytes": 30592621,
+      "sha256": "91e86a0df1e6727e12a459597caf5f1571c04db4a4aa13986fdd3fcf5ad46fcf"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_2.zip",
+      "source": "marketing",
+      "month": "2023-02",
+      "compressed_bytes": 27954550,
+      "sha256": "80addb22b8eac6f2387eaa2c1df8bb72ff3c1540851ce8898e72e48a42e8d424"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_3.zip",
+      "source": "marketing",
+      "month": "2023-03",
+      "compressed_bytes": 32510491,
+      "sha256": "2c45916cd96d0e0d2bbbe481861995ab930cfdc5a07f20960f521f21be4fa679"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_4.zip",
+      "source": "marketing",
+      "month": "2023-04",
+      "compressed_bytes": 31511282,
+      "sha256": "48b90360425beb5f91f92421ca0f0b4cff3e280785e0c27a225b8f202174dee7"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_5.zip",
+      "source": "marketing",
+      "month": "2023-05",
+      "compressed_bytes": 31932462,
+      "sha256": "3ede30e01777c020127cf64e083fe413eb491bc41ed2569123f35f1b670ad076"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_6.zip",
+      "source": "marketing",
+      "month": "2023-06",
+      "compressed_bytes": 32626440,
+      "sha256": "b46c88d7ccecff864d3c2daaba8947a726a9181bc7fd7c54fa64ca471e104044"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_7.zip",
+      "source": "marketing",
+      "month": "2023-07",
+      "compressed_bytes": 33867598,
+      "sha256": "97a50c3d4520a555387e1dbac12a5f376e43bdec34a23c848da2b352a3259bb3"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_8.zip",
+      "source": "marketing",
+      "month": "2023-08",
+      "compressed_bytes": 33134150,
+      "sha256": "0c202d6df3991bfd902870178e6de03e342f93f7fe9c7d6a5aceb2b2c0084c91"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_9.zip",
+      "source": "marketing",
+      "month": "2023-09",
+      "compressed_bytes": 31480933,
+      "sha256": "f8001edb256472ac41975e781de99d3d97a3a92d2a7b6fe0aa306ac0e3b02fa0"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_10.zip",
+      "source": "marketing",
+      "month": "2023-10",
+      "compressed_bytes": 33025323,
+      "sha256": "68c5a96d28c6193a85e7257ba131faf0112b810c54e3a9fc38ff61cb66b5bfa0"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_11.zip",
+      "source": "marketing",
+      "month": "2023-11",
+      "compressed_bytes": 31072754,
+      "sha256": "2e376ed81cd9b457a47ae0838b1a4d9f8ddbfbbb4c9ad150934b6a01242d5219"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2023_12.zip",
+      "source": "marketing",
+      "month": "2023-12",
+      "compressed_bytes": 32415374,
+      "sha256": "9747d2b72eb418682728be90ad7326093bc7b448a64bf8b7c2bf4a1f6edde9d1"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_1.zip",
+      "source": "marketing",
+      "month": "2024-01",
+      "compressed_bytes": 31090329,
+      "sha256": "7a96466f2165b93ac1a064422c960e9b3089c2cc8a70c2cbabc8fde1c8b0af31"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_2.zip",
+      "source": "marketing",
+      "month": "2024-02",
+      "compressed_bytes": 28291928,
+      "sha256": "b11ee4c314e6857c780b43117374c3698946e13f6ba601ef4067f4d7eee1074a"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_3.zip",
+      "source": "marketing",
+      "month": "2024-03",
+      "compressed_bytes": 32914089,
+      "sha256": "c80a0c4aea25f0a0df815687d64d2fef592cdb2c68a75a8de3d52199c7b780ec"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_4.zip",
+      "source": "marketing",
+      "month": "2024-04",
+      "compressed_bytes": 32078032,
+      "sha256": "c9cd104a2446749c45bfe2a47bc171cc2c9225ca02f4e2b615fadeea96b97474"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_5.zip",
+      "source": "marketing",
+      "month": "2024-05",
+      "compressed_bytes": 35024172,
+      "sha256": "1926dba27d14d9dce80cf507062ca802d181c3e7f8ce6ffaf143cc35a3350d63"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_6.zip",
+      "source": "marketing",
+      "month": "2024-06",
+      "compressed_bytes": 35163767,
+      "sha256": "b965e1df3f4042c8d2d8bdcb29320295d6c9180b571cf9e21ab8f9438aee02da"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_7.zip",
+      "source": "marketing",
+      "month": "2024-07",
+      "compressed_bytes": 38716020,
+      "sha256": "b1b2dac29ad2d1e3bc52d5151ca43b1ee0d3e0e1c2a941b974f68bef3dd186ad"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_8.zip",
+      "source": "marketing",
+      "month": "2024-08",
+      "compressed_bytes": 34816042,
+      "sha256": "1ca5f66b20a55ab993e10f51ce8c652abd4f56336dc77e8c6b6e86e7c33c6b8e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_9.zip",
+      "source": "marketing",
+      "month": "2024-09",
+      "compressed_bytes": 32118312,
+      "sha256": "c88adb575631d9a64def7b353916203cf4ca621ab08a5c72595320c9b2959558"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_10.zip",
+      "source": "marketing",
+      "month": "2024-10",
+      "compressed_bytes": 33184224,
+      "sha256": "163f6d93d0c4d2e7f6b5d78dfa35e68f462125de16dcb4fc34a80b897c7bf62b"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_11.zip",
+      "source": "marketing",
+      "month": "2024-11",
+      "compressed_bytes": 31833594,
+      "sha256": "e4fc261ea95a7e32d9d6bff8dc22eec53dca752f786f4edc13b5c27f48e88105"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2024_12.zip",
+      "source": "marketing",
+      "month": "2024-12",
+      "compressed_bytes": 34144173,
+      "sha256": "86b6fccb118ac9c8df435b9aeb674f1053873d48cf958248457d03557c263a3f"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_1.zip",
+      "source": "marketing",
+      "month": "2025-01",
+      "compressed_bytes": 31599374,
+      "sha256": "0feaabdbc9e4bd851ef717f342678cdcc5ea0822dd706359aab030bb1a5d1c24"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_2.zip",
+      "source": "marketing",
+      "month": "2025-02",
+      "compressed_bytes": 29442140,
+      "sha256": "080ad48e2826a6b4c3f39690f75a08dea9ad4e0831ff82958656cdb61693dd15"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_3.zip",
+      "source": "marketing",
+      "month": "2025-03",
+      "compressed_bytes": 35460382,
+      "sha256": "ad3f46a598bd529588bfcc004731b893b27999a681804a07a3841b2904d66d48"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_4.zip",
+      "source": "marketing",
+      "month": "2025-04",
+      "compressed_bytes": 34062432,
+      "sha256": "88b88ae1a9b49a03cb82c835481ac8dcf86ff2d378614655638889866767608f"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_5.zip",
+      "source": "marketing",
+      "month": "2025-05",
+      "compressed_bytes": 35708775,
+      "sha256": "261fb75b956abedca34a27db3ae7221437e1a2ce349b5ee9a49ec267d7555b29"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_6.zip",
+      "source": "marketing",
+      "month": "2025-06",
+      "compressed_bytes": 36074147,
+      "sha256": "0cb4038a49962ab92cba33f9840a8eec9671ef19a5afeedfa27998984476b609"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_7.zip",
+      "source": "marketing",
+      "month": "2025-07",
+      "compressed_bytes": 37234575,
+      "sha256": "4aa0c2b27f4f2cbd2d4ec9e2b6eddd323f6bc9148939200ed3526760e48355dd"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_8.zip",
+      "source": "marketing",
+      "month": "2025-08",
+      "compressed_bytes": 35785563,
+      "sha256": "ecbf30c1fd69d43db430915daa90a109d8be981461fd13efcc43db0209ea108e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_9.zip",
+      "source": "marketing",
+      "month": "2025-09",
+      "compressed_bytes": 32624136,
+      "sha256": "852dee3ba0dc7ab124440eac58056e27744f79a73ed2c92b3f59dae3eef12d2e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_10.zip",
+      "source": "marketing",
+      "month": "2025-10",
+      "compressed_bytes": 35550100,
+      "sha256": "60e14dd57856474a351b77935f9e004f05d43aaa37e2c0411f05a6a303c8f3ec"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_11.zip",
+      "source": "marketing",
+      "month": "2025-11",
+      "compressed_bytes": 33429487,
+      "sha256": "858ba018a0f4bea73b140a4052586b492c3790300f5726851593ab3161d26eba"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2025_12.zip",
+      "source": "marketing",
+      "month": "2025-12",
+      "compressed_bytes": 35337872,
+      "sha256": "5597d2d99bc2c2ca92bad7837effe853cac07126e9447498db7bbfb25b834522"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_1.zip",
+      "source": "marketing",
+      "month": "2026-01",
+      "compressed_bytes": 32206577,
+      "sha256": "120ee1cdf2f0958db9a59adb7c275d7ad15aa0910e4daeaf2f2ed70972d3673c"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_2.zip",
+      "source": "marketing",
+      "month": "2026-02",
+      "compressed_bytes": 30316996,
+      "sha256": "b4675446c9a7b4073299a9c893c64af0d364a44cb0e1483909457ceac70c582e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_3.zip",
+      "source": "marketing",
+      "month": "2026-03",
+      "compressed_bytes": 36037927,
+      "sha256": "d606ae6cb912eed1757f13e5540a41a8efe753df68285d685c92eb1b6d804b78"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_4.zip",
+      "source": "marketing",
+      "month": "2026-04",
+      "compressed_bytes": 35796979,
+      "sha256": "b1562f00f7eec5bcb3bdd5061eae10b0622c8a895ac3f03fdb832bcf258a28c0"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_5.zip",
+      "source": "marketing",
+      "month": "2026-05",
+      "compressed_bytes": 37262815,
+      "sha256": "8937678dc8cd5140102a626825e64911833ce80bc3b44d81a83c805779d6d44e"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_6.zip",
+      "source": "marketing",
+      "month": "2026-06",
+      "compressed_bytes": 37040545,
+      "sha256": "8344497b06cc052f0122c90d012a2e78d4308a7b3eec3cc105ce9199f02c8960"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_7.zip",
+      "source": "marketing",
+      "month": "2026-07",
+      "compressed_bytes": 38717338,
+      "sha256": "aecb70ee3235499a9c3965a99aa8c15b92d1b93045474c5ac21415ee198555c0"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_8.zip",
+      "source": "marketing",
+      "month": "2026-08",
+      "compressed_bytes": 37619433,
+      "sha256": "d58c747bec1014eb70e0ad3236e1fb3a66c0697d5f1ba8a3007f6f8d8cbeeba4"
+    },
+    {
+      "path": "data/raw/marketing/On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_2026_9.zip",
+      "source": "marketing",
+      "month": "2026-09",
+      "compressed_bytes": 33142064,
+      "sha256": "50c9121a8334e4bd83d8470418fc9c0f621471ff15385d3e86e028a00eae3d2f"
+    }
+  ],
+  "removed_compressed_bytes": 11677328416,
+  "verified_before_eviction": "All ZIP sizes and SHA-256 digests matched the archive verification receipt. Five PDFs and standalone site rebuilt against frozen evidence with the ZIPs out of data/raw."
+}

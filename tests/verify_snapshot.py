@@ -8,11 +8,11 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from zipfile import ZipFile
+import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from project_paths import EVIDENCE, FINAL_REPORT_NAME, REPORTS, PUBLICATION, REGISTRY, SITE, QA_CACHE
+from project_paths import EVIDENCE, REGISTRY, SITE, DATA, REPORTS, REPORT_NAMES
 
 
 def read(name):
@@ -183,14 +183,21 @@ def verify_publication(key):
         assert all((release/rec[field]).stat().st_size>0 for field in ('PDF','PNG','SVG','源数据'))
         if fid.startswith('F'):
             assert requirements[fid]['执行状态']==rec['状态'], fid
-    report=REPORTS/FINAL_REPORT_NAME
-    assert report.with_suffix('.pdf').read_bytes().startswith(b'%PDF')
-    assert key in (PUBLICATION/'05-final-report.tex').read_text(encoding='utf-8')
-    with ZipFile(report.with_suffix('.docx')) as document:
-        assert document.testzip() is None and key.encode() in document.read('word/document.xml')
-    for log in (QA_CACHE/'latex').glob('*/*.log'):
-        code=log.read_text(encoding='utf-8',errors='replace')
-        assert not re.search(r'Overfull|Missing character|undefined references|ignored error',code),log.name
+    manifest=DATA/'research'/'audit'/'publication.json'
+    edition=manifest.with_name('edition-publication.json')
+    if edition.is_file():
+        manifest=edition
+    if manifest.is_file():
+        build=json.loads(manifest.read_text(encoding='utf-8'))
+        assert build['snapshot']==key
+        assert [r['name'] for r in build['pdfs']]==list(REPORT_NAMES)
+        public_manifest = REGISTRY / 'public-reports.json'
+        public_hashes = json.loads(public_manifest.read_text(encoding='utf-8'))['sha256'] if public_manifest.is_file() else {}
+        for r in build['pdfs']:
+            path=REPORTS/f"{r['name']}.pdf"
+            assert r['path']==path.relative_to(ROOT).as_posix()
+            with path.open('rb') as pdf:
+                assert hashlib.file_digest(pdf,'sha256').hexdigest() in {r['sha256'], public_hashes.get(r['path'])}, path
 
 
 if __name__ == '__main__':

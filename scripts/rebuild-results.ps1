@@ -1,5 +1,6 @@
-param([string]$ToMonth = '2026-09')
+param([string]$ToMonth = '2026-09', [switch]$IsolatedRebuild)
 $ErrorActionPreference = 'Stop'
+if (-not $IsolatedRebuild) { throw '此命令会更新采集与冻结证据。只在另行准备的独立工作区运行；本项目复算请使用 rebuild-research.ps1。' }
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
     function Run-Python {
@@ -23,8 +24,7 @@ try {
     Run-Python -u src/weather_overlap.py
     Run-Python -u src/full_figures.py
     Run-Python -u src/traceability.py
-    Run-Python -u src/rebuild_publication.py
-    Run-Python -u src/experiments.py
+    & (Join-Path $PSScriptRoot 'rebuild-research.ps1')
     Run-Python -u src/build_static.py
     Run-Python -u src/ai_evidence.py
     Run-Python -u tests/verify_snapshot.py --site
@@ -33,7 +33,6 @@ try {
     Run-Python -u tests/verify_web.py
     Run-Python -u tests/verify_figure_workbench.py
     Run-Python -u tests/verify_print_figures.py
-    Run-Python -u src/package.py --manifest-only
 }
 finally { Pop-Location }
 

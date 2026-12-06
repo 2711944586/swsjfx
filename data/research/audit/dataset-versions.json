@@ -1,0 +1,275 @@
+[
+  {
+    "file": ".build/research-v2/tables/airport-carrier-month.parquet",
+    "rows": 464563,
+    "bytes": 6435013,
+    "sha256": "24249627a5e46cdd7d0c274c6aebdf4e58f134eda5fc7123f705c5d91124777f",
+    "fields": {
+      "month": "string",
+      "airport_id": "int32",
+      "carrier": "int32",
+      "airport": "string",
+      "code": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64",
+      "tail_missing": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/airport-day.parquet",
+    "rows": 3052434,
+    "bytes": 22480633,
+    "sha256": "8b672267fa0da7670110cec2159080f4ffe7a1523b83f935c47d0cac02dfebba",
+    "fields": {
+      "day": "date32[day]",
+      "airport_id": "int32",
+      "airport": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/airport-month.parquet",
+    "rows": 102296,
+    "bytes": 1753896,
+    "sha256": "1d17ed072cc17c2bcaf2f4283342e9922fb8db3f6bae2e92d6d46b22a57516eb",
+    "fields": {
+      "month": "string",
+      "airport_id": "int32",
+      "airport": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64",
+      "tail_missing": "int64",
+      "arrival_missing": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/carrier-month.parquet",
+    "rows": 5401,
+    "bytes": 128295,
+    "sha256": "cc6c0fcf046a5724928b6a998f9c0ffcc0ff98a3a4c25c13208f85cc91814c6a",
+    "fields": {
+      "month": "string",
+      "carrier": "int32",
+      "code": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/delay-frequency.parquet",
+    "rows": 38780,
+    "bytes": 91939,
+    "sha256": "8751999741e7aa87aa32fd38adbaa2e36197b9d8630b073f6ac03b7b7521019b",
+    "fields": {
+      "year": "int64",
+      "arrival_minutes": "double",
+      "arrivals": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/monthly-audit.parquet",
+    "rows": 348,
+    "bytes": 29102,
+    "sha256": "2bc03b171309887224d7987711196e6c8145dddfb4a2f1c96e09aca9143c26d1",
+    "fields": {
+      "partition_month": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64",
+      "wrong_month": "int64",
+      "bad_status": "int64",
+      "status_conflict": "int64",
+      "arrival_missing": "int64",
+      "tail_missing": "int64",
+      "bad_dep_clock": "int64",
+      "missing_ids": "int64",
+      "early": "int64",
+      "exactly_on_time": "int64",
+      "minor_delay": "int64",
+      "dual_observed": "int64",
+      "recovered": "int64",
+      "worsened": "int64",
+      "originally_late": "int64",
+      "signed_average_min": "double",
+      "arrival_quantiles_min": "list<element: float>"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/noaa-airport-hour.parquet",
+    "rows": 267362,
+    "bytes": 1016641,
+    "sha256": "4f8f78de332cb304e9fe962292d7fa375a673452219374cd0cf91ab928df30c7",
+    "fields": {
+      "iata": "string",
+      "hour_utc": "timestamp[us]",
+      "quality_tier": "string",
+      "observations": "int64",
+      "mean_wind_ms": "double",
+      "minimum_visibility_m": "double"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/route-month.parquet",
+    "rows": 1525488,
+    "bytes": 16001719,
+    "sha256": "a6a92a54e073d478ed5f1b61f60a2fe969a38ab5001c46ccc05623e0ca29021a",
+    "fields": {
+      "month": "string",
+      "origin": "int32",
+      "dest": "int32",
+      "origin_code": "string",
+      "dest_code": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/route-year.parquet",
+    "rows": 153005,
+    "bytes": 2531019,
+    "sha256": "ca15438f97858f13e6124a527a7a146a3c0248afa786b671731db48cbb119e51",
+    "fields": {
+      "year": "int64",
+      "origin": "int32",
+      "dest": "int32",
+      "origin_code": "string",
+      "dest_code": "string",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/scenario-month.parquet",
+    "rows": 1622365,
+    "bytes": 9748572,
+    "sha256": "a8350d1db0fa482b1efe84a43a89f5b1f0c9c32d00b437c6d7b239da1bfbdbdf",
+    "fields": {
+      "month": "string",
+      "airport_id": "int64",
+      "airport": "string",
+      "carrier": "int64",
+      "daypart": "int64",
+      "flights": "int64",
+      "valid": "int64",
+      "late": "int64",
+      "minutes": "double"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/turn-airport-month.parquet",
+    "rows": 11072,
+    "bytes": 172849,
+    "sha256": "9446579c02639896b130748284ddae769bdbfaad0ba897c94afba5d3536006c7",
+    "fields": {
+      "month": "string",
+      "airport": "int32",
+      "iata": "string",
+      "edges": "int64",
+      "paired": "int64",
+      "mean_gap_min": "double",
+      "short_edges": "int64",
+      "prior_late": "int64",
+      "subsequent_late": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/turn-week-strata.parquet",
+    "rows": 265517,
+    "bytes": 1493559,
+    "sha256": "626d673c3a02ef4173a1aa65248706961fa2c9af046b42eb6a7720822af8a69d",
+    "fields": {
+      "operating_week": "date32[day]",
+      "iata": "string",
+      "daypart": "int32",
+      "gap_band": "string",
+      "weather_band": "string",
+      "weather_quality_tier": "string",
+      "edges": "int64",
+      "paired": "int64",
+      "prior_ok": "int64",
+      "prior_late": "int64",
+      "same_ok": "int64",
+      "same_late": "int64",
+      "other_ok": "int64",
+      "other_late": "int64"
+    }
+  },
+  {
+    "file": ".build/research-v2/tables/weekday-hour.parquet",
+    "rows": 57161,
+    "bytes": 952022,
+    "sha256": "8131291df6f5623d3fb634a47749b062997edb31d52645876f63134b0ff9f241",
+    "fields": {
+      "year": "int64",
+      "month": "int64",
+      "weekday": "int64",
+      "hour": "int32",
+      "records": "int64",
+      "arrivals": "int64",
+      "late15": "int64",
+      "late60": "int64",
+      "late180": "int64",
+      "late_minutes": "double",
+      "cancellations": "int64",
+      "diversions": "int64",
+      "dep_observed": "int64",
+      "dep_late15": "int64"
+    }
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "built_at": "2026-12-04T23:03:00.001087+08:00",
+  "fonts": {
+    "cjk_body": "Noto Serif SC",
+    "cjk_title": "Noto Sans SC",
+    "latin_body": "TeX Gyre Termes (TeX distribution)",
+    "latin_sans": "Noto Sans"
+  },
+  "snapshot": "8c153046166b",
+  "engine": "MiKTeX-XeTeX 4.16 (MiKTeX 25.12)",
+  "baseline_commit": "b9632a6820768c848d24b9be14d671d76ee4ff1d",
+  "git_head": "b9632a6820768c848d24b9be14d671d76ee4ff1d",
+  "python_packages": {
+    "matplotlib": "3.10.0",
+    "duckdb": "1.5.6",
+    "pyarrow": "19.0.0",
+    "scikit-learn": "1.7.2",
+    "statsmodels": "0.14.4",
+    "networkx": "3.4.2"
+  },
+  "analysis_sha256": {
+    "src/research/archives.py": "c241bd389f173694d36b43570b9c37a62415f603826b3b9fdc55c970ac61db65",
+    "src/research/assets.py": "33486c8ebcfc6a26c6509cac824c11c66b3663120ab5f7ce15fcaa68614ed47f",
+    "src/research/atlas.py": "a97e1d9b0100be98aab1be113a05c5a0cb194bce806678bf37a6e23c5c8f54c9",
+    "src/research/baseline.py": "36066679de48a5202a6c234462ca4f59f70901f38474a1c876fe329ec200eeb5",
+    "src/research/china.py": "d6277b45c5aa7929bd18cf554c5bb3994363e6fcbe92bbf889cc95f4c1d16fef",
+    "src/research/common.py": "7de60649228fc7c6b12e44b11a370952f16ac6a4d144f9ac7d2380e0482c8972",
+    "src/research/estimate.py": "bf0b6bc867b4a5f76c39bb6a191a29adf87d7f070f9dafd7a0612734a9547662",
+    "src/research/figures.py": "2e3ba73efd3276530ea76412ffacba98b9429541502ab3ae11467a7d7285da6a",
+    "src/research/figures_extra.py": "9668be44ff65bcd189b56c8306e669dbf217d69d47d270724b041cdd924b003c",
+    "src/research/model.py": "96f4e315aca40b611e60c9c96bd42f76735129250efd5473321a9ed90330f2e2",
+    "src/research/publication.py": "c2810153e302143777583f80e68bf5540cfdd40e23f4e691f593c4e37c7cddfb",
+    "src/research/qa.py": "352f4deee855ca96e0d368e1b35ff6ae05ec07ddb55c2dcf3e6c787c4aac5d0b",
+    "src/research/replay.py": "b0fe82bd058599ec6fbfaf0c775cc4f803e6ffa4eaa9d3dc4e66cd0f1e346b7f",
+    "src/research/scan.py": "a09cd20a9cc5c00a1fa373013f6cf8d5021f04617bb5c41ff12c79d0245bb9fd",
+    "src/research/visual_qa.py": "bef63c6d4f7a759fb723697ac93174d90c88974fabe4e91bf5f0d8ba99f28866"
+  },
+  "release_state": "proofs only",
+  "pdfs": [
+    {
+      "name": "01-商务数据采集实验报告",
+      "path": "reports/01-商务数据采集实验报告.pdf",
+      "sha256": "2e04e8d7c400dce845c494ecdbcce642db26cf197030ff7ac1627b21ef8d64b1",
+      "bytes": 295626,
+      "compile": "latexmk -xelatex"
+    },
+    {
+      "name": "02-商务数据预处理实验报告",
+      "path": "reports/02-商务数据预处理实验报告.pdf",
+      "sha256": "87bc7bf7e068e796576879eac3a6731e7917a51c946ce7c41355421912176d3d",
+      "bytes": 289553,
+      "compile": "latexmk -xelatex"
+    },
+    {
+      "name": "03-商务数据统计分析实验报告",
+      "path": "reports/03-商务数据统计分析实验报告.pdf",
+      "sha256": "ca4c46cfda3333b1eb276f3c0cb7cd81d1e5256c9fb24bf4ab5971e0545abc79",
+      "bytes": 673542,
+      "compile": "latexmk -xelatex"
+    },
+    {
+      "name": "04-商务数据挖掘分析实验报告",
+      "path": "reports/04-商务数据挖掘分析实验报告.pdf",
+      "sha256": "5710d5643e605c67f4542f3e629ab2a636423214e78a34d52b1365960fa8dfb6",
+      "bytes": 362888,
+      "compile": "latexmk -xelatex"
+    },
+    {
+      "name": "05-期末研究报告",
+      "path": "reports/05-期末研究报告.pdf",
+      "sha256": "51edb949cd4b634d1e0bb39a50bc0cd0180b1d78c9bb89985f2ef5a4e15758e0",
+      "bytes": 409065,
+      "compile": "latexmk -xelatex"
+    }
+  ]
+}

@@ -1,5 +1,8 @@
-# Local data and generated outputs
-/data/
+# Large source archives and row-level warehouse partitions stay local.
+# Frozen analysis outputs, audit manifests, snapshots, and figure inputs are shared.
+/data/*
+/data/raw/
+/data/warehouse/
 /datasets/
 /raw/
 /warehouse/
@@ -8,12 +11,13 @@
 /docs/supplements/outline.pdf
 /docs/baseline/
 /docs/audit/release-manifest.json
-/docs/audit/traceability.json
 /docs/audit/*data-removal-receipt.json
 /docs/audit/final-signoff.json
 
 # Data files and archives accidentally placed outside those directories
 *.csv
+!/docs/upgrade/claim_registry.csv
+!/docs/upgrade/figure_registry.csv
 *.tsv
 *.parquet
 *.jsonl
@@ -34,6 +38,25 @@
 *.xz
 *.zst
 *.tar
+
+# Shared, reproducible analysis/results assets (raw and warehouse remain excluded).
+!/data/figure-data/
+!/data/figure-data/**
+!/data/manifest/
+!/data/manifest/**
+!/data/research/
+!/data/research/**
+!/data/snapshot/
+!/data/snapshot/**
+# The two restored snapshots are verified byte-for-byte from their checked-in gzip copies.
+/data/snapshot/research.json
+/data/snapshot/scenario-monthly.csv
+!/docs/audit/traceability.csv
+!/docs/audit/traceability.xlsx
+/report-roster.local.json
+
+# Personal course-reference PDF in the workspace root is not a project deliverable.
+/*.pdf
 
 # Local dependencies, credentials, and editing/build files
 .env

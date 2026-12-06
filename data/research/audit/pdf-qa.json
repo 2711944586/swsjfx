@@ -1,0 +1,420 @@
+{
+  "baseline": 61,
+  "required": 305,
+  "reports": [
+    {
+      "name": "01-商务数据采集实验报告",
+      "path": ".build/research-v2/publication/01-商务数据采集实验报告.pdf",
+      "sha256": "0e53d29a5a14b123d3673544d53a7d5eb76c232b36698fde6a7a71ee12ed6241",
+      "bytes": 239486,
+      "compile": "xelatex (3 passes; latexmk unavailable)",
+      "pages": 6,
+      "page_sizes": [
+        [
+          595.28,
+          841.89
+        ]
+      ],
+      "figures": [
+        "U01",
+        "U02",
+        "U03",
+        "U21"
+      ],
+      "nonembedded_fonts": [],
+      "type3": 0,
+      "blank_pages": [],
+      "sparse_pages": [
+        6
+      ],
+      "outside_pdf_box": [],
+      "raster_objects": 0,
+      "extraction_contains_cjk": true,
+      "replacement_chars": 0,
+      "unknown_references": false,
+      "log_warnings": []
+    },
+    {
+      "name": "02-商务数据预处理实验报告",
+      "path": ".build/research-v2/publication/02-商务数据预处理实验报告.pdf",
+      "sha256": "5b2353a006cc8b5c7a25caa8ecf1a4e4a032cb1e107c64014b8fc856a7c66687",
+      "bytes": 179956,
+      "compile": "xelatex (3 passes; latexmk unavailable)",
+      "pages": 5,
+      "page_sizes": [
+        [
+          595.28,
+          841.89
+        ]
+      ],
+      "figures": [
+        "U04",
+        "U05",
+        "U06"
+      ],
+      "nonembedded_fonts": [],
+      "type3": 0,
+      "blank_pages": [],
+      "sparse_pages": [
+        5
+      ],
+      "outside_pdf_box": [],
+      "raster_objects": 0,
+      "extraction_contains_cjk": true,
+      "replacement_chars": 0,
+      "unknown_references": false,
+      "log_warnings": []
+    },
+    {
+      "name": "03-商务数据统计分析实验报告",
+      "path": ".build/research-v2/publication/03-商务数据统计分析实验报告.pdf",
+      "sha256": "6e82c3ddcbdfbed441db04daf18d1e032af36c0d3a0ae8cb677e5f868d4e1580",
+      "bytes": 390436,
+      "compile": "xelatex (3 passes; latexmk unavailable)",
+      "pages": 9,
+      "page_sizes": [
+        [
+          595.28,
+          841.89
+        ]
+      ],
+      "figures": [
+        "U07",
+        "U08",
+        "U09",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U22"
+      ],
+      "nonembedded_fonts": [],
+      "type3": 0,
+      "blank_pages": [],
+      "sparse_pages": [],
+      "outside_pdf_box": [],
+      "raster_objects": 0,
+      "extraction_contains_cjk": true,
+      "replacement_chars": 0,
+      "unknown_references": false,
+      "log_warnings": []
+    },
+    {
+      "name": "04-商务数据挖掘分析实验报告",
+      "path": ".build/research-v2/publication/04-商务数据挖掘分析实验报告.pdf",
+      "sha256": "b49fc3c1ab0985c34a5d5cc4c830730f5b0f1200b9f3b84c2b61d6187bb7ca19",
+      "bytes": 279679,
+      "compile": "xelatex (3 passes; latexmk unavailable)",
+      "pages": 7,
+      "page_sizes": [
+        [
+          595.28,
+          841.89
+        ]
+      ],
+      "figures": [
+        "U17",
+        "U18",
+        "U19",
+        "U20",
+        "U23",
+        "U24"
+      ],
+      "nonembedded_fonts": [],
+      "type3": 0,
+      "blank_pages": [],
+      "sparse_pages": [
+        7
+      ],
+      "outside_pdf_box": [],
+      "raster_objects": 0,
+      "extraction_contains_cjk": true,
+      "replacement_chars": 0,
+      "unknown_references": false,
+      "log_warnings": []
+    },
+    {
+      "name": "05-期末研究报告",
+      "path": ".build/research-v2/publication/05-期末研究报告.pdf",
+      "sha256": "63816b7738ff3682a0f4a04b0f59e49492cf0305c9bd5b2389657675e60c2051",
+      "bytes": 323894,
+      "compile": "xelatex (3 passes; latexmk unavailable)",
+      "pages": 8,
+      "page_sizes": [
+        [
+          595.28,
+          841.89
+        ]
+      ],
+      "figures": [
+        "U12",
+        "U13",
+        "U15",
+        "U16",
+        "U17",
+        "U20"
+      ],
+      "nonembedded_fonts": [],
+      "type3": 0,
+      "blank_pages": [],
+      "sparse_pages": [],
+      "outside_pdf_box": [],
+      "raster_objects": 0,
+      "extraction_contains_cjk": true,
+      "replacement_chars": 0,
+      "unknown_references": false,
+      "log_warnings": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "U01",
+      "vector": true,
+      "text_words": 24,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "20f7295cef641abe59a88a4addc2e3e8e779e26e127e0ca2f082b2db02e9242d",
+      "source_sha256": "664bacdda985717abe4db1823464d2d3185f6118d83067c3a05e1bb0c22905de"
+    },
+    {
+      "id": "U02",
+      "vector": true,
+      "text_words": 24,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "c57702fc1923e75d3897c1ea52a088bf7f7332c973346fd94ff577e75e60e5d1",
+      "source_sha256": "ebf3b83ba0743121dfc97353dcb6311b0ecce2485c57a8a26f9da6f5b1899ba1"
+    },
+    {
+      "id": "U03",
+      "vector": true,
+      "text_words": 20,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "c0f76a20b81ba8c4e23d904afa50fdff74394494b1680476104cafc2751cf61f",
+      "source_sha256": "cac2b22fcd90b2afe9c6e0af23fbb6fa284d90c59d730871290e1c91505154a4"
+    },
+    {
+      "id": "U04",
+      "vector": true,
+      "text_words": 31,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "e0d8951386f8fad98a22246b6575fc27c821c4b2dc59eebf39e2c375cc3a287d",
+      "source_sha256": "b1dd424299939c05c7dbe5bc7cc9b0067f9b7ced1fbf01e797cc7d01d4998d5a"
+    },
+    {
+      "id": "U05",
+      "vector": true,
+      "text_words": 27,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "779a63712599decc2efa953cbc167e9974bdef51f9ba70703994f678217b263c",
+      "source_sha256": "1fe9c8d4270208982183885009f3280c851c53cc9bc84bb0c73a2a77e275b036"
+    },
+    {
+      "id": "U06",
+      "vector": true,
+      "text_words": 28,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "0ac3229f1a37ffdbbdacf44a069488b8b56e95d690dcd9e07c0a4322a7587771",
+      "source_sha256": "6f2d4b5e08a33562c1ac70d83020bed27b5fc909d65ec755e112e523b9796d97"
+    },
+    {
+      "id": "U07",
+      "vector": true,
+      "text_words": 23,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "564335b89465e5f30a1669a5ade2e2eb3e5226cc71bb2391f916bf7295348ecf",
+      "source_sha256": "bbeea63cfacf33b00e5e89c79131b42ffe150654cf4c7e50cc57f863459888f3"
+    },
+    {
+      "id": "U08",
+      "vector": true,
+      "text_words": 36,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "1db71e72c1db2d29d6c4f3db7668733379f24f5a65ff81d9ad88be00fd256750",
+      "source_sha256": "3123906611415f77b47d9a530f0be45455ded98ef559290ebe2d395fc406df60"
+    },
+    {
+      "id": "U09",
+      "vector": true,
+      "text_words": 57,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "fda600b48bd303d8b2c320f06ce8e3fb456c3f9f2290f1f67690abaed3b61fa4",
+      "source_sha256": "69d2224ddf68782fa2e3c7e64a49f6c9aa32c4f689a850a84826d6afab4bbe87"
+    },
+    {
+      "id": "U10",
+      "vector": true,
+      "text_words": 26,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "bd4fc353f56138ee09efb963d16ccd25689b17236cc1bcac505c783bb46d426e",
+      "source_sha256": "00cfbbcc91a520132cae2372b28963bdeb2c4cfceaef3ad58179ec95236f305c"
+    },
+    {
+      "id": "U11",
+      "vector": true,
+      "text_words": 27,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "8319272f65d1371904e69550f75dbb57022cb73a5ccab5cb592ec4ca4b498e03",
+      "source_sha256": "bea7fd3ddc027199b9373acc7800721cf1f83f6a61d20d9002357360603a13a1"
+    },
+    {
+      "id": "U12",
+      "vector": true,
+      "text_words": 22,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "0e309cb717649db0960f796e6843fa3519b0bd09b8315af6bb8253f89446c336",
+      "source_sha256": "0abfb607b58be5009a1689785b6ee7e346c94d5f363668c9fbe11f90cb819f71"
+    },
+    {
+      "id": "U13",
+      "vector": true,
+      "text_words": 22,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "000ee0ffd578ab5cab69af1d854b6cf96bfefb91c851eb3c5db7efd9893939b1",
+      "source_sha256": "b00a145b711d95866d67eb2ff7672e9821fdcdc19227cfcb705227322ff20ecc"
+    },
+    {
+      "id": "U14",
+      "vector": true,
+      "text_words": 23,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "1258269cdc83eb2065acbd008ffb4bd3e38aa01f98680d049a25468031e1fa95",
+      "source_sha256": "3b036cc9b491b400b9e3cbacb16d387c8d0241717bb37e98acd9f121874c9bc9"
+    },
+    {
+      "id": "U22",
+      "vector": true,
+      "text_words": 14,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "ee59575f07482308adca81a2625b122c96cdc5baaeb2157cca5c9c31b12ce0fc",
+      "source_sha256": "90a36a8e34d5bf9bf939de5f2dc2eddcd7246ede5b098d0610e4b8dd892bca48"
+    },
+    {
+      "id": "U15",
+      "vector": true,
+      "text_words": 48,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "5a14f83c166d115a5ebfef82ca792cc2b143acf072823390a1430dfd3d835677",
+      "source_sha256": "2bbbb8df09286ec77fc759cbd58ce610f5be12b954457c1963a47de2bc1fea79"
+    },
+    {
+      "id": "U16",
+      "vector": true,
+      "text_words": 27,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "aa97b1666a8a6b6fa441e1d0e2c6f62011332f6b613bf036315bac6c23d1ce49",
+      "source_sha256": "1ff0742219db227ab463769226da135dd7bd31e6fb984f3092e52d598fba13e4"
+    },
+    {
+      "id": "U17",
+      "vector": true,
+      "text_words": 52,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "8b907c1889ca1f10c97e77d56951d3d0cf781bd470a5648943454cef045d79a9",
+      "source_sha256": "a3fcdfc13a4c2c889242b309b0c0e20f5b8c3c5fd9fc90b8fe7874fe7cc8893f"
+    },
+    {
+      "id": "U18",
+      "vector": true,
+      "text_words": 29,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "3e9d6b75c15ae7830781d13f611b442beca0df98cd52577b93747153198711b2",
+      "source_sha256": "4d3897b916ec7282e9a1d225574da455b7c70a4dd682c1a85df8327b8c8109f6"
+    },
+    {
+      "id": "U19",
+      "vector": true,
+      "text_words": 86,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "5177bbf7f9ed351eb518bfd9c22fa40e02d9d8e2c35bb38bf52357395f2ce80e",
+      "source_sha256": "ac21c311efcae2eac90102af3b44a1afc8b8575608ac46d838a3aa480a226c97"
+    },
+    {
+      "id": "U20",
+      "vector": true,
+      "text_words": 32,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "1587364a71f8ad5878c1f546d09f402eb3c3dfbed54f7545c46c1f6bea3c50e5",
+      "source_sha256": "34218143df629ab02699a45d41d31a9ffbdcff196fd9474e286c5d3cb68e28f1"
+    },
+    {
+      "id": "U23",
+      "vector": true,
+      "text_words": 30,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "b8a9b7952f741dfde666d9a4e209e5f930fcb5930978216064bfbda5f5f257d4",
+      "source_sha256": "3fd53e988f4966f7189658ecb077b306094e68f654a7c6c4ed568c50827a8e5a"
+    },
+    {
+      "id": "U24",
+      "vector": true,
+      "text_words": 42,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "8922e50a13ddd79b53a1ece5f93898beb08cacae4f102214193be7ac0842caa5",
+      "source_sha256": "95d10d6d49fc377fb63d406199f61c7327ef65c7cca8efdc82120022851e852e"
+    },
+    {
+      "id": "U21",
+      "vector": true,
+      "text_words": 31,
+      "min_font_pt": 9.2,
+      "out_of_bounds": 0,
+      "pdf_sha256": "c42c6ad74d2250443f6f51b43a1a59bafd17c4e5da8ce155dd04e7c6ef630675",
+      "source_sha256": "235e4d8af36c1765424f0bbceae3a0a8c28be51133c74925f7419f8c05ca319d"
+    }
+  ],
+  "embedded_vector_figures": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10",
+    "U11",
+    "U12",
+    "U13",
+    "U14",
+    "U22",
+    "U15",
+    "U16",
+    "U17",
+    "U18",
+    "U19",
+    "U20",
+    "U23",
+    "U24",
+    "U21"
+  ],
+  "gate_checks": {
+    "pages": false,
+    "figure_count": false,
+    "pdf_technical": true,
+    "independent_scientific_and_print_signoff": false
+  }
+}

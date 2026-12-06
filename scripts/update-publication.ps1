@@ -1,28 +1,27 @@
-param([switch]$RebuildFigures, [switch]$WithSite, [string]$PagesCheckout)
-$ErrorActionPreference='Stop'
+param([switch]$Publish, [switch]$Legacy, [switch]$RebuildFigures, [switch]$RequireRelease)
+$ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
-try {
-    function Run-Python {
-        & python -u @args
-        if ($LASTEXITCODE -ne 0) { throw "Python command failed: $args" }
-    }
-    if ($RebuildFigures) { Run-Python src/full_figures.py }
-    Run-Python src/traceability.py
-    Run-Python src/rebuild_publication.py
-    Run-Python src/experiments.py
-    Run-Python tests/verify_layout.py
-    Run-Python tests/verify_print_figures.py
-    Run-Python tests/verify_ai_fallback.py
-    if ($WithSite -or $PagesCheckout) {
-        Run-Python src/build_static.py
-        Run-Python tests/verify_snapshot.py --site
-        Run-Python tests/verify_figure_workbench.py
-        Run-Python tests/verify_web.py
-    }
-    if ($PagesCheckout) {
-        & (Join-Path $PSScriptRoot 'publish-pages.ps1') -PublishDirectory $PagesCheckout
-        Run-Python tests/verify_web.py --live 'https://2711944586.github.io/swsjfx/'
-    }
-    Run-Python src/package.py --manifest-only
+function Invoke-Python([string[]]$Arguments) {
+    & python @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "Python exit $LASTEXITCODE for $($Arguments -join ' ')" }
 }
-finally { Pop-Location }
+try {
+    if (-not $Legacy) {
+        if ($RebuildFigures -or $RequireRelease) { throw 'RebuildFigures and RequireRelease are legacy-only switches.' }
+        $edition = @('-m', 'src.research.edition')
+        if ($Publish) { $edition += '--publish' }
+        Invoke-Python $edition
+        return
+    }
+    if (Test-Path -LiteralPath 'data/research/audit/edition-publication.json') {
+        throw 'Run the legacy publication in a separate workspace; this edition has already been published here.'
+    }
+    Invoke-Python @('-m', 'src.research.baseline')
+    if ($RebuildFigures) { Invoke-Python @('-m', 'src.research.figures') }
+    Invoke-Python @('-m', 'src.research.publication')
+    $qa = @('-m', 'src.research.qa')
+    if ($RequireRelease) { $qa += '--require-release' }
+    Invoke-Python $qa
+} finally {
+    Pop-Location
+}

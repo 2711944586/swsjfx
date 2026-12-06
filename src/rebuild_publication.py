@@ -659,4 +659,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit('Historical generator disabled. Use scripts/update-publication.ps1 for the five reports.')
