@@ -187,7 +187,7 @@ def unit(doc,b,*,report_key=None,single_column=False):
         p=para(doc.add_paragraph(),15.5,0,6,-17)
         p.paragraph_format.left_indent=Pt(17)
         run(p,b['text'],10.5)
-    elif kind=='table':p=table(doc,b,single_column=single_column,compact=report_key=='01' and not single_column)
+    elif kind=='table':p=table(doc,b,single_column=single_column,compact=report_key=='01' and b.get('compact_table',not single_column))
     elif kind=='figure':
         p=para(doc.add_paragraph(),13,6)
         p.paragraph_format.line_spacing=1.0

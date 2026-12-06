@@ -196,6 +196,7 @@ def units(report):
             b['title'] = re.sub(r'^\d+\.\d+\s+', '', b['text'])
         if kind == 'table':
             b['wide']=len(b['rows'][0])>=5
+        full_width_body = first_report and chapter >= 3 and not backmatter
         if first_report:
             if kind == 'chapter' and not backmatter:
                 b['compact_heading']=True
@@ -203,12 +204,12 @@ def units(report):
                 b['compact_table']=not backmatter
                 b['native_grid']=True
                 b['center_table']=True
-                b['wide']=backmatter
+                b['wide']=backmatter or full_width_body
             elif kind == 'figure':
-                b['wide']=False
-            elif backmatter:
+                b['wide']=backmatter or full_width_body
+            elif backmatter or full_width_body:
                 b['wide']=True
-            if backmatter:
+            if backmatter or full_width_body:
                 b['single_column']=True
         if kind == 'table' and len(b['rows']) > 25:
             step=20 if b['wide'] else 8
@@ -241,7 +242,7 @@ def unit_tex(b, navigation=False):
     if kind == 'table': return table_tex(b)
     if kind == 'figure':
         title, note = split_caption(b['caption'])
-        w = figure_width(b)
+        w = figure_width(b, available=FULL if b.get('wide') else COLUMN)
         return (rf'\vskip6bp\centerline{{\href{{https://2711944586.github.io/swsjfx/course-reports.html\#{b["id"]}}}'
                 rf'{{\includegraphics[width={w:.3f}bp]{{../print-figures/{b["id"]}.pdf}}}}}}'
                 rf'\FigureCaption{{{tex(b["number"])}}}{{{tex(title)}}}{{{tex(note)}}}')
@@ -350,6 +351,10 @@ def flow_layout(blocks):
             while i<len(blocks) and blocks[i].get('wide'):
                 nxt=blocks[i]
                 if group and group_height+nxt['h']>BODY_HEIGHT:
+                    # Never leave a section/chapter label at the foot of a
+                    # full-width page without the block it introduces.
+                    if len(group)>1 and group[-1]['kind'] in HEADINGS:
+                        heading=group.pop();group_height-=heading['h'];i-=1
                     pages.append({'wide':group,'single_column':all(x.get('single_column') for x in group)})
                     group=[];group_height=0.0
                 if nxt['h']>BODY_HEIGHT:
@@ -370,6 +375,83 @@ def flow_layout(blocks):
             raise RuntimeError(f"A single column block exceeds page height: {b.get('id',b.get('text',''))}")
         current.append(b);used+=b['h'];i+=1
     close_page()
+    # If the final two-column page has only one short column, rebalance a
+    # suffix from the preceding right column. This keeps the last exhibit
+    # from being stranded on a mostly blank page while preserving reading order.
+    normal_pages=[page for page in pages if 'wide' not in page]
+    if (len(normal_pages)>=2
+            and len(normal_pages[-2].get('columns',[]))==2
+            and len(normal_pages[-1].get('columns',[]))==2
+            and not normal_pages[-1]['columns'][1]):
+        previous,last=normal_pages[-2:]
+        left,right=previous['columns']
+        tail=last['columns'][0]
+        best=None
+        for count in range(1,len(right)):
+            moved=right[-count:]+tail
+            heights=[sum(b['h'] for b in col) for col in (left,right[:-count])]
+            if heights[0]<BODY_HEIGHT*.25 or heights[1]<BODY_HEIGHT*.25:
+                continue
+            for split in range(1,len(moved)):
+                h1=sum(b['h'] for b in moved[:split]);h2=sum(b['h'] for b in moved[split:])
+                if max(h1,h2)>BODY_HEIGHT or min(h1,h2)<BODY_HEIGHT*.24:
+                    continue
+                score=min(h1,h2)
+                if best is None or score>best[0]:best=(score,count,split,moved)
+        if best:
+            _,count,split,moved=best
+            previous['columns'][1]=right[:-count]
+            last['columns']=[moved[:split],moved[split:]]
+    # Rebalance each normal page after a chapter transition or a tall chart
+    # has forced a greedy split. Keep every heading attached to its next block.
+    for page in pages:
+        columns=page.get('columns',[])
+        if 'wide' in page or len(columns)!=2 or not columns[0] or not columns[1]:
+            continue
+        sequence=[*columns[0],*columns[1]]
+        heights=[b['h'] for b in sequence]
+        total=sum(heights)
+        best=None
+        for split in range(1,len(sequence)):
+            if sequence[split-1]['kind'] in HEADINGS:
+                continue
+            left=sum(heights[:split]);right=total-left
+            if max(left,right)>BODY_HEIGHT:
+                continue
+            score=min(left,right)
+            if best is None or score>best[0]:best=(score,split)
+        if best:
+            split=best[1]
+            page['columns']=[sequence[:split],sequence[split:]]
+    # Greedy column breaks can strand a short tail on a second page even when
+    # the two pages' blocks fit in one balanced spread. Repartition adjacent
+    # two-column pages at block boundaries before final pagination.
+    page_index=0
+    while page_index<len(pages)-1:
+        first,second=pages[page_index:page_index+2]
+        if 'wide' in first or 'wide' in second:
+            page_index+=1
+            continue
+        sequence=[*first.get('columns',[[],[]])[0],*first.get('columns',[[],[]])[1],
+                  *second.get('columns',[[],[]])[0],*second.get('columns',[[],[]])[1]]
+        heights=[b['h'] for b in sequence]
+        total=sum(heights)
+        best=None
+        if BODY_HEIGHT*1.2<=total<=BODY_HEIGHT*2:
+            for split in range(1,len(sequence)):
+                if sequence[split-1]['kind'] in HEADINGS:
+                    continue
+                left=sum(heights[:split]);right=total-left
+                if max(left,right)>BODY_HEIGHT:
+                    continue
+                score=min(left,right)
+                if best is None or score>best[0]:best=(score,split)
+        if best:
+            split=best[1]
+            pages[page_index]={'columns':[sequence[:split],sequence[split:]]}
+            del pages[page_index+1]
+            continue
+        page_index+=1
     return pages
 
 
@@ -444,6 +526,7 @@ def main():
 
 
 if __name__=='__main__': main()
+
 
 
 

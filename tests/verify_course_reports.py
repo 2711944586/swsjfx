@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 from docx import Document
 
-from src.course_reports import (FIGURE_SOURCE, VECTOR_FIGURES, WORK, SOURCE, cover_source)
+from src.course_reports import (FIGURE_SOURCE, VECTOR_FIGURES, WORK, SOURCE, cover_source, units)
 from src.project_paths import REPORTS, LAB_REPORT_NAMES
 
 
@@ -31,6 +31,7 @@ def _svg_png(key):
 def inspect(key, pdf, docx, *, public=False):
     report=json.loads((SOURCE/f'{key}.json').read_text(encoding='utf-8'))
     expected={f['id'] for f in report['body'] if f['kind']=='figure'}
+    wide_figures={b['id']:bool(b.get('wide')) for b in units(report) if b['kind']=='figure'}
     mode='public' if public else 'local'
     with fitz.open(pdf) as paper, ZipFile(docx) as z:
         assert 'dvipdfmx' in paper.metadata['producer'],pdf
@@ -52,8 +53,11 @@ def inspect(key, pdf, docx, *, public=False):
                 assert len(image_info)==expected_rasters,(pdf,i,image_info)
                 for info in image_info:
                     rect=fitz.Rect(info['bbox'])
-                    assert any(rect.intersects(fitz.Rect(link['from'])) for link in chart_links),(pdf,i,rect,chart_links)
-                    assert rect.width < page.rect.width*.46,(pdf,i,'chart must be single-column',rect)
+                    matched=[chart_id for chart_id,link in zip(ids,chart_links) if rect.intersects(fitz.Rect(link['from']))]
+                    assert len(matched)==1,(pdf,i,rect,chart_links)
+                    is_wide=wide_figures.get(matched[0],False)
+                    assert rect.width < page.rect.width*(.90 if is_wide else .46),(pdf,i,'chart width does not match its column layout',matched,rect)
+                    if is_wide:assert rect.width>=page.rect.width*.46,(pdf,i,'full-width chart unexpectedly narrow',matched,rect)
                     assert info['width']>=950,(pdf,i,info)
                     dpi=info['width']/(rect.width/72)
                     assert dpi>=135,(pdf,i,round(dpi,1))
@@ -156,10 +160,14 @@ def compare_native(pdf, proof):
         assert len(word.get_page_images(0))==1 and len(word.get_page_images(len(word)-1))==1
         assert all(not page.get_text().strip() for page in (word[0],word[-1]))
         body=[page for page in list(word)[3:-1]]
-        images=[info for page in body for info in page.get_image_info(xrefs=True)]
+        images=[(page,info) for page in body for info in page.get_image_info(xrefs=True)]
+        figure_order=[b['id'] for b in units(report) if b['kind']=='figure']
+        wide_figures={b['id']:bool(b.get('wide')) for b in units(report) if b['kind']=='figure'}
         assert len(images)==len(expected),(pdf,len(images),len(expected))
-        assert all(info['width']>=600 and info['bbox'][2]-info['bbox'][0]<page.rect.width*.46
-                   for page in body for info in page.get_image_info(xrefs=True))
+        for ident,(page,info) in zip(figure_order,images):
+            ratio=(info['bbox'][2]-info['bbox'][0])/page.rect.width
+            assert info['width']>=600 and ratio<(.90 if wide_figures.get(ident) else .46),(pdf,ident,round(ratio,3))
+            if wide_figures.get(ident):assert ratio>=.46,(pdf,ident,round(ratio,3))
         text=''.join(''.join(page.get_text().split()) for page in body)
         for block in report['body']:
             if block['kind']=='chapter':
