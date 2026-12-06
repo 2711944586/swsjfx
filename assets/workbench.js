@@ -129,7 +129,7 @@
     if(pdf?.word)word.href=pdf.word;else word.removeAttribute('href');
     $('report-gallery').hidden=n!==5;
     link.hidden=!pdf;
-    if(pdf){link.href=pdf.path;link.textContent=`阅读 PDF · ${pdf.pages} 页`;}
+    if(pdf){link.href=pdf.path;link.textContent=`PDF · ${pdf.pages} 页`;link.setAttribute('aria-label',`阅读报告 PDF，共 ${pdf.pages} 页`);}
     else{link.removeAttribute('href');link.textContent='';}
     set('report-title',reports[n].title);set('report-subtitle',reports[n].subtitle);set('report-abstract',reports[n].summary||'');
     $('reader-nav').replaceChildren(...reports[n].chapters.map((ch,i)=>{
