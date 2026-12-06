@@ -200,7 +200,16 @@
     if(!group?.open||!list.clientHeight)return;
     const bounds=list.getBoundingClientRect(),row=active.getBoundingClientRect();
     const heading=group.querySelector('summary').getBoundingClientRect();
-    if(row.top<heading.bottom||row.bottom>bounds.bottom)list.scrollTop+=row.top-bounds.top-Math.max(heading.height,list.clientHeight*.3);
+    const top=Math.max(bounds.top+heading.height,heading.bottom)+3;
+    const bottom=Math.min(bounds.bottom,innerHeight)-8;
+    if(row.bottom>bottom)list.scrollTop+=row.bottom-bottom;
+    else if(row.top<top&&heading.top<=bounds.top)list.scrollTop+=row.top-top;
+  }
+
+  function setChapterImmediately(group,open){
+    if(group.open===open)return;
+    group.dataset.locating='';group.open=open;group.querySelector('.chapter-charts').inert=!open;
+    requestAnimationFrame(()=>group.removeAttribute('data-locating'));
   }
 
   function selectDirectoryChart(key){
@@ -209,11 +218,21 @@
     list.querySelector('.chart-link[aria-current=true]')?.removeAttribute('aria-current');
     if(previous&&previous!==group){
       previous.removeAttribute('data-current');
-      if(!$('query').value.trim()&&!$('kind').value&&!chapterChoices.get(Number(previous.dataset.index)))previous.open=false;
+      if(!$('query').value.trim()&&!$('kind').value&&!chapterChoices.get(Number(previous.dataset.index)))setChapterImmediately(previous,false);
     }
-    if(group){group.setAttribute('data-current','');group.open=true;active.setAttribute('aria-current','true');}
+    if(group){group.setAttribute('data-current','');setChapterImmediately(group,true);active.setAttribute('aria-current','true');}
     set('directory-current',key);directoryPosition(key);revealActiveChart();
   }
+
+  $('directory-position').onclick=()=>{
+    const active=$('chart-list').querySelector('.chart-link[aria-current=true]');
+    if(!active)return;
+    const group=active.closest('.chapter-group');
+    if(!group.open){
+      setChapterImmediately(group,true);chapterChoices.set(Number(group.dataset.index),true);
+    }
+    revealActiveChart();active.focus({preventScroll:true});
+  };
 
   function directoryPosition(key){
     const pos=$('directory-position'), index=shown.indexOf(key);
@@ -221,6 +240,7 @@
     pos.hidden=index<0||!chapter;
     if(pos.hidden)return;
     set('directory-section',chapter.title);
+    pos.setAttribute('aria-label',`定位当前图表 ${key}：${chapter.title}，第 ${index+1} 幅，共 ${shown.length} 幅`);
     set('directory-step',`${index+1} / ${shown.length}`);
     pos.style.setProperty('--reading-position',(index+1)/shown.length);
   }
@@ -364,7 +384,7 @@
   function styleWebPlot(layout){
     // Keep the report's chart ink, series encodings and typography. Only the interactive tooltip is themed.
     const family='SG, Microsoft YaHei UI, PingFang SC, sans-serif';
-    layout.hoverlabel={...layout.hoverlabel,bgcolor:'#263930',bordercolor:'#263930',font:{family,color:'#fff',size:13}};
+    layout.hoverlabel={...layout.hoverlabel,bgcolor:'#262123',bordercolor:'#262123',font:{family,color:'#fff',size:13}};
   }
 
   function showReportReference(key){
@@ -659,4 +679,6 @@
   };
   window.addEventListener('popstate',fromHash);
   fromHash();
+  // The local typefaces can change which chapter labels wrap after initial layout.
+  document.fonts.ready.then(()=>requestAnimationFrame(revealActiveChart));
 })();
