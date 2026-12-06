@@ -1,14 +1,12 @@
-"""Compile the four course reports from canonical text and SVG art with XeLaTeX.
+"""Compile four course reports from canonical text and SVG art.
 
-The Word companion intentionally uses fixed-layout PNG pages exported from the same
-TeX job; this is the only mode that promises the same line and page breaks in Word.
+PDF figures remain vector; the Word companion contains editable text and tables,
+with independent chart images rather than page screenshots.
 """
 from __future__ import annotations
 
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-from copy import deepcopy
-from io import BytesIO
+from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -16,21 +14,20 @@ import shutil
 import subprocess
 import xml.etree.ElementTree as ET
 
-import cairosvg
-from docx import Document
-from docx.oxml import OxmlElement
-from docx.shared import Emu, Pt
 import fitz
-from PIL import Image
 
 from src.project_paths import ROOT, BUILD, LAB_REPORT_NAMES, REPORTS
+from .course_word import word
 
 SOURCE = ROOT/'docs/publication/course-reports'
 WORK = BUILD/'course-reports'
-FULL, COL, GAP = 491.28, 234.14, 23.0
+REPORT_ART = SOURCE.parent/'final-study'/'refined'
+# Use the frequency-checked chart for print; leave website assets untouched.
+PRINT_REFINEMENTS = {'04-01'}
+FULL = 491.28
 BODY_HEIGHT = 704.0
 WIDTH, HEIGHT = 595.28, 841.89
-COLBREAK = {'heading','section'}
+HEADINGS = {'chapter', 'heading', 'section'}
 LATEX = {'\\':r'\textbackslash{}', '&':r'\&','%':r'\%','$':r'\$', '#':r'\#', '_':r'\_', '{':r'\{', '}':r'\}', '~':r'\textasciitilde{}', '^':r'\textasciicircum{}', '\n': ' '}
 
 
@@ -39,14 +36,49 @@ def tex(text):
     return ''.join(r'\url{'+p.rstrip('.,')+'}'+p[len(p.rstrip('.,')):] if i%2 else ''.join(LATEX.get(c,c) for c in p) for i,p in enumerate(parts))
 
 
+def vector_pdfs(assets):
+    from playwright.sync_api import sync_playwright
+    # Chromium applies the CJK font fallback specified by the SVG. Cairo's toy
+    # font resolver can render both axis titles as empty boxes on Windows.
+    if not assets:return
+    with sync_playwright() as pw, pw.chromium.launch() as browser:
+        page=browser.new_page()
+        for source,target in assets:
+            raw=source.read_text(encoding='utf-8'); root=ET.fromstring(raw)
+            if any(e.tag.rsplit('}',1)[-1] in {'image','foreignObject'} for e in root.iter()):
+                raise ValueError(f'Nonvector content in {source.name}')
+            def css_length(value):
+                if not value:raise ValueError(f'Missing intrinsic size in {source.name}')
+                value=value.strip()
+                return value if re.fullmatch(r'[0-9.]+(?:px|pt|pc|in|cm|mm)',value) else value+'px' if re.fullmatch(r'[0-9.]+',value) else (_ for _ in ()).throw(ValueError(f'Unsupported SVG size {value!r}'))
+            width,height=(css_length(root.get(dim)) for dim in ('width','height'))
+            page.set_content(f'<!doctype html><meta charset="utf-8"><style>html,body{{margin:0;padding:0}}'
+                f'@page{{size:{width} {height};margin:0}}svg{{display:block}}</style>{raw}')
+            page.evaluate('document.fonts.ready')
+            page.pdf(path=target,prefer_css_page_size=True,print_background=True,page_ranges='1')
+            with fitz.open(target) as pdf:
+                if len(pdf)!=1 or pdf[0].get_images():raise ValueError(f'Rasterized chart {source.name}')
+
+
+def build_figures(files):
+    assets=[]
+    for file in files:
+        refined=file in PRINT_REFINEMENTS
+        svg=(REPORT_ART if refined else SOURCE/'figures')/f'{file}.svg'
+        root=ET.parse(svg).getroot()
+        if any(node.tag.rsplit('}',1)[-1] in {'image','foreignObject'} for node in root.iter()):
+            raise ValueError(f'Nonvector content in {svg.name}')
+        out=WORK/'figures'/f'{file}.pdf'
+        stamp=out.with_suffix('.vector-v3')
+        if not out.exists() or out.stat().st_mtime<svg.stat().st_mtime or not stamp.exists():
+            assets.append((svg,out,stamp))
+    vector_pdfs([(svg,out) for svg,out,_ in assets])
+    for _,_,stamp in assets:stamp.touch()
+
+
 def figure_pdf(file):
-    svg=SOURCE/'figures'/f'{file}.svg'
-    root=ET.parse(svg).getroot()
-    if list(root.iter('{http://www.w3.org/2000/svg}image')):
-        raise ValueError(f'Unexpected raster object in {svg.name}')
-    out=WORK/'figures'/f'{file}.pdf'
-    if not out.exists() or out.stat().st_mtime<svg.stat().st_mtime:
-        cairosvg.svg2pdf(url=str(svg),write_to=str(out))
+    build_figures([file])
+    return WORK/'figures'/f'{file}.pdf'
 
 
 def cover_files(key, mode, job):
@@ -66,16 +98,22 @@ def table_widths(rows):
     return [(FULL-11*(len(width)-1))*w/sum(width) for w in width]
 
 
+def split_caption(text):
+    title, _, note = text.partition('。')
+    return title.strip(), note.strip()
+
+
 def table_tex(b):
     rows=b['rows']; cap=b['caption']
     m=re.match(r'(表[A-Z\d]+\.\d+)\s*(.*)',cap)
     title, note = (m[1], m[2]) if m else ('',cap)
     # The number/title travel with the table; interpretation follows the rows.
-    parts=re.split(r'(?<=。)\s*',note,maxsplit=1)
-    header=(parts[0].removesuffix('。')+('（续）' if b.get('continuation') else '')) if parts else ''
-    tail=parts[1] if len(parts)>1 and not b.get('continuation') else ''
-    lines=[r'\vskip5bp',r'\TableTitle{'+tex(title)+'}{'+tex(header)+'}',
-        r'\begingroup\fontsize{9bp}{12.7bp}\selectfont\setlength{\tabcolsep}{5.5bp}\renewcommand{\arraystretch}{1.2}',
+    header, tail = split_caption(note)
+    if b.get('continuation'):
+        header += '（续）'
+        tail = ''
+    lines=[r'\vskip7bp',r'\TableTitle{'+tex(title)+'}{'+tex(header)+'}',
+        r'\begingroup\fontsize{9.5bp}{13.5bp}\selectfont\setlength{\tabcolsep}{5.5bp}\renewcommand{\arraystretch}{1.18}',
         r'\begin{tabular}{@{}'+''.join(r'>{\raggedright\arraybackslash}p{%.3fbp}'%w for w in table_widths(rows))+r'@{}}\toprule',
         r'\rowcolor{tabfill} '+' & '.join(r'{\heiti '+tex(s)+'}' for s in rows[0])+r' \\\midrule']
     lines.extend(' & '.join(tex(s) for s in row)+r' \\' for row in rows[1:]);lines+= [r'\bottomrule\end{tabular}\par\endgroup']
@@ -84,38 +122,62 @@ def table_tex(b):
 
 
 def units(report):
-    res=[]
-    for b in report['body']:
-        if b['kind']=='table' and len(b['rows'])>23:
-            for i in range(1,len(b['rows']),20):
-                res.append({**b,'rows':[b['rows'][0],*b['rows'][i:i+20]],'continuation':i>1})
+    """Normalize source headings to chapter.section order without altering exhibit IDs."""
+    res = []
+    chapter = section = 0
+    for source in report['body']:
+        b = dict(source)
+        if b.get('id') in PRINT_REFINEMENTS:
+            art=ET.parse(REPORT_ART/f'{b["id"]}.svg').getroot()
+            b.update(width=int(art.get('width')),height=int(art.get('height')))
+        kind = b['kind']
+        if kind == 'chapter':
+            section = 0
+            label = re.match(r'^(第\S+?章|附录[A-Z])\s+(.+)$', b['text'])
+            b['number'], b['title'] = label.groups() if label else (b['text'], '')
+            if b['number'].startswith('第'):
+                chapter += 1
+        elif kind in HEADINGS:
+            section += 1
+            b['number'] = f'{chapter}.{section}'
+            b['title'] = re.sub(r'^\d+\.\d+\s+', '', b['text'])
+        if kind == 'table' and len(b['rows']) > 25:
+            for i in range(1, len(b['rows']), 18):
+                res.append({**b, 'rows': [b['rows'][0], *b['rows'][i:i+18]], 'continuation': i > 1})
         else:
-            res.append(dict(b))
-    for i,b in enumerate(res):
-        b['anchor']=f'u{i}'
-        if b['kind']=='figure': b['width_px'],b['height_px']=b['width'],b['height']
-        b['width']=FULL if b.get('wide') or b['kind']=='chapter' else COL
+            res.append(b)
+    for i, b in enumerate(res):
+        b['anchor'] = f'u{i}'
     return res
 
 
-def unit_tex(b):
-    kind=b['kind']; text=tex(b.get('text','')); a=b['anchor']
-    if kind=='chapter': return rf'\hypertarget{{{a}}}{{}}\Chapter{{{text}}}'
-    if kind=='section': return rf'\hypertarget{{{a}}}{{}}\Section{{{text}}}'
-    if kind=='heading': return rf'\Minor{{{text}}}'
-    if kind=='paragraph': return rf'\Body{{{text}}}'
-    if kind=='reference': return rf'\Reference{{{text}}}'
-    if kind=='table': return table_tex(b)
-    if kind=='figure':
-        w=min(b['width']-8,(264 if b['width']==FULL else 208)*b['width_px']/b['height_px'])
-        return (rf'\vskip5bp\centerline{{\href{{https://2711944586.github.io/swsjfx/course-reports.html\#{b["id"]}}}'
-            rf'{{\includegraphics[width={w:.3f}bp]{{../figures/{b["id"]}.pdf}}}}}}'
-            rf'\FigureCaption{{{tex(b["number"])}}}{{{tex(b["caption"])}}}')
+def heading_label(b):
+    return ' '.join(filter(None, (b['number'], b['title'])))
+
+
+def unit_tex(b, navigation=False):
+    kind = b['kind']
+    text = tex(b.get('text',''))
+    if kind in HEADINGS:
+        cmd = 'Chapter' if kind == 'chapter' else 'Section'
+        a = b['anchor']
+        nav = (rf'\hypertarget{{{a}}}{{}}\pdfbookmark[{int(kind != "chapter")}]'
+               rf'{{{tex(heading_label(b))}}}{{nav-{a}}}') if navigation else ''
+        return nav + rf'\{cmd}{{{tex(b["number"])}}}{{{tex(b["title"])}}}'
+    if kind == 'paragraph': return rf'\Body{{{text}}}'
+    if kind == 'reference': return rf'\Reference{{{text}}}'
+    if kind == 'table': return table_tex(b)
+    if kind == 'figure':
+        title, note = split_caption(b['caption'])
+        w = min(FULL, 430 * b['width'] / b['height']) * b.get('scale', 1)
+        return (rf'\vskip6bp\centerline{{\href{{https://2711944586.github.io/swsjfx/course-reports.html\#{b["id"]}}}'
+                rf'{{\includegraphics[width={w:.3f}bp]{{../figures/{b["id"]}.pdf}}}}}}'
+                rf'\FigureCaption{{{tex(b["number"])}}}{{{tex(title)}}}{{{tex(note)}}}')
     raise ValueError(kind)
 
 
-def box(b):
-    return rf'\Unit{{{FULL if b["width"]==FULL else COL} }}{{{unit_tex(b)}}}'
+def box(b, navigation=False):
+    return rf'\Unit{{{unit_tex(b, navigation=navigation)}}}'
 
 
 def run_tex(job, name):
@@ -131,128 +193,103 @@ def run_tex(job, name):
 
 def measure(blocks, job):
     lines=['\\input{layout}',r'\begin{document}\newdimen\BlockHeight']
-    for i,b in enumerate(blocks):
+    variants = list(blocks)
+    for b in blocks:
+        if b['kind'] == 'figure':
+            # Limit reductions to 8% for dense/wide originals and 15% for other charts.
+            b['compact'] = {**b, 'scale': .92 if b.get('wide') else .85}
+            variants.append(b['compact'])
+    for i, b in enumerate(variants):
         lines.append(rf'\setbox0={box(b)}\BlockHeight=\dimexpr\ht0+\dp0\relax\typeout{{CPHEIGHT:{i}:\the\BlockHeight}}')
-    lines+= [r'\null\end{document}']
-    (job/'measure.tex').write_text('\n'.join(lines),encoding='utf-8')
-    run_tex(job,'measure')
-    matches=re.findall(r'CPHEIGHT:(\d+):([\d.]+)pt',(job/'measure.log').read_text(encoding='utf-8',errors='replace'))
-    assert len(matches)==len(blocks)
-    for idx,h in matches:
-        blocks[int(idx)]['h']=float(h)*72/72.27
-
-
-def col_band(bs):
-    if len(bs)==1:
-        return ([bs[0]],[],bs[0]['h'])
-    ht=[0]
-    for b in bs: ht.append(ht[-1]+b['h'])
-    splits=[i for i in range(1,len(bs)) if bs[i-1]['kind'] not in COLBREAK]
-    if bs[-1]['kind'] in COLBREAK: return None
-    if not splits: return (bs,[],ht[-1])
-    i=min(splits,key=lambda i:(max(ht[i],ht[-1]-ht[i]),abs(i-len(bs)/2)))
-    return bs[:i],bs[i:],max(ht[i],ht[-1]-ht[i])
+    lines += [r'\null\end{document}']
+    (job/'measure.tex').write_text('\n'.join(lines), encoding='utf-8')
+    run_tex(job, 'measure')
+    matches = re.findall(r'CPHEIGHT:(\d+):([\d.]+)pt', (job/'measure.log').read_text(encoding='utf-8', errors='replace'))
+    assert len(matches) == len(variants)
+    for idx, h in matches:
+        variants[int(idx)]['h'] = float(h)*72/72.27
 
 
 def layout(blocks):
-    # Break whole logical units; evaluate candidate pages to avoid a thin trailing page
-    # before appendices, and prevent headings from landing alone at a column/page foot.
-    def bandify(bs):
-        bands=[]; narrow=[]
-        for b in bs:
-            if b['width']==COL: narrow.append(b); continue
-            if narrow:
-                band=col_band(narrow); narrow=[]
-                if band is None: return None
-                bands.append(band)
-            bands.append(([b],None,b['h']))
-        if narrow:
-            band=col_band(narrow)
-            if band is None: return None
-            bands.append(band)
-        return bands
-    n=len(blocks); best={n:(0,[])}
-    for i in range(n-1,-1,-1):
-        options=[]
-        for j in range(i+1,min(n+1,i+55)):
-            group=blocks[i:j]; bands=bandify(group)
-            if bands is None: continue
-            h=sum(b[2] for b in bands)
-            if h>BODY_HEIGHT: break
-            if j not in best or group[-1]['kind'] in COLBREAK|{'chapter'}: continue
-            if j<n and group[-1]['kind']=='section': continue
-            # A modest imbalance within a page is preferable to a separate widow page.
-            imbal=sum(abs(sum(v['h'] for v in l)-sum(v['h'] for v in r)) for l,r,_ in bands if r is not None)
-            short=(BODY_HEIGHT-h)/BODY_HEIGHT
-            cost=8+short*short*(2.5 if j==n else 10)+imbal/700
-            options.append((cost+best[j][0],[bands,*best[j][1]]))
-        if options: best[i]=min(options,key=lambda o:o[0])
-    if 0 not in best: raise RuntimeError(f'Cannot lay out units around {[i for i in range(n) if i not in best][:12]}')
-    return best[0][1]
+    """Fit measured single-column units within each mandatory chapter start.
+
+    Never strand a heading; keep each graphic with its caption. Try the
+    compact figure variant only when it permits an otherwise impossible break.
+    """
+    def paginate(chapter):
+        n = len(chapter)
+        best = {n: (0, n, ())}
+        for i in range(n-1, -1, -1):
+            height = floor = 0
+            charts = []
+            options = []
+            for j in range(i+1, n+1):
+                b = chapter[j-1]
+                height += b['h']
+                compact = b.get('compact')
+                floor += (compact or b)['h']
+                if floor > BODY_HEIGHT:
+                    break
+                if compact:
+                    charts.append((j-1, b['h']-compact['h'], 1-compact['scale']))
+                if j not in best or b['kind'] in HEADINGS:
+                    continue
+                if height <= BODY_HEIGHT:
+                    fits = [(0, height, ())]
+                else:
+                    fits = []
+                    for count in range(1, len(charts)+1):
+                        for chosen in combinations(charts, count):
+                            h = height - sum(savings for _, savings, _ in chosen)
+                            if h <= BODY_HEIGHT:
+                                fits.append((sum(loss for _, _, loss in chosen), h,
+                                             tuple(k for k, _, _ in chosen)))
+                for loss, h, chosen in fits:
+                    short = (BODY_HEIGHT-h)/BODY_HEIGHT
+                    cost = 4 + short**2 * (1.45 if j == n else 1.8) + loss*1.6
+                    options.append((cost+best[j][0], j, chosen))
+            if options:
+                best[i] = min(options)
+        if 0 not in best:
+            raise RuntimeError(f'Cannot fit chapter units starting with {chapter[0]}')
+        pages = []
+        i = 0
+        while i < n:
+            _, j, chosen = best[i]
+            pages.append([b['compact'] if k in chosen else b for k, b in enumerate(chapter[i:j], i)])
+            i = j
+        return pages
+
+    starts = [i for i, b in enumerate(blocks) if b['kind'] == 'chapter']
+    if not starts or starts[0] != 0:
+        raise ValueError('Body must start with a chapter')
+    return [page for start, end in zip(starts, [*starts[1:], len(blocks)])
+            for page in paginate(blocks[start:end])]
 
 
 def write_job(job, report, pages):
-    title=tex(report['title']); lines=['\\input{layout}',r'\hypersetup{pdftitle={'+title+'}}',r'\begin{document}',r'\Card{front.jpg}',r'\Footer{2}\hypertarget{abstract}{}\pdfbookmark[0]{摘要}{abstract-nav}\FrontHeading{摘\quad 要}']
-    for p in report['abstract'][:-1]: lines.append(r'\AbstractParagraph{'+tex(p)+'}')
-    lines.extend([r'\vspace{9bp}\noindent\fontsize{10.5bp}{17bp}\selectfont{\heiti 关键词：}'+tex(report['abstract'][-1])+r'\par\newpage',
-        r'\Footer{3}\pdfbookmark[0]{目录}{toc-nav}\FrontHeading{目\quad 录}',r'\fontsize{11bp}{15bp}\selectfont',r'\ContentsRow{abstract}{摘要}{2}'])
-    for i,bands in enumerate(pages,4):
-        for l,r,h in bands:
-            for b in l+(r or []):
-                if b['kind'] not in {'chapter','section'}: continue
-                label=tex(re.sub(r'\s{2,}',' ',b['text']))
-                style=r'{\heiti '+label+'}' if b['kind']=='chapter' else r'\hspace{1.6em}'+label
-                lines.append(rf'\ContentsRow{{{b["anchor"]}}}{{{style}}}{{{i}}}')
+    title = tex(report['title'])
+    lines = [r'\input{layout}', r'\hypersetup{pdftitle={'+title+'}}',
+             r'\begin{document}', r'\Card{front.jpg}',
+             r'\Footer{2}\hypertarget{abstract}{}\pdfbookmark[0]{摘要}{abstract-nav}\FrontHeading{'+title+r'}{摘\enspace 要}']
+    for p in report['abstract'][:-1]:
+        lines.append(r'\AbstractParagraph{'+tex(p)+'}')
+    lines.extend([r'\Keywords{'+tex(report['abstract'][-1])+r'}\newpage',
+                  r'\Footer{3}\pdfbookmark[0]{目录}{toc-nav}\FrontHeading{'+title+r'}{目\enspace 录}',
+                  r'\ContentsChapter{abstract}{摘要}{}{2}'])
+    for i, page in enumerate(pages, 4):
+        for b in page:
+            if b['kind'] in HEADINGS:
+                cmd = 'ContentsChapter' if b['kind'] == 'chapter' else 'ContentsSection'
+                lines.append(rf'\{cmd}{{{b["anchor"]}}}{{{tex(b["number"])}}}{{{tex(b["title"])}}}{{{i}}}')
     lines.append(r'\newpage')
-    for i,bands in enumerate(pages,4):
+    for i, page in enumerate(pages, 4):
         lines.append(rf'\Header{{{title}}}\Footer{{{i}}}\noindent\vbox{{\offinterlineskip')
-        for l,r,h in bands:
-            for b in l+(r or []):
-                if b['kind'] in {'chapter','section'}:
-                    level=int(b['kind']=='section')
-                    # PDF outline entries are independent of their on-page labels.
-                    lines.append(rf'\pdfbookmark[{level}]{{{tex(b["text"])}}}{{nav-{b["anchor"]}}}')
-            if r is None:
-                lines.append(box(l[0]))
-            else:
-                col=lambda bs: r'\vtop to %.3fbp{\offinterlineskip\kern0pt '%h+''.join(box(b) for b in bs)+r'\vss}'
-                lines.append(r'\hbox to %.2fbp{'%FULL+col(l)+r'\hfil '+col(r)+r'}')
+        lines.extend(box(b, navigation=True) for b in page)
         lines.append(r'}\par\newpage')
     lines.extend([r'\Card{back.jpg}',r'\end{document}'])
-    (job/'report.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (job/'report.tex').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
-
-def word(pdf, result, title, *, scale=3):
-    # Fixed-layout companion: exactly one image span per page, anchored at the
-    # paper origin (not at the paragraph margin) and never recompressed by Word.
-    doc=Document(); doc.core_properties.title=title
-    doc.core_properties.subject='固定版式｜与 XeLaTeX PDF 逐页同版'
-    doc.core_properties.author=''
-    sect=doc.sections[0];sect.page_width=Pt(WIDTH);sect.page_height=Pt(HEIGHT)
-    for margin in ('top_margin','bottom_margin','left_margin','right_margin','header_distance','footer_distance'):
-        setattr(sect,margin,Pt(0))
-    doc.settings.element.append(OxmlElement('w:doNotAutoCompressPictures'))
-    with fitz.open(pdf) as paper:
-        for i,page in enumerate(paper):
-            p=doc.add_paragraph(); fmt=p.paragraph_format;fmt.space_after=Pt(0);fmt.space_before=Pt(0);fmt.line_spacing=Pt(1);fmt.page_break_before=i>0
-            run=p.add_run();run.font.size=Pt(1)
-            cover=i in {0,len(paper)-1}
-            pix=page.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False)
-            im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
-            if not cover:
-                im=im.quantize(256,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE)
-            buf=BytesIO(); im.save(buf,'PNG',optimize=True); buf.seek(0)
-            sh=run.add_picture(buf,width=Pt(WIDTH),height=Pt(HEIGHT)); inline=sh._inline
-            anchor=OxmlElement('wp:anchor')
-            for k,v in dict(distT='0',distB='0',distL='0',distR='0',simplePos='0',relativeHeight='0',behindDoc='0',locked='0',layoutInCell='0',allowOverlap='1').items(): anchor.set(k,v)
-            sp=OxmlElement('wp:simplePos');sp.set('x','0');sp.set('y','0');anchor.append(sp)
-            for face in ('H','V'):
-                pos=OxmlElement('wp:position'+face); pos.set('relativeFrom','page');val=OxmlElement('wp:posOffset');val.text='0';pos.append(val);anchor.append(pos)
-            prop=inline.docPr;prop.set('descr',f'{title}，第{i+1}页。'+('封面' if i==0 else '封底' if cover else re.sub(r'\s+',' ',page.get_text())[:9500]))
-            anchor.append(deepcopy(inline.extent));anchor.append(OxmlElement('wp:wrapNone'))
-            for child in list(inline)[1:]: anchor.append(deepcopy(child))
-            inline.getparent().replace(inline,anchor)
-    result.parent.mkdir(parents=True,exist_ok=True);doc.save(result)
 
 
 def build_one(key,mode,write_word):
@@ -269,7 +306,12 @@ def build_one(key,mode,write_word):
     output=REPORTS/LAB_REPORT_NAMES[int(key)-1] if mode=='local' else WORK/'public'/key
     output.parent.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(pdf,output.with_suffix('.pdf'))
-    if write_word: word(pdf,output.with_suffix('.docx'),report['title'])
+    if write_word:
+        report['key']=key
+        companion=output.with_suffix('.docx')
+        staged=companion.with_suffix('.tmp.docx')
+        word(staged,report,pages)
+        staged.replace(companion)
     print(f'{mode} {key}: {len(pages)+4} pages',flush=True)
 
 
@@ -279,7 +321,7 @@ def main():
     p.add_argument('--public',action='store_true');p.add_argument('--pdf-only',action='store_true');a=p.parse_args()
     (WORK/'figures').mkdir(parents=True,exist_ok=True)
     files=[f.stem for f in (SOURCE/'figures').glob('*.svg') if f.stem[:2] in a.report]
-    with ThreadPoolExecutor(max_workers=5) as pool: list(pool.map(figure_pdf,files))
+    build_figures(files)
     for key in a.report: build_one(key,'public' if a.public else 'local',not a.pdf_only)
 
 

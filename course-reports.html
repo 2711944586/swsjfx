@@ -7,11 +7,11 @@
 <main class="wrap"><section class="report" id="report-01" aria-labelledby="title-01">
   <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/01-front.jpg" width="768" height="1024" alt="商务数据采集实验报告封面" loading="lazy">
     <div><div class="serial">第 01 册 · 17 幅图</div><h2 id="title-01">商务数据采集实验报告</h2>
-      <p class="summary">本实验以美国国内航班公开档案为对象，建立从来源月份、原始归档到分析分区的核验链。主样本由美国运输统计局（BTS）报告承运人版的348个可读月构成，共183,494,601条航段报告；105个月的营销承运人归档仅用于跨产品对账。未取得档案的月份不补零，两端不完整年份不与完整年直接比较。</p>
+      <p class="summary">美国运输统计局（BTS）的报告承运人版和营销承运人版都按月发布，但不能直接拼成一张航班表。本实验以报告版为主样本：1987年10月至1989年12月、2000年1月至2026年9月共取得348个可读月，含183,494,601条航段报告。另保存105个月的营销版归档，专用于核对同一自然月的覆盖和记录差异。未取得档案的月份不补零；起止年份也不与完整年直接比较。</p>
       <div class="actions"><a href="publication/01.pdf">阅读 PDF</a><a href="reports/01-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
     </div></div><div class="grid"><figure id="01-01">
-  <a class="art" href="docs/publication/course-reports/figures/01-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-01.svg" width="1410" height="617" alt="图1.1：两版归档取得时间条码" loading="lazy" decoding="async"></a>
-  <figcaption><strong>图1.1</strong>　两版归档取得时间条码。每一道竖线是一个有实测包长的自然月；空白处表示不在当前双产品归档调查范围内。条码把长时段的覆盖中断和两产品的起始位置分开呈现——版本相邻、日期接近，并不能证明两者的记录可以直接拼接。</figcaption>
+  <a class="art" href="docs/publication/course-reports/figures/01-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-01.svg" width="1410" height="617" alt="图1.1：两版报告的归档月份" loading="lazy" decoding="async"></a>
+  <figcaption><strong>图1.1</strong>　两版报告的归档月份。每条竖线代表一个已取得且有实测包长的自然月；没有竖线的月份不在本次调查范围。</figcaption>
   <a class="full" href="#01-01" aria-label="图1.1的永久链接">定位到此图</a>
 </figure><figure id="01-02">
   <a class="art" href="docs/publication/course-reports/figures/01-02.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-02.svg" width="976" height="879" alt="图1.2：两类月度归档的载荷分布" loading="lazy" decoding="async"></a>
@@ -81,7 +81,7 @@
 </section><section class="report" id="report-02" aria-labelledby="title-02">
   <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/02-front.jpg" width="768" height="1024" alt="商务数据预处理实验报告封面" loading="lazy">
     <div><div class="serial">第 02 册 · 16 幅图</div><h2 id="title-02">商务数据预处理实验报告</h2>
-      <p class="summary">本实验对183,494,601条航段报告建立互斥状态账，在取消、备降、正常但到港结局缺失及有效正常到港之间划定边界。有效正常到港179,579,871条，取消3,482,635条，备降431,725条；取消不赋零延误，也不计入有效到港分母。</p>
+      <p class="summary">清洗的第一步是分清航班状态，而不是填补空值。183,494,601条报告中，有效正常到港179,579,871条，取消3,482,635条，备降431,725条，另有357条正常到港记录缺少延误结局。取消与备降仍计入报告量，但不进入有效到港晚点率；缺少结局也不按零分钟处理。</p>
       <div class="actions"><a href="publication/02.pdf">阅读 PDF</a><a href="reports/02-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
     </div></div><div class="grid"><figure id="02-01">
   <a class="art" href="docs/publication/course-reports/figures/02-01.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-01.svg" width="1385" height="705" alt="图1.2：分母收缩与延误阈值的递进" loading="lazy" decoding="async"></a>
@@ -151,7 +151,7 @@
 </section><section class="report" id="report-03" aria-labelledby="title-03">
   <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/03-front.jpg" width="768" height="1024" alt="商务数据统计分析实验报告封面" loading="lazy">
     <div><div class="serial">第 03 册 · 30 幅图</div><h2 id="title-03">商务数据统计分析实验报告</h2>
-      <p class="summary">本实验从月度周期、星期与计划小时、航班延误尾部以及机场网络四个层面对晚到分布进行描述。到港晚点以有效正常到港为分母；延误分钟、事件次数和规模暴露分别统计，早期覆盖缺口和局部年份不视为零。</p>
+      <p class="summary">本报告用美国国内航班的逐月归档描述晚到的发生频率、持续时间和机场负担。将到港延误至少15分钟记为ARR15，分母只用结局可用的正常到港航段；报告量和取消率另行统计。按有效到港架次汇总，全期ARR15为19.97%。不完整年份只在共同月份内比较。</p>
       <div class="actions"><a href="publication/03.pdf">阅读 PDF</a><a href="reports/03-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
     </div></div><div class="grid"><figure id="03-01">
   <a class="art" href="docs/publication/course-reports/figures/03-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-01.svg" width="1416" height="837" alt="图1.1：三个完整年同月表现的对照" loading="lazy" decoding="async"></a>
@@ -162,8 +162,8 @@
   <figcaption><strong>图1.2</strong>　同月跨年到港晚点的箱体分布。每个观测为一个月的率，按三个年份窗和自然月分组。最后一组包含疫情冲击期。同样位于暑期的月份仍有跨年离散。箱体宽度不代表航班数，某组中位差也不是按班量加权的全期水平。</figcaption>
   <a class="full" href="#03-02" aria-label="图1.2的永久链接">定位到此图</a>
 </figure><figure id="03-03">
-  <a class="art" href="docs/publication/course-reports/figures/03-03.svg" target="_blank" rel="noopener" aria-label="打开图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-03.svg" width="1326" height="792" alt="图1.3：感恩节周边年度差值的箱线图" loading="lazy" decoding="async"></a>
-  <figcaption><strong>图1.3</strong>　感恩节周边年度差值的箱线图。各相对日分别展示跨年度的中位数、四分位区间及最小–最大跨度，描述年度离散程度，不用于单一年份推断。</figcaption>
+  <a class="art" href="docs/publication/course-reports/figures/03-03.svg" target="_blank" rel="noopener" aria-label="打开图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-03.svg" width="1326" height="792" alt="图1.3：感恩节前后各相对日的配对差" loading="lazy" decoding="async"></a>
+  <figcaption><strong>图1.3</strong>　感恩节前后各相对日的配对差。箱体表示相对日前后同星期参照下，各年差值的四分位区间；中线为中位数，须端为最小值和最大值，不是估计量的置信区间。</figcaption>
   <a class="full" href="#03-03" aria-label="图1.3的永久链接">定位到此图</a>
 </figure><figure id="03-04">
   <a class="art" href="docs/publication/course-reports/figures/03-04.svg" target="_blank" rel="noopener" aria-label="打开图1.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-04.svg" width="2074" height="878" alt="图1.4：同月窗口的年度差与构成分解" loading="lazy" decoding="async"></a>
@@ -277,11 +277,11 @@
 </section><section class="report" id="report-04" aria-labelledby="title-04">
   <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/04-front.jpg" width="768" height="1024" alt="商务数据挖掘分析实验报告封面" loading="lazy">
     <div><div class="serial">第 04 册 · 23 幅图</div><h2 id="title-04">商务数据挖掘分析实验报告</h2>
-      <p class="summary">本实验考察同机前序晚到与后序结局的额外关联，并检验该关联能否为高负担场景排序与周转缓冲配置提供依据。异机匹配用于在可比支路内构造对照，按周转间隔和气象观测状态分层；观察率差不解释为因果传导。</p>
+      <p class="summary">同一架飞机前序晚到后，后序航班也可能晚起飞；但同一机场的天气和地面拥堵也会影响不同飞机。实验用异机匹配作对照，并查看周转间隔及天气观测的覆盖。在可配候选中，同机的额外率差为47.11个百分点，四周分块区间为46.62至47.72个百分点。这个差值是匹配样本中的关联，不是延误的因果传导量。</p>
       <div class="actions"><a href="publication/04.pdf">阅读 PDF</a><a href="reports/04-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
     </div></div><div class="grid"><figure id="04-01">
   <a class="art" href="docs/publication/course-reports/figures/04-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-01.svg" width="1441" height="911" alt="图1.1：前后序延误档的联合马赛克" loading="lazy" decoding="async"></a>
-  <figcaption><strong>图1.1</strong>　前后序延误档的联合马赛克。列宽为前序档的边数份额，每列高度为后序条件分布。前序&lt;15分钟占89.1%、15–59分钟占9.8%、≥60分钟占1.0%；对应列内后序≥60分钟的条件比例分别为8%、18%、77%。比较列内高度可读条件比例，比较面积才是全体边的联合频数。调度不随机，格面积不能告诉我们人为改变间隔的影响。</figcaption>
+  <figcaption><strong>图1.1</strong>　前后序延误档的联合马赛克。列宽为前序档的边数份额，每列高度为后序条件分布。前序&lt;15分钟占81.4%、15–59分钟占13.2%、≥60分钟占5.4%；对应列内后序≥60分钟的条件比例分别为2.0%、8.4%、77.0%。比较列内高度可读条件比例，比较面积才是全体边的联合频数。调度不随机，格面积不能告诉我们人为改变间隔的影响。</figcaption>
   <a class="full" href="#04-01" aria-label="图1.1的永久链接">定位到此图</a>
 </figure><figure id="04-02">
   <a class="art" href="docs/publication/course-reports/figures/04-02.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-02.svg" width="2160" height="750" alt="图1.2：不同周转间隔的前后序延误联合分布" loading="lazy" decoding="async"></a>
@@ -368,8 +368,8 @@
   <figcaption><strong>图4.8</strong>　三种规则的遗憾联合形状。固定预算50、效率0.7；每月三个遗憾值各自中心化并除以全距，再投影到三项正交函数。横轴不是日期。三条输入都接近的月份，投影曲线也应接近。遗憾以事后上界为参照，不意味着该上界可以在评分时使用。</figcaption>
   <a class="full" href="#04-22" aria-label="图4.8的永久链接">定位到此图</a>
 </figure><figure id="04-23">
-  <a class="art" href="docs/publication/course-reports/figures/04-23.svg" target="_blank" rel="noopener" aria-label="打开图5.0的 SVG 原图"><img src="docs/publication/course-reports/figures/04-23.svg" width="2178" height="884" alt="图5.0：数据挖掘任务流程" loading="lazy" decoding="async"></a>
-  <figcaption><strong>图5.0</strong>　数据挖掘任务流程。从同机候选边的异机对照出发，第一章确定周转关联的量级；第二、三章分别检验固定名额排序覆盖与概率校准误差；第四章把排序结果接入预算、效率与容量的回放试验；第五章把前四章的代表性发现落回逐月席位账、逐名额概率检查和逐月回放预算表。</figcaption>
+  <a class="art" href="docs/publication/course-reports/figures/04-23.svg" target="_blank" rel="noopener" aria-label="打开图5.0的 SVG 原图"><img src="docs/publication/course-reports/figures/04-23.svg" width="2178" height="884" alt="图5.0：数据挖掘实验流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong>图5.0</strong>　数据挖掘实验流程。同机与异机对照给出关联量级，固定名额与概率分箱分别检验候选排序和概率估计，最后在同等预算与容量约束下比较规则的回放结果。</figcaption>
   <a class="full" href="#04-23" aria-label="图5.0的永久链接">定位到此图</a>
 </figure></div>
 </section><section class="report" id="report-05" aria-labelledby="title-05">

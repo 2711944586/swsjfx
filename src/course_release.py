@@ -1,4 +1,4 @@
-"""Publish all five synchronized course reports and their shared SVG gallery."""
+"""Publish course report downloads and their shared SVG gallery."""
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor
@@ -13,14 +13,14 @@ from urllib.request import Request, urlopen
 
 import fitz
 
-from src.course_reports import WORK, SOURCE
-from src.course_site import site_files, report_metadata
+from src.course_reports import WORK, SOURCE, REPORT_ART, PRINT_REFINEMENTS
+from src.course_site import site_files
 from src.project_paths import ROOT, REPORT_NAMES, REPORTS
 from src.research.pages_release import API, WEB, REPO, BRANCH, SITE, ALLOWED_ASSETS, credential, encoded, git_blob
 
 EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js')
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',
-      'src/course_reports.py','src/course_site.py','src/course_release.py','src/course_chart_details.py',
+      'src/course_reports.py','src/course_word.py','src/course_site.py','src/course_release.py','src/course_chart_details.py',
       'src/import_course_reports.py','src/research/edition.py','src/research/pages_release.py',
       'scripts/update-publication.ps1','tests/verify_course_reports.py','tests/verify_course_site.py',
       'tests/verify_landing.py','tests/verify_workbench.py','tests/verify_final_study.py',
@@ -40,13 +40,19 @@ def workbench_files():
     return files
 
 
-def public_files():
-    files=site_files(); files.update(workbench_files())
-    reports=report_metadata()
-    if len(reports)!=len(REPORT_NAMES):raise ValueError('Five local PDF and Word pairs are required')
-    for i,name in enumerate(REPORT_NAMES,1):
+def public_files(*, labs_only=False):
+    files=site_files()
+    reports={}
+    if labs_only:
+        files={p:b for p,b in files.items() if p not in {'assets/final-plates.js', 'assets/course-reports.css'}
+               and not p.startswith('docs/publication/course-reports/covers/05-')}
+    else:
+        files.update(workbench_files())
+    names=REPORT_NAMES[:4] if labs_only else REPORT_NAMES
+    for i,name in enumerate(names,1):
         key=f'{i:02}'
-        pdf=(REPORTS/f'{name}.pdf').read_bytes();docx=(REPORTS/f'{name}.docx').read_bytes()
+        stem=WORK/'public'/key if labs_only else REPORTS/name
+        pdf=stem.with_suffix('.pdf').read_bytes();docx=stem.with_suffix('.docx').read_bytes()
         with fitz.open(stream=pdf) as doc:
             if 'dvipdfmx' not in doc.metadata['producer']: raise ValueError(f'Uncompiled report {key}')
             cover_refs=doc[0].get_images(full=True)
@@ -57,8 +63,11 @@ def public_files():
             if key=='05' and not any('阶段研究图证' in row[1] for row in doc.get_toc()):
                 raise ValueError('The fifth report lacks the merged plates')
             p=f'publication/{key}.pdf'
+            pages=len(doc)
+        w=f'reports/{name}.docx'
+        reports[str(i)]=dict(path=p,pages=pages,sha256=checksum(pdf),word=w,word_sha256=checksum(docx))
         files[p]=files[f'reports/{name}.pdf']=pdf
-        files[f'reports/{name}.docx']=docx
+        files[w]=docx
     return files,reports
 
 
@@ -82,7 +91,20 @@ def api_request(token):
     return request
 
 
-def publish(files, reports):
+def keep_final_gallery(current, revised):
+    """Change only the first four sections, retaining the already-published fifth."""
+    first=b'<section class="report" id="report-01"'
+    fifth=b'<section class="report" id="report-05"'
+    if any(html.count(tag) != 1 for html in (current,revised) for tag in (first,fifth)):
+        raise ValueError('Unexpected public gallery sections')
+    prefix,current_sections=current.split(first,1)
+    _,old_final=current_sections.split(fifth,1)
+    _,revised_sections=revised.split(first,1)
+    new_labs,_=revised_sections.split(fifth,1)
+    return prefix+first+new_labs+fifth+old_final
+
+
+def publish(files, reports, *, labs_only=False):
     request=api_request(credential()); get=lambda p:request('GET',p); post=lambda p,d:request('POST',p,d)
     pages=get('pages')
     if pages.get('source')!={'branch':BRANCH,'path':'/'} or pages['html_url']!=WEB: raise ValueError('Unexpected public Pages source')
@@ -92,6 +114,8 @@ def publish(files, reports):
     old_files={row['path']:row['sha'] for row in old['tree'] if row['type']=='blob'}
     def read_old(p): return base64.b64decode(get(f'git/blobs/{old_files[p]}')['content'])
     manifest=json.loads(read_old('publication/manifest.json'))
+    if labs_only:
+        files['course-reports.html']=keep_final_gallery(read_old('course-reports.html'),files['course-reports.html'])
     manifest['reports'].update(reports)
     catalog=read_old('assets/catalog.js')
     catalog,n=re.subn(rb'window\.REPORT_FILES=.*?;\s*$',b'window.REPORT_FILES='+encoded(manifest['reports'])+b';\n',catalog,flags=re.S)
@@ -100,12 +124,22 @@ def publish(files, reports):
     manifest['files'].update({p:checksum(data) for p,data in files.items()})
     manifest.pop('release',None);manifest['release']=checksum(encoded(manifest))[:16]
     files['publication/manifest.json']=encoded(manifest)+b'\n'
-    for p in TEXT:
-        files[p]=(ROOT/p).read_bytes()
-    for p in EDITIONS:
-        files['web/edition/'+p]=(ROOT/'web/edition'/p).read_bytes()
-    for p in SOURCE.rglob('*'):
-        if p.is_file(): files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    if labs_only:
+        for p in ('src/course_reports.py','src/course_word.py','src/course_release.py',
+                  'src/course_chart_details.py','tests/verify_course_reports.py'):
+            files[p]=(ROOT/p).read_bytes()
+        for p in [SOURCE/'README.md',SOURCE/'course-layout.tex',SOURCE/'heatmap-colors.json',
+                  *(SOURCE/f'0{i}.json' for i in range(1,5)),
+                  *sorted((SOURCE/'chart-data').glob('*.json')),
+                  *(REPORT_ART/f'{key}.svg' for key in PRINT_REFINEMENTS)]:
+            files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    else:
+        for p in TEXT:
+            files[p]=(ROOT/p).read_bytes()
+        for p in EDITIONS:
+            files['web/edition/'+p]=(ROOT/'web/edition'/p).read_bytes()
+        for p in SOURCE.rglob('*'):
+            if p.is_file(): files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
     forbidden=('.build/','data/raw/','data/warehouse/','封面封底/')
     assert all(not p.startswith(forbidden) and len(data)<26*1024**2 for p,data in files.items())
     desired={p:git_blob(data) for p,data in files.items()}
@@ -144,7 +178,9 @@ def publish(files, reports):
     proof=get(f'git/trees/{target}?recursive=1'); observed={x['path']:x['sha'] for x in proof['tree']}
     if proof['truncated'] or any(observed.get(p)!=sha for p,sha in desired.items()):raise RuntimeError('Remote tree failed byte-for-byte verification')
     if get(branch)['object']['sha']!=head:raise RuntimeError('Remote main advanced; no files were replaced')
-    commit=post('git/commits',dict(message='Publish final study and synchronize all five report downloads',tree=target,parents=[head]))['sha']
+    message=('Publish reflowed experiment reports and editable Word companions' if labs_only
+             else 'Publish final study and synchronize all five report downloads')
+    commit=post('git/commits',dict(message=message,tree=target,parents=[head]))['sha']
     response=request('PATCH',branch,dict(sha=commit,force=False))
     if response['object']['sha']!=commit:raise RuntimeError('Unexpected branch head after publication')
     print(f'Updated GitHub main: {commit}',flush=True)
@@ -170,10 +206,13 @@ def verify_web(manifest, attempts=21):
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--push',action='store_true');a=parser.parse_args()
-    files,reports=public_files()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--push',action='store_true')
+    parser.add_argument('--labs-only',action='store_true',help='Use verified --public outputs for 01–04; retain the published 05')
+    a=parser.parse_args()
+    files,reports=public_files(labs_only=a.labs_only)
     if a.push:
-        commit,manifest=publish(files,reports)
+        commit,manifest=publish(files,reports,labs_only=a.labs_only)
         receipt=WORK/'receipt.json'; payload=dict(commit=commit,pages=False,manifest=manifest)
         receipt.write_bytes(encoded(payload))
         payload['pages']=verify_web(manifest);receipt.write_bytes(encoded(payload))
