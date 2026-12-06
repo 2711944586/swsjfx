@@ -54,9 +54,18 @@
   function purge(node){
     renderedWith.get(node)?.purge(node);renderedWith.delete(node);
   }
+  const settledMotion=new Map();
   function enter(node){
-    if(!motion.matches)node.animate([{opacity:.84,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.75,.25,1)'});
+    if(motion.matches)return;
+    settledMotion.get(node)?.cancel();
+    const animation=node.animate([{opacity:.8,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:290,easing:'cubic-bezier(.2,.75,.25,1)'});
+    settledMotion.set(node,animation);
+    animation.onfinish=()=>{if(settledMotion.get(node)===animation)settledMotion.delete(node);};
   }
+  motion.addEventListener('change',()=>{
+    if(!motion.matches)return;
+    settledMotion.forEach(animation=>animation.cancel());settledMotion.clear();
+  });
 
   window.registerChart=(key,value)=>{if(catalog.has(key))specs.set(key,value);};
 
@@ -120,7 +129,10 @@
     const kinds=[...new Set(available.flatMap(k=>catalog.get(k).kinds))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
     $('kind').replaceChildren(option('','全部图种'),...kinds.map(k=>option(k,k)));
     setKindFilter(false);
-    document.querySelectorAll('#reports button').forEach((b,i)=>{
+    const volumeNav=$('reports');
+    volumeNav.style.setProperty('--volume-index',n-1);
+    if(!volumeNav.hasAttribute('data-placed'))requestAnimationFrame(()=>volumeNav.setAttribute('data-placed',''));
+    volumeNav.querySelectorAll('button').forEach((b,i)=>{
       if(i+1===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     });
     set('module-tag',`第 ${String(n).padStart(2,'0')} 册`);
@@ -293,12 +305,19 @@
     }catch(error){if(token===renderToken)busy(true,`图表载入失败：${error.message}`,true);}
   }
 
+  let loadingDelay;
   function busy(value,message='正在载入图表…',error=false){
-    const area=$('plot-area');
+    const area=$('plot-area'),notice=$('loading');
     area.setAttribute('aria-busy',String(value));
     for(const key of ['plot','surface','data'])$(key).inert=value;
-    $('loading').hidden=!value;$('loading').toggleAttribute('data-error',error);
+    notice.hidden=!value;notice.toggleAttribute('data-error',error);
     $('retry-chart').hidden=!error;set('loading-text',message);
+    if(!value||error){
+      clearTimeout(loadingDelay);loadingDelay=undefined;notice.removeAttribute('data-visible');
+    }else if(loadingDelay===undefined&&!notice.hasAttribute('data-visible')){
+      // Cache hits finish before showing a visual loader; slower requests get clear feedback.
+      loadingDelay=setTimeout(()=>{loadingDelay=undefined;notice.setAttribute('data-visible','');},160);
+    }
   }
   $('retry-chart').onclick=()=>spec?render():show(id,false);
 

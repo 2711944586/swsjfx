@@ -209,17 +209,32 @@ h1 .ln > span { display: block; }
 .plate-track { display:flex; position:absolute; z-index:2; height:2px; width:min(28%,148px); left:50%; bottom:9px; transform:translateX(-50%); gap:3px; pointer-events:none; }
 .plate-track span { overflow:hidden; flex:1; background:#ffffff40; }
 .plate-track span[data-past] { background:#f7f4ef9c; }
-.plate-track span[data-frame]::after { content:''; display:block; height:100%; background:#fff; transform-origin:left; }
-.plate-track[data-running] span[data-frame]::after { animation:plate-time 2s linear both; }
+.plate-track span[data-frame]::after { content:''; display:block; height:100%; background:#fff; transform-origin:left; animation:plate-time 2s linear both paused; }
+.plate-track[data-running] span[data-frame]::after { animation-play-state:running; }
 @keyframes plate-time { from{transform:scaleX(0)} to{transform:scaleX(1)} }
-.hero-kicker { color:#e0e1d6; }
+.hero-kicker { color:#e1dad4; }
+/* Keep the first photo and all controls visible while the typography settles. */
+.hero-kicker,.hero h1 .ln > span,.hero .sub,.hero-actions,.stats .stat {
+  animation:ink-in .64s var(--ease-out) both; animation-delay:var(--ink-beat,0ms);
+}
+.hero h1 .ln { --ink-beat:40ms; }
+.hero h1 .ln + .ln { --ink-beat:95ms; }
+.hero .sub { --ink-beat:130ms; }
+.hero-actions { --ink-beat:175ms; }
+.stats .stat { --ink-beat:140ms; }
+.stats .stat:nth-of-type(3) { --ink-beat:190ms; }
+.stats .stat:nth-of-type(5) { --ink-beat:235ms; }
+.hero-actions:focus-within { animation:none; }
+@keyframes ink-in { from { opacity:.78; transform:translateY(9px); } to { opacity:1; transform:none; } }
+
 .hero-kicker::before { transform-origin:left; animation:mark-in .72s var(--ease-out) both; }
 @keyframes mark-in { from{transform:scaleX(.25)} to{transform:scaleX(1)} }
 .btn-cta { box-shadow:0 7px 21px #12090048; border-radius:2px; transition:background .22s,transform .28s var(--ease-out),box-shadow .3s; }
 .btn-cta:active { transform:translateY(1px); }
 .dropdown { border-radius:0 0 8px 8px; background:#1a1719; padding:7px; }
-.dropdown a { transition:background-color .2s, padding .22s var(--ease-out); }
-.dropdown a:hover { padding-left:15px; }
+.dropdown a { transition:color .18s,background-color .18s; }
+.dropdown a .route-no { transition:color .18s,transform .22s var(--ease-out); }
+.dropdown a:is(:hover,:focus-visible) .route-no { color:#ef858b; transform:translateX(2px); }
 .menu-item[aria-current],.mrow[aria-current] { color:#fff; }
 .mrow[aria-current]::after { content:''; height:2px; width:24px; background:#e16b71; margin-right:12px; }
 @media (hover:hover) { .btn-cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px #12090072; } }
@@ -483,6 +498,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   matchMedia('(min-width:1024px)').addEventListener('change',event=>{if(event.matches)setMenu(false,false);else closeGroups(desktop);});
 })();
 </script>
-<script src="assets/airport.js?v=4" defer></script>
+<script src="assets/airport.js?v=6" defer></script>
 </body>
 </html>

@@ -12,15 +12,15 @@
     editionRoute();
     const photoProject=document.documentElement.dataset.editionRoute==='photos';
     for(const [href,as] of photoProject ? [['assets/ord-plate.webp','image']] : [
-      ['assets/catalog.js','script'],['assets/workbench.js?v=7','script']]){
+      ['assets/catalog.js','script'],['assets/workbench.js?v=8','script']]){
       const hint=document.createElement('link');hint.rel='preload';hint.as=as;hint.href=href;
       if(as==='image')hint.fetchPriority='high';
       document.head.append(hint);
     }
     window.addEventListener('hashchange',editionRoute);
   </script>
-  <link rel="stylesheet" href="assets/workbench.css?v=7">
-  <script defer src="assets/airport.js?v=5"></script>
+  <link rel="stylesheet" href="assets/workbench.css?v=8">
+  <script defer src="assets/airport.js?v=6"></script>
   <script defer src="assets/course-routes.js"></script>
   <script defer src="assets/final-plates.js"></script>
 </head>
@@ -210,8 +210,9 @@
       function startWorkbench(){
         if(started||location.hash==='#photos')return;
         started=true;
-        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=7')).catch(()=>{
+        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=8')).catch(()=>{
           started=false;
+          document.getElementById('loading').setAttribute('data-error','');
           document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';
         });
       }
