@@ -196,7 +196,6 @@ def units(report):
             b['title'] = re.sub(r'^\d+\.\d+\s+', '', b['text'])
         if kind == 'table':
             b['wide']=len(b['rows'][0])>=5
-        full_width_body = first_report and chapter >= 3 and not backmatter
         if first_report:
             if kind == 'chapter' and not backmatter:
                 b['compact_heading']=True
@@ -204,12 +203,18 @@ def units(report):
                 b['compact_table']=not backmatter
                 b['native_grid']=True
                 b['center_table']=True
-                b['wide']=backmatter or full_width_body
+                # Ordinary tables stay within one text column; only genuinely
+                # wide tables span the page. Back matter remains one-column.
+                b['wide']=backmatter or b.get('wide',False)
+                b['single_column']=bool(b['wide'])
             elif kind == 'figure':
-                b['wide']=backmatter or full_width_body
-            elif backmatter or full_width_body:
+                # Body figures occupy one column; appendices/references are
+                # single-column pages, not full-width figures in two columns.
+                b['wide']=backmatter
+                if backmatter:
+                    b['single_column']=True
+            elif backmatter:
                 b['wide']=True
-            if backmatter or full_width_body:
                 b['single_column']=True
         if kind == 'table' and len(b['rows']) > 25:
             step=20 if b['wide'] else 8

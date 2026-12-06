@@ -252,6 +252,9 @@ def word(result, report, pages):
     if cols is None:cols=xml(body._sectPr,'w:cols')
     cols.set(qn('w:num'),'2');cols.set(qn('w:space'),str(round(COLUMN_GAP*20)));cols.set(qn('w:equalWidth'),'1')
     active_single=False
+    previous_block=previous_para=None
+    previous_single=None
+    seen_chapter=False
     for page in pages:
         single=report.get('key')=='01' and page.get('single_column',False)
         changed_section=single!=active_single
@@ -265,8 +268,25 @@ def word(result, report, pages):
             active_single=single
         blocks=page.get('wide',[]) if 'wide' in page else [b for column in page['columns'] for b in column]
         for b in blocks:
+            # Keep the final Chapter 3 explanation with its concluding chart
+            # so the next chapter can continue in the adjacent column.
+            if (b['kind']=='figure' and b.get('id')=='01-16'
+                    and previous_block is not None and previous_block['kind']=='paragraph'
+                    and previous_single==single):
+                previous_para.paragraph_format.keep_with_next=True
             p=unit(doc,b,report_key=report.get('key'),single_column=single)
-            if b['kind']=='chapter':p.paragraph_format.page_break_before=not (single and changed_section)
+            if b['kind']=='chapter':
+                p.paragraph_format.page_break_before=False
+                if single and seen_chapter and not changed_section:
+                    p.paragraph_format.page_break_before=True
+                elif not single and seen_chapter and not changed_section:
+                    # Follow the two-column flow: begin the next chapter in
+                    # the next column instead of wasting the page remainder.
+                    br_run=OxmlElement('w:r')
+                    br=OxmlElement('w:br');br.set(qn('w:type'),'column');br_run.append(br)
+                    p._p.insert(1,br_run)
+                seen_chapter=True
+            previous_block,previous_para,previous_single=b,p,single
     back=doc.add_section(WD_SECTION.NEW_PAGE)
     para(doc.paragraphs[-1],1)
     back.header.is_linked_to_previous=False;back.footer.is_linked_to_previous=False
