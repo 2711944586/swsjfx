@@ -1,23 +1,65 @@
 """Selective integration of the supplied final-study plates into the full frozen report."""
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from base64 import b64decode
 import json
+import re
 from pathlib import Path
 import shutil
-import sys
+from urllib.parse import unquote
+import xml.etree.ElementTree as ET
 
 import fitz
 
-from src.course_reports import SOURCE, WORK, figure_pdf, tex, word
+from src.course_reports import SOURCE, WORK, figure_pdf, tex, vector_pdfs
+from .fixed_word import PRINT_SCALE, word
 from src.project_paths import PUBLICATION, REPORTS, FINAL_REPORT_NAME
 
 FOLDER = PUBLICATION / 'final-study'
-GROUPS = ('来源、归档与交叉核验', '状态、时钟与配对质量', '时间结构、尾部与网络负担', '周转关联、风险排序与预算回放')
-# Only replace a main-text plate when its sample, denominator and statistic agree.
-# A related chart can use a different aggregation, measure or display geometry.
-REPLACE = {'E02': '01-01', 'E01': '01-07', 'P26': '02-13', 'P27': '04-03', 'M01': '04-06', 'P33': '04-11'}
+ANNEX_GROUPS = (
+    ('来源归档与版本核对', frozenset({'01-03','01-04','01-06','01-11','01-12','01-16'})),
+    ('预处理规则与样本筛选', frozenset({'02-02','02-04','02-05','02-06','02-07','02-10'})),
+    ('月度分布的补充核对', frozenset({'03-02'})),
+    ('排序回放与事后参照', frozenset({'04-18','04-19'})),
+)
+GROUPS = tuple(title for title, _ in ANNEX_GROUPS)
+ANNEX_KEEP = frozenset().union(*(ids for _, ids in ANNEX_GROUPS))
+SUPPLEMENT_CHARTS = {
+    '01-03': 'E14', '01-04': 'A05', '01-06': 'A02', '01-11': 'D03',
+    '01-12': 'A07', '01-16': 'D04', '02-02': 'B07', '02-04': 'E04',
+    '02-05': 'B03', '02-06': 'B01', '02-07': 'B04', '02-10': 'B06',
+    '03-02': 'S02', '04-18': 'M06', '04-19': 'D18',
+}
+SUPPLEMENT_PLACEMENTS = {
+    '数据到决策的核查顺序': ('02-02', '02-06'),
+    '报告承运人版月度覆盖': ('01-03', '01-04', '01-16'),
+    '从归档到配置的证据机制': ('01-06', '01-11'),
+    '全体报告记录的互斥状态': ('01-12',),
+    '同机重建字段缺失的月度序列': ('02-05',),
+    '同机与异机对照的构造': ('02-04',),
+    '为什么同时保留极端阈值和分位数': ('02-07',),
+    '同月参照下的逐年晚点点阵': ('03-02',),
+    '机场天气匹配的三种观测状态': ('02-10',),
+    '代理吸收并非运营实验结果': ('04-19',),
+    '等预算回放的四联诊断': ('04-18',),
+}
+# New artwork wins where it answers the same question, even with a different encoding.
+REPLACE = json.loads((FOLDER / 'matches.json').read_text(encoding='utf-8'))
+RELABELED = {'D01', 'A06', 'P35'}
+# The fifth report keeps every chart within one text column.
+READING = {
+    'A06': '报告版覆盖的年代更长。柱高用于比较归档空间；需估算文件数时，应另查核验清单。',
+    'E10': '对齐自然月后，可以看出不同年份的高点并不固定在同一个月。',
+    'E11': '低流量时段的晚点率更易受少数记录影响，应同时核对该小时的有效到港数。',
+    'M03': '每个留出域内的三根柱可直接比较排序能力；判断概率是否可靠，仍需回到分箱校准。',
+    'S04': '深色格标出较高风险的时段。各格对应实际观测组合，不能在相邻星期之间插值。',
+}
+
+
+def study_column(plate, exhibit):
+    return True
 SUMMARY = ('本报告保留完整期末研究的四步证据链：先定位延误负担，再对照同机与异机衔接，随后检验月度固定名额排序，最后比较等分钟投入。'
-           '配套图证按数据采集、预处理、统计分析和数据挖掘分组，便于从结论追溯到实验口径。')
+           '归档、样本筛选、时序分布和预算回放的补充图，分别放在对应分析段落之后。')
 
 
 def plates():
@@ -28,55 +70,84 @@ def plates():
         out.extend(f for f in report['body'] if f['kind'] == 'figure')
     if list(index) != [f['id'] for f in out] or len(out) != 86:
         raise ValueError('The source-package plate map must account for all 86 figures')
-    if any(f['ref'] != ref for ref, key in REPLACE.items() for f in out if f['id'] == key):
+    if len(set(REPLACE.values())) != len(REPLACE) or not set(REPLACE.values()) <= set(index):
+        raise ValueError('Each matched figure must have one distinct input')
+    if any(f['ref'] != ref for ref, key in REPLACE.items() if ref not in RELABELED for f in out if f['id'] == key):
         raise ValueError('The source-package plate-to-study mappings have changed')
     return out
 
 
+def supplement_command(plate):
+    title, _, note = plate['caption'].partition('。')
+    source = f"第{plate['id'][:2]}册 {tex(plate['number'])}"
+    return (r'\StudySupplement{' + plate['id'] + '}{' + tex(source) + '}{'
+            + tex(title) + '}{' + tex(note) + '}')
+
+
+def integrate_supplements(body):
+    by_id = {plate['id']: plate for plate in plates() if plate['id'] in ANNEX_KEEP}
+    placed = [key for keys in SUPPLEMENT_PLACEMENTS.values() for key in keys]
+    if len(placed) != len(set(placed)) or set(placed) != ANNEX_KEEP:
+        raise ValueError('Every unused source figure must be placed once in a relevant chapter')
+    for heading, keys in SUPPLEMENT_PLACEMENTS.items():
+        marker = r'\section{' + heading + '}'
+        start = body.find(marker)
+        if start < 0:
+            raise ValueError(f'Missing supplement insertion section: {heading}')
+        section_end = start + len(marker)
+        next_heading = re.search(r'\\(?:section|chapter)\{', body[section_end:])
+        end = section_end + next_heading.start() if next_heading else len(body)
+        figures = '\n' + '\n'.join(supplement_command(by_id[key]) for key in keys) + '\n'
+        body = body[:end] + figures + body[end:]
+    return body
+
+
 def turn_on_layout(body):
+    body = integrate_supplements(body)
     body = body.replace(r'\Cover{\StudyTeam}'+'\n'+r'\pagenumbering{arabic}\setcounter{page}{2}',
-        r'\StudyJacket{study-front.jpg}\pagenumbering{Roman}\setcounter{page}{1}', 1)
+        r'\StudyJacket{study-front.png}\pagenumbering{Roman}\setcounter{page}{1}', 1)
     body = body.replace(r'\chapter{研究问题', r'\clearpage\pagenumbering{arabic}\chapter{研究问题', 1)
-    return body.replace(r'\end{document}', r'\input{phase-plates.tex}'+'\n'+r'\StudyJacket{study-back.jpg}'+'\n'+r'\end{document}',1)
+    return body.replace(r'\end{document}', r'\StudyJacket{study-back.png}'+'\n'+r'\end{document}',1)
 
 
-def install_art(job, ids):
+def install_art(job, ids, atlas, *, cover_mode="local"):
     entries = plates()
     if not REPLACE.keys() <= set(ids):
         raise ValueError('A matched figure has no corresponding main-text chart')
     (WORK / 'figures').mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=5) as pool:
-        list(pool.map(figure_pdf, (f['id'] for f in entries)))
+    selected=[f for f in entries if f['id'] in ANNEX_KEEP]
+    if set(SUPPLEMENT_CHARTS) != ANNEX_KEEP:
+        raise ValueError('Every integrated supplement must have one readable SVG chart')
     dest=job / 'phase-figures'; dest.mkdir(exist_ok=True)
-    for f in entries:
-        name = f['id'] + '.pdf'; shutil.copyfile(WORK / 'figures' / name, dest / name)
+    chart_dir=job/'charts'
+    for f in selected:
+        chart=SUPPLEMENT_CHARTS[f['id']]
+        for suffix in ('.pdf','.svg'):
+            source=chart_dir/f'{chart}-column{suffix}'
+            if not source.is_file():raise FileNotFoundError(source)
+            shutil.copyfile(source,dest/(f['id']+suffix))
+    from src.project_paths import ROOT
+    background = ROOT / '封面封底' / '背景.png'
+    if not background.is_file():
+        raise FileNotFoundError(background)
+    shutil.copyfile(background, job / 'study-background.png')
     for side in ('front', 'back'):
-        shutil.copyfile(SOURCE / 'covers' / f'05-{side}.jpg', job / f'study-{side}.jpg')
-    keymap = ''.join(r'\expandafter\def\csname StudySVG'+chart+r'\endcsname{'+key+'}\n' for chart,key in REPLACE.items())
-    (job / 'study-art.tex').write_text(keymap,encoding='utf-8')
-    annex = [r'\chapter{阶段研究图证}',
-        r'\BodyCols{本附录保留四项阶段实验的补充图证，按各稿中的原图次排列。正文已纳入的图不在此重复；原图号保留在图注中，供跨册查阅。阶段图只能按各自的观察单位和统计窗口解读。}',
-        r'\noindent\textbf{与正文合并的图：} '+ '、'.join(r'\hyperref[fig:'+ref+']{'+ref+'}' for ref in REPLACE)+r'。\par']
-    def plate(f):
-        title, _, note = f['caption'].partition('。')
-        return r'\PhasePlate{'+f['id']+'}{第'+f['id'][:2]+'册 '+tex(f['number'])+'}{'+tex(title)+'}{'+tex(note)+'}'
-    for i, title in enumerate(GROUPS,1):
-        annex.append(r'\Needspace{75mm}\section{'+title+'}')
-        sub = [f for f in entries if f['id'].startswith(f'{i:02}-') and f['id'] not in REPLACE.values()]
-        while sub:
-            a = sub.pop(0)
-            if sub and all(not f['wide'] and f['width'] >= 1.19*f['height'] for f in [a,sub[0]]):
-                annex.append(r'\EvidencePair{}{'+plate(a)+'}{'+plate(sub.pop(0))+'}')
-            else:
-                annex.append(plate(a))
-    (job / 'phase-plates.tex').write_text('\n'.join(annex),encoding='utf-8')
+        if cover_mode == 'public':
+            source=SOURCE/'covers'/f'05-{side}.jpg'
+        else:
+            suffix='封面' if side=='front' else '封底'
+            source=ROOT/'封面封底'/f'05-期末研究报告-航班延误传播与周转缓冲配置-{suffix}.png'
+        if not source.is_file(): raise FileNotFoundError(source)
+        shutil.copyfile(source,job/f'study-{side}{source.suffix}')
+    (job / 'study-art.tex').write_text(r'\newcommand{\AllStudySVG}{}'+'\n',encoding='utf-8')
+    (job / 'phase-plates.tex').write_text('',encoding='utf-8')
 
 
 def finish(pdf, qa, *, publish=False):
     output = pdf.parent / FINAL_REPORT_NAME
     companion = output.with_suffix('.docx')
-    # The largest report uses ~180 dpi, with PNG (not lossy JPEG) inside Word.
-    word(pdf, companion, '期末研究报告：航班延误传播与周转缓冲配置', scale=2.5)
+    # The report uses ~202 dpi, with PNG (not lossy JPEG) inside Word.
+    word(pdf, companion, '期末研究报告：航班延误传播与周转缓冲配置', scale=PRINT_SCALE)
     qa['word_sha256'] = sha256(companion.read_bytes()).hexdigest()
     if publish:
         for source in (pdf, companion):
@@ -86,21 +157,108 @@ def finish(pdf, qa, *, publish=False):
     return companion
 
 
+
+def vectorize_study_charts(atlas, ids, chart_dir, *, only=None):
+    """Print fifth-volume charts from vector SVG, expanding Plotly heatmap tiles."""
+    from src.course_reports import vector_pdfs
+    from .edition import LIB, WIDTH, compact, json_text, write
+    from .final_vectors import vector_cells
+    from playwright.sync_api import sync_playwright
+
+    chart_dir.mkdir(parents=True, exist_ok=True)
+    shell=chart_dir/'vector-export.html'
+    write(shell,'<!doctype html><meta charset="utf-8"><div id="plot"></div><script src="plotly.min.js"></script>')
+    shutil.copyfile(LIB,chart_dir/'plotly.min.js')
+    assets=[]
+    with sync_playwright() as pw, pw.chromium.launch() as browser:
+        page=browser.new_page(viewport={'width':WIDTH,'height':650})
+        page.goto(shell.as_uri(),wait_until='load')
+        for fid in ids:
+            if only is not None and fid not in only:continue
+            plate=atlas[fid]
+            if any(trace.get('type') in {'surface','scatter3d','mesh3d','volume','isosurface'} for trace in plate.data):
+                raise ValueError(f'{fid}: 3-D/WebGL artwork must be replaced by a readable 2-D vector plate')
+            data,layout,height=compact(plate)
+            # Print chart labels at a true single-column reading size. The SVG
+            # paths, scales and data remain vector; only the typography grows.
+            def promote_labels(node):
+                if isinstance(node,dict):
+                    for role in ('font','tickfont','textfont','labelfont','rangefont'):
+                        value=node.get(role)
+                        if isinstance(value,dict) and 'size' in value:
+                            value['size']=max(16,float(value['size']))
+                    for value in node.values():promote_labels(value)
+                elif isinstance(node,list):
+                    for value in node:promote_labels(value)
+            promote_labels(layout);promote_labels(data)
+            uri=page.evaluate("""async ({data,layout,w,h})=>{
+                const node=document.getElementById('plot'); Plotly.purge(node);
+                data.forEach(t=>{if(t.type==='scattergl')t.type='scatter';if(t.type==='heatmap')t.zsmooth=false;});
+                await Plotly.newPlot(node,data,{...layout,width:w,height:h,autosize:false,
+                    uniformtext:{minsize:15,mode:'hide'}},{staticPlot:true,displayModeBar:false});
+                await document.fonts.ready;
+                return Plotly.toImage(node,{format:'svg',width:w,height:h});
+            }""",json.loads(json_text(dict(data=data,layout=layout,w=310,h=height))))
+            head,payload=uri.split(',',1)
+            raw=b64decode(payload) if ';base64' in head else unquote(payload).encode('utf-8')
+            svg=vector_cells(raw,max_raster=1200)
+            svg_path=chart_dir/f'{fid}-column.svg'
+            pdf_path=chart_dir/f'{fid}-column.pdf'
+            svg_path.write_bytes(svg)
+            assets.append((svg_path,pdf_path))
+            print(f'Vector chart {fid}',flush=True)
+    vector_pdfs(assets)
+    for svg_path,pdf_path in assets:
+        root=ET.parse(svg_path).getroot()
+        if any(node.tag.rsplit('}',1)[-1] in {'image','foreignObject'} for node in root.iter()):
+            raise ValueError(f'Raster or foreign SVG content remains in {svg_path.name}')
+        with fitz.open(pdf_path) as proof:
+            if len(proof)!=1 or proof[0].get_images(full=True):
+                raise ValueError(f'Printed chart is not purely vector: {pdf_path.name}')
+
+
 def main():
     from src.research import edition as e
     import argparse
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--reuse-charts',action='store_true');p.add_argument('--publish',action='store_true')
+    p.add_argument('--reuse-charts',action='store_true',help='Reuse complete single-column SVG/PDF chart cache')
+    p.add_argument('--refresh-vectors',action='store_true',help='Re-export unique study SVGs from the frozen data')
+    p.add_argument('--publish',action='store_true',help='Replace both local files under reports/ (does not deploy)')
+    p.add_argument('--public',action='store_true',help='Compile a separate copy with anonymized covers for Pages')
     p.add_argument('--pdf-only',action='store_true');a=p.parse_args()
+    if a.public and a.publish:p.error('The public proof must not replace the authored local edition')
+    chart_dir=e.BUILD/'charts'
+    if a.public:e.BUILD=e.BUILD/'public'
     if a.pdf_only and a.publish:p.error('The PDF and Word must be updated together')
     e.BUILD.mkdir(parents=True, exist_ok=True)
     atlas=e.build_dense(e.build_review_plates(e.build_plates(e.editorialize(e.build_atlas()))))
     content,docs,ids,body=e.catalog(atlas)
-    if not a.reuse_charts:e.render_charts(atlas,only=ids[5])
+    if a.refresh_vectors:
+        from .final_vectors import export
+        from .final_refined_art import write_refined
+        export(atlas,REPLACE,ids[5],FOLDER/'figures')
+        write_refined(atlas,FOLDER/'refined')
     snapshot=e.load(e.AUDIT/'scan.json')['frozen_snapshot']
-    metrics=e.document_sources(atlas,{},body,snapshot,ids)
+    from .report_charts import build_report_charts
+    chart_atlas=dict(atlas)
+    chart_atlas.update(build_report_charts())
+    vector_ids=set(ids[5]) | set(SUPPLEMENT_CHARTS.values())
+    cached=a.reuse_charts and all((chart_dir/f'{key}-column.{suffix}').is_file()
+                                   for key in vector_ids for suffix in ('svg','pdf'))
+    if not cached:
+        vectorize_study_charts(chart_atlas,sorted(vector_ids),chart_dir,only=vector_ids)
+    if a.public:
+        import os
+        job_charts=e.BUILD/'charts';job_charts.mkdir(exist_ok=True)
+        for key in vector_ids:
+            for ext in ('svg','pdf'):
+                src=chart_dir/f'{key}-column.{ext}';dst=job_charts/src.name
+                dst.unlink(missing_ok=True)
+                try:os.link(src,dst)
+                except OSError:shutil.copyfile(src,dst)
+    metrics=e.document_sources(atlas,{},body,snapshot,ids,cover_mode='public' if a.public else 'local')
     qa=e.build_pdfs(atlas,{5:ids[5]},metrics)['05']
-    qa.update(stage_artwork=len(plates()), main_replacements=REPLACE)
+    qa.update(stage_artwork=len(plates()), integrated_supplement_artwork=len(ANNEX_KEEP), main_replacements=REPLACE, study_only=len(ids[5])-len(REPLACE))
     if not a.pdf_only:finish(e.BUILD/'05.pdf',qa,publish=a.publish)
     (e.BUILD/'final-study-audit.json').write_text(json.dumps(qa,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 

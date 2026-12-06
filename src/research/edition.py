@@ -33,6 +33,7 @@ from .editorial_style import theme, compact
 from .journal_layout import column_width
 from .journal_plates import build_plates
 from .review_plates import build_review_plates
+from .report_charts import add_to_catalog, build_report_charts, final_destinations, lab
 from .editorial_expansion import check_prose, prose, BASELINE_CJK
 from .editorial_text import chapter_notes, comparison_tables, supporting_reading, weather_estimates
 from .editorial_appendix import compact_tables
@@ -42,7 +43,7 @@ from .publication import references, tex
 BUILD = OUTPUT / 'editorial'
 INSERTS = {k:[*v,*FINAL_EXTRA.get(k,[])] for k,v in FINAL_INSERTS.items()}
 INSERTS.update({k:v for k,v in FINAL_EXTRA.items() if k not in INSERTS})
-# Keep a dedicated processing line drawing and the budget surface in their primary reports.
+# Keep a dedicated processing line drawing and the budget diagnostics in their primary reports.
 INSERTS = {k:[i for i in v if i not in {'E04','M04','M06','B01'}] for k,v in INSERTS.items()}
 INSERTS['P08']=['E11','S04']  # read the daily cycle before the full weekday-hour surface
 for anchor, plates in DENSE_FINAL.items():
@@ -57,7 +58,6 @@ WORKBENCH = PROJECT_BUILD / 'workbench'
 SHORT = ('数据采集','预处理','统计分析','数据挖掘','期末研究')
 BASE = '航班延误与周转缓冲'
 WIDTH = 650
-FEATURED=('D02','D07','D13','D20','P36')
 PHOTO_ASSETS=tuple(f'{key}-aerial.jpg' for key in ('ord','dfw','den','den84','bos','lax','sea','atl'))
 PLATE_ASSETS=tuple(name.replace('-aerial.jpg','-plate.webp') for name in PHOTO_ASSETS)
 LIB = Path(plotly.__file__).parent/'package_data'/'plotly.min.js'
@@ -107,8 +107,8 @@ def surface_table(p):
     if p.ident=='S04':
         slots=[6,12,18]
         indices=[t['x'].index(h) for h in slots]
-        return table('到港风险曲面的三个时点',['星期',*(f'{h:02} 时' for h in slots)],
-                     [(name,*(f'{row[i]:.2f}' for i in indices)) for name,row in zip(t['meta']['yLabels'],t['z'])],
+        return table('到港风险热图的三个时点',['星期',*(f'{h:02} 时' for h in slots)],
+                     [(name,*(f'{row[i]:.2f}' for i in indices)) for name,row in zip(t['y'],t['z'])],
                      '单位：有效正常到港的晚到比例（%）；小时为当地计划起飞时刻。')
     return table('风险配置减均匀配置：实际回放网格',['预算',*(f'{x:.2f}' for x in t['x'])],
                  [(y,*(f'{v:.2f}' for v in row)) for y,row in zip(t['y'],t['z'])],
@@ -165,28 +165,52 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
     reading=supporting_reading(fid) if not analysis else ''
     summary=tex(p.text)+(r'\par '+tex(reading) if reading else '')
     title,note=(p.title,p.note) if exhibit is None else (exhibit['caption'].split('。',1)+[''])[:2]
+    if exhibit is not None and fid=='P22':
+        from .final_refined_art import mosaic_counts
+        rows=mosaic_counts(p); totals=[sum(row) for row in rows]
+        marginal='、'.join(f'{100*n/sum(totals):.1f}%' for n in totals)
+        severe='、'.join(f'{100*row[2]/n:.1f}%' for row,n in zip(rows,totals))
+        note=f'列宽为前序档的边数份额，每列高度为后序条件分布，面积为联合份额。前序三档依次占{marginal}；各档后序至少60分钟的比例分别为{severe}。'
     arguments='{'+fid+'}{'+tex(title)+'}{'+tex(note)+'}'
     header=(r'\section{'+tex(title)+'}') if heading and analysis else ''
     commentary=analysis or summary
     if fid=='M02' and not paired:commentary=tex('零线两侧的偏差宽窄与名额覆盖衡量不同的误差。')
-    narrow=column_width(p) if exhibit is None else not exhibit['wide'] and fid!='P27'
+    from .final_study import study_column, READING
+    if exhibit is not None and not analysis and fid in READING:
+        commentary=tex(READING[fid])+(r'\par '+tex(reading) if reading else '')
+    narrow=study_column(p,exhibit)
     chart=(r'\ColumnChart' if narrow else r'\Chart')+arguments
     if parts:
         return chart,commentary
     if paired:
-        row=(r'\EvidencePair' if narrow else r'\EvidenceSplit')+'{'+header+'}{'+chart+'}{'+commentary+'}'
+        layout=r'\EvidencePair' if narrow else r'\EvidenceBrief' if exhibit is not None and len(commentary)<90 and r'\par' not in commentary else r'\EvidenceSplit'
+        row=layout+'{'+header+'}{'+chart+'}{'+commentary+'}'
     elif narrow:
         row=header+'\n'+chart+'\n'+commentary+r'\par'
     else:
         row=r'\StudyWide{\EvidenceWide{'+header+'}{'+chart+'}{'+commentary+'}}'
     supporting={'B06':lambda:comparison_tables(2)}
-    table=(supporting[fid]() if fid in supporting else '')+surface_table(p)
-    return row+(r'\StudyWide{'+table+'}' if table else '')
+    table_extra=surface_table(p)
+    if exhibit is not None and fid=='S04':
+        table_extra=table_extra.replace('到港风险曲面的三个时点','到港风险热图的三个时点')
+    if exhibit is not None and fid=='P35':
+        other=p.data[1]
+        table_extra+=table('同一回放网格：风险规则相对按量规则',
+            ['预算',*(f'{x:.2f}' for x in other['x'])],
+            [(y,*(f'{v:.2f}' for v in row)) for y,row in zip(other['y'],other['z'])],
+            '行：分钟／百合格边；列：代理效率；格值：代理分钟／百实际投入分钟。保持原分析的第二个参照，不与风险减均匀相加。')
+    table_extra=(supporting[fid]() if fid in supporting else '')+table_extra
+    return row+(r'\StudyWide{'+table_extra+'}' if table_extra else '')
 
 
 def final_body(body,atlas):
-    from .final_study import REPLACE, plates, turn_on_layout
+    from .final_study import REPLACE, plates, study_column, turn_on_layout
     publication_plates={f['id']:f for f in plates()}
+    exhibits={fid:publication_plates[key] for fid,key in REPLACE.items()}
+    is_column=lambda fid:study_column(atlas[fid],exhibits.get(fid))
+    reading=dict(PLATE_READING)
+    reading['P13']=reading['P13'].replace('原因环同时改变了字段与入图样本','两类原因使用不同的字段与样本').replace('两个环上面积近似的类','图形上份额近似的类')
+    reading['P33']=reading['P33'].replace('热图本身','相对误差图')
     for m in reversed(list(re.finditer(r'^\\PlatePage\{(P\d+)\}',body,re.M))):
         fid=m[1]; position=m.end(); args=[]
         for _ in range(2):
@@ -201,12 +225,12 @@ def final_body(body,atlas):
         rows=[]
         while keys:
             first=keys.pop(0)
-            if keys and column_width(atlas[first]) and column_width(atlas[keys[0]]) and first not in {'P09','P27','B06'} and keys[0] not in {'P27','B06'}:
+            if keys and is_column(first) and is_column(keys[0]) and first not in {'P09','B06'} and keys[0]!='B06':
                 second=keys.pop(0)
-                heading=r'\section{'+tex(atlas[fid].title)+'}' if first==fid else ''
-                left,left_read=section_unit(first,atlas,args[1] if first==fid else '',parts=True,exhibit=publication_plates.get(REPLACE.get(first)))
-                right,right_read=section_unit(second,atlas,parts=True,exhibit=publication_plates.get(REPLACE.get(second)))
-                extra=[PLATE_READING[k] for k in (first,second) if k in PLATE_READING]
+                heading=r'\section{'+tex(exhibits[fid]['caption'].partition('。')[0] if fid in exhibits else atlas[fid].title)+'}' if first==fid else ''
+                left,left_read=section_unit(first,atlas,args[1] if first==fid else '',parts=True,exhibit=exhibits.get(first))
+                right,right_read=section_unit(second,atlas,parts=True,exhibit=exhibits.get(second))
+                extra=[reading[k] for k in (first,second) if k in reading]
                 if extra:right_read+=r'\par '+r'\par '.join(map(tex,extra))
                 # Short paired plates carry their explanation beside the visual.
                 # Longer discussions can continue below the two-chart block.
@@ -217,21 +241,23 @@ def final_body(body,atlas):
                     rows.append(r'\EvidencePair{'+heading+'}{'+left+left_read+'}{'+right+right_read+'}')
             else:
                 detail=args[1] if first==fid else ''
-                if first in PLATE_READING:
-                    detail=(detail or section_unit(first,atlas,parts=True)[1])+r'\par '+tex(PLATE_READING[first])
-                rows.append(section_unit(first,atlas,detail,paired=True,exhibit=publication_plates.get(REPLACE.get(first))))
+                if first in reading:
+                    detail=(detail or section_unit(first,atlas,parts=True,exhibit=exhibits.get(first))[1])+r'\par '+tex(reading[first])
+                rows.append(section_unit(first,atlas,detail,paired=True,exhibit=exhibits.get(first)))
             if first=='P02':
                 rows.append(r'\StudyWide{'+comparison_tables(1)+'}')
         transition=bridge(5,fid)
-        if transition:rows.insert(0,r'\SideReading{'+transition+'}')
+        if transition:
+            if fid=='P35':transition=transition.replace('曲面最高点','热图最高值')
+            rows.insert(0,r'\SideReading{'+transition+'}')
         if fid in SYNTHESIS_ANCHORS:
             rows.insert(0, integrated_passage(SYNTHESIS_ANCHORS.index(fid)))
         added = REPRINTS.get(fid,())
-        if len(added) == 2:
-            pair = [section_unit(key,atlas,parts=True) for key in added]
+        if len(added) == 2 and all(is_column(key) for key in added):
+            pair = [section_unit(key,atlas,parts=True,exhibit=exhibits.get(key)) for key in added]
             rows.append(r'\EvidencePair{}{'+pair[0][0]+pair[0][1]+'}{'+pair[1][0]+pair[1][1]+'}')
-        elif added:
-            rows.append(section_unit(added[0],atlas,paired=True))
+        else:
+            rows.extend(section_unit(key,atlas,paired=True,exhibit=exhibits.get(key)) for key in added)
         body=body[:m.start()]+'\n'.join(rows)+body[position:]
     for n,key in [(1,'EvidenceChain'),(2,'TurnContracts'),(3,'TailThresholds'),(4,'ReplayMain')]:
         anchor=r'\UseTable{'+key+'}'
@@ -251,10 +277,15 @@ def final_body(body,atlas):
     body=body.replace(r'\[k=\lfloor NB/500\rfloor,\qquad \text{投入}=5k.\]',
                       r'\par 也就是先求 $k=\lfloor NB/500\rfloor$，投入 $5k$ 分钟。')
     result=re.sub(r'(?m)^\\chapter\{([^}]+)\}',start_chapter,body[start:])
+    # The report uses the supplied weekday/hour heatmap, not the old surface.
+    result=result.replace('小时曲面三个截点能够帮助复查图形', '按时段热图选取的三个时点可用于复查风险差异')
+    result=result.replace('曲面高值', '热图高值')
+    result=result.replace(r'\subsection*{', r'\section{')
+
     return turn_on_layout(body[:start]+re.sub(r'(?m)^}\s*\\BodyCols\{', r'\\par\n',result))
 
 
-def document_sources(atlas,content,body,snapshot,ids):
+def document_sources(atlas,content,body,snapshot,ids, *, cover_mode="local"):
     ref=references().replace(r'\begin{thebibliography}{9}',r'\begin{thebibliography}{9}\fontsize{11bp}{16bp}\selectfont')
     write(BUILD/'references.tex',ref)
     blocks,metrics=declarations(atlas)
@@ -264,14 +295,17 @@ def document_sources(atlas,content,body,snapshot,ids):
     write(BUILD/'appendices.tex',compact_tables(atlas,ids,appendix_tables,
           [tables['Recent'],tables['AirportTop'],weather_estimates()])+'\n'+
           '\n'.join(supplement(n,title) for n,title in enumerate(workpapers,1)))
-    write(BUILD/'final-study-body.tex',final_body(body,atlas))
+    study_body=final_body(body,atlas)
+    if cover_mode=='public':
+        study_body=study_body.replace('study-front.png','study-front.jpg').replace('study-back.png','study-back.jpg')
+    write(BUILD/'final-study-body.tex',study_body)
     shutil.copyfile(PUBLICATION/'editorial-study.tex',BUILD/'final-study.tex')
     shared=r'''\input{final-study.tex}
 \usepackage{needspace}
 \input{evidence.tex}
 '''
     from .final_study import install_art
-    install_art(BUILD, ids[5])
+    install_art(BUILD, ids[5], atlas, cover_mode=cover_mode)
     write(BUILD/'05.tex',shared+r'\input{study-art.tex}'+'\n'+r'\input{final-study-body.tex}')
     for n,(title,subtitle,summary,chapters) in content.items():
         label=REPORT_NAMES[n-1].split('-',1)[-1]
@@ -391,6 +425,17 @@ def audit_pdf(path,ids,snapshot):
         if any(len(p.get_text().strip())<65 for p in pages):raise ValueError(f'{path.stem}: sparse pages')
         tiny=[]; outside=[]; counts=[]
         for i,p in enumerate(d,1):
+            # SVG-derived charts are separate PDF forms. Check the reading
+            # size of body text and captions independently of axis labels.
+            if jackets:
+                names=[re.escape(name.encode('ascii')) for _,name,parent,_ in p.get_xobjects() if not parent]
+                if names:
+                    pattern=rb'/(?:'+b'|'.join(names)+rb')\s+Do\b'
+                    for xref in p.get_contents():
+                        stream=d.xref_stream(xref)
+                        checked=re.sub(pattern,b'',stream)
+                        if checked!=stream:d.update_stream(xref,checked)
+                    p=d.reload_page(p)
             pages=p.get_text('dict',flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)
             for b in pages['blocks']:
                 for line_ in b.get('lines',[]):
@@ -442,7 +487,7 @@ def vendor_plotly_basic(site):
 
 def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
     site.mkdir(parents=True,exist_ok=True); (site/'charts').mkdir(exist_ok=True); (site/'assets').mkdir(exist_ok=True)
-    for file in ('index.html','workbench.html','workbench.css','workbench.js','airport.js','surface.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS):
+    for file in ('index.html','workbench.html','landing-ambient.mp4','workbench.css','workbench.js','airport.js','surface.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','noto-ui-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS):
         target=site/file if file in ('index.html','workbench.html') else site/'assets'/file
         shutil.copyfile(ROOT/'web'/'edition'/file,target)
     (site/'.nojekyll').touch()
@@ -450,35 +495,47 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
     from PIL import Image
     for source,target in zip(PHOTO_ASSETS,PLATE_ASSETS):
         with Image.open(site/'assets'/source) as plate:
-            plate.thumbnail((1100,1100),Image.Resampling.LANCZOS)
-            plate.save(site/'assets'/target,quality=81,method=5)
-    for fid in FEATURED:
-        with fitz.open(BUILD/'charts'/f'{fid}.pdf') as proof:
-            pix=proof[0].get_pixmap(matrix=fitz.Matrix(1.7,1.7),alpha=False)
-        art=Image.frombytes('RGB',(pix.width,pix.height),pix.samples); art.thumbnail((680,420))
-        art.save(site/'assets'/f'tile-{fid}.webp',quality=88,method=4)
-    rows=[]
-    for ident,f in atlas.items():
+            size,quality=(960,74) if source=='ord-aerial.jpg' else (1100,81)
+            plate.thumbnail((size,size),Image.Resampling.LANCZOS)
+            plate.save(site/'assets'/target,quality=quality,method=5)
+    figure_refs=json.loads((ROOT/'web'/'edition'/'report-figures.json').read_text(encoding='utf-8'))
+    if not set(figure_refs)<=set(ids[5]) or any(not re.fullmatch(r'figure\.\d+\.\d+',dest) for dest in figure_refs.values()):
+        raise ValueError('Invalid final report figure destinations')
+    edition=json.loads(json_text(dict(charts=[],reports=docs,figureRefs=figure_refs,
+        snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'])))
+    final_pdf=REPORTS/(REPORT_NAMES[-1]+'.pdf')
+    destinations=final_destinations(final_pdf,require_all=False) if final_pdf.is_file() else {}
+    additions=build_report_charts()
+    new_rows=[]
+    for ident,f in (*atlas.items(),*additions.items()):
+        added=ident in additions
         kinds=list(dict.fromkeys(CANONICAL_KIND.get(k,k) for k in f.kinds))
+        reports=([lab(ident),5] if ident in destinations else [lab(ident)]) if added else [n for n in ids if ident in ids[n]]
+        rows=new_rows if added else edition['charts']
         rows.append(dict(id=ident,title=f.title,kinds=kinds,encoding=f.kinds,sources=f.sources,
-                         note=f.note,text=f.text,argument={n:r[ident] for n,r in READING.items() if ident in r},reports=[n for n in ids if ident in ids[n]],height=f.height))
+                         note=f.note,text=f.text,argument={n:r[ident] for n,r in READING.items() if ident in r},reports=reports,height=f.height))
         plot=dict(zip(('data','layout'),theme(f)))
-        if column_width(f):
+        if not added and column_width(f):
             data,layout,height=compact(f)
             plot['column']={'layout':layout,'height':height}
             if ident in {'P03','P06','P13','B01','B06','S06'}:plot['column']['data']=data
         write(site/'charts'/f'{ident}.js',f'window.registerChart({json_text(ident)},{json_text(plot)});')
+    add_to_catalog(edition,new_rows,destinations)
+    course_pages=json.loads((ROOT/'web'/'edition'/'course-pdf-pages.json').read_text(encoding='utf-8'))
+    if set(course_pages)!={'1','2','3','4'} or any(set(entry['charts'])!={key for ch in edition['reports'][n]['chapters'] for key in ch['ids']} for n,entry in course_pages.items()):
+        raise ValueError('Course PDF index differs from the interactive report order')
+    write(site/'assets'/'course-pdf-pages.js','window.COURSE_PDF_INDEX='+json_text(course_pages)+';\n')
     from src.course_site import generate_site, report_metadata
     generate_site(site)
-    write(site/'assets'/'catalog.js','window.FLIGHT_EDITION='+json_text(dict(charts=rows,reports=docs,
-        snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'],kinds=len({k for row in rows for k in row['kinds']})))+';\nwindow.REPORT_FILES='+json_text(report_metadata())+';\n')
-    print(f'Workbench {relative(site)}: {len(rows)} interactive figures',flush=True)
+    write(site/'assets'/'catalog.js','window.FLIGHT_EDITION='+json_text(edition)+';\nwindow.REPORT_FILES='+json_text(report_metadata())+';\n')
+    print(f'Workbench {site}: {len(edition["charts"])} interactive figures',flush=True)
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--publish',action='store_true',help='Replace the final research PDF after validation')
     parser.add_argument('--site-only',action='store_true')
+    parser.add_argument('--site-directory',type=Path,default=WORKBENCH)
     parser.add_argument('--charts-only',action='store_true')
     parser.add_argument('--reuse-charts',action='store_true')
     parser.add_argument('--chart',action='append')
@@ -495,9 +552,7 @@ def main():
     if args.charts_only:
         render_charts(atlas,only=args.chart); return
     if args.site_only:
-        missing=[k for k in FEATURED if not (BUILD/'charts'/f'{k}.pdf').exists()]
-        if missing:render_charts(atlas,only=missing)
-        build_site(atlas,docs,ids,metrics); return
+        build_site(atlas,docs,ids,metrics,site=args.site_directory); return
     prose_chars=check_prose()
     if not args.reuse_charts:render_charts(atlas)
     document_sources(atlas,content,body,snapshot,ids)
@@ -522,3 +577,4 @@ def main():
 
 
 if __name__=='__main__':main()
+

@@ -2,7 +2,7 @@
 
 ## 前四册实验报告
 
-01–04 册从[统一文字、TeX 与 SVG 源码](publication/course-reports/README.md)编译：在仓库根目录运行 `python -m src.course_reports`。第 05 册的完整正文、冻结表和图证合并规则见[期末研究源码](publication/final-study/README.md)。正式 PDF 和 Word 均从 `reports/` 同源发布；根目录含名单的原封面与参考材料不参与发布。
+01–04 册从[统一文字、TeX 与 SVG 源码](publication/course-reports/README.md)编译：在仓库根目录运行 `python -m src.course_reports`。本地构建使用根目录 `封面封底/` 中保留署名信息的封面和封底；该目录被忽略，不进入 Pages 发布名单。公开版另用脱敏封面构建。第 05 册的完整正文、冻结表和图证合并规则见[期末研究源码](publication/final-study/README.md)。Word 正文和表格为原生可编辑对象，图表逐幅插入；正文自然流动，仅大章节另起页，不把整页 PDF 转成截图。
 
 ## 首次克隆
 
@@ -45,7 +45,37 @@ python tests/verify_course_site.py --site .build/workbench
 python -m src.course_release --push
 ```
 
+仅更新第 05 册时，先运行 `python -m src.research.final_study --reuse-charts --public` 生成使用脱敏封面封底的公开校样，再用 `python -m src.course_release --report-only 05 --push` 发布。此流程不替换前四册或工作台数据，也不覆盖本地署名版。
+
+仅更新前四册时，先运行 `python -m src.course_reports --public`，再使用 `$env:PYTHONPATH = (Get-Location).Path; python tests/verify_course_reports.py --public --word-render` 检查公开校样；发布命令改为 `python -m src.course_release --labs-only --push`，保留已经上线的第 05 册和工作台数据。
+
 发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。发布回执 `.build/course-reports/receipt.json` 记录远程提交及线上散列验收。刻意更新冻结交互数据时再使用 `python -m src.research.pages_release --push`。
+
+### 仅补报告同源交互图
+
+| 工作台图号 | 实验报告原图 | 第 05 册本地 / 线上附录图号 |
+| --- | --- | --- |
+| `E14` | `01-03` 两类月度归档的覆盖 | F.1 / F.2 |
+| `E15` | `01-17` 数据采集工作流程 | F.7 / F.15 |
+| `E16` | `02-16` 预处理样本路径 | F.14 / F.30 |
+| `E17` | `03-30` 统计分析任务流程 | F.16 / F.60 |
+| `E18` | `04-23` 数据挖掘实验流程 | F.19 / F.80 |
+
+同一幅图在实验册与第 05 册共用 `charts/E##.js`。图号 `NN-NN` 对应 `docs/publication/course-reports/figures/NN-NN.svg`，不是工作台图号。位置按实际 PDF 的图注和版本校验，不能把本地页码或附录图号用作线上链接。原有 `A03` 只有相关论述引用，未确认有一一对应的报告图，按本轮只增不改的要求继续保留。
+
+这批新增图的发布在 `.build/report-chart-release/` 隔离完成，不覆盖其他改版工作中的站点与校样：
+
+```powershell
+python -m src.research.edition --site-only --site-directory .build/report-chart-release/workbench
+python -m src.research.pages_release --add-report-charts
+$env:WORKBENCH_SITE = '.build/report-chart-release/pages'
+$env:WORKBENCH_QA = '.build/report-chart-release/qa'
+python tests/verify_landing.py
+python tests/verify_workbench.py
+python -m src.research.pages_release --add-report-charts --push
+```
+
+`--add-report-charts` 只发布上表的交互绘图、目录及引用，不发布重新生成的旧图、本地封面或报告。它会拒绝覆盖已上线的同名图；线上验收回执为 `.build/report-chart-release/receipt.json`。这次发布后，常规报告或站点更新继续用上一节的相应入口。
 
 ## 视觉系统
 
@@ -84,6 +114,8 @@ Python 3.11+，依赖见 `requirements.txt`。排版需要 XeLaTeX、ctex、中�
 ## 本地 BTS 下载缓存
 
 新版报告、图表与工作台从 `data/research/tables/`、`data/research/audit/` 和 `data/figure-data/` 的冻结结果重建。原始 BTS ZIP 下载副本并不是该出版流程的输入。恢复取证时，按 `data/manifest/acquisition.json` 的产品、月分区和来源重新取得 ZIP，再与 `data/research/audit/archive-verification.json` 对应的 SHA-256 核对；产品重新发布后，若摘要不同不得称作原始冻结副本。没有 ZIP 的机器不能执行原文件 CRC、列头或 SHA-256 的当次复核，也不能直接运行从 ZIP 起步的重建步骤。衍生的 Parquet、其他来源原件和全部冻结结果应继续保留。
-## 目录清理
+## 目录与命名
 
 交付 PDF 只保存在 `reports/`。校样和可复用矢量图存放于 `.build/research/editorial/`；离线站点为 `.build/workbench/`，带公开 PDF 的部署包为 `.build/pages/`。旧版校样、重复渲染图和临时测试目录不必留在交付树，旧版命令如仍需使用，应重新生成其输出。不要清理 `data/` 或目录清单引用的历史图源。版面复核可运行 `python tests/measure_page_density.py`；工具按统一版心测量正文页底空白，比例仅用于定位需人工复核的页面。
+
+统一用 `reports/01-…` 至 `reports/05-…` 作为五册成品路径，同一册 PDF 和 Word 保持同名。站点前端放 `web/edition/`，新增交互图规格放 `src/research/report_charts.py`，验收脚本放 `tests/`。临时预览放入对应任务的 `.build/` 子目录，不以 `new`、`final`、`最新版` 等后缀在 `reports/` 保留并行副本。留存公开版校验基线、现行校样和正在修订的文件；仅删除可按已有入口重建、且无现行引用的旧站生成件和临时渲染。

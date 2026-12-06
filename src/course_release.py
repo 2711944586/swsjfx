@@ -18,6 +18,12 @@ from src.course_site import LANDSCAPE_ASSETS, site_files
 from src.project_paths import ROOT, REPORT_NAMES, REPORTS
 from src.research.pages_release import API, WEB, REPO, BRANCH, SITE, ALLOWED_ASSETS, credential, encoded, git_blob
 
+FINAL_PROOF=ROOT/'.build/research/editorial/public'
+FINAL_SOURCES=('src/course_release.py','src/research/edition.py','src/research/edition_narrative.py',
+               'src/research/final_study.py','src/research/edition_narrative.py','src/research/final_vectors.py','src/research/fixed_word.py',
+               'docs/publication/editorial-study.tex','docs/publication/final-study/README.md',
+               'tests/verify_final_study.py','docs/reproduce.md')
+
 EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js',*LANDSCAPE_ASSETS)
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',
       'src/course_reports.py','src/course_word.py','src/course_site.py','src/course_release.py','src/course_chart_details.py',
@@ -41,12 +47,10 @@ def workbench_files():
 
 
 def public_files(*, labs_only=False, report_only=None):
-    files=site_files()
+    files={} if report_only=='05' else site_files()
     if report_only and labs_only:
         raise ValueError('Choose either --labs-only or --report-only, not both')
-    if report_only:
-        if report_only != '01':
-            raise ValueError('Only report 01 is enabled for the scoped release')
+    if report_only=='01':
         files={p:b for p,b in files.items() if p=='course-reports.html'}
     reports={}
     if labs_only:
@@ -56,14 +60,18 @@ def public_files(*, labs_only=False, report_only=None):
     elif not report_only:
         files.update(workbench_files())
     if report_only:
-        indexes=[1]
+        indexes=[int(report_only)]
     else:
         indexes=range(1,5) if labs_only else range(1,6)
     for i in indexes:
         name=REPORT_NAMES[i-1]
         key=f'{i:02}'
-        stem=WORK/'public'/key if labs_only or report_only else REPORTS/name
-        pdf=stem.with_suffix('.pdf').read_bytes();docx=stem.with_suffix('.docx').read_bytes()
+        if key=='05' and report_only:
+            stem=FINAL_PROOF/key
+        else:
+            stem=WORK/'public'/key if labs_only or report_only else REPORTS/name
+        word_stem=FINAL_PROOF/name if key=='05' and report_only else stem
+        pdf=stem.with_suffix('.pdf').read_bytes();docx=word_stem.with_suffix('.docx').read_bytes()
         with fitz.open(stream=pdf) as doc:
             if 'dvipdfmx' not in doc.metadata['producer']: raise ValueError(f'Uncompiled report {key}')
             cover_refs=doc[0].get_images(full=True)
@@ -71,14 +79,23 @@ def public_files(*, labs_only=False, report_only=None):
             public_cover=doc.extract_image(cover_refs[0][0])['image']
             if checksum(public_cover)!=checksum((SOURCE/'covers'/f'{key}-front.jpg').read_bytes()):
                 raise ValueError(f'Unverified public cover: {key}')
-            if key=='05' and not any('阶段研究图证' in row[1] for row in doc.get_toc()):
-                raise ValueError('The fifth report lacks the merged plates')
+            if key=='05':
+                text=''.join(''.join(page.get_text().split()) for page in doc)
+                from src.research.final_study import ANNEX_KEEP
+                if any('补充图'+fig not in text for fig in ANNEX_KEEP):
+                    raise ValueError('The fifth report lacks the integrated vector supplements')
+                back_refs=doc[-1].get_images(full=True)
+                if len(back_refs)!=1 or checksum(doc.extract_image(back_refs[0][0])['image'])!=checksum((SOURCE/'covers/05-back.jpg').read_bytes()):
+                    raise ValueError('Unverified public back cover: 05')
             p=f'publication/{key}.pdf'
             pages=len(doc)
         w=f'reports/{name}.docx'
         reports[str(i)]=dict(path=p,pages=pages,sha256=checksum(pdf),word=w,word_sha256=checksum(docx))
         files[p]=files[f'reports/{name}.pdf']=pdf
         files[w]=docx
+    if report_only=='05':
+        for name in FINAL_SOURCES:
+            files[name]=(ROOT/name).read_bytes()
     return files,reports
 
 
@@ -140,7 +157,7 @@ def publish(files, reports, *, labs_only=False, report_only=None):
     old_files={row['path']:row['sha'] for row in old['tree'] if row['type']=='blob'}
     def read_old(p): return base64.b64decode(get(f'git/blobs/{old_files[p]}')['content'])
     manifest=json.loads(read_old('publication/manifest.json'))
-    if report_only:
+    if report_only=='01':
         files['course-reports.html']=keep_report_section(read_old('course-reports.html'),files['course-reports.html'],report_only)
     elif labs_only:
         files['course-reports.html']=keep_final_gallery(read_old('course-reports.html'),files['course-reports.html'])
@@ -152,7 +169,7 @@ def publish(files, reports, *, labs_only=False, report_only=None):
     manifest['files'].update({p:checksum(data) for p,data in files.items()})
     manifest.pop('release',None);manifest['release']=checksum(encoded(manifest))[:16]
     files['publication/manifest.json']=encoded(manifest)+b'\n'
-    if report_only:
+    if report_only=='01':
         for name in ('src/course_reports.py','src/course_word.py','src/course_release.py','tests/verify_course_reports.py'):
             files[name]=(ROOT/name).read_bytes()
         for p in (SOURCE/'01.json',SOURCE/'course-layout.tex'):
@@ -213,7 +230,8 @@ def publish(files, reports, *, labs_only=False, report_only=None):
     proof=get(f'git/trees/{target}?recursive=1'); observed={x['path']:x['sha'] for x in proof['tree']}
     if proof['truncated'] or any(observed.get(p)!=sha for p,sha in desired.items()):raise RuntimeError('Remote tree failed byte-for-byte verification')
     if get(branch)['object']['sha']!=head:raise RuntimeError('Remote main advanced; no files were replaced')
-    message=('Publish reflowed experiment reports and editable Word companions' if labs_only
+    message=('Update the fifth report and its editable Word companion' if report_only=='05'
+             else 'Publish reflowed experiment reports and editable Word companions' if labs_only
              else 'Publish final study and synchronize all five report downloads')
     commit=post('git/commits',dict(message=message,tree=target,parents=[head]))['sha']
     response=request('PATCH',branch,dict(sha=commit,force=False))
@@ -244,7 +262,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push',action='store_true')
     parser.add_argument('--labs-only',action='store_true',help='Use verified --public outputs for 01–04; retain the published 05')
-    parser.add_argument('--report-only',choices=['01'],help='Publish only the specified report and its gallery section')
+    parser.add_argument('--report-only',choices=['01','05'],help='Publish only the specified report without replacing interactive data')
     a=parser.parse_args()
     files,reports=public_files(labs_only=a.labs_only,report_only=a.report_only)
     if a.push:

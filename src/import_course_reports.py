@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """Import the supplied course manuscripts once; retain their text, tables and chart geometry."""
 from concurrent.futures import ProcessPoolExecutor
+import base64
+from hashlib import sha256
 from pathlib import Path
 import io
 import json
@@ -79,20 +81,28 @@ WIDE = {'01': {12,13,14,15,17}, '02': {3,4,5,6,9,10,13,16},
 
 
 def chart(source, key, seq, dest):
-    import vtracer
+    """Keep checked source pixels inside SVG rather than tracing small glyphs."""
+    source = Path(source)
+    asset = ROOT/'05_期末研究报告_源码文件包(1)'/'05_期末研究报告_源码文件包'/'assets'/f'{key}_{seq:02}.png'
+    manifest_path = asset.parents[1]/'MANIFEST.json'
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    expected = manifest.get(f'assets/{asset.name}', {}).get('sha256')
+    source_hash = sha256(source.read_bytes()).hexdigest()
+    if not expected or source_hash != expected or sha256(asset.read_bytes()).hexdigest() != expected:
+        raise ValueError(f'Chart source does not match supplied asset manifest: {key}-{seq:02}')
     image = Image.open(source).convert('RGB')
-    # Align to the supplied frame including axis titles. Trim only surplus white around the outside.
+    # Remove only the same surplus white border used by the original importer.
     box = ImageChops.difference(image, Image.new('RGB',image.size,'white')).point(lambda v: 255 if v>22 else 0).getbbox()
     if box:
         l,t,r,b = box
         image = image.crop((max(0,l-15),max(0,t-15),min(image.width,r+15),min(image.height,b+15)))
-    data = io.BytesIO()
-    image.save(data, format='PNG')
-    svg = vtracer.convert_bytes(data.getvalue(),vtracer.Config(filter_speckle=1,color_precision=6,
-            layer_difference=12,length_threshold=3.0,corner_threshold=58,mode='spline',path_precision=2),format='png')
-    # Standalone vector paths. Install intrinsic width/height and a viewBox for responsive embedding.
-    svg = re.sub(r'<svg\b([^>]*)>',lambda m: '<svg'+m[1]+f' viewBox="0 0 {image.width} {image.height}">',svg, count=1)
-    dest.write_text(svg,encoding='utf-8')
+    data = io.BytesIO(); image.save(data, format='PNG', optimize=True)
+    encoded = base64.b64encode(data.getvalue()).decode('ascii')
+    dest.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{image.width}px" height="{image.height}px" '
+        f'viewBox="0 0 {image.width} {image.height}" role="img" data-source-sha256="{expected}">\n'
+        f'<image x="0" y="0" width="{image.width}" height="{image.height}" '
+        f'href="data:image/png;base64,{encoded}"/>\n</svg>\n', encoding='utf-8')
     return image.width,image.height
 
 
@@ -128,7 +138,7 @@ def import_content(pkg):
                     num,ref,caption=parsed.groups()
                     caption=CAPTIONS.get(key,{}).get(n,caption)
                     f=dict(kind='figure',id=stem,number=num,ref=ref,caption=caption,wide=n in WIDE[key])
-                    blocks.append(f); charts.append((pkg/'extracted'/key/'figures'/source,key,n,BASE/'figures'/f'{stem}.svg',f))
+                    blocks.append(f); charts.append((pkg/'extracted'/key/'figures'/source,key,n,BASE/'print-figures'/f'{stem}.svg',f))
                     continue
                 if not text or re.match(r'^图\d+\.\d+\b',text): continue
                 if re.match(r'^(第[一二三四五六七八九十]+章\s|附录[A-Z]\s)',text) or text=='参考文献': kind='chapter'

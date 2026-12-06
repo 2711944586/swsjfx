@@ -18,7 +18,7 @@ from matplotlib.ticker import FixedLocator
 import numpy as np
 from PIL import Image
 
-from src.course_reports import SOURCE, ROOT
+from src.course_reports import FIGURE_SOURCE, SOURCE, ROOT
 
 FIXES={'01-13':'P38','02-05':None,'02-13':'P26','04-06':'M01','04-11':'P33','03-19':'E03','04-03':'P27','04-16':'M04'}
 COLORS=['#285a80','#95713d','#268393','#536d8f']
@@ -39,7 +39,7 @@ def shade(ax):
 
 
 def export(key, fig):
-    path=SOURCE/'figures'/f'{key}.svg'
+    path=FIGURE_SOURCE/f'{key}.svg'
     fig.savefig(path,format='svg',bbox_inches='tight',pad_inches=.115,metadata={'Date':None});plt.close(fig)
     wh=re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"',path.read_text(encoding='utf-8'))
     return [float(wh[1]),float(wh[2])]

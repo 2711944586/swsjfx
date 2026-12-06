@@ -8,13 +8,25 @@ from pathlib import Path
 import shutil
 from urllib.parse import quote
 
-from src.course_reports import SOURCE, WORK
+from src.course_reports import FIGURE_SOURCE, SOURCE, WORK
 from src.project_paths import ROOT, LAB_REPORT_NAMES, FINAL_REPORT_NAME, REPORT_NAMES, REPORTS
 from src.research.final_study import GROUPS, REPLACE, SUMMARY, plates
+from src.research.report_charts import ADDITIONS, lab
 
 ASSET_ROOT='docs/publication/course-reports'
 KEYS=('01','02','03','04')
 SHORT=('数据采集','数据预处理','统计分析','数据挖掘')
+LANDSCAPE_ASSETS=('landscape.css','landscape.js')
+
+
+def with_landscape_notice(html):
+    head=(b'<link rel="stylesheet" href="assets/landscape.css">\n'
+          b'<script defer src="assets/landscape.js"></script>\n</head>')
+    if head in html:
+        return html
+    if html.count(b'</head>')!=1:
+        raise ValueError('Expected one head in the course gallery')
+    return html.replace(b'</head>',head,1)
 
 
 def card(f, target, *, final=False):
@@ -44,6 +56,9 @@ def site_files():
 </section>''')
     final_plates = plates()
     final_links = {f['ref']: f['id'] for f in final_plates if f['ref']}
+    for key, (ident, _) in ADDITIONS.items():
+        mapping[str(lab(key))][key] = ident
+        final_links[key] = ident
     groups=[]
     for i, group in enumerate(GROUPS,1):
         selected=[f for f in final_plates if f['id'].startswith(f'{i:02}-')]
@@ -96,9 +111,14 @@ window.finalPlateMain = {direct};
   reveal(); addEventListener('hashchange', reveal);
 }})();
 '''
-    files={'course-reports.html':html.encode('utf-8'), 'assets/course-reports.css':(ROOT/'web/edition/course-reports.css').read_bytes(),
+    files={'course-reports.html':with_landscape_notice(html.encode('utf-8')), 'assets/course-reports.css':(ROOT/'web/edition/course-reports.css').read_bytes(),
            'assets/course-routes.js':route.encode('utf-8'), 'assets/final-plates.js':final_js.encode('utf-8')}
-    for file in sorted(SOURCE.glob('figures/*.svg'))+sorted(SOURCE.glob('covers/*.jpg')):
+    for name in LANDSCAPE_ASSETS:
+        files[f'assets/{name}']=(ROOT/'web/edition'/name).read_bytes()
+    for file in sorted(FIGURE_SOURCE.glob('*.svg')):
+        dest=(SOURCE/'figures'/file.name).relative_to(ROOT).as_posix()
+        files[dest]=file.read_bytes()
+    for file in sorted(SOURCE.glob('covers/*.jpg')):
         files[file.relative_to(ROOT).as_posix()]=file.read_bytes()
     return files
 

@@ -190,7 +190,7 @@ def units(report):
         kind = b['kind']
         if kind == 'chapter':
             section = 0
-            backmatter = first_report and b['text'].startswith(('附录', '参考文献'))
+            backmatter = b['text'].startswith(('附录', '参考文献'))
             label = re.match(r'^(第\S+?章|附录[A-Z])\s+(.+)$', b['text'])
             b['number'], b['title'] = label.groups() if label else (b['text'], '')
             if b['number'].startswith('第'):
@@ -241,6 +241,30 @@ def units(report):
                 b['_chapter_index']=chapter
                 if kind == 'figure':
                     b['scale']=.82
+        if not first_report:
+            if kind == 'table':
+                # Keep ordinary data tables inside a text column; only genuinely
+                # wide grids use the full page width. Smaller type keeps headers
+                # and numeric fields legible without forcing needless wrapping.
+                b['compact_table']=True
+                b['center_table']=True
+                b['native_grid']=True
+                b['wide']=len(b['rows'][0]) >= 5
+                if b['wide']:
+                    b['single_column']=True
+            elif kind == 'figure':
+                # Figures stay in the two-column reading flow; wide source art
+                # is scaled to one column rather than consuming a sparse page.
+                b['wide']=False
+                b.pop('single_column',None)
+                b['scale']=min(b.get('scale',1),.90)
+            if backmatter:
+                # Appendix and references are one-column sections, each starting
+                # on a fresh page in both PDF and Word.
+                b['wide']=True
+                b['single_column']=True
+                if kind == 'chapter':
+                    b['page_start']=True
         if kind == 'table' and first_report and chapter == 4 and not backmatter and len(b['rows']) > 15:
             # Long chapter-4 data tables continue in compact, header-repeating
             # segments so a short page remainder is not left unused.
@@ -259,6 +283,11 @@ def units(report):
                 res.append({**b, 'rows': [b['rows'][0], *b['rows'][i:i+step]], 'continuation': i > 1})
         else:
             res.append(b)
+    if not first_report:
+        for i, b in enumerate(res[:-1]):
+            if b['kind'] in {'heading', 'section'} and res[i+1].get('wide'):
+                b['wide']=True
+                b['single_column']=res[i+1].get('single_column', False)
     for i, b in enumerate(res):
         b['anchor'] = f'u{i}'
     return res
@@ -625,7 +654,7 @@ def build_one(key,mode,write_word):
     blocks=units(report)
     job=WORK/f'{mode}-{key}';job.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(SOURCE/'course-layout.tex',job/'layout.tex');cover_files(key,mode,job)
-    measure(blocks,job); pages=layout(blocks,flow_chapters=report.get('title')=='商务数据采集实验报告');write_job(job,report,pages)
+    measure(blocks,job); pages=layout(blocks,flow_chapters=True);write_job(job,report,pages)
     for _ in range(2): run_tex(job,'report')
     pdf=job/'report.pdf'
     with fitz.open(pdf) as f:

@@ -187,7 +187,7 @@ def unit(doc,b,*,report_key=None,single_column=False):
         p=para(doc.add_paragraph(),15.5,0,6,-17)
         p.paragraph_format.left_indent=Pt(17)
         run(p,b['text'],10.5)
-    elif kind=='table':p=table(doc,b,single_column=single_column,compact=report_key=='01' and b.get('compact_table',not single_column))
+    elif kind=='table':p=table(doc,b,single_column=single_column,compact=b.get('compact_table',False))
     elif kind=='figure':
         p=para(doc.add_paragraph(),13,6)
         p.paragraph_format.line_spacing=1.0
@@ -237,7 +237,7 @@ def word(result, report, pages):
     front('目　录')
     contents(doc.add_paragraph(),'abstract','摘要',2,True)
     for page_no,page in enumerate(pages,4):
-        blocks=(page.get('wide',[]) if 'wide' in page else [b for column in page.get('columns',[]) for b in column]) if report.get('key')=='01' else [b for column in page.get('columns',[]) for b in column]
+        blocks=page.get('wide',[]) if 'wide' in page else [b for column in page.get('columns',[]) for b in column]
         for b in blocks:
             if b['kind'] in HEADINGS:contents(doc.add_paragraph(),b['anchor'],heading_label(b),page_no,b['kind']=='chapter')
     body=doc.add_section(WD_SECTION.NEW_PAGE)
@@ -256,7 +256,7 @@ def word(result, report, pages):
     previous_single=None
     seen_chapter=False
     for page in pages:
-        single=report.get('key')=='01' and page.get('single_column',False)
+        single=page.get('single_column',False)
         changed_section=single!=active_single
         if changed_section:
             section=doc.add_section(WD_SECTION.NEW_PAGE)

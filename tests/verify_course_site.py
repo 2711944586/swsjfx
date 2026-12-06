@@ -4,7 +4,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from src.course_reports import WORK
 
@@ -41,10 +41,22 @@ def verify(base, out):
             assert page.request.get(base+'publication/05.pdf',headers={'Range':'bytes=0-2047'}).ok
             assert page.request.get(base+page.locator('#report-05 .actions a').nth(1).get_attribute('href'),headers={'Range':'bytes=0-2047'}).ok
             page.goto(base+'workbench.html#report=5&chart=P27',wait_until='domcontentloaded')
-            art=page.locator('#report-art');art.wait_for();art.locator('summary').click()
-            page.wait_for_function("document.querySelector('#report-art-svg').naturalWidth>0")
-            assert art.locator('a').get_attribute('href').endswith('#final-04-03')
-            assert page.locator('#report-word').is_visible()
+            ref=page.locator('#figure-stage-ref');ref.wait_for(state='attached')
+            page.wait_for_function("document.querySelector('#figure-stage-ref').getAttribute('href')?.endsWith('#final-04-03')")
+            assert ref.get_attribute('href').endswith('#final-04-03')
+            assert page.locator('#figure-pdf-ref').get_attribute('href').endswith('#nameddest=figure.4.8')
+            assert page.locator('.workspace img').count() == 0
+            provenance = page.locator('#figure-provenance')
+            overview = page.locator('.report-overview')
+            assert provenance.get_attribute('open') is None and overview.get_attribute('open') is None
+            assert not ref.is_visible() and not page.locator('#report-word').is_visible()
+            provenance.locator('summary').click()
+            assert ref.is_visible() and page.locator('#figure-pdf-ref').is_visible()
+            overview.locator('summary').click()
+            assert page.locator('#report-pdf').get_attribute('href') == 'publication/05.pdf'
+            expect(page.locator('#report-word')).to_be_visible();expect(page.locator('#report-gallery')).to_be_visible()
+            assert page.locator('#total-records').is_visible() and page.locator('#snapshot').is_visible()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
             if out:
                 page.goto(base+'course-reports.html#report-01');page.locator('.cover').first.wait_for()
                 page.screenshot(path=str(out/f'course-{width}.png'))
@@ -61,7 +73,7 @@ def main():
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(a.site)));thread=Thread(target=server.serve_forever,daemon=True);thread.start()
         try: verify(f'http://127.0.0.1:{server.server_port}/',a.site)
         finally:server.shutdown();server.server_close();thread.join()
-    print('Course gallery passed: 86 shared SVGs, 10 downloads, desktop/mobile layout and legacy chart routes')
+    print('Course gallery passed: 172 SVGs, 10 downloads, responsive disclosures and legacy routes')
 
 
 if __name__=='__main__': main()

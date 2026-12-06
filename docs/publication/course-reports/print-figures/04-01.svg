@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="386" viewBox="0 0 650 386" role="img">
+<title>前后序延误档的联合马赛克</title>
+<rect width="650" height="386" fill="#fff"/><g fill="#203247" font-family="'Times New Roman', SimSun, 'Noto Serif CJK SC', serif" font-size="17">
+<rect x="68" y="16" width="24" height="12" fill="#427b88" />
+<text x="100" y="27" text-anchor="start" >后序 ＜15 分钟</text>
+<rect x="253" y="16" width="24" height="12" fill="#b0864d" />
+<text x="285" y="27" text-anchor="start" >后序 15–59 分钟</text>
+<rect x="438" y="16" width="24" height="12" fill="#a55f57" />
+<text x="470" y="27" text-anchor="start" >后序 ≥60 分钟</text>
+<rect x="20" y="62.3291" width="496.789" height="190.671" fill="#427b88" stroke="#fff" stroke-width="0.85"/>
+<text x="268.395" y="162.665" text-anchor="middle" fill="#fff">89%</text>
+<rect x="20" y="43.2931" width="496.789" height="19.036" fill="#b0864d" stroke="#fff" stroke-width="0.85"/>
+<rect x="20" y="39" width="496.789" height="4.2931" fill="#a55f57" stroke="#fff" stroke-width="0.85"/>
+<rect x="516.789" y="185.76" width="80.4827" height="67.2405" fill="#427b88" stroke="#fff" stroke-width="0.85"/>
+<text x="557.031" y="224.38" text-anchor="middle" fill="#fff">31%</text>
+<rect x="516.789" y="57.0412" width="80.4827" height="128.718" fill="#b0864d" stroke="#fff" stroke-width="0.85"/>
+<text x="557.031" y="126.4" text-anchor="middle" fill="#fff">60%</text>
+<rect x="516.789" y="39" width="80.4827" height="18.0412" fill="#a55f57" stroke="#fff" stroke-width="0.85"/>
+<rect x="597.272" y="241.884" width="32.728" height="11.1157" fill="#427b88" stroke="#fff" stroke-width="0.85"/>
+<rect x="597.272" y="203.858" width="32.728" height="38.0267" fill="#b0864d" stroke="#fff" stroke-width="0.85"/>
+<rect x="597.272" y="39" width="32.728" height="164.858" fill="#a55f57" stroke="#fff" stroke-width="0.85"/>
+<path d="M20 271H630 M20 308H630 M20 344H630" stroke="#d7e2e8" fill="none"/>
+<text x="120" y="294" text-anchor="middle" >前序 ＜15 分钟：81.4%</text>
+<rect x="52" y="322" width="9" height="9" fill="#427b88" />
+<text x="74" y="333" text-anchor="middle" font-size="16">89.1</text>
+<rect x="103" y="322" width="9" height="9" fill="#b0864d" />
+<text x="125" y="333" text-anchor="middle" font-size="16">8.9</text>
+<rect x="154" y="322" width="9" height="9" fill="#a55f57" />
+<text x="176" y="333" text-anchor="middle" font-size="16">2.0</text>
+<text x="325" y="294" text-anchor="middle" >前序 15–59 分钟：13.2%</text>
+<rect x="257" y="322" width="9" height="9" fill="#427b88" />
+<text x="279" y="333" text-anchor="middle" font-size="16">31.4</text>
+<rect x="308" y="322" width="9" height="9" fill="#b0864d" />
+<text x="330" y="333" text-anchor="middle" font-size="16">60.1</text>
+<rect x="359" y="322" width="9" height="9" fill="#a55f57" />
+<text x="381" y="333" text-anchor="middle" font-size="16">8.4</text>
+<text x="530" y="294" text-anchor="middle" >前序 ≥60 分钟：5.4%</text>
+<rect x="462" y="322" width="9" height="9" fill="#427b88" />
+<text x="484" y="333" text-anchor="middle" font-size="16">5.2</text>
+<rect x="513" y="322" width="9" height="9" fill="#b0864d" />
+<text x="535" y="333" text-anchor="middle" font-size="16">17.8</text>
+<rect x="564" y="322" width="9" height="9" fill="#a55f57" />
+<text x="586" y="333" text-anchor="middle" font-size="16">77.0</text>
+<text x="325" y="368" text-anchor="middle" font-size="15">下排依图例顺序列出后序三档的条件比例（%）</text>
+</g></svg>

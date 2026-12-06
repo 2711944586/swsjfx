@@ -12,7 +12,7 @@
   };
   const $=id=>document.getElementById(id);
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const ease='cubic-bezier(.2,.75,.25,1)';
+  const ease='cubic-bezier(.22,1,.36,1)';
   const caption=key=>{
     const [name,date,alt,source,agency='NASA / ISS',code=key.toUpperCase()]=photos[key];
     return {name,alt,source,code,credit:`${agency} · ${date}`};
@@ -26,76 +26,103 @@
     return image;
   }
 
+  // The text enters with the decoded photo; attribution never lags behind the image.
+  const captionMotion=new Map();
+  function settleCaption(...nodes){
+    if(motion.matches)return;
+    for(const node of nodes){
+      captionMotion.get(node)?.cancel();
+      const animation=node.animate([{opacity:.82},{opacity:1}],{duration:235,easing:ease});
+      captionMotion.set(node,animation);
+      animation.onfinish=()=>{if(captionMotion.get(node)===animation)captionMotion.delete(node);};
+    }
+  }
+  motion.addEventListener('change',()=>{
+    if(!motion.matches)return;
+    captionMotion.forEach(animation=>animation.cancel());captionMotion.clear();
+  });
+
   function photoLayers(stage,current=null){
-    let outgoing,fade;
-    motion.addEventListener('change',()=>{if(motion.matches)fade?.finish();});
-    return (image,duration,zoom=1)=>{
-      fade?.cancel();outgoing?.remove();
-      outgoing=current;
-      if(outgoing){
-        if(outgoing.id){image.id=outgoing.id;outgoing.removeAttribute('id');}
-        outgoing.setAttribute('aria-hidden','true');
+    const layers=new Map(current?[[current,null]]:[]);
+    function retireBefore(image){
+      for(const [older,animation] of layers){
+        if(older===image)break;
+        animation?.cancel();older.remove();layers.delete(older);
       }
-      stage.insertBefore(image,outgoing?outgoing.nextSibling:stage.firstChild);
-      current=image;
-      if(motion.matches||!image.animate){outgoing?.remove();outgoing=fade=null;return;}
-      // Keep the previous photograph opaque under the incoming layer.
-      const animation=fade=image.animate([
+    }
+    motion.addEventListener('change',()=>{
+      if(!motion.matches||!current)return;
+      retireBefore(current);layers.get(current)?.cancel();layers.set(current,null);
+    });
+    return (image,duration,zoom=1)=>{
+      if(current){
+        if(current.id){image.id=current.id;current.removeAttribute('id');}
+        current.setAttribute('aria-hidden','true');
+      }
+      stage.insertBefore(image,current?current.nextSibling:stage.firstChild);
+      current=image;layers.set(image,null);
+      if(motion.matches||!image.animate){retireBefore(image);return;}
+      // Do not cancel a half-visible layer on rapid input. A fully opaque layer retires everything below it.
+      const fade=image.animate([
         {opacity:0,transform:`scale(${zoom})`},{opacity:1,transform:'none'},
       ],{duration,easing:ease});
-      animation.finished.then(()=>{
-        if(fade===animation){outgoing?.remove();outgoing=fade=null;}
-      },()=>{});
+      layers.set(image,fade);
+      fade.onfinish=()=>{if(layers.has(image)){retireBefore(image);layers.set(image,null);}};
     };
   }
 
   function carousel(stage){
     const first=stage.querySelector('img');
     const keys=Object.keys(photos),show=photoLayers(stage,first);
-    const track=document.querySelector('.plate-track'),count=document.querySelector('.plate-count');
-    const toggle=document.querySelector('.plate-toggle'),tag=document.querySelector('.visual-tag');
+    const track=document.querySelector('.plate-track'),toggle=document.querySelector('.plate-toggle');
     const title=document.querySelector('.plate-title'),source=document.querySelector('.plate-source');
     const frame=stage.closest('.frame');
-    let cursor=1,pending,timer,paused=motion.matches,ready=first.complete;
+    const interval=2000,ticks=keys.map(()=>document.createElement('span'));
+    track.append(...ticks);
+    let cursor=1,pending,timer,deadline,remaining=interval,running=false;
+    let paused=motion.matches,ready=first.complete;
 
-    function markFrame(running){
-      const index=keys.indexOf(stage.dataset.photo);
-      count.textContent=`${String(index+1).padStart(2,'0')} / ${String(keys.length).padStart(2,'0')}`;
-      track.toggleAttribute('data-running',running);
-      track.replaceChildren(...keys.map((_,i)=>{
-        const tick=document.createElement('span');
+    function markFrame(index){
+      ticks.forEach((tick,i)=>{
         tick.toggleAttribute('data-past',i<index);
         tick.toggleAttribute('data-frame',i===index);
-        return tick;
-      }));
+      });
     }
-
     function prepare(){
-      const item={key:keys[cursor],image:null,failed:false};
-      decodePhoto(item.key,true).then(image=>{item.image=image;},()=>{item.failed=true;});
-      return item;
+      const item=pending={key:keys[cursor],image:null,settled:false};
+      decodePhoto(item.key,true).then(image=>{item.image=image;},()=>{}).then(()=>{
+        item.settled=true;
+        if(pending===item&&running&&remaining===0&&timer===undefined)advance();
+      });
+    }
+    function dwell(){
+      deadline=performance.now()+remaining;
+      timer=setTimeout(()=>{timer=undefined;remaining=0;advance();},remaining);
     }
     function advance(){
-      if(!pending.image&&!pending.failed)return;
+      if(!running||!pending?.settled)return;
       if(pending.image&&pending.key!==stage.dataset.photo){
-        const {key,image}=pending,{name,alt,source:href,credit,code}=caption(key);
+        const {key,image}=pending,{name,alt,source:href,credit}=caption(key);
         image.alt='';image.setAttribute('aria-hidden','true');
-        show(image,640,1.024);
+        show(image,560,1.008);
         stage.dataset.photo=key;stage.setAttribute('aria-label',alt);
-        tag.textContent=code;title.firstElementChild.textContent=name;title.title=name;
+        title.firstElementChild.textContent=name;title.title=name;
         source.href=href;source.textContent=`${credit} ↗`;
-        markFrame(true);
-        if(!motion.matches)title.firstElementChild.animate([{opacity:.76},{opacity:1}],{duration:280,easing:ease});
+        markFrame(cursor);
+        settleCaption(title.firstElementChild,source);
       }
-      cursor=(cursor+1)%keys.length;pending=prepare();
+      cursor=(cursor+1)%keys.length;remaining=interval;prepare();dwell();
     }
     function sync(){
-      clearInterval(timer);
-      const running=ready&&!paused&&!document.hidden&&!frame.inert;
-      markFrame(running);
-      if(!running)return;
-      pending??=prepare();
-      timer=setInterval(advance,2000);
+      const next=ready&&!paused&&!document.hidden&&!frame.inert;
+      if(next===running)return;
+      running=next;track.toggleAttribute('data-running',running);
+      if(!running){
+        if(timer!==undefined){clearTimeout(timer);timer=undefined;remaining=Math.max(0,deadline-performance.now());}
+        return;
+      }
+      if(!pending)prepare();
+      dwell();
     }
     function setPaused(value){
       paused=value;
@@ -104,7 +131,7 @@
       toggle.setAttribute('aria-label',label);toggle.title=label;
       sync();
     }
-    toggle.hidden=false;
+    markFrame(0);toggle.hidden=false;
     toggle.addEventListener('click',()=>setPaused(!paused));
     for(const link of [title,source])link.addEventListener('focus',()=>setPaused(true));
     document.addEventListener('visibilitychange',sync);
@@ -122,10 +149,16 @@
   const choices=document.querySelector('.photo-choices');
   const buttons=[...choices.querySelectorAll('button[data-airport]')];
   const open=$('open-photos'),charts=document.querySelector('.workbench-jump');
-  let selected=buttons[0],request=0;
+  let selected=buttons[0],request=0,statusDelay;
 
-  function setStatus(text=''){
-    status.textContent=text;status.hidden=!text;
+  function setStatus(text='',delay=0){
+    clearTimeout(statusDelay);
+    if(delay){
+      status.hidden=true;
+      statusDelay=setTimeout(()=>setStatus(text),delay);
+    }else{
+      status.textContent=text;status.hidden=!text;
+    }
   }
 
   async function select(button){
@@ -134,7 +167,7 @@
     buttons.forEach(node=>node.removeAttribute('data-pending'));
     if(button===selected&&$('airport-photo').naturalWidth){setStatus();return;}
     button.setAttribute('data-pending','');
-    setStatus(`正在载入 ${code}…`);
+    setStatus(`正在载入 ${code}…`,160);
     try{
       const preview=await decodePhoto(key);
       if(turn!==request)return;
@@ -144,6 +177,7 @@
       $('airport-name').textContent=name;
       const attribution=$('airport-credit');
       attribution.href=source;attribution.textContent=credit;
+      settleCaption($('airport-code'),$('airport-name'),attribution);
       selected=button;
       buttons.forEach(node=>node.setAttribute('aria-pressed',String(node===selected)));
       setStatus();

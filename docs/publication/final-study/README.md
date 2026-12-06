@@ -2,15 +2,15 @@
 
 期末研究的底稿是 [`final-study-body.tex`](../final-study-body.tex)、[`editorial-study.tex`](../editorial-study.tex) 和 `src/research/` 中依据冻结源表构建的附录、引用与图表。第 05 册保留八章、原有五个附录和复算表。新稿有助于澄清的数据核查顺序、天气组的比较方式以及正式试验前的检查已纳入正文，未用其较短的正文替换原稿。
 
-`artwork.json` 将收到的 86 个图件及其输入摘要对应到 [`course-reports/figures/`](../course-reports/figures/) 的正式 SVG。沿用经过核对的同源矢量图，包括已校正的天气图、标签、图例和坐标。正文六幅图和阶段图是一致的样本、分母与统计量，见 `src/research/final_study.py` 的 `REPLACE`。附录“阶段研究图证”收录其余 80 幅：即使相关，也不把不同编排、窗口或分析口径当作同一幅证据图。网页图册覆盖全部图件，工作台保留原来的交互编码、筛选、对照和导出。
+`artwork.json` 将收到的 86 幅图及其输入摘要对应到 [`course-reports/figures/`](../course-reports/figures/) 的正式 SVG。按 [`matches.json`](matches.json) 将其中 67 幅直接纳入期末正文，即使新图采用不同的视觉表达，也不再保留相近的旧图。原预算热图中独有的“风险减按量”数值保留为原生表格。未被正文主图覆盖的 15 幅图按主题插在对应段落后，标为“补充图”；内容重复的旧图不再放入附录。正文采用双栏流式排版，图表和图注不跨栏。主图与补充图从冻结结果导出单栏 SVG，经 Chromium 生成矢量 PDF 片段，封面、封底和内页背景使用原图。
 
 ```powershell
 python scripts/restore-snapshots.py
 python -m src.research.final_study --publish
 $env:PYTHONPATH = (Get-Location).Path
 python tests/verify_final_study.py --word-render
-python -m src.research.edition --site-only
-python tests/verify_course_site.py --site .build/workbench
 ```
 
-`--reuse-charts` 可复用同一冻结输入预先生成的本地工作台图件；`--word-render` 需安装 Microsoft Word 与 pywin32。完整的 TeX 校样输出在 `.build/research/editorial/`。两份正式文件在 `reports/`，PDF 由 XeLaTeX 生成，Word 逐页嵌入 PNG 以固定分页和字体。供网页下载的字节与本地成品相同。新增封面封底从同名期末设计配对；发布件不保留名单，原始图片仍仅保存在本地。源码包和附带的 Word/PDF 是比对材料，不是发布输入，不随仓库提交。
+编译需要 Playwright Chromium 保留中文轴标签。已有本轮单栏 SVG 和 PDF 图件时，可以用 `--reuse-charts`。`--word-render` 需安装 Microsoft Word 与 pywin32。校样输出到 `.build/research/editorial/`；`--publish` 替换 `reports/` 中的正式 PDF 和 Word，不发布网站。Word 的正文、标题、目录和表格均可编辑，图表逐幅插入，并非页面截图。
+
+本地成品保留 `封面封底/` 中的原始封面、封底和浅蓝背景。用 `--public` 构建 Pages 脱敏封面版；该选项不覆盖本地署名版。

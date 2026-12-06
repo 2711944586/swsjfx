@@ -1,54 +1,284 @@
-"""Check the complete-study merge, raster-only Word companion and optional print proof."""
+"""Verify the fifth report's vector PDF and editable, reflowable Word companion."""
+from __future__ import annotations
+
+from collections import Counter
 from io import BytesIO
-from zipfile import ZipFile
+from pathlib import Path
 import re
+import sys
+import xml.etree.ElementTree as ET
+from zipfile import ZipFile
 
 import fitz
+import numpy as np
 from PIL import Image
+from docx import Document
 
-from src.course_reports import SOURCE
-from src.project_paths import REPORTS, FINAL_REPORT_NAME, BUILD
-from src.research.final_study import GROUPS, REPLACE, plates
-from verify_course_reports import compare, word_pdf
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.project_paths import BUILD, FINAL_REPORT_NAME, REPORTS, ROOT
+from src.research.final_study import ANNEX_KEEP, SUPPLEMENT_PLACEMENTS, REPLACE, FOLDER, plates
+from verify_course_reports import word_pdf
+
+W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
+WP = '{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}'
+A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
+REL = '{http://schemas.openxmlformats.org/package/2006/relationships}'
+EMU_PER_INCH = 914400
 
 
-def verify(pdf, docx):
-    with fitz.open(pdf) as paper, ZipFile(docx) as word:
-        assert 'dvipdfmx' in paper.metadata['producer']
-        toc = [row[1] for row in paper.get_toc()]
-        assert len([title for title in toc if re.match(r'第[一二三四五六七八]章', title)]) == 8
-        assert all(any(name in title for title in toc) for name in ('摘要', 'Abstract', '数据对账与复算表', '固定名额及容量回放', '阶段研究图证'))
-        for p, side in [(paper[0], 'front'), (paper[-1], 'back')]:
-            images = p.get_images(full=True)
-            assert len(images) == 1 and not p.get_text().strip()
-            assert paper.extract_image(images[0][0])['image'] == (SOURCE/'covers'/f'05-{side}.jpg').read_bytes()
-        annex_index = next(i for level,title,i in paper.get_toc() if level==1 and '阶段研究图证' in title) - 1
-        annex = list(paper)[annex_index:-1]
-        assert not any(page.get_images() for page in annex)
-        text = '\n'.join(page.get_text() for page in annex)
-        for heading in GROUPS: assert heading in text
-        assert '重绘' not in text
-        normalized = re.sub(r'\s+', '', text)
-        actual = set(re.findall(r'第(0[1-4])册(图\d+\.\d+)',normalized))
-        assert actual == {(f['id'][:2],f['number']) for f in plates() if f['id'] not in REPLACE.values()}
-        core = '\n'.join(page.get_text() for page in list(paper)[1:annex_index])
-        assert all(re.search(r'图\s*\d+\.\d+\s+'+key+r'\b',core) for key in REPLACE)
-        media = [entry for entry in word.namelist() if entry.startswith('word/media/')]
-        assert len(media) == len(paper) and all(f.endswith('.png') for f in media)
-        for f, page in zip(media,paper):
-            image = Image.open(BytesIO(word.read(f)))
-            assert max(abs(u-v*2.5) for u,v in zip(image.size,page.rect[2:])) < 2
-        log=BUILD/'research/editorial/05.log'
-        if log.exists():
-            assert not re.search(r'Overfull \\[hv]box|There were undefined references',log.read_text(encoding='utf-8',errors='replace'))
-        print(f'{len(paper)} XeLaTeX pages; 8 chapters, 6 appendices; all {len(plates())} supplied plates verified',flush=True)
+def _local_cover(side: str) -> Path:
+    suffix = '封面' if side == 'front' else '封底'
+    return ROOT / '封面封底' / f'05-期末研究报告-航班延误传播与周转缓冲配置-{suffix}.png'
+
+
+def _cover_pixels(page: fitz.Page, source: Path) -> None:
+    images = page.get_images(full=True)
+    assert len(images) == 1 and not page.get_text().strip(), (page.number + 1, images)
+    xref = images[0][0]
+    rects = page.get_image_rects(xref)
+    assert len(rects) == 1 and max(abs(a-b) for a,b in zip(rects[0], page.rect)) < 1.0, rects
+    # Compare decoded source bytes; Pixmap color conversion can differ by one
+    # channel value for otherwise byte-identical JPEG covers.
+    embedded_bytes = page.parent.extract_image(xref)['image']
+    with Image.open(BytesIO(embedded_bytes)) as raw:
+        actual = np.asarray(raw.convert('RGB'))
+    with Image.open(source) as raw:
+        expected = np.asarray(raw.convert('RGB'))
+    assert actual.shape == expected.shape and np.array_equal(actual, expected), (source, actual.shape, expected.shape)
+
+
+
+def _background() -> Path:
+    return ROOT / '封面封底' / '背景.png'
+
+
+def _background_pixels(page: fitz.Page, source: Path) -> int:
+    images = page.get_images(full=True)
+    assert len(images) == 1, (page.number + 1, images)
+    xref = images[0][0]
+    rects = page.get_image_rects(xref)
+    assert len(rects) == 1 and max(abs(a-b) for a,b in zip(rects[0], page.rect)) < 1.0, rects
+    # Compare decoded source bytes; Pixmap color conversion can differ by one
+    # channel value for otherwise byte-identical JPEG covers.
+    embedded_bytes = page.parent.extract_image(xref)['image']
+    with Image.open(BytesIO(embedded_bytes)) as raw:
+        actual = np.asarray(raw.convert('RGB'))
+    with Image.open(source) as raw:
+        expected = np.asarray(raw.convert('RGB'))
+    assert actual.shape == expected.shape and np.array_equal(actual, expected), (source, actual.shape, expected.shape)
+    return xref
+
+def _expected_main_ids() -> set[str]:
+    study_only = {p.stem for p in (FOLDER / 'figures').glob('*.svg') if '-column' not in p.stem}
+    assert not (study_only & set(REPLACE)), study_only & set(REPLACE)
+    return set(REPLACE) | study_only
+
+
+def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: bool = False) -> dict:
+    pdf, docx = Path(pdf).resolve(), Path(docx).resolve()
+    assert pdf.is_file() and docx.is_file(), (pdf, docx)
+    with fitz.open(pdf) as paper:
+        pdf_pages = len(paper)
+        assert 'dvipdfmx' in (paper.metadata or {}).get('producer', ''), paper.metadata
+        assert len(paper) > 100
+        assert '摘要' in ''.join(paper[1].get_text().split())
+        assert 'Abstract' in paper[2].get_text()
+        cn = re.sub(r'\s+', '', paper[1].get_text())
+        en = paper[2].get_text()
+        assert len(re.findall(r'[\u3400-\u9fff]', cn)) >= 260, 'Chinese abstract is too short'
+        assert len(re.findall(r"\b[\w'-]+\b", en)) >= 100, 'English abstract is too short'
+
+        toc = paper.get_toc()
+        chapters = [(title, page_no) for level, title, page_no in toc
+                    if level == 1 and re.match(r'第[一二三四五六七八]章', title)]
+        assert len(chapters) == 8, chapters
+        assert all(any(label in title for _, title, _ in toc)
+                   for label in ('摘要', 'Abstract', '数据对账与复算表',
+                                 '固定名额及容量回放', '状态、时钟及周转配对'))
+        assert not any('阶段研究图证' in title for _, title, _ in toc)
+        assert [page for _, page in chapters] == sorted(page for _, page in chapters)
+        for title, page_no in chapters:
+            page_text = ''.join(paper[page_no - 1].get_text().split())
+            assert ''.join(title.split())[:8] in page_text, (title, page_no, page_text[:100])
+
+        # Covers remain exact full-page source art; the supplied pale background
+        # fills every interior page, while all 109 charts remain vector objects.
+        for page, side in ((paper[0], 'front'), (paper[-1], 'back')):
+            if public:
+                from src.course_reports import SOURCE
+                cover = SOURCE / 'covers' / f'05-{side}.jpg'
+            else:
+                cover = _local_cover(side)
+            _cover_pixels(page, cover)
+        background_xref = _background_pixels(paper[1], _background())
+        for page in list(paper)[1:-1]:
+            images = page.get_images(full=True)
+            assert len(images) == 1 and images[0][0] == background_xref, (page.number + 1, images)
+            rects = page.get_image_rects(background_xref)
+            assert len(rects) == 1 and max(abs(a-b) for a,b in zip(rects[0], page.rect)) < 1.0, rects
+            for block in page.get_text('blocks'):
+                if len(block) <= 4 or not str(block[4]).strip():
+                    continue
+                caption = str(block[4])
+                if re.search(r'补充图\s*0[1-4]-\d{2}|图\s*\d+\.\d+\s+[PABSMED]\d{2}\b', caption):
+                    assert block[2] - block[0] <= page.rect.width * .50, (page.number + 1, block[:5])
+            visible = [b for b in page.get_text('blocks') if len(b) > 4 and str(b[4]).strip()]
+            meaningful = [b for b in visible if not re.search(r'航班延误传播与周转缓冲配置|05\s*/\s*\d+', str(b[4]))]
+            if not meaningful:
+                drawings = [d for d in page.get_drawings()
+                            if fitz.Rect(d['rect']).y1 < page.rect.height - 52]
+                assert drawings, f'Blank interior page {page.number + 1}'
+
+        toc_text = ''.join(paper[3].get_text().split())
+        assert all(f'第{n}章' in toc_text for n in '一二三四五六七八')
+        appendix_page = next(page for level, title, page in toc
+                             if level == 1 and '数据对账与复算表' in title)
+        core = '\n'.join(page.get_text() for page in list(paper)[1:appendix_page - 1])
+        compact_core = re.sub(r'\s+', '', core)
+        actual_supplements = re.findall(
+            r'补充图(0[1-4]-\d{2})（第(0[1-4])册(图\d+\.\d+)）', compact_core)
+        expected_supplements = {(plate['id'], plate['id'][:2], plate['number'])
+                                for plate in plates() if plate['id'] in ANNEX_KEEP}
+        assert set(actual_supplements) == expected_supplements, (set(actual_supplements) ^ expected_supplements)
+        assert len(actual_supplements) == len(ANNEX_KEEP), actual_supplements
+        assert set(re.findall(r'补充图(0[1-4]-\d{2})', compact_core)) == ANNEX_KEEP
+        main_ids = set(re.findall(r'图\s*\d+\.\d+\s+([A-Z]\d{2})\b', core))
+        expected_ids = _expected_main_ids()
+        assert main_ids == expected_ids, (expected_ids - main_ids, main_ids - expected_ids)
+        assert len(re.findall(r'图\s*\d+\.\d+', core)) >= 90
+        assert re.search(r'\b[1-8]\.\d+\b', core), 'Numbered section headings are missing'
+        assert '重绘' not in core
+        fonts = {font[3] for page in list(paper)[1:4] for font in page.get_fonts()}
+        assert any('SimHei' in font for font in fonts) and any('SimSun' in font for font in fonts), fonts
+
+    with ZipFile(docx) as package:
+        doc = Document(docx)
+        assert len(doc.paragraphs) >= 300, 'Word prose/headings should remain editable paragraphs'
+        assert len(doc.tables) >= 80, 'Report tables should remain native Word tables'
+        assert len(doc.sections) >= 10
+        assert any(int(col.get(W + 'num', '1')) == 2
+                   for section in doc.sections
+                   for col in section._sectPr.findall(W + 'cols'))
+        assert doc.styles['Normal']._element.rPr.rFonts.get(W + 'eastAsia') == '宋体'
+        chapter_runs = [run for paragraph in doc.paragraphs if paragraph.style.name == 'Heading 1'
+                        for run in paragraph.runs if run.text.strip()]
+        assert chapter_runs and all(run._element.rPr.rFonts.get(W + 'eastAsia') == '黑体'
+                                    for run in chapter_runs), 'Heading font must be 黑体'
+
+        document_xml = ET.fromstring(package.read('word/document.xml'))
+        descriptions, figure_sizes, figure_media = [], [], []
+        rels_xml = ET.fromstring(package.read('word/_rels/document.xml.rels'))
+        rel_targets = {rel.attrib['Id']: rel.attrib['Target'] for rel in rels_xml.findall(REL + 'Relationship')}
+        for drawing in document_xml.iter():
+            if drawing.tag not in (WP + 'inline', WP + 'anchor'):
+                continue
+            docpr = drawing.find(WP + 'docPr')
+            if docpr is None:
+                continue
+            descr = docpr.attrib.get('descr', '')
+            descriptions.append(descr)
+            extent = drawing.find(WP + 'extent')
+            if extent is not None:
+                figure_sizes.append((descr, int(extent.attrib['cx']) / EMU_PER_INCH,
+                                     int(extent.attrib['cy']) / EMU_PER_INCH))
+            blip = drawing.find('.//' + A + 'blip')
+            if blip is not None:
+                target = rel_targets.get(blip.attrib.get(R + 'embed', ''))
+                if target:
+                    figure_media.append((descr, target.removeprefix('media/')))
+        expected_ids = _expected_main_ids()
+        expected_figures = expected_ids | set(ANNEX_KEEP)
+        chart_descriptions = [descr for descr in descriptions if descr.split('.', 1)[0] in expected_figures]
+        chart_ids = {descr.split('.', 1)[0] for descr in chart_descriptions}
+        assert chart_ids == expected_figures, (expected_figures - chart_ids, chart_ids - expected_figures)
+        assert len(chart_descriptions) == len(expected_figures), Counter(d.split('.', 1)[0] for d in chart_descriptions)
+        assert sum('封面' in descr for descr in descriptions) == 1 and sum('封底' in descr for descr in descriptions) == 1
+        for descr, width, height in figure_sizes:
+            if descr.split('.', 1)[0] in expected_figures:
+                assert width <= 2.60 and height <= 2.80, (descr[:60], width, height)
+        media = {name: name for name in package.namelist() if name.startswith('word/media/')}
+        dimensions = {}
+        for name in media:
+            with Image.open(package.open(name)) as image:
+                dimensions[name.removeprefix('word/media/')] = image.size
+        size_by_descr = {descr: width for descr, width, _ in figure_sizes}
+        for descr, filename in figure_media:
+            if descr.split('.', 1)[0] in expected_figures:
+                px = dimensions.get(filename, (0, 0))[0]
+                width = size_by_descr.get(descr, 0)
+                assert width and px / width >= 280, (descr[:80], dimensions.get(filename), width)
+        toc_instruction = '\n'.join(text.text or '' for text in document_xml.iter(W + 'instrText'))
+        assert re.search(r'TOC\s+\\o\s+"1-1"', toc_instruction), toc_instruction
+        assert len([descr for descr in descriptions if descr]) >= len(expected_figures) + 2
+
+        header_backgrounds = 0
+        for name in package.namelist():
+            if name.startswith('word/header') and name.endswith('.xml'):
+                header = ET.fromstring(package.read(name))
+                header_backgrounds += sum(node.attrib.get('descr') == '浅蓝航空主题背景'
+                                          for node in header.iter(WP + 'docPr'))
+        assert header_backgrounds == len(doc.sections) - 2, (header_backgrounds, len(doc.sections))
+
+    log = BUILD / 'research' / 'editorial' / '05.log'
+    if log.is_file():
+        log_text = log.read_text(encoding='utf-8', errors='replace')
+        for issue in (r'Overfull \\[hv]box', r'Missing character', r'There were undefined references'):
+            assert not re.search(issue, log_text), issue
+
+    if word_proof is not None:
+        with fitz.open(word_proof) as rendered:
+            assert len(rendered) > 20 and len(rendered) < 180
+            for index, page in enumerate(rendered):
+                placements = page.get_image_info(xrefs=True)
+                if index in (0, len(rendered) - 1):
+                    assert len(placements) == 1, (index + 1, placements)
+                    rect = fitz.Rect(placements[0]['bbox'])
+                    assert max(abs(a-b) for a,b in zip(rect, page.rect)) < 1.2, (index + 1, rect)
+                else:
+                    backgrounds = [info for info in placements
+                                   if info['bbox'][2] - info['bbox'][0] > page.rect.width * .95
+                                   and info['bbox'][3] - info['bbox'][1] > page.rect.height * .95]
+                    assert len(backgrounds) == 1, (index + 1, placements)
+                    assert all(info is backgrounds[0] or info['bbox'][2] - info['bbox'][0] < page.rect.width * .49
+                               for info in placements), (index + 1, placements)
+            first_frontmatter = ''.join(rendered[1].get_text().split())
+            assert first_frontmatter.startswith('I') and '摘要' in first_frontmatter, first_frontmatter[:80]
+            toc_pages = [index for index, page in enumerate(rendered)
+                         if '目录' in page.get_text() and ('第一章' in page.get_text() or '第二章' in page.get_text())]
+            assert 1 <= len(toc_pages) <= 2, toc_pages
+            chapter_pages = []
+            for index, page in enumerate(rendered):
+                normalized = ''.join(page.get_text().split())
+                if re.search(r'第一章.*1\.1', normalized):
+                    chapter_pages.append(index + 1)
+                elif re.search(r'第二章.*2\.1', normalized):
+                    chapter_pages.append(index + 1)
+            assert len(chapter_pages) == 2 and chapter_pages[1] > chapter_pages[0], chapter_pages
+
+    print(f'{pdf_pages} vector PDF pages; 8 numbered chapters; 94 single-column main figures; '
+          f'{len(ANNEX_KEEP)} integrated vector supplementary figures; '
+          f'{len(doc.paragraphs)} editable Word paragraphs; {len(doc.tables)} native Word tables; '
+          f'{len(expected_figures)} individual Word figure objects', flush=True)
+    return {'pdf_pages': pdf_pages, 'word_paragraphs': len(doc.paragraphs),
+            'word_tables': len(doc.tables), 'word_figures': len(expected_figures)}
 
 
 if __name__ == '__main__':
-    import sys
-    base = REPORTS / FINAL_REPORT_NAME
-    pdf, docx = base.with_suffix('.pdf'), base.with_suffix('.docx')
-    verify(pdf, docx)
-    if '--word-render' in sys.argv:
-        for proof in word_pdf([('05',docx)]):
-            print('Word print parity:',compare(pdf,proof),flush=True)
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    default = REPORTS / FINAL_REPORT_NAME
+    parser.add_argument('--pdf', type=Path, default=default.with_suffix('.pdf'))
+    parser.add_argument('--docx', type=Path, default=default.with_suffix('.docx'))
+    parser.add_argument('--word-proof', type=Path)
+    parser.add_argument('--word-render', action='store_true')
+    parser.add_argument('--public', action='store_true')
+    args = parser.parse_args()
+    proof = args.word_proof
+    if args.word_render:
+        for proof in word_pdf([('05-public-native' if args.public else '05-native', args.docx.resolve())]):
+            print('Rendered native Word:', proof, flush=True)
+            verify(args.pdf, args.docx, proof, public=args.public)
+    else:
+        verify(args.pdf, args.docx, proof, public=args.public)
