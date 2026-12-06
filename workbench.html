@@ -13,7 +13,7 @@
     const photoProject=document.documentElement.dataset.editionRoute==='photos';
     for (const [href,as] of photoProject ? [['assets/ord-plate.webp','image'],['assets/noto-ui-sc.woff2','font']] : [
       ['assets/noto-sans-sc.woff2','font'],['assets/noto-serif-sc.woff2','font'],
-      ['assets/catalog.js','script'],['assets/workbench.js?v=10','script']]) {
+      ['assets/catalog.js','script'],['assets/workbench.js?v=11','script']]) {
       const hint=document.createElement('link');hint.rel='preload';hint.as=as;hint.href=href;
       if(as==='image')hint.fetchPriority='high';
       if(as==='font'){hint.type='font/woff2';hint.crossOrigin='anonymous';}
@@ -21,7 +21,7 @@
     }
     window.addEventListener('hashchange',editionRoute);
   </script>
-  <link rel="stylesheet" href="assets/workbench.css?v=10">
+  <link rel="stylesheet" href="assets/workbench.css?v=11">
   <script defer src="assets/airport.js?v=8"></script>
   <script defer src="assets/course-routes.js"></script>
   <script defer src="assets/final-plates.js"></script>
@@ -152,7 +152,11 @@
       </details>
       <section class="figure" aria-labelledby="figure-title">
         <div class="figure-head">
-          <h2 id="figure-title" tabindex="-1"></h2><span class="figure-code" id="figure-code"></span>
+          <h2 id="figure-title" tabindex="-1"></h2>
+          <div class="figure-meta">
+            <span class="figure-code" id="figure-code"></span>
+            <button type="button" class="icon" id="enlarge-plot" aria-label="放大查看图表" aria-haspopup="dialog" title="放大查看" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/></svg></button>
+          </div>
         </div>
         <div class="notes"><p id="reading"></p></div>
         <div class="viewbar">
@@ -171,20 +175,25 @@
           </div>
           <label class="select-series" id="series-wrap" hidden><span>系列</span><select id="series"></select></label>
         </div>
-        <div class="plot-area" id="plot-area" aria-busy="true">
-          <div id="plot" role="region" aria-labelledby="figure-title"></div>
-          <div id="surface" hidden></div>
-          <div id="data" hidden>
-            <div class="table-tools">
-              <label for="row-filter">筛选</label><input type="search" id="row-filter" autocomplete="off">
-              <button type="button" id="csv">导出 CSV</button>
+        <div class="plot-slot" id="plot-slot">
+          <div class="plot-area" id="plot-area" aria-busy="true">
+            <div id="plot" role="region" aria-labelledby="figure-title"></div>
+            <div id="surface" hidden></div>
+            <div id="data" hidden>
+              <div class="table-tools">
+                <label for="row-filter">筛选</label><input type="search" id="row-filter" autocomplete="off">
+                <button type="button" id="csv">导出 CSV</button>
+              </div>
+              <div class="scroll-table" tabindex="0"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+              <div class="pager"><button id="row-prev" type="button">上一页</button><span id="row-count"></span><button id="row-next" type="button">下一页</button></div>
             </div>
-            <div class="scroll-table" tabindex="0"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
-            <div class="pager"><button id="row-prev" type="button">上一页</button><span id="row-count"></span><button id="row-next" type="button">下一页</button></div>
+            <div id="loading"><div class="loading-card"><span class="loading-mark" aria-hidden="true"></span><span id="loading-text" role="status">正在载入图表…</span><button type="button" id="retry-chart" hidden>重试</button></div></div>
           </div>
-          <div id="loading"><div class="loading-card"><span class="loading-mark" aria-hidden="true"></span><span id="loading-text" role="status">正在载入图表…</span><button type="button" id="retry-chart" hidden>重试</button></div></div>
+          <div class="picked" id="picked" hidden>
+            <p id="picked-text" role="status" aria-atomic="true"></p>
+            <button type="button" id="clear-pick" aria-label="清除点选读数" title="清除点选读数"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+          </div>
         </div>
-        <div class="picked" id="picked" role="status" hidden></div>
         <details class="figure-detail" id="interpretation" hidden>
           <summary>关联分析<span class="disclosure-chevron" aria-hidden="true"></span></summary><p id="argument"></p>
         </details>
@@ -199,6 +208,10 @@
           </div>
           <p id="note"></p><p id="sources"></p><div id="links"></div>
         </details>
+        <a class="continue-volume" id="continue-volume" href="#" hidden>
+          <span><span class="continue-kicker">下一册</span><strong id="continue-label"></strong></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
       </section>
       <section id="comparison" aria-labelledby="compare-title" hidden>
         <header><div><h2 id="compare-title"></h2></div><button id="unpin" type="button">移除对照</button></header>
@@ -208,6 +221,20 @@
       </section>
     </main>
   </div>
+  <dialog class="plot-dialog" id="plot-dialog" aria-labelledby="zoom-title">
+    <header class="zoom-header">
+      <h2 id="zoom-title"></h2>
+      <button type="button" id="zoom-reset">重置视图</button>
+      <button type="button" class="icon" id="zoom-close" aria-label="关闭放大视图" title="关闭" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div id="zoom-scroll" class="zoom-scroll" tabindex="0" role="region" aria-label="放大图表画布"></div>
+    <div class="zoom-tray">
+      <div id="zoom-pan-wrap" class="zoom-pan" hidden>
+        <input id="zoom-pan" type="range" min="0" max="100" value="0" aria-label="图表水平位置" aria-controls="zoom-scroll">
+      </div>
+      <div id="zoom-readout"></div>
+    </div>
+  </dialog>
   <div id="message" class="toast" role="status" hidden></div>
   <script>
     (()=>{
@@ -221,7 +248,7 @@
       function startWorkbench(){
         if(started||location.hash==='#photos')return;
         started=true;
-        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=10')).catch(()=>{
+        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=11')).catch(()=>{
           started=false;
           document.getElementById('loading').setAttribute('data-error','');
           document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';

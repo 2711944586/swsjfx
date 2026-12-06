@@ -3,6 +3,7 @@
   const {charts,reports,figureRefs,snapshot,records,months,arr15,kinds}=window.FLIGHT_EDITION;
   const labels=['数据采集','预处理','统计分析','数据挖掘','期末研究'];
   const catalog=new Map(charts.map(c=>[c.id,c]));
+  const volumeOrders=new Map(Object.entries(reports).map(([n,r])=>[Number(n),r.chapters.flatMap(ch=>ch.ids)]));
   const specs=new Map(), requests=new Map();
   const $=id=>document.getElementById(id);
   const set=(id,value)=>{$(id).textContent=value;};
@@ -12,7 +13,8 @@
   const btn=(text,action)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b;};
   const diagnostic=key=>key==='P05'||key==='P36';
   const useSeries=t=>t.name&&t.showlegend!==false&&Array.isArray(t.x)&&Array.isArray(t.y);
-  const format=v=>typeof v==='number'?new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4}).format(v):String(v??'');
+  const numberFormat=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:4});
+  const format=v=>typeof v==='number'?numberFormat.format(v):String(v??'');
   const option=(value,text)=>new Option(text,value);
   const compactDirectory=matchMedia('(max-width: 740px)');
   const chapterChoices=new Map();
@@ -46,13 +48,19 @@
   function engineFor(data){
     return engine(data.every(t=>simpleTypes.has(t.type))?simpleEngine:'plotly.min.js');
   }
-  async function mountSurface(node,data,layout){
-    surfaceLoader??=asset('surface.js').catch(error=>{surfaceLoader=null;throw error;});
+  async function mountSurface(node,data,layout,current,prepare){
+    surfaceLoader??=asset('surface.js?v=11').catch(error=>{surfaceLoader=null;throw error;});
     await surfaceLoader;
-    return window.mountFlightSurface(node,data,layout);
+    return window.mountFlightSurface(node,data,layout,current,prepare);
   }
   function purge(node){
     renderedWith.get(node)?.purge(node);renderedWith.delete(node);
+  }
+  // Plotly can finish some layout work asynchronously. Serialize writes to each live node.
+  const plotPaints=new WeakMap();
+  function paint(node,action){
+    const task=(plotPaints.get(node)??Promise.resolve()).catch(()=>{}).then(action);
+    plotPaints.set(node,task);return task;
   }
   const settledMotion=new Map();
   function enter(node,section=false){
@@ -72,16 +80,37 @@
 
   window.registerChart=(key,value)=>{if(catalog.has(key))specs.set(key,value);};
 
-  function load(key){
+  function load(key,background=false){
     if(specs.has(key))return Promise.resolve(specs.get(key));
     if(requests.has(key))return requests.get(key);
     const promise=new Promise((res,rej)=>{
       const script=document.createElement('script');script.src=`charts/${key}.js`;
+      script.fetchPriority=background?'low':'high';
       script.onload=()=>{script.remove();specs.has(key)?res(specs.get(key)):rej(new Error('图表未登记'));};
       script.onerror=()=>{script.remove();rej(new Error('图表文件未载入'));};
       document.head.append(script);
     }).finally(()=>requests.delete(key));
     requests.set(key,promise);return promise;
+  }
+
+  let prefetchTimer, idlePrefetch;
+  function cancelPrefetch(){
+    clearTimeout(prefetchTimer);
+    if(idlePrefetch!==undefined)window.cancelIdleCallback?.(idlePrefetch);
+    idlePrefetch=undefined;
+  }
+  function prefetchNext(){
+    cancelPrefetch();
+    const network=navigator.connection,order=volumeOrders.get(report),active=id;
+    const key=order[order.indexOf(id)+1];
+    if(isFiltering()||document.hidden||view==='data'||!key||specs.has(key)||network?.saveData||['slow-2g','2g'].includes(network?.effectiveType))return;
+    const warm=()=>{
+      idlePrefetch=undefined;
+      if(id===active&&view!=='data'&&!document.hidden&&location.hash!=='#photos'&&!isFiltering())load(key,true).catch(()=>{});
+    };
+    prefetchTimer=setTimeout(()=>{
+      if(window.requestIdleCallback)idlePrefetch=window.requestIdleCallback(warm,{timeout:1600});else warm();
+    },550);
   }
 
   function jumpToFigure(key){
@@ -127,7 +156,7 @@
     if(report!==n)chapterChoices.clear();
     report=n;
     $('query').value='';
-    const available=reports[n].chapters.flatMap(ch=>ch.ids);
+    const available=volumeOrders.get(n);
     const key=available.includes(preferred)?preferred:available[0];
     const kinds=[...new Set(available.flatMap(k=>catalog.get(k).kinds))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
     $('kind').replaceChildren(option('','全部图种'),...kinds.map(k=>option(k,k)));
@@ -164,7 +193,8 @@
 
   function renderList(activeKey=id){
     const needle=$('query').value.trim().toLowerCase(),kind=$('kind').value;
-    const filtering=Boolean(needle||kind),list=$('chart-list');
+    const filtering=isFiltering(),list=$('chart-list');
+    if(filtering)cancelPrefetch();
     setChapterIndex(false);
     shown=[];const frag=document.createDocumentFragment(),indexList=document.createDocumentFragment();
     for(const [index,ch] of reports[report].chapters.entries()){
@@ -297,9 +327,20 @@
     set('directory-step',`${index+1} / ${shown.length}`);
   }
 
+  function isFiltering(){return Boolean($('query').value.trim()||$('kind').value);}
+
   function arrows(){
     const i=shown.indexOf(id);$('prev').disabled=i<=0;$('next').disabled=i<0||i===shown.length-1;
+    const onward=$('continue-volume'),next=volumeOrders.get(report+1);
+    onward.hidden=isFiltering()||!next?.length||id!==volumeOrders.get(report).at(-1);
+    if(onward.hidden){onward.removeAttribute('href');return;}
+    onward.href=chartRoute(report+1,next[0]);set('continue-label',labels[report]);
   }
+  $('continue-volume').onclick=event=>{
+    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    event.preventDefault();selectReport(report+1);
+    const title=$('figure-title');title.focus({preventScroll:true});title.scrollIntoView({block:'start'});
+  };
 
   function syncUrl(){
     const hash=workbenchJump.dataset.chartRoute;
@@ -308,11 +349,11 @@
 
   async function show(key,update=true){
     if(!catalog.has(key))return;
+    restorePlot(false);cancelPrefetch();
     const token=++renderToken;
     id=key;spec=null;view='plot';page=0;table=[];$('pin').disabled=true;
-    $('data').hidden=true;$('surface').hidden=true;scene?.dispose();scene=null;
     workbenchJump.dataset.chartRoute=chartRoute(report,id);
-    $('picked').hidden=true;$('flat-mode').hidden=true;$('series-wrap').hidden=true;$('row-filter').value='';
+    clearPicked();$('flat-mode').hidden=true;$('series-wrap').hidden=true;$('row-filter').value='';
     selectDirectoryChart(key);
     arrows();if(update)syncUrl();
     const c=catalog.get(key);
@@ -322,7 +363,9 @@
     showReportReference(key);
     const index=reports[report].chapters.findIndex(group=>group.ids.includes(key));
     const ch=reports[report].chapters[index];
+    const chapterChanged=$('reader-current').textContent!==ch?.title;
     readChapter(index);
+    if(chapterChanged&&update)enter($('reader-current'),true);
     const argument=c.argument?.[report]||'';
     $('interpretation').hidden=!argument;$('interpretation').open=false;set('argument',argument);
     const related=(ch?.ids||[]).filter(k=>k!==key);
@@ -349,8 +392,13 @@
   let loadingDelay;
   function busy(value,message='正在载入图表…',error=false){
     const area=$('plot-area'),notice=$('loading');
+    if(value&&area.getAttribute('aria-busy')==='false'){
+      area.style.setProperty('--hold-chart-height',`${area.getBoundingClientRect().height}px`);
+    }else if(!value)area.style.removeProperty('--hold-chart-height');
     area.setAttribute('aria-busy',String(value));
     for(const key of ['plot','surface','data'])$(key).inert=value;
+    $('reset').disabled=$('zoom-reset').disabled=value;
+    updateZoomButton(value);
     notice.hidden=!value;notice.toggleAttribute('data-error',error);
     $('retry-chart').hidden=!error;set('loading-text',message);
     if(!value||error){
@@ -441,11 +489,128 @@
     if(layout.coloraxis?.colorbar)Object.assign(layout.coloraxis.colorbar,{len:.76,thickness:8,tickfont:{size:12},nticks:4});
   }
 
-  function styleWebPlot(layout){
-    // Keep the report's chart ink, series encodings and typography. Only the interactive tooltip is themed.
-    const family='SC, PingFang SC, Microsoft YaHei UI, sans-serif';
-    layout.hoverlabel={...layout.hoverlabel,bgcolor:'#262123',bordercolor:'#262123',font:{family,color:'#fff',size:13}};
+  const chartFamily='SC, PingFang SC, Microsoft YaHei UI, sans-serif';
+  function styleWebPlot(layout,data){
+    // Apply web type to the working copy only. Never change domains, encodings or legend order here.
+    const type=(font,size)=>({...font,family:chartFamily,size:font?.size??size});
+    const size=layout.font?.size??14;
+    layout.font=type(layout.font,size);
+    layout.legend??={};
+    layout.legend.font=type(layout.legend.font,Math.min(size,14));
+    for(const [key,axis] of Object.entries(layout))if(/^[xy]axis\d*$/.test(key)){
+      axis.tickfont=type(axis.tickfont,Math.min(size,14));
+      if(axis.title&&typeof axis.title==='object')axis.title.font=type(axis.title.font,size);
+    }
+    for(const note of layout.annotations??[])note.font=type(note.font,size);
+    for(const bar of [layout.coloraxis?.colorbar,...data.flatMap(t=>[t.colorbar,t.line?.colorbar,t.marker?.colorbar])]){
+      if(!bar)continue;
+      bar.tickfont=type(bar.tickfont,Math.min(size,13));
+      if(bar.title&&typeof bar.title==='object')bar.title.font=type(bar.title.font,size);
+    }
+    layout.hoverlabel={...layout.hoverlabel,bgcolor:'#262123',bordercolor:'#262123',align:'left',font:{family:chartFamily,color:'#fffdf9',size:13}};
   }
+
+  const complexTraces=new Set(['surface','heatmap','contour','parcoords','scattergeo','choropleth','scatterpolar','scatterternary','sankey']);
+  function updateZoomButton(busy){
+    const data=spec?.data??[];
+    const complex=Object.keys(spec?.layout??{}).some(key=>/^xaxis[2-9]/.test(key))||data.length>5||
+      data.some(t=>complexTraces.has(t.type)||(t.x?.length??0)>24||(t.y?.length??0)>24);
+    const trigger=$('enlarge-plot');
+    trigger.hidden=!compactDirectory.matches||view==='data'||!complex;
+    trigger.disabled=busy;
+  }
+
+  function clearPicked(){
+    $('picked').hidden=true;set('picked-text','');
+  }
+  function showPicked(text){
+    $('picked').hidden=false;set('picked-text',text);
+  }
+  $('clear-pick').onclick=()=>{
+    const focus=$('plot-dialog').open?$('zoom-scroll'):$('figure-title');
+    clearPicked();focus.focus({preventScroll:true});
+  };
+  function chartReadout(plot,p){
+    const plain=value=>String(value??'').replace(/<br\s*\/?\s*>/gi,' / ').replace(/<[^>]+>/g,'').trim();
+    // Prefer the report's own tooltip wording, including units and categorical values.
+    const hovering=plot._hoverdata?.[0],tip=plot.querySelectorAll('.hoverlayer .hovertext');
+    if(tip.length===1&&hovering?.curveNumber===p.curveNumber&&String(hovering?.pointNumber)===String(p.pointNumber)){
+      const lines=[...tip[0].querySelectorAll('text')].map(t=>plain(t.getAttribute('data-unformatted')??t.textContent)).filter(Boolean);
+      if(lines.length)return [...new Set(lines)].join('　·　');
+    }
+    const info=[],add=(label,value)=>{
+      if(value===undefined||value===null||value==='')return;
+      const text=plain(format(value));
+      if(text)info.push(label?`${label} ${text}`:text);
+    };
+    const trace=p.fullData??p.data;
+    if(trace?.name&&!/^trace \d+$/i.test(trace.name)&&trace.name!==p.label)add('',trace.name);
+    const axisLabel=(axis,fallback)=>plain(axis?.title?.text)||fallback;
+    if(p.source?.label&&p.target?.label)add('',`${p.source.label} → ${p.target.label}`);
+    add('',p.label??p.location??p.text);
+    add(axisLabel(p.xaxis,'横轴'),p.x);
+    add(axisLabel(p.yaxis,'纵轴'),p.y);
+    const scale=plot._fullLayout?.coloraxis?.colorbar??trace?.colorbar;
+    add(axisLabel(scale,'数值'),p.z??p.value);
+    add('角度',p.theta);add('径向值',p.r);
+    add('纬度',p.lat);add('经度',p.lon);
+    return [...new Set(info)].join('　·　');
+  }
+
+  const zoomDialog=$('plot-dialog'),zoomScroll=$('zoom-scroll');
+  const zoomPan=$('zoom-pan'),zoomPanWrap=$('zoom-pan-wrap');
+  function syncZoomPan(){
+    const overflow=zoomScroll.scrollWidth-zoomScroll.clientWidth;
+    zoomPanWrap.hidden=!zoomDialog.open||!zoomScroll.hasAttribute('data-wide')||overflow<=1;
+    if(!zoomPanWrap.hidden){
+      zoomPan.max=overflow;zoomPan.value=zoomScroll.scrollLeft;
+    }
+  }
+  zoomPan.oninput=()=>{zoomScroll.scrollLeft=zoomPan.valueAsNumber;};
+  zoomScroll.addEventListener('scroll',syncZoomPan,{passive:true});
+  let restoredWidth,plotBaseHeight,zoomFrame;
+  function resizeLivePlot(width){
+    const node=$('plot');
+    if(node.hidden||!node._fullLayout||$('plot-area').getAttribute('aria-busy')==='true')return;
+    const expanded=zoomDialog.open;
+    const available=zoomScroll.clientHeight+$('zoom-readout').offsetHeight-48;
+    const height=expanded?Math.max(plotBaseHeight,available):plotBaseHeight;
+    if(Math.round(width)===node._fullLayout.width&&height===node._fullLayout.height)return;
+    renderedWith.get(node)?.relayout(node,{width:Math.round(width),height}).catch(()=>{});
+  }
+  function resizeExpandedPlot(){
+    if(!zoomDialog.open||zoomFrame!==undefined)return;
+    zoomFrame=requestAnimationFrame(()=>{
+      zoomFrame=undefined;
+      if(zoomDialog.open){syncZoomPan();resizeLivePlot($('plot').clientWidth);}
+    });
+  }
+  new ResizeObserver(resizeExpandedPlot).observe(zoomScroll);
+  function expandPlot(){
+    const target=$('enlarge-plot');
+    if(target.disabled||target.hidden||zoomDialog.open)return;
+    const slot=$('plot-slot');
+    slot.style.minHeight=`${slot.getBoundingClientRect().height}px`;
+    set('zoom-title',catalog.get(id).title);
+    zoomScroll.toggleAttribute('data-wide',$('surface').hidden);
+    zoomDialog.showModal();document.documentElement.dataset.plotExpanded='';
+    zoomScroll.append($('plot-area'));$('zoom-readout').append($('picked'));
+    zoomScroll.scrollTo(0,0);$('zoom-close').focus({preventScroll:true});resizeExpandedPlot();
+  }
+  function restorePlot(focus=true){
+    if(!zoomDialog.open&&$('plot-area').parentNode!==zoomScroll)return;
+    const slot=$('plot-slot');
+    slot.append($('plot-area'),$('picked'));slot.style.removeProperty('min-height');
+    document.documentElement.removeAttribute('data-plot-expanded');
+    if(zoomDialog.open)zoomDialog.close();
+    restoredWidth=$('plot').getBoundingClientRect().width;resizeLivePlot(restoredWidth);
+    if(focus&&!$('enlarge-plot').hidden)$('enlarge-plot').focus({preventScroll:true});
+  }
+  $('enlarge-plot').onclick=expandPlot;
+  $('zoom-close').onclick=()=>restorePlot();
+  $('zoom-reset').onclick=()=>$('reset').click();
+  zoomDialog.addEventListener('cancel',event=>{event.preventDefault();restorePlot();});
+  zoomDialog.addEventListener('close',()=>{if(!zoomDialog.open)restorePlot();});
 
   function showReportReference(key){
     const dest=report===5?figureRefs?.[key]:null;
@@ -470,22 +635,45 @@
   async function render(){
     if(!spec)return;
     const token=++renderToken;
-    const c=catalog.get(id),source=spec;
-    const plot=$('plot'),surface=$('surface');
-    renderedLayoutMode=layoutMode($('plot-area').clientWidth);
-    scene?.dispose();scene=null;
-    $('data').hidden=view!=='data';surface.hidden=true;plot.hidden=view==='data';
-    $('picked').hidden=true;selectViewButtons();
-    if(view==='data'){
-      table=rowsFor(source.data);page=0;renderTable();busy(false);enter($('data'));return;
+    const key=id,c=catalog.get(key),source=spec;
+    const plot=$('plot'),surface=$('surface'),area=$('plot-area'),tableNode=$('data');
+    const current=()=>token===renderToken;
+    const width=area.clientWidth;
+    const mode=layoutMode(width);
+    function reveal(node){
+      if(node!==surface){scene?.dispose();scene=null;}
+      for(const chart of [plot,surface,tableNode])chart.hidden=chart!==node;
     }
-    busy(true);
-    const narrow=window.innerWidth<740;
+    function ready(node){
+      busy(false);
+      if(node.dataset.rendered!==`${key}:${view}`){node.dataset.rendered=`${key}:${view}`;enter(node);}
+      if(node!==tableNode)prefetchNext();
+    }
+    selectViewButtons();busy(true);
+    if(view==='data'){
+      cancelPrefetch();reveal(tableNode);table=rowsFor(source.data);page=0;renderTable();ready(tableNode);return;
+    }
+    const narrow=innerWidth<740;
     const height=Math.max(narrow?330:365,Math.min(510,Math.round(c.height*(narrow?1.08:1.14))));
+    if(source.data[0].type==='surface'&&view==='plot'){
+      try{
+        const next=await mountSurface(surface,source.data[0],source.layout.scene,current,()=>{
+          scene?.dispose();scene=null;
+          surface.style.setProperty('--surface-height',`${height}px`);reveal(surface);
+        });
+        if(!next)return;
+        if(!current()){next.dispose();return;}
+        scene=next;ready(surface);return;
+      }catch{
+        if(!current())return;
+        view='flat';selectViewButtons();
+        if(zoomDialog.open)zoomScroll.setAttribute('data-wide','');
+        toast('此环境未启用 WebGL，已切换至平面视图');
+      }
+    }
     const column=narrow?source.column:null;
     const layout=structuredClone(column?.layout??source.layout);
     let data=structuredClone(activeData(column?.data??source.data));
-    styleWebPlot(layout);
     layout.autosize=true;layout.height=Math.max(height,column?.height??0);
     layout.margin={...layout.margin,pad:1};
     if(narrow){
@@ -493,63 +681,51 @@
       layout.font.size=14;layout.legend.font.size=13;
       if(!column)layout.legend.y=1.02;
       for(const [k,a] of Object.entries(layout))if(/^[xy]axis\d*$/.test(k)){
-        a.tickfont={size:12};if(k.startsWith('x')&&!a.tickvals&&!a.dtick)a.nticks=Math.min(a.nticks||7,5);
+        a.tickfont={...a.tickfont,size:12};if(k.startsWith('x')&&!a.tickvals&&!a.dtick)a.nticks=Math.min(a.nticks||7,5);
       }
     }
-    if(diagnostic(id))diagnosticLayout(layout,plot.clientWidth,id);
-    if(id==='B01')qualityLayout(layout,plot.clientWidth);
-    if(plot.clientWidth<540&&['P10','P24','P35'].includes(id))mobileFacets(id,layout,data);
-    if(plot.clientWidth<540&&id==='S08'){
-      layout.margin={l:24,r:26,t:53,b:68};
-      const t=data[0];t.labelfont={size:12};t.tickfont={size:10};
+    if(diagnostic(key))diagnosticLayout(layout,width,key);
+    if(key==='B01')qualityLayout(layout,width);
+    if(width<540&&['P10','P24','P35'].includes(key))mobileFacets(key,layout,data);
+    if(width<540&&key==='S08'){
+      layout.margin={l:38,r:33,t:53,b:88};layout.height+=22;
+      const t=data[0];t.labelfont={family:chartFamily,size:12};t.tickfont={family:chartFamily,size:10};
       const short=['报告量','ARR15','排名值','中介性'];t.dimensions.forEach((v,i)=>{v.label=short[i];});
-      Object.assign(t.line.colorbar??={}, {orientation:'h',y:-.19,x:.5,xanchor:'center',len:.77,thickness:7,tickfont:{size:11},nticks:3});
+      Object.assign(t.line.colorbar??={}, {orientation:'h',y:-.25,x:.5,xanchor:'center',len:.77,thickness:7,tickfont:{size:11},nticks:3});
     }
-    if(plot.clientWidth<540&&id==='M03'){
+    if(width<540&&key==='M03'){
       layout.margin.l=55;layout.margin.r=55;
       const a=layout.polar.angularaxis;
-      Object.assign(a,{tickmode:'array',tickvals:[...new Set(data[0].theta)],ticktext:['时间','机场','航司','联合'],tickfont:{size:13}});
-    }
-
-    if(source.data[0].type==='surface'&&view==='plot'){
-      try{
-        surface.hidden=false;plot.hidden=true;surface.style.height=`${height}px`;
-        const next=await mountSurface(surface,source.data[0],source.layout.scene);
-        if(token!==renderToken){next.dispose();return;}
-        scene=next;busy(false);enter(surface);return;
-      }catch{
-        if(token!==renderToken)return;
-        surface.hidden=true;plot.hidden=false;view='flat';selectViewButtons();
-        toast('此环境未启用 WebGL，已切换至平面视图');
-      }
+      Object.assign(a,{tickmode:'array',tickvals:[...new Set(data[0].theta)],ticktext:['时间','机场','航司','联合'],tickfont:{family:chartFamily,size:13}});
     }
     if(view==='flat'){
       const [trace,axes]=flatSpec(source.data[0]);data=[trace];Object.assign(layout,axes);
-      layout.margin={l:65,r:30,t:28,b:59}; delete layout.scene;
+      layout.margin={l:65,r:30,t:28,b:59};delete layout.scene;
     }
-    const area=$('plot-area');
-    area.style.setProperty('--chart-height',`${layout.height}px`);
-    layout.uirevision=`${id}:${view}:${renderedLayoutMode}`;
+    styleWebPlot(layout,data);
+    layout.uirevision=`${key}:${view}:${mode}`;
     try{
       const api=await engineFor(data);
-      if(token!==renderToken)return;
-      const previous=renderedWith.get(plot);
-      if(previous&&previous!==api)purge(plot);
-      const sameEngine=previous===api;
-      renderedWith.set(plot,api);
-      await api[sameEngine?'react':'newPlot'](plot,data,layout,plotConfig(plot));
-      if(token!==renderToken)return;
-      plot.removeAllListeners?.('plotly_click');
-      plot.removeAllListeners?.('plotly_selected');
-      plot.on('plotly_click',e=>{
-        const p=e.points?.[0];if(!p)return;
-        const fields=[p.label,p.text,p.x,p.y,p.z,p.value].filter(v=>v!==undefined&&v!==null).map(format);
-        if(fields.length){set('picked',`${id}　${fields.join('　·　')}`);$('picked').hidden=false;}
+      if(!current())return;
+      await paint(plot,async()=>{
+        if(!current())return;
+        reveal(plot);area.style.setProperty('--chart-height',`${layout.height}px`);
+        const previous=renderedWith.get(plot);
+        if(previous&&previous!==api)purge(plot);
+        renderedWith.set(plot,api);
+        await api[previous===api?'react':'newPlot'](plot,data,layout,plotConfig(plot));
+        if(!current())return;
+        renderedLayoutMode=mode;plotBaseHeight=layout.height;
+        plot.removeAllListeners?.('plotly_click');
+        plot.removeAllListeners?.('plotly_selected');
+        plot.on('plotly_click',e=>{
+          const p=e.points?.[0],text=p&&chartReadout(plot,p);
+          if(current()&&text)showPicked(text);
+        });
+        plot.on('plotly_selected',e=>{if(current()&&e?.points?.length)showPicked(`已选中 ${e.points.length} 个绘图点`);});
+        ready(plot);resizeExpandedPlot();
       });
-      plot.on('plotly_selected',e=>{if(e?.points?.length){set('picked',`已选中 ${e.points.length} 个绘图点`);$('picked').hidden=false;}});
-      busy(false);
-      if(plot.dataset.rendered!==id){plot.dataset.rendered=id;enter(plot);}
-    }catch(error){if(token===renderToken)busy(true,`图表无法绘制：${error.message}`,true);}
+    }catch(error){if(current())busy(true,`图表无法绘制：${error.message}`,true);}
   }
 
   function rowsFor(traces){
@@ -607,6 +783,7 @@
     event.preventDefault();$('figure-title').focus({preventScroll:true});$('main').scrollIntoView({block:'start'});
   };
   function fromHash(){
+    restorePlot(false);cancelPrefetch();
     const p=match();const n=Number(p.get('atlas')||p.get('report'))||5;
     $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('atlas')||p.has('chart'));
     if(location.hash==='#photos')return;
@@ -641,9 +818,14 @@
       const node=entry.target, width=entry.contentRect.width;
       if(width>0&&node._fullLayout&&resized.get(node)!==width){
         resized.set(node,width);
-        if(node.id==='plot' && spec && view!=='data' &&
-           layoutMode(width)!==renderedLayoutMode && $('plot-area').getAttribute('aria-busy')==='false'){
+        const primary=node.id==='plot';
+        if(primary&&$('plot-area').getAttribute('aria-busy')==='true')continue;
+        const returning=primary&&Math.abs(width-restoredWidth)<1;
+        if(primary)restoredWidth=undefined;
+        if(primary&&spec&&view!=='data'&&!zoomDialog.open&&!returning&&layoutMode(width)!==renderedLayoutMode){
           render();
+        }else if(primary){
+          if(zoomDialog.open)resizeExpandedPlot();else resizeLivePlot(width);
         }else{
           renderedWith.get(node)?.Plots.resize(node).catch(()=>{});
         }
@@ -656,7 +838,8 @@
     ++compareTurn;
     compareScene?.dispose();compareScene=null;
     $('compare-surface').hidden=true;
-    purge($('compare-plot'));
+    const plot=$('compare-plot');
+    paint(plot,()=>purge(plot));
   }
   $('pin').onclick=async()=>{
     const key=id;const source=spec;if(!key||!source)return;
@@ -665,13 +848,15 @@
     pinned=key;$('pin').setAttribute('aria-pressed','true');
     const c=catalog.get(key);set('compare-title',`${key}　${c.title}`);set('compare-reading',c.text);
     $('comparison').hidden=false;$('main').classList.add('has-compare');
-    const layout=structuredClone(source.layout);styleWebPlot(layout);layout.height=Math.min(470,Math.max(345,c.height));layout.autosize=true;
+    const layout=structuredClone(source.layout);layout.height=Math.min(470,Math.max(345,c.height));layout.autosize=true;
     let data=structuredClone(source.data);
     const cmp=$('compare-plot'), cmpSurface=$('compare-surface');
     if(data[0].type==='surface'){
-      cmp.hidden=true;cmpSurface.hidden=false;
       try{
-        const rendered=await mountSurface(cmpSurface,data[0],source.layout.scene);
+        const rendered=await mountSurface(cmpSurface,data[0],source.layout.scene,()=>turn===compareTurn,()=>{
+          cmp.hidden=true;cmpSurface.hidden=false;
+        });
+        if(!rendered)return;
         if(turn!==compareTurn){rendered.dispose();return;}
         compareScene=rendered;toast(`已固定 ${key}，可继续选择其他图`);return;
       }catch{
@@ -683,11 +868,15 @@
     cmp.hidden=false;
     if(key==='B01')qualityLayout(layout,cmp.clientWidth);
     if(cmp.clientWidth<540&&['P10','P24','P35'].includes(key))mobileFacets(key,layout,data);
-      if(diagnostic(key))diagnosticLayout(layout,cmp.clientWidth,key);
+    if(diagnostic(key))diagnosticLayout(layout,cmp.clientWidth,key);
+    styleWebPlot(layout,data);
     try{
       const api=await engineFor(data);if(turn!==compareTurn)return;
-      renderedWith.set(cmp,api);await api.newPlot(cmp,data,layout,plotConfig(cmp));
-      if(turn===compareTurn){enter(cmp);toast(`已固定 ${key}，可继续选择其他图`);}
+      await paint(cmp,async()=>{
+        if(turn!==compareTurn)return;
+        renderedWith.set(cmp,api);await api.newPlot(cmp,data,layout,plotConfig(cmp));
+        if(turn===compareTurn){enter(cmp);toast(`已固定 ${key}，可继续选择其他图`);}
+      });
     }
     catch{if(turn===compareTurn)$('unpin').click();}
   };
@@ -731,7 +920,7 @@
   });
   window.addEventListener('scroll',fitDirectory,{passive:true});
   window.addEventListener('resize',fitDirectory);
-  compactDirectory.addEventListener('change',()=>{setDirectory(false);revealActiveChart();});
+  compactDirectory.addEventListener('change',()=>{setDirectory(false);revealActiveChart();updateZoomButton($('plot-area').getAttribute('aria-busy')==='true');});
   setDirectory(false);
   $('query').oninput=()=>renderList();$('kind').onchange=()=>renderList();
   $('prev').onclick=()=>show(shown[shown.indexOf(id)-1]);$('next').onclick=()=>show(shown[shown.indexOf(id)+1]);
@@ -739,11 +928,16 @@
     try{syncUrl();await navigator.clipboard.writeText(location.href);toast('已复制当前图的地址');}
     catch{toast(location.hash);}
   };
-  for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{view=b.dataset.view;render();};
-  $('series').onchange=render;
+  for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+    if(view===b.dataset.view)return;
+    view=b.dataset.view;clearPicked();render();
+  };
+  $('series').onchange=()=>{clearPicked();render();};
   $('reset').onclick=()=>{
-    $('series').value='';$('row-filter').value='';page=0;
-    if(view==='data')renderTable();else if(scene)scene.reset();else{purge($('plot'));render();}
+    $('series').value='';$('row-filter').value='';page=0;clearPicked();
+    if(view==='data')renderTable();else if(scene)scene.reset();else{
+      const plot=$('plot');paint(plot,()=>purge(plot));render();
+    }
   };
   $('row-filter').oninput=()=>{page=0;renderTable();};
   $('row-prev').onclick=()=>{--page;renderTable();};$('row-next').onclick=()=>{++page;renderTable();};

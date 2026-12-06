@@ -241,8 +241,9 @@ summary:has(> .disclosure-chevron)::-webkit-details-marker { display:none; }
 .figure-head,#comparison header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:18px var(--figure-inset) 9px; }
 #comparison header { align-items:center; padding-bottom:14px; }
 #comparison header > div,.figure-head h2 { min-width:0; }
+.figure-meta { display:flex; flex:none; align-items:center; gap:4px; }
 .figure-code { flex:none; color:var(--accent); font:400 14px/1.5 var(--number); }
-.figure h2,#comparison h2 { color:#292425; font-size:26px; font-weight:585; line-height:1.42; overflow-wrap:anywhere; text-wrap:pretty; }
+.figure h2,#comparison h2 { color:var(--ink); font-size:26px; font-weight:585; line-height:1.42; overflow-wrap:break-word; text-wrap:pretty; }
 #figure-title,#main { scroll-margin-top:var(--anchor-offset); }
 .figure-actions { display:flex; align-items:center; flex:none; gap:2px; margin-left:auto; }
 .figure-actions .rule { height:23px; width:1px; background:var(--rule); margin:0 4px; }
@@ -258,14 +259,17 @@ summary:has(> .disclosure-chevron)::-webkit-details-marker { display:none; }
 .select-series select { max-width:170px; min-height:34px; border-radius:4px; }
 .reset { gap:6px; padding-inline:8px; font-size:13px; }
 .plot-area { position:relative; min-height:var(--chart-height, 360px); min-width:0; isolation:isolate; background:#fffdf9; }
-.plot-area:has(#data:not([hidden]),#surface:not([hidden])) { min-height:0; }
+.plot-area[aria-busy=true] { min-height:var(--hold-chart-height,var(--chart-height,360px)); }
+.plot-area:has(#data:not([hidden]),#surface:not([hidden])):not([aria-busy=true]) { min-height:0; }
 #plot,#compare-plot,#surface { width:100%; min-width:0; }
 #plot { touch-action:pan-y; }
 :is(#surface,.surface-plot) { min-height:360px; position:relative; overflow:hidden; touch-action:none; }
+#surface { height:var(--surface-height,360px); }
 :is(#surface,.surface-plot) canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:none; }
 :is(#surface,.surface-plot) canvas:active { cursor:grabbing; }
 .surface-readout,.surface-label,.surface-key { position:absolute; font-size:13px; pointer-events:none; background:white; }
-.surface-readout { left:10px; bottom:8px; padding:4px 7px; border:1px solid var(--rule); }
+.surface-readout[data-locked] { border-inline-start:2px solid var(--accent); background:#fffdf9; color:var(--ink); }
+.surface-readout { left:10px; right:auto; bottom:8px; max-width:calc(100% - 20px); padding:4px 7px; border:1px solid var(--rule); border-radius:4px; font-variant-numeric:tabular-nums; }
 .surface-label { left:10px; top:8px; border-left:2px solid var(--accent); padding:3px 6px; }
 .surface-key { right:10px; top:8px; display:flex; align-items:center; gap:4px; padding:3px 5px; }
 .surface-key span { width:59px; height:8px; border:1px solid var(--rule); }
@@ -278,9 +282,45 @@ summary:has(> .disclosure-chevron)::-webkit-details-marker { display:none; }
 #loading[data-error] .loading-mark { display:none; }
 #retry-chart { padding:5px 10px; border:1px solid var(--rule-dark); border-radius:4px; background:#fff; color:var(--accent); }
 @keyframes loading-pulse { from { transform:scaleX(.25); } to { transform:scaleX(1); } }
-.picked { padding:10px var(--figure-inset); color:var(--ink); background:#f2f3ef; border-top:1px solid var(--rule); overflow-wrap:anywhere; }
+.picked { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:42px; padding:2px 6px 2px var(--figure-inset); border-top:1px solid var(--rule); border-inline-start:2px solid var(--accent); background:#f5eee8; color:var(--ink); overflow-wrap:anywhere; font-size:14px; font-variant-numeric:tabular-nums; }
+.picked button { display:grid; place-items:center; flex:none; width:40px; height:40px; border:0; border-radius:3px; background:none; color:var(--quiet); }
+.picked button:hover { color:var(--accent); background:var(--panel); }
+.picked svg,.continue-volume svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
 .notes { padding:0 var(--figure-inset) 16px; }
 .notes p,.figure-detail p { color:#514947; font-size:15px; line-height:1.8; max-width:49em; }
+.continue-volume { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px var(--figure-inset) 16px; min-height:68px; border-top:1px solid var(--rule); background:#f6eeea; color:var(--accent); text-decoration:none; transition:background-color .2s; }
+.continue-volume:hover { background:#f2e5e0; }
+.continue-volume:focus-visible { outline-offset:-3px; }
+.continue-volume span { display:block; }
+.continue-kicker { font-size:13px; color:var(--quiet); line-height:1.5; }
+.continue-volume strong { font-size:17px; font-weight:600; }
+.continue-volume svg { flex:none; width:22px; height:22px; transition:transform .23s var(--ease-out); }
+.continue-volume:is(:hover,:focus-visible) svg { transform:translateX(3px); }
+/* Enlarged view moves the live plot rather than mounting a second renderer. */
+html[data-plot-expanded] { overflow:hidden; }
+.plot-dialog { position:fixed; inset:0; margin:auto; padding:0; width:min(100%,1080px); height:min(100%,850px); max-width:none; max-height:none; border:0; background:#fffdf9; color:var(--ink); }
+.plot-dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; animation:zoom-in .24s var(--ease-out) both; }
+.plot-dialog::backdrop { background:#21191b9e; }
+@keyframes zoom-in { from{opacity:.83; transform:translateY(5px)} to{opacity:1; transform:none} }
+.zoom-header { display:flex; align-items:center; gap:6px; padding:7px max(8px,env(safe-area-inset-right)) 7px max(13px,env(safe-area-inset-left)); border-bottom:1px solid var(--rule); background:var(--paper); }
+.zoom-header h2 { flex:1; font-size:17px; line-height:1.45; font-weight:600; overflow-wrap:break-word; text-wrap:pretty; }
+.zoom-header #zoom-reset { flex:none; border:0; border-radius:4px; padding:0 6px; min-height:42px; color:var(--quiet); background:none; font-size:14px; }
+.zoom-header #zoom-reset:hover { color:var(--accent); background:var(--panel); }
+.zoom-header .icon { flex:none; width:42px; }
+.zoom-scroll { min-width:0; container-type:size; overscroll-behavior:contain; overflow:auto; touch-action:pan-x pan-y; scrollbar-color:var(--rule-dark) transparent; }
+.zoom-scroll:focus-visible { outline-offset:-2px; }
+.zoom-scroll[data-wide] .plot-area { min-width:560px; }
+.zoom-scroll #plot { touch-action:pan-x pan-y; }
+.zoom-scroll #surface { height:100cqh; min-height:0; }
+/* A separate rail pans wide figures without taking the plot's own touch gestures. */
+.zoom-pan { padding:0 15px; border-top:1px solid var(--rule); background:var(--paper); }
+.zoom-pan input { display:block; appearance:none; width:100%; height:36px; margin:0; background:none; cursor:ew-resize; }
+.zoom-pan input::-webkit-slider-runnable-track { height:2px; border-radius:2px; background:var(--rule-dark); }
+.zoom-pan input::-moz-range-track { height:2px; border-radius:2px; background:var(--rule-dark); }
+.zoom-pan input::-webkit-slider-thumb { appearance:none; width:32px; height:8px; margin-top:-3px; border:0; border-radius:8px; background:var(--accent); }
+.zoom-pan input::-moz-range-thumb { width:32px; height:8px; border:0; border-radius:8px; background:var(--accent); }
+#zoom-readout .picked { padding-bottom:env(safe-area-inset-bottom,0px); }
+@media (max-width:740px) { .plot-dialog { height:100dvh; } }
 .figure-detail { border-top:1px solid var(--rule); padding-inline:var(--figure-inset); overflow-wrap:anywhere; }
 .figure-detail > summary { display:flex; align-items:center; gap:9px; min-height:45px; padding-block:7px; font-size:14px; font-weight:550; }
 .figure-detail > summary > .disclosure-chevron { margin-left:auto; color:var(--quiet); }
@@ -396,6 +436,7 @@ tbody tr:nth-child(even) { background:#fafbf8; }
   .reader-article { padding:20px 15px 24px; }
   .reader-article h2 { font-size:21px; }
   .figure-head { padding-block:13px 7px; gap:9px; }
+  .figure-meta:has(#enlarge-plot:not([hidden])) { align-self:center; }
   #comparison header { gap:8px; flex-wrap:wrap; }
   .figure h2,#comparison h2 { font-size:21px; }
   .icon,.reset { min-width:35px; height:42px; padding-inline:0; }
@@ -450,7 +491,7 @@ tbody tr:nth-child(even) { background:#fafbf8; }
 :is(#plot,#compare-plot):is(:hover,:focus-within) .modebar { background:#fffdf9e8; border-color:#e4dcd5; }
 #plot .modebar-btn,#compare-plot .modebar-btn { transition:background-color .18s; border-radius:3px; }
 #plot .modebar-btn:hover,#compare-plot .modebar-btn:hover { background:#f1e7e2; }
-.picked { border-left:2px solid #a83d32; }
+
 @media (max-width:740px) {
   .side-top { padding-inline:var(--gutter); }
   .directory-navigation { margin-inline:var(--gutter); }
