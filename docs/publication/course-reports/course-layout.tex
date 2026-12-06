@@ -13,25 +13,32 @@
 \setlength{\parskip}{0pt}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{26bp}
+\setlength{\columnsep}{18bp}
+\newlength{\CourseColumnWidth}\setlength{\CourseColumnWidth}{\dimexpr(\textwidth-\columnsep)/2\relax}
 \renewcommand{\UrlFont}{\rmfamily}
 \definecolor{ink}{HTML}{191D20}
 \definecolor{note}{HTML}{3E4951}
 \definecolor{rulegray}{HTML}{C2C9CE}
 \definecolor{tabfill}{HTML}{EEF2F4}
-\newcommand{\Unit}[1]{\vbox{\hsize=\textwidth\linewidth=\hsize\lineskiplimit=.5bp\lineskip=1bp\parindent=0pt\color{ink}#1\par}}
-\newcommand{\Body}[1]{\fontsize{11bp}{18.4bp}\selectfont\noindent\hspace*{2em}#1\par\vskip6.0bp}
+\newcommand{\Unit}[1]{\vbox{\hsize=\CourseColumnWidth\linewidth=\hsize\lineskiplimit=.5bp\lineskip=1bp\parindent=0pt\color{ink}#1\par}}
+\newcommand{\WideUnit}[1]{\vbox{\hsize=\textwidth\linewidth=\hsize\lineskiplimit=.5bp\lineskip=1bp\parindent=0pt\color{ink}#1\par}}
+\newcommand{\Body}[1]{\fontsize{11bp}{17.8bp}\selectfont\noindent\hspace*{2em}#1\par\vskip5.0bp}
 \newcommand{\Section}[2]{\vskip10bp\fontsize{12.5bp}{18bp}\selectfont\heiti\noindent\hangindent=3.1em\makebox[3.1em][l]{#1}#2\par\vskip6bp}
 \newcommand{\Chapter}[2]{\vskip6bp\fontsize{19bp}{27bp}\selectfont\heiti\noindent#1\if\relax\detokenize{#2}\relax\else\quad#2\fi\par\vskip10bp{\color{rulegray}\hrule height .55bp}\vskip15bp}
+\newcommand{\CompactChapter}[2]{\vskip4bp\fontsize{15bp}{20bp}\selectfont\heiti\noindent#1\quad#2\par\vskip7bp{\color{rulegray}\hrule height .55bp}\vskip9bp}
 \newcommand{\FigureCaption}[3]{\vskip6bp{\fontsize{10bp}{14.6bp}\selectfont\heiti\noindent#1\enspace#2\par}\if\relax\detokenize{#3}\relax\else\vskip2bp{\fontsize{9.5bp}{14bp}\selectfont\color{note}\noindent#3\par}\fi\vskip10bp}
 \newcommand{\TableTitle}[2]{\fontsize{10bp}{14.6bp}\selectfont\heiti\noindent#1\enspace#2\par\vskip5bp}
 \newcommand{\TableNote}[1]{\vskip5bp\fontsize{9.5bp}{14bp}\selectfont\color{note}\noindent#1\par}
+\newcommand{\CompactTableTitle}[2]{\fontsize{8.6bp}{10.5bp}\selectfont\heiti\noindent#1\enspace#2\par\vskip3bp}
+\newcommand{\CompactTableNote}[1]{\vskip3bp\fontsize{7.8bp}{9.5bp}\selectfont\color{note}\noindent#1\par}
 \newcommand{\Reference}[1]{\fontsize{10.5bp}{16.6bp}\selectfont\hangindent=1.65em\noindent#1\par\vskip7bp}
 \newcommand{\Header}[1]{\AddToShipoutPictureFG*{\AtPageUpperLeft{\put(0,-38){\makebox[\paperwidth][c]{\color{note}\fontsize{8.5bp}{10bp}\selectfont\hbox to \textwidth{#1\hfill 商务数据分析与应用}}}\put(0,-46){\makebox[\paperwidth][c]{\color{rulegray}\rule{\textwidth}{0.45bp}}}}}}
 \newcommand{\Footer}[1]{\AddToShipoutPictureFG*{\AtPageLowerLeft{\put(0,30){\makebox[\paperwidth][c]{\color{note}\fontsize{9.5bp}{12bp}\selectfont #1}}}}}
-\newcommand{\Card}[1]{\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}\null\newpage}
+\newsavebox{\CourseCoverBox}\newcommand{\Card}[1]{\AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}\null\newpage}
 \newcommand{\FrontHeading}[2]{\vspace*{6bp}{\fontsize{10bp}{13bp}\selectfont\color{note}\noindent #1\par}\vskip8bp{\fontsize{22bp}{27bp}\selectfont\heiti\noindent #2\par}\vskip8bp{\color{rulegray}\hrule height .55bp}\vskip14bp}
 \newcommand{\AbstractParagraph}[1]{{\fontsize{11.5bp}{20.5bp}\selectfont\noindent\hspace*{2em}#1\par}\vskip9bp}
 \newcommand{\Keywords}[1]{\vskip7bp\fontsize{10.5bp}{16bp}\selectfont\noindent{\heiti 关键词}\quad#1\par}
 \newcommand{\ContentsRow}[4]{\noindent\hyperlink{#1}{\makebox[\linewidth][l]{#2#3\nobreak\hspace{0.6em}{\color{rulegray}\dotfill}\hspace{0.6em}\makebox[1.9em][r]{\normalfont #4}}}\par}
 \newcommand{\ContentsChapter}[4]{\nointerlineskip\vbox to 21bp{\vss\fontsize{11bp}{15bp}\selectfont\ContentsRow{#1}{}{{\heiti #2\if\relax\detokenize{#3}\relax\else\quad#3\fi}}{#4}\vss}}
 \newcommand{\ContentsSection}[4]{\nointerlineskip\vbox to 16.2bp{\vss\fontsize{10.5bp}{14bp}\selectfont\ContentsRow{#1}{\hspace{2.1em}}{\makebox[3.1em][l]{\color{note}#2}#3}{#4}\vss}}
+

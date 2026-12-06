@@ -13,12 +13,12 @@ from urllib.request import Request, urlopen
 
 import fitz
 
-from src.course_reports import WORK, SOURCE, REPORT_ART, PRINT_REFINEMENTS
-from src.course_site import site_files
+from src.course_reports import FIGURE_SOURCE, WORK, SOURCE, REPORT_ART, PRINT_REFINEMENTS
+from src.course_site import LANDSCAPE_ASSETS, site_files
 from src.project_paths import ROOT, REPORT_NAMES, REPORTS
 from src.research.pages_release import API, WEB, REPO, BRANCH, SITE, ALLOWED_ASSETS, credential, encoded, git_blob
 
-EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js')
+EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js',*LANDSCAPE_ASSETS)
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',
       'src/course_reports.py','src/course_word.py','src/course_site.py','src/course_release.py','src/course_chart_details.py',
       'src/import_course_reports.py','src/research/edition.py','src/research/pages_release.py',
@@ -40,18 +40,29 @@ def workbench_files():
     return files
 
 
-def public_files(*, labs_only=False):
+def public_files(*, labs_only=False, report_only=None):
     files=site_files()
+    if report_only and labs_only:
+        raise ValueError('Choose either --labs-only or --report-only, not both')
+    if report_only:
+        if report_only != '01':
+            raise ValueError('Only report 01 is enabled for the scoped release')
+        files={p:b for p,b in files.items() if p=='course-reports.html'}
     reports={}
     if labs_only:
-        files={p:b for p,b in files.items() if p not in {'assets/final-plates.js', 'assets/course-reports.css'}
+        keep={'assets/final-plates.js','assets/course-reports.css',*(f'assets/{name}' for name in LANDSCAPE_ASSETS)}
+        files={p:b for p,b in files.items() if p not in keep
                and not p.startswith('docs/publication/course-reports/covers/05-')}
-    else:
+    elif not report_only:
         files.update(workbench_files())
-    names=REPORT_NAMES[:4] if labs_only else REPORT_NAMES
-    for i,name in enumerate(names,1):
+    if report_only:
+        indexes=[1]
+    else:
+        indexes=range(1,5) if labs_only else range(1,6)
+    for i in indexes:
+        name=REPORT_NAMES[i-1]
         key=f'{i:02}'
-        stem=WORK/'public'/key if labs_only else REPORTS/name
+        stem=WORK/'public'/key if labs_only or report_only else REPORTS/name
         pdf=stem.with_suffix('.pdf').read_bytes();docx=stem.with_suffix('.docx').read_bytes()
         with fitz.open(stream=pdf) as doc:
             if 'dvipdfmx' not in doc.metadata['producer']: raise ValueError(f'Uncompiled report {key}')
@@ -104,7 +115,22 @@ def keep_final_gallery(current, revised):
     return prefix+first+new_labs+fifth+old_final
 
 
-def publish(files, reports, *, labs_only=False):
+def keep_report_section(current, revised, key):
+    """Replace exactly one report card and retain every other published section."""
+    marker=f'<section class="report" id="report-{key}"'.encode()
+    later=f'<section class="report" id="report-{int(key)+1:02}"'.encode()
+    if any(data.count(marker)!=1 for data in (current,revised)):
+        raise ValueError(f'Expected one report-{key} gallery section')
+    if any(data.count(later)!=1 for data in (current,revised)):
+        raise ValueError(f'Expected the next report section after report-{key}')
+    prefix,old=current.split(marker,1)
+    old_section,tail=old.split(later,1)
+    _,new=revised.split(marker,1)
+    new_section,_=new.split(later,1)
+    return prefix+marker+new_section+later+tail
+
+
+def publish(files, reports, *, labs_only=False, report_only=None):
     request=api_request(credential()); get=lambda p:request('GET',p); post=lambda p,d:request('POST',p,d)
     pages=get('pages')
     if pages.get('source')!={'branch':BRANCH,'path':'/'} or pages['html_url']!=WEB: raise ValueError('Unexpected public Pages source')
@@ -114,7 +140,9 @@ def publish(files, reports, *, labs_only=False):
     old_files={row['path']:row['sha'] for row in old['tree'] if row['type']=='blob'}
     def read_old(p): return base64.b64decode(get(f'git/blobs/{old_files[p]}')['content'])
     manifest=json.loads(read_old('publication/manifest.json'))
-    if labs_only:
+    if report_only:
+        files['course-reports.html']=keep_report_section(read_old('course-reports.html'),files['course-reports.html'],report_only)
+    elif labs_only:
         files['course-reports.html']=keep_final_gallery(read_old('course-reports.html'),files['course-reports.html'])
     manifest['reports'].update(reports)
     catalog=read_old('assets/catalog.js')
@@ -124,13 +152,20 @@ def publish(files, reports, *, labs_only=False):
     manifest['files'].update({p:checksum(data) for p,data in files.items()})
     manifest.pop('release',None);manifest['release']=checksum(encoded(manifest))[:16]
     files['publication/manifest.json']=encoded(manifest)+b'\n'
-    if labs_only:
-        for p in ('src/course_reports.py','src/course_word.py','src/course_release.py',
-                  'src/course_chart_details.py','tests/verify_course_reports.py'):
+    if report_only:
+        for name in ('src/course_reports.py','src/course_word.py','src/course_release.py','tests/verify_course_reports.py'):
+            files[name]=(ROOT/name).read_bytes()
+        for p in (SOURCE/'01.json',SOURCE/'course-layout.tex'):
+            files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    elif labs_only:
+        for p in ('src/course_reports.py','src/course_word.py','src/course_site.py',
+                  'src/course_release.py','src/course_chart_details.py',
+                  'src/import_course_reports.py','tests/verify_course_reports.py'):
             files[p]=(ROOT/p).read_bytes()
         for p in [SOURCE/'README.md',SOURCE/'course-layout.tex',SOURCE/'heatmap-colors.json',
                   *(SOURCE/f'0{i}.json' for i in range(1,5)),
                   *sorted((SOURCE/'chart-data').glob('*.json')),
+                  *sorted(FIGURE_SOURCE.glob('*.svg')),
                   *(REPORT_ART/f'{key}.svg' for key in PRINT_REFINEMENTS)]:
             files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
     else:
@@ -209,10 +244,11 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--push',action='store_true')
     parser.add_argument('--labs-only',action='store_true',help='Use verified --public outputs for 01–04; retain the published 05')
+    parser.add_argument('--report-only',choices=['01'],help='Publish only the specified report and its gallery section')
     a=parser.parse_args()
-    files,reports=public_files(labs_only=a.labs_only)
+    files,reports=public_files(labs_only=a.labs_only,report_only=a.report_only)
     if a.push:
-        commit,manifest=publish(files,reports,labs_only=a.labs_only)
+        commit,manifest=publish(files,reports,labs_only=a.labs_only,report_only=a.report_only)
         receipt=WORK/'receipt.json'; payload=dict(commit=commit,pages=False,manifest=manifest)
         receipt.write_bytes(encoded(payload))
         payload['pages']=verify_web(manifest);receipt.write_bytes(encoded(payload))

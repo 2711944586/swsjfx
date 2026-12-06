@@ -1,6 +1,10 @@
 """Editable Word companions for the four experiment reports."""
 from copy import deepcopy
+import base64
 import re
+import xml.etree.ElementTree as ET
+
+from PIL import Image
 
 import fitz
 from docx import Document
@@ -67,8 +71,13 @@ def contents(p, anchor, title, page, heading):
 
 def cover(doc, path):
     from .course_reports import WIDTH, HEIGHT
+    with Image.open(path) as image:
+        width,height=image.size
+    picture_width=WIDTH
+    picture_height=HEIGHT
+    top=0
     p=para(doc.add_paragraph(),1)
-    picture=p.add_run().add_picture(str(path),width=Pt(WIDTH),height=Pt(HEIGHT))
+    picture=p.add_run().add_picture(str(path),width=Pt(picture_width),height=Pt(picture_height))
     inline=picture._inline
     anchor=OxmlElement('wp:anchor')
     for key,value in dict(distT='0',distB='0',distL='0',distR='0',simplePos='0',relativeHeight='0',behindDoc='1',locked='0',layoutInCell='0',allowOverlap='1').items():
@@ -76,7 +85,7 @@ def cover(doc, path):
     origin=OxmlElement('wp:simplePos');origin.set('x','0');origin.set('y','0');anchor.append(origin)
     for dim in ('H','V'):
         position=OxmlElement('wp:position'+dim);position.set('relativeFrom','page')
-        offset=OxmlElement('wp:posOffset');offset.text='0';position.append(offset);anchor.append(position)
+        offset=OxmlElement('wp:posOffset');offset.text=str(Pt(top if dim=='V' else 0).emu);position.append(offset);anchor.append(position)
     anchor.append(deepcopy(inline.extent));anchor.append(OxmlElement('wp:wrapNone'))
     for child in list(inline)[1:]:anchor.append(deepcopy(child))
     inline.getparent().replace(inline,anchor)
@@ -89,31 +98,49 @@ def folio(p):
 
 
 def _figure_png(key):
-    from .course_reports import SOURCE, WORK, figure_pdf
-    vector=figure_pdf(key);out=WORK/'word-figures'/f'{key}.png'
-    if key=='04-01':out=WORK/'word-figures'/f'{key}-refined.png'
-    if not out.exists() or out.stat().st_mtime<vector.stat().st_mtime:
+    from .course_reports import FIGURE_SOURCE, SOURCE, WORK, VECTOR_FIGURES, figure_pdf
+    svg=FIGURE_SOURCE/f'{key}.svg'
+    vector=figure_pdf(key,print_ready=True)
+    suffix='-vector.png' if key in VECTOR_FIGURES else '-source.png'
+    out=WORK/'word-figures'/f'{key}{suffix}'
+    if not out.exists() or out.stat().st_mtime<max(svg.stat().st_mtime,vector.stat().st_mtime):
         out.parent.mkdir(parents=True,exist_ok=True)
-        with fitz.open(vector) as pdf:
-            scale=1800/pdf[0].rect.width
-            pdf[0].get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False).save(out)
+        if key not in VECTOR_FIGURES:
+            root=ET.parse(svg).getroot()
+            images=[node for node in root.iter() if node.tag.rsplit('}',1)[-1]=='image']
+            href=images[0].get('href') or images[0].get('{http://www.w3.org/1999/xlink}href','') if len(images)==1 else ''
+            prefix='data:image/png;base64,'
+            if not href.startswith(prefix):raise ValueError(f'Missing source PNG in {svg.name}')
+            out.write_bytes(base64.b64decode(href[len(prefix):],validate=True))
+        else:
+            with fitz.open(vector) as pdf:
+                scale=1800/pdf[0].rect.width
+                pdf[0].get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False).save(out)
     return out
 
 
-def table(doc,b):
-    from .course_reports import split_caption, table_widths
+def table(doc,b,*,single_column=False,compact=False):
+    from .course_reports import COLUMN, FULL, split_caption, table_widths
     cap=b['caption'];match=re.match(r'(表[A-Z\d]+\.\d+)\s*(.*)',cap)
     code,note=(match[1],match[2]) if match else ('',cap)
     title,tail=split_caption(note)
     if b.get('continuation'):title+='（续）';tail=''
-    caption=para(doc.add_paragraph(style='Caption'),14,6,4)
+    caption=para(doc.add_paragraph(style='Caption'),14,5 if compact else 6,3)
     caption.paragraph_format.keep_with_next=True
-    run(caption,' '.join(filter(None,(code,title))),10,heading=True)
-    rows=b['rows'];tab=doc.add_table(rows=len(rows),cols=len(rows[0]));tab.autofit=False
+    run(caption,' '.join(filter(None,(code,title))),9.2 if compact else 10,heading=True)
+    source_rows=b['rows']
+    if b.get('wide') and not b.get('native_grid'):
+        headers=source_rows[0]
+        rows=[[headers[0],'；'.join(f'{h}：{v}' for h,v in zip(headers[1:],row[1:]))] for row in source_rows[1:]]
+        rows=[['记录','指标与数值'],*rows]
+        widths=[48,COLUMN-48]
+    else:
+        rows=source_rows
+        widths=table_widths(rows,wide=False,compact=compact,available=FULL if single_column else COLUMN)
+    tab=doc.add_table(rows=len(rows),cols=len(rows[0]));tab.autofit=False
     tab.alignment=WD_TABLE_ALIGNMENT.CENTER
-    widths=table_widths(rows)
-    # TeX @{} removes the outside pair of 5.5 bp pads, not the inner pads.
-    pads=[(0 if i==0 else 5.5,0 if i==len(widths)-1 else 5.5) for i in range(len(widths))]
+    pad=1.0 if compact else 2.0
+    pads=[(0 if i==0 else pad,0 if i==len(widths)-1 else pad) for i in range(len(widths))]
     for col,w,(l,r) in zip(tab.columns,widths,pads): col.width=Pt(w+l+r)
     borders=xml(tab._tbl.tblPr,'w:tblBorders')
     for edge in ('top','bottom','insideH'):
@@ -125,29 +152,33 @@ def table(doc,b):
         for ci,(cell,value,(l,r)) in enumerate(zip(tab.rows[ri].cells,row,pads)):
             cell.width=Pt(widths[ci]+l+r)
             cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            p=para(cell.paragraphs[0],12.2)
-            run(p,str(value),9.5,heading=ri==0)
+            p=para(cell.paragraphs[0],8.7 if compact else 12.2)
+            p.alignment=WD_ALIGN_PARAGRAPH.CENTER if compact or single_column or ri==0 else WD_ALIGN_PARAGRAPH.LEFT
+            run(p,str(value),7.3 if compact else 9.5,heading=ri==0)
             margins=xml(cell._tc.get_or_add_tcPr(),'w:tcMar')
             for side,x in (('top',0),('left',l),('bottom',0),('right',r)):
                 xml(margins,'w:'+side,w=round(x*20),type='dxa')
             if ri==0:xml(cell._tc.get_or_add_tcPr(),'w:shd',fill='EEF2F4')
-    if tail:run(para(doc.add_paragraph(),13.5,5,8),tail,9.5,muted=True)
-    else:para(doc.add_paragraph(),6)
+    if tail:run(para(doc.add_paragraph(),10.0 if compact else 13.5,3 if compact else 5,5 if compact else 8),tail,8.0 if compact else 9.5,muted=True)
+    else:para(doc.add_paragraph(),3 if compact else 6)
     return caption
 
 
-def unit(doc,b):
-    from .course_reports import FULL, HEADINGS, heading_label, split_caption
+def unit(doc,b,*,report_key=None,single_column=False):
+    from .course_reports import COLUMN, FULL, HEADINGS, figure_width, heading_label, split_caption
     kind=b['kind']
     if kind in HEADINGS:
         major=kind=='chapter'
-        p=para(doc.add_paragraph(style='Heading 1' if major else 'Heading 2'),27 if major else 18,6 if major else 10,23 if major else 6)
+        chapter_size=14 if report_key=='01' and major else 19
+        p=para(doc.add_paragraph(style='Heading 1' if major else 'Heading 2'),
+               (20 if report_key=='01' else 27) if major else 18,6 if major else 10,
+               15 if report_key=='01' and major else (23 if major else 6))
         p.paragraph_format.keep_with_next=True
         if major:rule(p,8)
         if not major:
             p.paragraph_format.tab_stops.add_tab_stop(Pt(38.75))
         label=heading_label(b).replace(' ','　' if major else '\t',1)
-        run(p,label,19 if major else 12.5,heading=True)
+        run(p,label,chapter_size if major else 12.5,heading=True)
         mark(p,b['anchor'],int(b['anchor'][1:])+1)
     elif kind=='paragraph':
         p=para(doc.add_paragraph(),17.6,0,5,22,justify=True)
@@ -156,12 +187,12 @@ def unit(doc,b):
         p=para(doc.add_paragraph(),15.5,0,6,-17)
         p.paragraph_format.left_indent=Pt(17)
         run(p,b['text'],10.5)
-    elif kind=='table':p=table(doc,b)
+    elif kind=='table':p=table(doc,b,single_column=single_column,compact=report_key=='01' and not single_column)
     elif kind=='figure':
         p=para(doc.add_paragraph(),13,6)
         p.paragraph_format.line_spacing=1.0
         p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.keep_with_next=True
-        img=p.add_run().add_picture(str(_figure_png(b['id'])),width=Pt(min(FULL,430*b['width']/b['height'])*b.get('scale',1)))
+        img=p.add_run().add_picture(str(_figure_png(b['id'])),width=Pt(figure_width(b,available=FULL if single_column else COLUMN)))
         img._inline.docPr.set('descr',b['id'])
         title,note=split_caption(b['caption'])
         c=para(doc.add_paragraph(style='Caption'),14,3,7 if not note else 0)
@@ -174,17 +205,24 @@ def unit(doc,b):
 
 
 def word(result, report, pages):
-    from .course_reports import FULL, WIDTH, HEIGHT, HEADINGS, SOURCE, heading_label
+    from .course_reports import FULL, COLUMN, COLUMN_GAP, WIDTH, HEIGHT, HEADINGS, SOURCE, heading_label
     doc=Document();doc.core_properties.title=report['title'];doc.core_properties.author=''
-    doc.core_properties.subject='可编辑正文与表格｜与 XeLaTeX 同源、同分页'
-    doc.styles['Normal'].font.size=Pt(11)
+    doc.core_properties.subject='可编辑正文与表格｜图表单独插入'
+    doc.styles['Normal'].font.name='Times New Roman';doc.styles['Normal'].font.size=Pt(11)
+    normal_fonts=doc.styles['Normal']._element.rPr.rFonts
+    normal_fonts.set(qn('w:eastAsia'),'SimSun')
+    for name in ('Heading 1','Heading 2','Caption'):
+        style=doc.styles[name];style.font.name='Arial'
+        style_fonts=style._element.get_or_add_rPr().rFonts
+        style_fonts.set(qn('w:eastAsia'),'SimHei')
     xml(doc.settings.element,'w:doNotAutoCompressPictures')
     sect=doc.sections[0];sect.page_width=Pt(WIDTH);sect.page_height=Pt(HEIGHT)
     sect.left_margin=sect.right_margin=Pt(52);sect.top_margin=Pt(63);sect.bottom_margin=Pt(60)
     sect.header_distance=Pt(29);sect.footer_distance=Pt(27)
     sect.different_first_page_header_footer=True
     folio(sect.footer.paragraphs[0])
-    cover(doc,SOURCE/'covers'/f'{report["key"]}-front.jpg')
+    from .course_reports import cover_source
+    cover(doc,cover_source(report['key'],'front',report.get('cover_mode','local')))
     def front(title):
         p=para(doc.add_paragraph(),13,6,8);p.paragraph_format.page_break_before=True
         run(p,report['title'],10,muted=True)
@@ -199,9 +237,9 @@ def word(result, report, pages):
     front('目　录')
     contents(doc.add_paragraph(),'abstract','摘要',2,True)
     for page_no,page in enumerate(pages,4):
-        for b in page:
-            if b['kind'] in HEADINGS:
-                contents(doc.add_paragraph(),b['anchor'],heading_label(b),page_no,b['kind']=='chapter')
+        blocks=(page.get('wide',[]) if 'wide' in page else [b for column in page.get('columns',[]) for b in column]) if report.get('key')=='01' else [b for column in page.get('columns',[]) for b in column]
+        for b in blocks:
+            if b['kind'] in HEADINGS:contents(doc.add_paragraph(),b['anchor'],heading_label(b),page_no,b['kind']=='chapter')
     body=doc.add_section(WD_SECTION.NEW_PAGE)
     para(doc.paragraphs[-1],1)
     body.different_first_page_header_footer=False
@@ -210,14 +248,29 @@ def word(result, report, pages):
     para(head,11);rule(head,5)
     head.paragraph_format.tab_stops.add_tab_stop(Pt(FULL),WD_TAB_ALIGNMENT.RIGHT)
     run(head,report['title']+'\t商务数据分析与应用',8.5,muted=True)
-    for i,blocks in enumerate(pages):
-        for j,b in enumerate(blocks):
-            p=unit(doc,b)
-            if j==0 and i>0:p.paragraph_format.page_break_before=True
+    cols=body._sectPr.find(qn('w:cols'))
+    if cols is None:cols=xml(body._sectPr,'w:cols')
+    cols.set(qn('w:num'),'2');cols.set(qn('w:space'),str(round(COLUMN_GAP*20)));cols.set(qn('w:equalWidth'),'1')
+    active_single=False
+    for page in pages:
+        single=report.get('key')=='01' and page.get('single_column',False)
+        changed_section=single!=active_single
+        if changed_section:
+            section=doc.add_section(WD_SECTION.NEW_PAGE)
+            cols=section._sectPr.find(qn('w:cols'))
+            if cols is None:cols=xml(section._sectPr,'w:cols')
+            cols.set(qn('w:num'),'1' if single else '2')
+            cols.set(qn('w:space'),str(round(COLUMN_GAP*20)))
+            cols.set(qn('w:equalWidth'),'1')
+            active_single=single
+        blocks=page.get('wide',[]) if 'wide' in page else [b for column in page['columns'] for b in column]
+        for b in blocks:
+            p=unit(doc,b,report_key=report.get('key'),single_column=single)
+            if b['kind']=='chapter':p.paragraph_format.page_break_before=not (single and changed_section)
     back=doc.add_section(WD_SECTION.NEW_PAGE)
     para(doc.paragraphs[-1],1)
     back.header.is_linked_to_previous=False;back.footer.is_linked_to_previous=False
-    cover(doc,SOURCE/'covers'/f'{report["key"]}-back.jpg')
+    cover(doc,cover_source(report['key'],'back',report.get('cover_mode','local')))
     result.parent.mkdir(parents=True,exist_ok=True);doc.save(result)
     import win32com.client
     app=win32com.client.DispatchEx('Word.Application');app.DisplayAlerts=0;app.Visible=False
@@ -227,3 +280,4 @@ def word(result, report, pages):
             opened.Fields.Update();opened.Save()
         finally:opened.Close(False)
     finally:app.Quit()
+
