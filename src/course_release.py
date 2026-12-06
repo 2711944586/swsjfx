@@ -1,4 +1,4 @@
-"""Publish the four public course reports and SVG gallery without replacing the final study."""
+"""Publish all five synchronized course reports and their shared SVG gallery."""
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor
@@ -14,16 +14,18 @@ from urllib.request import Request, urlopen
 import fitz
 
 from src.course_reports import WORK, SOURCE
-from src.course_site import site_files, KEYS
-from src.project_paths import ROOT, LAB_REPORT_NAMES
-from src.research.pages_release import API, WEB, REPO, BRANCH, credential, encoded, git_blob
+from src.course_site import site_files, report_metadata
+from src.project_paths import ROOT, REPORT_NAMES, REPORTS
+from src.research.pages_release import API, WEB, REPO, BRANCH, SITE, ALLOWED_ASSETS, credential, encoded, git_blob
 
-EDITIONS=('index.html','workbench.html','workbench.js','course-reports.css')
+EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js')
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',
       'src/course_reports.py','src/course_site.py','src/course_release.py','src/course_chart_details.py',
       'src/import_course_reports.py','src/research/edition.py','src/research/pages_release.py',
       'scripts/update-publication.ps1','tests/verify_course_reports.py','tests/verify_course_site.py',
-      'tests/verify_landing.py','tests/verify_workbench.py')
+      'tests/verify_landing.py','tests/verify_workbench.py','tests/verify_final_study.py',
+      'src/research/final_study.py','docs/publication/final-study/artwork.json',
+      'docs/publication/final-study-body.tex','docs/publication/editorial-study.tex','docs/publication/final-study/README.md')
 
 
 def checksum(data): return hashlib.sha256(data).hexdigest()
@@ -31,14 +33,20 @@ def checksum(data): return hashlib.sha256(data).hexdigest()
 
 def workbench_files():
     p=ROOT/'web/edition'
-    return {('assets/' if file.endswith(('.js','.css')) else '')+file:(p/file).read_bytes() for file in EDITIONS}
+    files={('assets/' if file.endswith(('.js','.css')) else '')+file:(p/file).read_bytes() for file in EDITIONS}
+    for key in ALLOWED_ASSETS:
+        if key!='catalog.js' and f'assets/{key}' not in files:
+            files[f'assets/{key}']=(SITE/'assets'/key).read_bytes()
+    return files
 
 
 def public_files():
     files=site_files(); files.update(workbench_files())
-    reports={}
-    for key,name in zip(KEYS,LAB_REPORT_NAMES):
-        pdf=(WORK/'public'/f'{key}.pdf').read_bytes();docx=(WORK/'public'/f'{key}.docx').read_bytes()
+    reports=report_metadata()
+    if len(reports)!=len(REPORT_NAMES):raise ValueError('Five local PDF and Word pairs are required')
+    for i,name in enumerate(REPORT_NAMES,1):
+        key=f'{i:02}'
+        pdf=(REPORTS/f'{name}.pdf').read_bytes();docx=(REPORTS/f'{name}.docx').read_bytes()
         with fitz.open(stream=pdf) as doc:
             if 'dvipdfmx' not in doc.metadata['producer']: raise ValueError(f'Uncompiled report {key}')
             cover_refs=doc[0].get_images(full=True)
@@ -46,7 +54,9 @@ def public_files():
             public_cover=doc.extract_image(cover_refs[0][0])['image']
             if checksum(public_cover)!=checksum((SOURCE/'covers'/f'{key}-front.jpg').read_bytes()):
                 raise ValueError(f'Unverified public cover: {key}')
-            p=f'publication/{key}.pdf'; reports[str(int(key))]=dict(path=p,pages=len(doc),sha256=checksum(pdf))
+            if key=='05' and not any('阶段研究图证' in row[1] for row in doc.get_toc()):
+                raise ValueError('The fifth report lacks the merged plates')
+            p=f'publication/{key}.pdf'
         files[p]=files[f'reports/{name}.pdf']=pdf
         files[f'reports/{name}.docx']=docx
     return files,reports
@@ -104,7 +114,7 @@ def publish(files, reports):
     by_sha={desired[p]:(p,data) for p,data in changed.items() if desired[p] not in set(old_files.values())}
     text=[]; binary=[]
     for sha,(path,data) in by_sha.items():
-        if len(data)<860000 and Path(path).suffix not in {'.pdf','.docx','.jpg'}:
+        if len(data)<860000 and Path(path).suffix not in {'.pdf','.docx','.jpg','.webp','.woff2'}:
             text.append((sha,path,data))
         else: binary.append((sha,path,data))
     print(f'Commit base {head[:12]}: {len(changed)} updated paths; {len(text)} text and {len(binary)} binary objects',flush=True)
@@ -134,7 +144,7 @@ def publish(files, reports):
     proof=get(f'git/trees/{target}?recursive=1'); observed={x['path']:x['sha'] for x in proof['tree']}
     if proof['truncated'] or any(observed.get(p)!=sha for p,sha in desired.items()):raise RuntimeError('Remote tree failed byte-for-byte verification')
     if get(branch)['object']['sha']!=head:raise RuntimeError('Remote main advanced; no files were replaced')
-    commit=post('git/commits',dict(message='Publish the four course reports and synchronized SVG gallery',tree=target,parents=[head]))['sha']
+    commit=post('git/commits',dict(message='Publish final study and synchronize all five report downloads',tree=target,parents=[head]))['sha']
     response=request('PATCH',branch,dict(sha=commit,force=False))
     if response['object']['sha']!=commit:raise RuntimeError('Unexpected branch head after publication')
     print(f'Updated GitHub main: {commit}',flush=True)
@@ -142,8 +152,9 @@ def publish(files, reports):
 
 
 def verify_web(manifest, attempts=21):
-    revision='?course='+manifest['release']; check=['index.html','workbench.html','course-reports.html','assets/course-routes.js',
-           *[f'publication/{k}.pdf' for k in KEYS],*[f'reports/{n}.docx' for n in LAB_REPORT_NAMES]]
+    revision='?course='+manifest['release']; check=['index.html','workbench.html','course-reports.html','assets/course-routes.js','assets/final-plates.js','assets/workbench.css','assets/workbench.js',
+           *[v['path'] for v in manifest['reports'].values()],*[v['word'] for v in manifest['reports'].values()],
+           'docs/publication/course-reports/covers/05-front.jpg','docs/publication/course-reports/covers/05-back.jpg']
     def verify(path):
         with urlopen(WEB+quote(path)+revision,timeout=65) as r: return checksum(r.read())==manifest['files'][path]
     for attempt in range(attempts):
@@ -167,7 +178,7 @@ def main():
         receipt.write_bytes(encoded(payload))
         payload['pages']=verify_web(manifest);receipt.write_bytes(encoded(payload))
         if not payload['pages']:raise SystemExit('GitHub main was updated; Pages has not been verified yet.')
-        print(f'Verified Pages downloads and all 86 SVGs: {WEB}course-reports.html',flush=True)
+        print(f'Verified all five pairs of Pages downloads and all 86 shared SVGs: {WEB}course-reports.html',flush=True)
     else: print(f'{len(files)} public assets verified; use --push to update GitHub')
 
 

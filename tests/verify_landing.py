@@ -8,15 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / '.build/workbench'
 QA = ROOT / '.build/research/editorial'
 URL = (SITE / 'index.html').as_uri()
-VIDEO_URL = ('https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/'
-             'hf_20260809_132544_b6ef0174-ed95-45ad-9a2f-ccb8acfbdce8.mp4')
 
 
 def check_carousel(browser):
     page = browser.new_page(viewport={'width': 1440, 'height': 900})
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
-    page.route(VIDEO_URL, lambda route: route.abort())
     page.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
         const stage = document.querySelector('.plate-images');
         if (!stage) return;
@@ -31,11 +28,12 @@ def check_carousel(browser):
     page.goto(URL, wait_until='domcontentloaded')
     stage = page.locator('.plate-images')
     expect(stage).to_have_attribute('data-photo', 'ord')
+    expect(page.locator('.plate-count')).to_have_text('01 / 08')
     page.wait_for_function('window.photoFrames.length === 8', timeout=24000)
     frames = page.evaluate('window.photoFrames')
     assert [f['key'] for f in frames] == ['dfw', 'den', 'den84', 'bos', 'lax', 'sea', 'atl', 'ord']
     for i, frame in enumerate(frames):
-        assert frame['decoded'] and frame['fading'] and frame['src'].endswith(f"/{frame['key']}-aerial.jpg"), frame
+        assert frame['decoded'] and frame['fading'] and frame['src'].endswith(f"/{frame['key']}-plate.webp"), frame
         assert 1750 <= frame['at'] - (frames[i-1]['at'] if i else 0) <= 2500, frames
     assert '1984' in frames[2]['credit'] and '2021' in frames[-1]['credit']
     toggle = page.locator('.plate-toggle')
@@ -69,11 +67,9 @@ def main():
         page = browser.new_page(viewport={'width': 1505, 'height': 700})
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        # The landing page must also work without access to the video CDN.
-        page.route(VIDEO_URL, lambda route: route.abort())
         page.goto(URL)
-        page.wait_for_function("!document.documentElement.classList.contains('intro')")
-        assert page.locator('video').evaluate_all('(vs) => vs.map(v => v.src)') == [VIDEO_URL] * 3
+        assert page.locator('video').count() == 0
+        expect(page.locator('.plate-images img')).to_have_attribute('src', 'assets/ord-plate.webp')
         for width, height in [(1505, 700), (1440, 900), (1024, 768), (900, 1200),
                               (768, 1024), (600, 800), (390, 844), (320, 568),
                               (844, 390), (568, 320), (480, 320)]:
@@ -125,8 +121,8 @@ def main():
         page.goto(URL)
         page.emulate_media(reduced_motion='reduce')
         page.reload()
-        assert page.evaluate("!document.documentElement.classList.contains('intro') && "
-                             "[...document.querySelectorAll('video')].every(v=>v.paused && !v.hasAttribute('autoplay'))")
+        assert page.locator('h1').evaluate("el => getComputedStyle(el).opacity === '1'")
+        assert page.locator('.plate-track').evaluate("el => el.getAnimations({subtree:true}).length === 0")
         expect(page.locator('.plate-toggle')).to_have_accessible_name('播放照片轮播')
         page.wait_for_timeout(2200)
         expect(page.locator('.plate-images')).to_have_attribute('data-photo', 'ord')

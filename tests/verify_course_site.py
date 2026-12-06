@@ -24,16 +24,27 @@ def verify(base, out):
             page=browser.new_page(viewport=dict(width=width,height=height));errors=[]
             page.on('pageerror',lambda e: errors.append(str(e)))
             page.goto(base+'course-reports.html',wait_until='domcontentloaded');page.locator('figure').first.wait_for()
-            assert page.locator('.report').count()==4 and page.locator('figure').count()==86
-            assert page.locator('img[src$=".svg"]').count()==86
+            assert page.locator('.report').count()==5 and page.locator('figure').count()==172
+            assert page.locator('img[src$=".svg"]').count()==172
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            assert page.locator('.actions').locator('a').count()==8
+            assert page.locator('.actions').locator('a').count()==11
             page.get_by_role('navigation',name='实验报告目录').get_by_text('数据采集').click()
             assert page.url.endswith('#report-01')
             hero=page.locator('[id="01-01"] img'); hero.evaluate('e => e.scrollIntoView()');page.wait_for_function("document.querySelector('[id=\"01-01\"] img').naturalWidth>0")
             # The gallery is reachable through existing workbench bookmarks and links.
             page.goto(base+'workbench.html#report=3&chart=E03');page.wait_for_url('**/course-reports.html#03-19')
             page.wait_for_function("document.querySelector('[id=\"03-19\"] img').naturalWidth>0")
+            page.goto(base+'course-reports.html#final-04-03',wait_until='domcontentloaded')
+            assert page.locator('#phase-4').get_attribute('open') is not None
+            page.wait_for_function("document.querySelector('#final-04-03 img').naturalWidth>0")
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.request.get(base+'publication/05.pdf',headers={'Range':'bytes=0-2047'}).ok
+            assert page.request.get(base+page.locator('#report-05 .actions a').nth(1).get_attribute('href'),headers={'Range':'bytes=0-2047'}).ok
+            page.goto(base+'workbench.html#report=5&chart=P27',wait_until='domcontentloaded')
+            art=page.locator('#report-art');art.wait_for();art.locator('summary').click()
+            page.wait_for_function("document.querySelector('#report-art-svg').naturalWidth>0")
+            assert art.locator('a').get_attribute('href').endswith('#final-04-03')
+            assert page.locator('#report-word').is_visible()
             if out:
                 page.goto(base+'course-reports.html#report-01');page.locator('.cover').first.wait_for()
                 page.screenshot(path=str(out/f'course-{width}.png'))
@@ -50,7 +61,7 @@ def main():
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(a.site)));thread=Thread(target=server.serve_forever,daemon=True);thread.start()
         try: verify(f'http://127.0.0.1:{server.server_port}/',a.site)
         finally:server.shutdown();server.server_close();thread.join()
-    print('Course gallery passed: 86 SVGs, 8 downloads, desktop/mobile layout and legacy chart route')
+    print('Course gallery passed: 86 shared SVGs, 10 downloads, desktop/mobile layout and legacy chart routes')
 
 
 if __name__=='__main__': main()

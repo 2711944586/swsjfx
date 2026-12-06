@@ -1,6 +1,6 @@
 \documentclass[UTF8,a4paper,12pt,fontset=none,oneside]{ctexrep}
 \usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=19mm,footskip=10mm]{geometry}
-\usepackage{fontspec,graphicx,booktabs,tabularx,array,multicol,longtable,caption,fancyhdr,xcolor,amsmath,etoolbox}
+\usepackage{fontspec,graphicx,booktabs,tabularx,array,multicol,longtable,caption,fancyhdr,xcolor,amsmath,etoolbox,eso-pic}
 \usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
 \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{\setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular}}
 \IfFontExistsTF{SimHei}{\setCJKsansfont[AutoFakeBold=2]{SimHei}}{\setCJKsansfont[BoldFont=FandolHei-Bold]{FandolHei-Regular}}
@@ -38,6 +38,21 @@
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{1}
 \raggedbottom
+\newcommand{\StudyJacket}[1]{%
+  \clearpage\thispagestyle{empty}%
+  \AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}%
+  \null\clearpage}
+\newcommand{\StudyImage}[2]{%
+  \ifcsname StudySVG#1\endcsname
+    \includegraphics[width=\linewidth,height=.53\textheight,keepaspectratio]{phase-figures/\csname StudySVG#1\endcsname.pdf}%
+  \else
+    \includegraphics[width=\linewidth]{charts/#1#2.pdf}%
+  \fi}
+\newcommand{\PhasePlate}[4]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  \centering\includegraphics[width=\linewidth,height=.43\textheight,keepaspectratio]{phase-figures/#1.pdf}\par
+  \captionof{figure}{\textbf{#3}（#2）\if\relax\detokenize{#4}\relax\else。#4\fi}%
+  \end{minipage}\par\medskip}
 
 \newcommand{\StudyText}{\fontsize{12bp}{17bp}\selectfont}
 \AtBeginDocument{\StudyText}
@@ -49,7 +64,7 @@
   \captionof{figure}{\textbf{#1\enspace #2}\if\relax\detokenize{#3}\relax\else。#3\fi}\label{fig:#1}}
 \newcommand{\Chart}[3]{%
   \par\smallskip\noindent\begin{minipage}{\linewidth}%
-  \includegraphics[width=\linewidth]{charts/#1.pdf}\par
+  \StudyImage{#1}{}\par
   \LegendText{#1}{#2}{#3}%
   \end{minipage}\par\smallskip}
 \newcommand{\ReportNote}[1]{\par\smallskip\noindent #1\par}
@@ -61,7 +76,7 @@
 \newcommand{\BodyCols}[1]{\ifstudyflow #1\par\else\begin{multicols}{2}\raggedcolumns\StudyText #1\end{multicols}\fi}
 \newcommand{\ColumnChart}[3]{%
   \par\smallskip\noindent\begin{minipage}{\linewidth}%
-  \includegraphics[width=\linewidth]{charts/#1-column.pdf}\par
+  \StudyImage{#1}{-column}\par
   \LegendText{#1}{#2}{#3}%
   \end{minipage}\par\smallskip}
 % A measured spread: the illustration and its interpretation cannot drift into different columns.

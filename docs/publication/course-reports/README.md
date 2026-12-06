@@ -7,12 +7,11 @@
 ```powershell
 python -m pip install -r requirements.txt
 python -m src.course_reports
-python -m src.course_reports --public
 python -m src.course_site
 $env:PYTHONPATH = (Get-Location).Path
 python tests/verify_course_reports.py --word-render
 ```
 
-本地报告在 `reports/`；公开件在 `.build/course-reports/public/`，调试 TeX、分页校样和中间图形也只写入 `.build/`。需安装 XeLaTeX、ctex、宋体、黑体及 Times New Roman、Arial。`--word-render` 还需要 Windows Microsoft Word 与 pywin32。
+正式 PDF 与 Word 位于 `reports/`；调试 TeX、分页校样和中间图形只写入 `.build/`。`--public` 仅生成校样，不是另一个发布版本。需安装 XeLaTeX、ctex、宋体、黑体及 Times New Roman、Arial。`--word-render` 还需要 Windows Microsoft Word 与 pywin32。
 
-本地构建优先使用根目录 `封面封底/` 中经核对的四对原图。公开构建始终使用 `covers/` 中移除了名单的封面；不得将本地带名单的成品或原始封面直接放入公开 Git 分支。Word 是固定版式：每页使用从 XeLaTeX 成品生成的高分辨率 PNG，以锁定分页、字体和缩进。修改正文、表格或图注请编辑 JSON，再同时生成 PDF 与 Word。
+本地和公开仓库均使用 `covers/` 中无名单的封面、封底。根目录封面原图不进入发布流程。Word 是固定版式：每页使用从 XeLaTeX 成品生成的高分辨率 PNG，以锁定分页、字体和缩进。修改正文、表格或图注请编辑 JSON，再同时生成 PDF 与 Word。

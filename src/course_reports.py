@@ -50,15 +50,9 @@ def figure_pdf(file):
 
 
 def cover_files(key, mode, job):
-    local=ROOT/'封面封底'
-    files=sorted(local.glob('*.png')) if local.exists() else []
-    for i,side in enumerate(('front','back')):
-        fname=f'{key}-{side}'
-        if files and mode == 'local':
-            if len(files)!=8: raise ValueError('Expected the four supplied front/back pairs')
-            Image.open(files[(int(key)-1)*2+i]).convert('RGB').save(job/f'{side}.jpg',quality=96,subsampling=0,optimize=True)
-        else:
-            shutil.copyfile(SOURCE/'covers'/f'{fname}.jpg',job/f'{side}.jpg')
+    # The same public-safe cover is used by local deliverables and Pages.
+    for side in ('front', 'back'):
+        shutil.copyfile(SOURCE/'covers'/f'{key}-{side}.jpg',job/f'{side}.jpg')
 
 
 def table_widths(rows):
@@ -228,7 +222,7 @@ def write_job(job, report, pages):
     (job/'report.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 
-def word(pdf, result, title):
+def word(pdf, result, title, *, scale=3):
     # Fixed-layout companion: exactly one image span per page, anchored at the
     # paper origin (not at the paragraph margin) and never recompressed by Word.
     doc=Document(); doc.core_properties.title=title
@@ -243,7 +237,7 @@ def word(pdf, result, title):
             p=doc.add_paragraph(); fmt=p.paragraph_format;fmt.space_after=Pt(0);fmt.space_before=Pt(0);fmt.line_spacing=Pt(1);fmt.page_break_before=i>0
             run=p.add_run();run.font.size=Pt(1)
             cover=i in {0,len(paper)-1}
-            pix=page.get_pixmap(matrix=fitz.Matrix(3,3),alpha=False)
+            pix=page.get_pixmap(matrix=fitz.Matrix(scale,scale),alpha=False)
             im=Image.frombytes('RGB',(pix.width,pix.height),pix.samples)
             if not cover:
                 im=im.quantize(256,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE)

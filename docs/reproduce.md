@@ -2,10 +2,7 @@
 
 ## 前四册实验报告
 
-01–04册从[统一文字、TeX 与 SVG 源码](publication/course-reports/README.md)独立编译：在仓库根目录运行 `python -m src.course_reports`。运行 `python -m src.course_reports --public` 生成移除名单的公开副本，`python -m src.course_site` 构建图册；`python -m src.course_release --push` 更新四册公开下载与网页。以下冻结复算、旧刊登表和交互工作台说明服务期末研究，不用于重新覆盖这四份实验报告。
-
-
-从项目根目录执行。冻结号 `8c153046166b` 和 Git 提交保留在审计记录中，不编码到交付文件夹或报告文件名。本地课程封面的姓名、学号和班级可放在忽略的 `report-roster.local.json`（每一行依次为三个字符串）；无需这一文件即可使用公开材料。公开版封面不含学生信息。
+01–04 册从[统一文字、TeX 与 SVG 源码](publication/course-reports/README.md)编译：在仓库根目录运行 `python -m src.course_reports`。第 05 册的完整正文、冻结表和图证合并规则见[期末研究源码](publication/final-study/README.md)。正式 PDF 和 Word 均从 `reports/` 同源发布；根目录含名单的原封面与参考材料不参与发布。
 
 ## 首次克隆
 
@@ -15,7 +12,7 @@ python scripts/restore-snapshots.py
 
 Git 中的 `data/snapshot/research.json.gz` 和 `scenario-monthly.csv.gz` 是无损压缩副本。脚本用大小和 SHA-256 校验展开结果，不覆盖内容不同的已有文件。更新冻结快照时，压缩副本和 `compressed-snapshots.json` 要同步提交；其余分析和绘图文件无需还原。
 
-五册可编辑的独立 TeX 交付位于 `docs/publication/frozen/`（`01.tex` 至 `05.tex`、公共宏/附录、`charts/` 矢量成品）。在该目录执行 `xelatex 05.tex` 两遍可编译第五册；前四册替换为对应文件名。要更新图的逻辑或数据，修改 `src/research/`、`src/visualization/` 或对应冻结源表，而不是编辑生成的 PDF。
+`docs/publication/frozen/` 仅留作历史校样，不是当前交付的编译入口。要更新期末报告的文字或复算图，修改 TeX、`src/research/` 或对应冻结源表，而不是编辑生成的 PDF。
 
 ## 主工作流
 
@@ -23,7 +20,7 @@ Git 中的 `data/snapshot/research.json.gz` 和 `scenario-monthly.csv.gz` 是无
 | --- | --- | --- |
 | 检查路径、封面和文档链接 | `python tests/verify_layout.py` | 无需下载；加 `--local-data` 核对原始文件及仓库清单 |
 | 构建五份新版校样和工作台 | `python -m src.research.edition` | `.build/research/editorial/` 和 `.build/workbench/`；不替换正式 PDF |
-| 替换五份正式 PDF | `python -m src.research.edition --publish` | 五份封面、图号、字号、溢版及页面检查通过后写入 `reports/`；已有与源代码一致的矢量图时可加 `--reuse-charts` |
+| 同时更新第 05 册正式 PDF 和 Word | `python -m src.research.final_study --publish` | 其余报告不变；已有同一冻结快照的 TeX 图件时可加 `--reuse-charts` |
 | 单独构建交互工作台 | `python -m src.research.edition --site-only` | 打开 `.build/workbench/index.html` 进入首页，或打开 `workbench.html` 直接浏览五册报告及图表 |
 | 从本地冻结输入复算 | `pwsh -NoProfile -File ./scripts/rebuild-research.ps1` | DuckDB 分区复算、推断、模型、缓存边回放、中国归档校验及新版校样 |
 
@@ -40,15 +37,15 @@ python tests/verify_workbench.py
 python -m src.research.pages_release --frontend-only --push
 ```
 
-前端发布沿用已上线的公开 PDF，并校验图表数据与远程版本一致。去掉 `--push` 可以只准备发布包，不更新远程。需要更新研究数据或正式 PDF 时，使用完整流程：
+前端发布要求正式成品和图表数据的摘要与线上一致。去掉 `--push` 只生成 `.build/pages/`，不改远程。更新报告或图册、但不改变任何交互数据时，运行：
 
 ```powershell
-python -m src.research.edition --reuse-charts --publish
-python -m src.research.pages_release
-python -m src.research.pages_release --push
+python -m src.research.edition --site-only
+python tests/verify_course_site.py --site .build/workbench
+python -m src.course_release --push
 ```
 
-第二条生成 `.build/pages/`，不提交网络变更；第三条才用本机已认证的 Git 凭据更新 `2711944586/swsjfx` 的 Pages 源。只写入站点页面、工作台资源、汇总图数据和 `publication/` 下的公开阅读 PDF。公开版封面移除姓名、学号和班级；本地 `reports/` 不受影响。发布前检查五册 PDF 与审计散列，以及前四册均至少 25 页；发布后检查站点清单与关键文件的字节摘要。部署结果记录在 `.build/pages-release.json`。不会推送工作区其他文件或原始数据。
+发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。发布回执 `.build/course-reports/receipt.json` 记录远程提交及线上散列验收。刻意更新冻结交互数据时再使用 `python -m src.research.pages_release --push`。
 
 ## 视觉系统
 

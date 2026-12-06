@@ -1,8 +1,11 @@
 /* Flight research — a shared editorial system for the five volumes. */
-@font-face { font-family: SG; src: url(space-grotesk.woff2) format('woff2'); font-weight: 300 700; font-display: block; }
-@font-face { font-family: JB; src: url(jetbrains-mono.woff2) format('woff2'); font-weight: 400 480; font-display: block; }
-@font-face { font-family: SC; src: url(noto-sans-sc.woff2) format('woff2'); font-weight: 100 900; font-display: block; }
-@font-face { font-family: SS; src: url(noto-serif-sc.woff2) format('woff2'); font-weight: 200 900; font-display: block; }
+@font-face { font-family: SG; src: url(space-grotesk.woff2) format('woff2'); font-weight: 300 700; font-display: optional; }
+@font-face { font-family: JB; src: url(jetbrains-mono.woff2) format('woff2'); font-weight: 400 480; font-display: optional; }
+@font-face { font-family: SC; src: url(noto-sans-sc.woff2) format('woff2'); font-weight: 100 900; font-display: optional; }
+@font-face { font-family: SS; src: url(noto-serif-sc.woff2) format('woff2'); font-weight: 200 900; font-display: optional; }
+/* The deep-link layout is final before the workbench scripts arrive. */
+html[data-edition-route=chart] :is(#opening,#gallery) { display:none; }
+html[data-edition-route=photos] body { --sans:system-ui,'PingFang SC','Microsoft YaHei UI',sans-serif; --number:ui-monospace,monospace; }
 :root {
   color-scheme: light;
   --ink: #252925;
@@ -235,7 +238,8 @@ summary:has(> .disclosure-chevron)::-webkit-details-marker { display:none; }
 .select-series { display:flex; align-items:center; gap:7px; color:var(--quiet); font-size:13px; }
 .select-series select { max-width:170px; min-height:34px; border-radius:4px; }
 .reset { gap:6px; padding-inline:8px; font-size:13px; }
-.plot-area { position:relative; min-height:290px; min-width:0; isolation:isolate; }
+.plot-area { position:relative; min-height:var(--chart-height, 360px); min-width:0; isolation:isolate; background:#fffdf9; }
+.plot-area:has(#data:not([hidden]),#surface:not([hidden])) { min-height:0; }
 #plot,#compare-plot,#surface { width:100%; min-width:0; }
 #plot { touch-action:pan-y; }
 :is(#surface,.surface-plot) { min-height:360px; position:relative; overflow:hidden; touch-action:none; }
@@ -246,7 +250,12 @@ summary:has(> .disclosure-chevron)::-webkit-details-marker { display:none; }
 .surface-label { left:10px; top:8px; border-left:2px solid var(--accent); padding:3px 6px; }
 .surface-key { right:10px; top:8px; display:flex; align-items:center; gap:4px; padding:3px 5px; }
 .surface-key span { width:59px; height:8px; border:1px solid var(--rule); }
-#loading { position:absolute; inset:0; display:grid; place-items:center; background:#fff; color:var(--quiet); text-align:center; }
+#loading { position:absolute; z-index:2; inset:0; display:grid; justify-items:center; align-items:start; padding:clamp(54px,14vw,116px) 12px 12px; background:#fffdf9e8; color:var(--quiet); text-align:center; }
+.loading-card { position:sticky; top:calc(var(--anchor-offset) + 16px); display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:9px; max-width:100%; padding:10px 14px; border:1px solid #e1e4da; border-radius:8px; background:#f7f8f2; font-size:14px; }
+.loading-mark { width:13px; height:13px; border-radius:50%; border:1.5px solid #aeb8ac; border-top-color:#a2372a; animation:loading-orbit .9s linear infinite; }
+#loading[data-error] .loading-mark { display:none; }
+#retry-chart { padding:5px 10px; border:1px solid var(--rule-dark); border-radius:4px; background:#fff; color:var(--accent); }
+@keyframes loading-orbit { to { transform:rotate(1turn); } }
 .picked { padding:10px var(--figure-inset); color:var(--ink); background:#f2f3ef; border-top:1px solid var(--rule); overflow-wrap:anywhere; }
 .notes { display:grid; grid-template-columns:5em minmax(0,1fr); align-items:baseline; gap:12px; padding:17px var(--figure-inset); border-top:1px solid var(--rule); background:#f7f7f3; }
 .notes h3 { color:var(--accent); font-size:14px; font-weight:600; }
@@ -418,4 +427,49 @@ tbody tr:nth-child(even) { background:#fafbf8; }
   .figure h2,#comparison h2 { font-size:20px; }
   .views button { padding-inline:5px; }
 }
-@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; } }
+/* Shared editorial finishes for the index, reading lead and plot controls. */
+.sidebar { background:#f0f2eb; }
+.side-top { padding-inline:17px; background:#f6f7f1; }
+.directory-title { display:flex; align-items:center; gap:9px; }
+.directory-title svg { width:17px; height:17px; color:#5e7163; }
+.directory-heading { margin-bottom:13px; }
+.directory-heading h2 { letter-spacing:.02em; }
+.directory-position { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:7px; padding:10px 17px 3px; flex:none; }
+#directory-section { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; color:#3e5045; }
+#directory-step { font:400 12px/1.35 var(--number); color:#576759; }
+.directory-progress { grid-column:1/-1; height:2px; overflow:hidden; background:#dce1d7; border-radius:2px; }
+.directory-progress > span { display:block; height:100%; background:#a83d32; transform:scaleX(var(--reading-position, 0)); transform-origin:left; transition:transform .34s var(--ease-out); }
+.chart-list { padding:10px 10px 18px; scrollbar-gutter:stable; }
+.chapter-label { background:#f0f2eb; border:1px solid transparent; }
+.chapter-group[data-current] > .chapter-label { background:#e4e9e0; border-color:#dbe2d7; }
+.chart-link { border-radius:2px 6px 6px 2px; transition:background-color .19s,color .19s,box-shadow .19s,padding .24s var(--ease-out); }
+.chart-link[aria-current=true] { background:#f7ece6; box-shadow:inset 0 0 0 1px #e9d9cf; }
+@media (hover:hover) { .chart-link:not([aria-current]):hover { padding-left:11px; } }
+.directory-toggle[aria-expanded=true] > svg { transform:rotate(180deg); }
+.directory-toggle[aria-expanded=true] .directory-title svg { transform:none; }
+.figure,#comparison { background:#fffdf9; border-radius:10px; box-shadow:0 6px 22px #273d2c0a; }
+.figure-head { padding-block:19px 13px; }
+.notes { background:transparent; border-top:0; padding-block:4px 17px; }
+.notes h3 { font-weight:650; }
+.notes p { color:#405146; }
+.viewbar { background:#f6f7f0; }
+.views { border-radius:7px; }
+.views button,.figure-actions button { transition:background-color .18s,border-color .18s,color .18s,transform .2s var(--ease-out); }
+.views button:active,.figure-actions button:active,.photo-choices button:active { transform:translateY(1px); }
+#plot .modebar,#compare-plot .modebar { background:#fffdf9e8; border:1px solid #dfe4da; border-radius:6px; padding:2px 3px; }
+#plot .modebar-btn,#compare-plot .modebar-btn { transition:background-color .18s; border-radius:3px; }
+#plot .modebar-btn:hover,#compare-plot .modebar-btn:hover { background:#e8eee4; }
+.picked { border-left:2px solid #a83d32; }
+@media (max-width:740px) {
+  .side-top,.directory-position { padding-inline:var(--gutter); }
+  .directory-panel { border-radius:0 0 10px 10px; overflow:hidden; }
+  .directory-current { min-width:3.3ch; text-align:center; border-radius:4px; padding:2px 5px; background:#e4e9e0; color:#3d5244; }
+  .figure-head { padding-block:13px 10px; }
+  .notes { padding-block:0 12px; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
+
+.intro-line { flex-wrap:wrap; }
+.report-art { border:1px solid var(--rule-dark); border-radius:4px; background:#fff; margin:.6rem 0; padding:.45rem .7rem; }
+.report-art summary { cursor:pointer; font-weight:600; }
+.report-art img { display:block; width:100%; max-height:34rem; object-fit:contain; margin-top:.5rem; }

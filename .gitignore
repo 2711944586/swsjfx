@@ -55,6 +55,7 @@
 !/docs/audit/traceability.xlsx
 /report-roster.local.json
 /封面封底/
+/05_期末研究报告_源码文件包*/
 
 # Personal course-reference PDF in the workspace root is not a project deliverable.
 /*.pdf

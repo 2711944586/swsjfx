@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter
 from dataclasses import asdict
+from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -57,7 +59,10 @@ BASE = '航班延误与周转缓冲'
 WIDTH = 650
 FEATURED=('D02','D07','D13','D20','P36')
 PHOTO_ASSETS=tuple(f'{key}-aerial.jpg' for key in ('ord','dfw','den','den84','bos','lax','sea','atl'))
+PLATE_ASSETS=tuple(name.replace('-aerial.jpg','-plate.webp') for name in PHOTO_ASSETS)
 LIB = Path(plotly.__file__).parent/'package_data'/'plotly.min.js'
+PLOTLY_BASIC_VERSION = '2.35.2'
+PLOTLY_BASIC_SHA256 = '7beec679291a9f3297848cd8f8b535897fb510fc59218a3b7aee04373804ccda'
 THREE_VERSION = '0.160.1'
 CANONICAL_KIND = {
     '证据流程':'流程图','分支流程':'流程图','有向冲积图':'桑基图','标注热图':'热图',
@@ -155,15 +160,16 @@ def chapter_prose(n, i):
     return '\n'+r'\EvidenceTopic{'+tex(entry['heading'])+'}\n'+r'\par '.join(map(tex,entry['paragraphs']))+r'\par'+'\n'
 
 
-def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=False):
+def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=False, exhibit=None):
     p=atlas[fid]
     reading=supporting_reading(fid) if not analysis else ''
     summary=tex(p.text)+(r'\par '+tex(reading) if reading else '')
-    arguments='{'+fid+'}{'+tex(p.title)+'}{'+tex(p.note)+'}'
-    header=(r'\section{'+tex(p.title)+'}') if heading and analysis else ''
+    title,note=(p.title,p.note) if exhibit is None else (exhibit['caption'].split('。',1)+[''])[:2]
+    arguments='{'+fid+'}{'+tex(title)+'}{'+tex(note)+'}'
+    header=(r'\section{'+tex(title)+'}') if heading and analysis else ''
     commentary=analysis or summary
     if fid=='M02' and not paired:commentary=tex('零线两侧的偏差宽窄与名额覆盖衡量不同的误差。')
-    narrow=column_width(p)
+    narrow=column_width(p) if exhibit is None else not exhibit['wide'] and fid!='P27'
     chart=(r'\ColumnChart' if narrow else r'\Chart')+arguments
     if parts:
         return chart,commentary
@@ -179,6 +185,8 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
 
 
 def final_body(body,atlas):
+    from .final_study import REPLACE, plates, turn_on_layout
+    publication_plates={f['id']:f for f in plates()}
     for m in reversed(list(re.finditer(r'^\\PlatePage\{(P\d+)\}',body,re.M))):
         fid=m[1]; position=m.end(); args=[]
         for _ in range(2):
@@ -196,8 +204,8 @@ def final_body(body,atlas):
             if keys and column_width(atlas[first]) and column_width(atlas[keys[0]]) and first not in {'P09','P27','B06'} and keys[0] not in {'P27','B06'}:
                 second=keys.pop(0)
                 heading=r'\section{'+tex(atlas[fid].title)+'}' if first==fid else ''
-                left,left_read=section_unit(first,atlas,args[1] if first==fid else '',parts=True)
-                right,right_read=section_unit(second,atlas,parts=True)
+                left,left_read=section_unit(first,atlas,args[1] if first==fid else '',parts=True,exhibit=publication_plates.get(REPLACE.get(first)))
+                right,right_read=section_unit(second,atlas,parts=True,exhibit=publication_plates.get(REPLACE.get(second)))
                 extra=[PLATE_READING[k] for k in (first,second) if k in PLATE_READING]
                 if extra:right_read+=r'\par '+r'\par '.join(map(tex,extra))
                 # Short paired plates carry their explanation beside the visual.
@@ -211,7 +219,7 @@ def final_body(body,atlas):
                 detail=args[1] if first==fid else ''
                 if first in PLATE_READING:
                     detail=(detail or section_unit(first,atlas,parts=True)[1])+r'\par '+tex(PLATE_READING[first])
-                rows.append(section_unit(first,atlas,detail,paired=True))
+                rows.append(section_unit(first,atlas,detail,paired=True,exhibit=publication_plates.get(REPLACE.get(first))))
             if first=='P02':
                 rows.append(r'\StudyWide{'+comparison_tables(1)+'}')
         transition=bridge(5,fid)
@@ -243,7 +251,7 @@ def final_body(body,atlas):
     body=body.replace(r'\[k=\lfloor NB/500\rfloor,\qquad \text{投入}=5k.\]',
                       r'\par 也就是先求 $k=\lfloor NB/500\rfloor$，投入 $5k$ 分钟。')
     result=re.sub(r'(?m)^\\chapter\{([^}]+)\}',start_chapter,body[start:])
-    return body[:start]+re.sub(r'(?m)^}\s*\\BodyCols\{', r'\\par\n',result)
+    return turn_on_layout(body[:start]+re.sub(r'(?m)^}\s*\\BodyCols\{', r'\\par\n',result))
 
 
 def document_sources(atlas,content,body,snapshot,ids):
@@ -262,7 +270,9 @@ def document_sources(atlas,content,body,snapshot,ids):
 \usepackage{needspace}
 \input{evidence.tex}
 '''
-    write(BUILD/'05.tex',shared+r'\input{final-study-body.tex}')
+    from .final_study import install_art
+    install_art(BUILD, ids[5])
+    write(BUILD/'05.tex',shared+r'\input{study-art.tex}'+'\n'+r'\input{final-study-body.tex}')
     for n,(title,subtitle,summary,chapters) in content.items():
         label=REPORT_NAMES[n-1].split('-',1)[-1]
         front=[r'\renewcommand{\CoverName}{'+tex(label)+'}',r'\renewcommand{\CoverTitle}{'+tex(title)+'}',
@@ -370,11 +380,15 @@ def build_pdfs(atlas,ids,metrics):
 
 def audit_pdf(path,ids,snapshot):
     with fitz.open(path) as d:
-        if snapshot not in d[0].get_text():raise ValueError(f'{path.stem}: snapshot missing from cover')
+        jackets=path.stem=='05'
+        pages=list(d)[1:-1] if jackets else list(d)
+        if snapshot not in ''.join(p.get_text() for p in pages[:4]):raise ValueError(f'{path.stem}: snapshot missing from opening')
+        if jackets and any(len(p.get_images(full=True))!=1 or p.get_text().strip() for p in (d[0],d[-1])):
+            raise ValueError('Expected single-art front and back covers')
         text='\n'.join(p.get_text() for p in d)
         found=set(re.findall(r'图\s*\d+\.\d+\s+([PABSMED]\d{2})\b',text))
         if set(ids)!=found:raise ValueError(f'{path.stem}: captions differ {set(ids)^found}')
-        if any(len(p.get_text().strip())<65 for p in d):raise ValueError(f'{path.stem}: sparse pages')
+        if any(len(p.get_text().strip())<65 for p in pages):raise ValueError(f'{path.stem}: sparse pages')
         tiny=[]; outside=[]; counts=[]
         for i,p in enumerate(d,1):
             pages=p.get_text('dict',flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)
@@ -408,14 +422,36 @@ def vendor_three(site):
         lic.write_bytes(t.extractfile('package/LICENSE').read())
 
 
+def vendor_plotly_basic(site):
+    package='plotly.js-basic-dist-min'
+    filename=f'{package}-{PLOTLY_BASIC_VERSION}.tgz'
+    cached=BUILD/filename
+    if cached.exists():
+        data=cached.read_bytes()
+    else:
+        with urlopen(f'https://registry.npmjs.org/{package}/-/{filename}',timeout=30) as response:
+            data=response.read()
+    if sha256(data).hexdigest()!=PLOTLY_BASIC_SHA256:
+        raise ValueError(f'Unexpected checksum for {filename}')
+    if not cached.exists():
+        cached.write_bytes(data)
+    with tarfile.open(fileobj=BytesIO(data),mode='r:gz') as archive:
+        for source,target in [('plotly-basic.min.js','plotly-basic.min.js'),('LICENSE','plotly-basic-LICENSE.txt')]:
+            (site/'assets'/target).write_bytes(archive.extractfile(f'package/{source}').read())
+
+
 def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
     site.mkdir(parents=True,exist_ok=True); (site/'charts').mkdir(exist_ok=True); (site/'assets').mkdir(exist_ok=True)
     for file in ('index.html','workbench.html','workbench.css','workbench.js','airport.js','surface.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS):
         target=site/file if file in ('index.html','workbench.html') else site/'assets'/file
         shutil.copyfile(ROOT/'web'/'edition'/file,target)
     (site/'.nojekyll').touch()
-    shutil.copyfile(LIB,site/'assets'/'plotly.min.js'); vendor_three(site)
+    shutil.copyfile(LIB,site/'assets'/'plotly.min.js'); vendor_three(site); vendor_plotly_basic(site)
     from PIL import Image
+    for source,target in zip(PHOTO_ASSETS,PLATE_ASSETS):
+        with Image.open(site/'assets'/source) as plate:
+            plate.thumbnail((1100,1100),Image.Resampling.LANCZOS)
+            plate.save(site/'assets'/target,quality=81,method=5)
     for fid in FEATURED:
         with fitz.open(BUILD/'charts'/f'{fid}.pdf') as proof:
             pix=proof[0].get_pixmap(matrix=fitz.Matrix(1.7,1.7),alpha=False)
@@ -432,10 +468,10 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
             plot['column']={'layout':layout,'height':height}
             if ident in {'P03','P06','P13','B01','B06','S06'}:plot['column']['data']=data
         write(site/'charts'/f'{ident}.js',f'window.registerChart({json_text(ident)},{json_text(plot)});')
-    from src.course_site import generate_site
+    from src.course_site import generate_site, report_metadata
     generate_site(site)
     write(site/'assets'/'catalog.js','window.FLIGHT_EDITION='+json_text(dict(charts=rows,reports=docs,
-        snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'],kinds=len({k for row in rows for k in row['kinds']})))+';')
+        snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'],kinds=len({k for row in rows for k in row['kinds']})))+';\nwindow.REPORT_FILES='+json_text(report_metadata())+';\n')
     print(f'Workbench {relative(site)}: {len(rows)} interactive figures',flush=True)
 
 
@@ -465,7 +501,7 @@ def main():
     prose_chars=check_prose()
     if not args.reuse_charts:render_charts(atlas)
     document_sources(atlas,content,body,snapshot,ids)
-    qa=build_pdfs(atlas,ids,metrics); build_site(atlas,docs,ids,metrics)
+    qa=build_pdfs(atlas,ids,metrics)
     paths={k:src_path(k) for p in atlas.values() for k in p.sources}
     audit=dict(snapshot=snapshot,reports=qa,kinds=sorted({CANONICAL_KIND.get(k,k) for f in atlas.values() for k in f.kinds}),
                figures=[{k:v for k,v in asdict(f).items() if k not in ('data','layout')} for f in atlas.values()],
@@ -475,15 +511,14 @@ def main():
                added_cjk_prose=prose_chars, interpretation_cjk=bridge_counts(),baseline_cjk_prose=BASELINE_CJK)
     dump(BUILD/'edition-audit.json',audit)
     if args.publish:
-        staged=[]
-        for n,name in [(5,REPORT_NAMES[4])]:
-            target=REPORTS/(name+'.pdf'); tmp=target.with_suffix('.pdf.tmp')
-            shutil.copyfile(BUILD/f'{n:02}.pdf',tmp); staged.append((tmp,target))
-        for tmp,target in staged:tmp.replace(target)
+        from .final_study import finish
+        finish(BUILD/'05.pdf',qa['05'],publish=True)
+        target=REPORTS/(REPORT_NAMES[4]+'.pdf')
         dump(AUDIT/'edition-publication.json',dict(snapshot=snapshot,pdfs=[
             dict(name=REPORT_NAMES[4],path=relative(target),**qa['05'])
-            for _,target in staged]))
+            ]))
         print('Published the final study (course reports are built independently)',flush=True)
+    build_site(atlas,docs,ids,metrics)
 
 
 if __name__=='__main__':main()

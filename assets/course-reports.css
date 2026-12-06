@@ -33,3 +33,9 @@ figcaption strong { color:var(--ink); }
 footer { padding:1.5rem 0 3rem; }
 @media (max-width:660px) { .grid { grid-template-columns:1fr; } .art { block-size:auto; min-height:0; } .art img { height:auto; max-height:28rem; } .toc { position:static; } .summary { font-size:.93rem; } }
 @media (max-width:365px) { .report-intro { grid-template-columns:1fr; } .cover { width:7rem; } }
+
+.phase { border:1px solid var(--line); background:#fff; margin:.75rem 0; padding:.75rem 1rem; }
+.phase summary { cursor:pointer; font-weight:700; color:var(--ink); }
+.phase summary span { margin-inline-start:.85rem; font-size:.8rem; color:var(--soft); font-weight:400; }
+.phase .grid { margin-top:.8rem; }
+@media (max-width:660px) { .phase { padding:.65rem; } .phase figure { padding:.75rem; } }

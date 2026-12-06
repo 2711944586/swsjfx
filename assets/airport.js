@@ -17,9 +17,11 @@
     const [name,date,alt,source,agency='NASA / ISS',code=key.toUpperCase()]=photos[key];
     return {name,alt,source,code,credit:`${agency} · ${date}`};
   };
-  async function decodePhoto(key){
+  async function decodePhoto(key,plate=false){
     const image=new Image();
-    image.dataset.photoLayer=key;image.src=`assets/${key}-aerial.jpg`;
+    image.dataset.photoLayer=key;
+    image.fetchPriority=plate?'low':'high';
+    image.src=`assets/${key}-${plate?'plate.webp':'aerial.jpg'}`;
     await image.decode();
     return image;
   }
@@ -48,15 +50,29 @@
   }
 
   function carousel(stage){
-    const keys=Object.keys(photos),show=photoLayers(stage);
+    const first=stage.querySelector('img');
+    const keys=Object.keys(photos),show=photoLayers(stage,first);
+    const track=document.querySelector('.plate-track'),count=document.querySelector('.plate-count');
     const toggle=document.querySelector('.plate-toggle'),tag=document.querySelector('.visual-tag');
     const title=document.querySelector('.plate-title'),source=document.querySelector('.plate-source');
     const frame=stage.closest('.frame');
-    let cursor=1,pending,timer,paused=motion.matches;
+    let cursor=1,pending,timer,paused=motion.matches,ready=first.complete;
+
+    function markFrame(running){
+      const index=keys.indexOf(stage.dataset.photo);
+      count.textContent=`${String(index+1).padStart(2,'0')} / ${String(keys.length).padStart(2,'0')}`;
+      track.toggleAttribute('data-running',running);
+      track.replaceChildren(...keys.map((_,i)=>{
+        const tick=document.createElement('span');
+        tick.toggleAttribute('data-past',i<index);
+        tick.toggleAttribute('data-frame',i===index);
+        return tick;
+      }));
+    }
 
     function prepare(){
       const item={key:keys[cursor],image:null,failed:false};
-      decodePhoto(item.key).then(image=>{item.image=image;},()=>{item.failed=true;});
+      decodePhoto(item.key,true).then(image=>{item.image=image;},()=>{item.failed=true;});
       return item;
     }
     function advance(){
@@ -68,12 +84,16 @@
         stage.dataset.photo=key;stage.setAttribute('aria-label',alt);
         tag.textContent=code;title.firstElementChild.textContent=name;title.title=name;
         source.href=href;source.textContent=`${credit} ↗`;
+        markFrame(true);
+        if(!motion.matches)title.firstElementChild.animate([{opacity:.76},{opacity:1}],{duration:280,easing:ease});
       }
       cursor=(cursor+1)%keys.length;pending=prepare();
     }
     function sync(){
       clearInterval(timer);
-      if(paused||document.hidden||frame.inert)return;
+      const running=ready&&!paused&&!document.hidden&&!frame.inert;
+      markFrame(running);
+      if(!running)return;
       pending??=prepare();
       timer=setInterval(advance,2000);
     }
@@ -90,6 +110,7 @@
     document.addEventListener('visibilitychange',sync);
     new MutationObserver(sync).observe(frame,{attributes:true,attributeFilter:['inert']});
     motion.addEventListener('change',()=>{if(motion.matches)setPaused(true);});
+    for(const event of ['load','error'])first.addEventListener(event,()=>{ready=true;sync();},{once:true});
     setPaused(paused);
   }
 

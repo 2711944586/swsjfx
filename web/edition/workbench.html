@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
   <title>航班延误 · 数据研究工作台</title>
-  <link rel="stylesheet" href="assets/workbench.css?v=3">
-  <script defer src="assets/airport.js?v=3"></script>
-  <script defer src="assets/catalog.js"></script>
-  <script defer src="assets/plotly.min.js"></script>
-  <script defer src="assets/surface.js"></script>
-  <script defer src="assets/workbench.js?v=3"></script>
-<script src="assets/course-routes.js"></script>
+  <script>
+    function editionRoute(){
+      document.documentElement.dataset.editionRoute=/^#(?:report|chart)=/.test(location.hash)?'chart':location.hash==='#photos'?'photos':'overview';
+    }
+    editionRoute();
+    window.addEventListener('hashchange',editionRoute);
+  </script>
+  <link rel="stylesheet" href="assets/workbench.css?v=4">
+  <script defer src="assets/airport.js?v=4"></script>
+  <script defer src="assets/course-routes.js"></script>
+  <script defer src="assets/final-plates.js"></script>
 </head>
 <body>
   <a class="skip" href="#figure-title">跳至图表</a>
@@ -36,7 +40,7 @@
       </div>
       <figure id="airport-gallery" class="opening-photo" aria-label="机场实景">
         <div class="photo-stage">
-          <img id="airport-photo" src="assets/ord-aerial.jpg" width="1041" height="694" alt="国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央" fetchpriority="high">
+          <img id="airport-photo" src="assets/ord-aerial.jpg" loading="lazy" srcset="assets/ord-plate.webp" width="1041" height="694" alt="国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央" fetchpriority="high">
           <span class="photo-code" id="airport-code" aria-hidden="true">ORD</span>
           <span class="photo-status" id="photo-status" role="status" hidden></span>
         </div>
@@ -64,7 +68,7 @@
   <div class="workspace">
     <aside class="sidebar" aria-label="图表索引">
       <button id="directory-toggle" class="directory-toggle" type="button" aria-expanded="false" aria-controls="directory-panel">
-        <span>图表目录</span><span class="directory-current" id="directory-current" aria-hidden="true"></span>
+        <span class="directory-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16M8 3v18"/></svg>图表目录</span><span class="directory-current" id="directory-current" aria-hidden="true"></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="directory-panel" id="directory-panel">
@@ -82,12 +86,16 @@
             <div id="kind-filter" hidden><label class="sr-only" for="kind">图表种类</label><select id="kind"><option value="">全部图种</option></select></div>
           </div>
         </div>
+        <div class="directory-position" id="directory-position" hidden>
+          <span id="directory-section"></span><span id="directory-step"></span>
+          <div class="directory-progress" aria-hidden="true"><span></span></div>
+        </div>
         <nav class="chart-list" id="chart-list" aria-label="当前报告的图表"></nav>
       </div>
     </aside>
     <main id="main" class="main">
       <section class="intro" aria-labelledby="report-title">
-        <div class="intro-line"><div class="module-tag" id="module-tag"></div><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a></div>
+        <div class="intro-line"><div class="module-tag" id="module-tag"></div><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a><a class="report-pdf" id="report-word" hidden>下载 Word</a><a class="report-pdf" id="report-gallery" href="course-reports.html#report-05" hidden>期末图册</a></div>
         <div class="report-heading"><h1 id="report-title">航班延误与周转缓冲</h1>
         <p id="report-subtitle"></p></div>
         <details class="report-overview">
@@ -123,6 +131,7 @@
         <div class="figure-head">
           <div><div class="figure-code" id="figure-code"></div><h2 id="figure-title" tabindex="-1"></h2></div>
         </div>
+        <div class="notes"><h3>图表结论</h3><p id="reading"></p></div>
         <div class="viewbar">
           <div role="group" aria-label="查看方式" class="views">
             <button type="button" data-view="plot" aria-pressed="true">图形</button>
@@ -139,6 +148,10 @@
           </div>
           <label class="select-series" id="series-wrap" hidden><span>系列</span><select id="series"></select></label>
         </div>
+        <details id="report-art" class="report-art" hidden>
+          <summary id="report-art-title">查看报告 SVG</summary>
+          <a id="report-art-link"><img id="report-art-svg" alt="对应研究图证的 SVG" loading="lazy"></a>
+        </details>
         <div class="plot-area" id="plot-area" aria-busy="true">
           <div id="plot" role="region" aria-labelledby="figure-title"></div>
           <div id="surface" hidden></div>
@@ -150,10 +163,9 @@
             <div class="scroll-table" tabindex="0"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
             <div class="pager"><button id="row-prev" type="button">上一页</button><span id="row-count"></span><button id="row-next" type="button">下一页</button></div>
           </div>
-          <div id="loading" role="status">正在载入图表…</div>
+          <div id="loading"><div class="loading-card"><span class="loading-mark" aria-hidden="true"></span><span id="loading-text" role="status">正在载入图表…</span><button type="button" id="retry-chart" hidden>重试</button></div></div>
         </div>
         <div class="picked" id="picked" role="status" hidden></div>
-        <div class="notes"><h3>图表结论</h3><p id="reading"></p></div>
         <details class="figure-detail" id="interpretation" hidden>
           <summary>关联分析<span class="disclosure-chevron" aria-hidden="true"></span></summary><p id="argument"></p>
         </details>
@@ -176,5 +188,26 @@
     </main>
   </div>
   <div id="message" class="toast" role="status" hidden></div>
+  <script>
+    (()=>{
+      let started=false;
+      function loadScript(src){
+        return new Promise((resolve,reject)=>{
+          const script=document.createElement('script');script.src=src;
+          script.onload=resolve;script.onerror=reject;document.head.append(script);
+        });
+      }
+      function startWorkbench(){
+        if(started||location.hash==='#photos')return;
+        started=true;
+        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=4')).catch(()=>{
+          started=false;
+          document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';
+        });
+      }
+      document.addEventListener('DOMContentLoaded',startWorkbench,{once:true});
+      window.addEventListener('hashchange',startWorkbench);
+    })();
+  </script>
 </body>
 </html>
