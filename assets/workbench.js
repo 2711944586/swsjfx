@@ -94,7 +94,7 @@
       if(i===index)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     });
     set('reader-current',ch.title);
-    set('reader-kicker',`第 ${String(index+1).padStart(2,'0')} 章 · ${ch.title}`);
+    $('chapter-reader').querySelector('summary').setAttribute('aria-label',`读本章：${ch.title}`);
     set('reader-heading',ch.heading);
     const paragraph=text=>{
       const p=document.createElement('p');p.textContent=text;return p;
@@ -141,7 +141,7 @@
     if(pdf?.word)word.href=pdf.word;else word.removeAttribute('href');
     const gallery=$('report-gallery');gallery.hidden=!window.courseReportURL;gallery.textContent='报告图册';gallery.href=`course-reports.html#report-0${n}`;
     link.hidden=!pdf;
-    if(pdf){link.href=pdf.path;link.textContent=`PDF · ${pdf.pages} 页`;link.setAttribute('aria-label',`阅读报告 PDF，共 ${pdf.pages} 页`);}
+    if(pdf){link.href=pdf.path;link.textContent='报告 PDF';link.setAttribute('aria-label',`阅读报告 PDF，共 ${pdf.pages} 页`);}
     else{link.removeAttribute('href');link.textContent='';}
     set('report-title',reports[n].title);set('report-subtitle',reports[n].subtitle);set('report-abstract',reports[n].summary||'');
     $('reader-nav').replaceChildren(...reports[n].chapters.map((ch,i)=>{
@@ -176,7 +176,7 @@
       const number=document.createElement('span');number.className='chapter-number';number.setAttribute('aria-hidden','true');number.textContent=String(index+1).padStart(2,'0');
       const label=document.createElement('span');label.textContent=ch.title;
       const chevron=document.createElement('span');chevron.className='disclosure-chevron';chevron.setAttribute('aria-hidden','true');
-      const total=document.createElement('span');total.className='chapter-total';total.textContent=selected.length;
+      const total=document.createElement('span');total.className='sr-only';total.textContent=selected.length;
       total.setAttribute('aria-label',`${selected.length} 幅`);
       heading.append(number,label,total,chevron);
       heading.onclick=()=>{if(!filtering)chapterChoices.set(index,!group.open);};
@@ -203,6 +203,7 @@
     }
     list.replaceChildren(frag);list.scrollTop=0;
     $('kind-toggle').toggleAttribute('data-filtered',Boolean(kind));
+    $('count').classList.toggle('sr-only',!filtering);
     set('count',`${shown.length} 幅`);directoryPosition(activeKey);arrows();revealActiveChart();
   }
 
@@ -251,7 +252,6 @@
     const chapter=reports[report].chapters.find(group=>group.ids.includes(key));
     pos.hidden=index<0||!chapter;
     if(pos.hidden)return;
-    set('directory-section',chapter.title);
     pos.setAttribute('aria-label',`定位当前图表 ${key}：${chapter.title}，第 ${index+1} 幅，共 ${shown.length} 幅`);
     set('directory-step',`${index+1} / ${shown.length}`);
     pos.style.setProperty('--reading-position',(index+1)/shown.length);
@@ -277,7 +277,8 @@
     arrows();if(update)syncUrl();
     const c=catalog.get(key);
     $('pin').setAttribute('aria-pressed',String(pinned===key));
-    set('figure-code',`${key} · ${c.kinds.join(' / ')}`);set('figure-title',c.title);enter($('figure-title'));
+    set('figure-code',key);$('figure-code').title=c.kinds.join(' / ');
+    set('figure-title',c.title);enter($('figure-title'));$('figure-provenance').open=false;
     showReportReference(key);
     const index=reports[report].chapters.findIndex(group=>group.ids.includes(key));
     const ch=reports[report].chapters[index];

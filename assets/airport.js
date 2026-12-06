@@ -74,8 +74,7 @@
   function carousel(stage){
     const first=stage.querySelector('img');
     const keys=Object.keys(photos),show=photoLayers(stage,first);
-    const track=document.querySelector('.plate-track'),count=document.querySelector('.plate-count');
-    const toggle=document.querySelector('.plate-toggle'),tag=document.querySelector('.visual-tag');
+    const track=document.querySelector('.plate-track'),toggle=document.querySelector('.plate-toggle');
     const title=document.querySelector('.plate-title'),source=document.querySelector('.plate-source');
     const frame=stage.closest('.frame');
     const interval=2000,ticks=keys.map(()=>document.createElement('span'));
@@ -84,7 +83,6 @@
     let paused=motion.matches,ready=first.complete;
 
     function markFrame(index){
-      count.textContent=`${String(index+1).padStart(2,'0')} / ${String(keys.length).padStart(2,'0')}`;
       ticks.forEach((tick,i)=>{
         tick.toggleAttribute('data-past',i<index);
         tick.toggleAttribute('data-frame',i===index);
@@ -104,14 +102,14 @@
     function advance(){
       if(!running||!pending?.settled)return;
       if(pending.image&&pending.key!==stage.dataset.photo){
-        const {key,image}=pending,{name,alt,source:href,credit,code}=caption(key);
+        const {key,image}=pending,{name,alt,source:href,credit}=caption(key);
         image.alt='';image.setAttribute('aria-hidden','true');
         show(image,660,1.016);
         stage.dataset.photo=key;stage.setAttribute('aria-label',alt);
-        tag.textContent=code;title.firstElementChild.textContent=name;title.title=name;
+        title.firstElementChild.textContent=name;title.title=name;
         source.href=href;source.textContent=`${credit} ↗`;
         markFrame(cursor);
-        settleCaption(tag,count,title.firstElementChild,source);
+        settleCaption(title.firstElementChild,source);
       }
       cursor=(cursor+1)%keys.length;remaining=interval;prepare();dwell();
     }

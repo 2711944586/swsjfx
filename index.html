@@ -61,7 +61,6 @@ header { grid-column: 1/-1; display: flex; align-items: center; justify-content:
 .route-no { width: 2.1em; flex: none; color: var(--lab); font: 400 13px/1.4 var(--jb); }
 .btn { display: inline-flex; justify-content: space-between; align-items: center; gap: calc(28 * var(--s)); min-height: max(42px,calc(52 * var(--s))); padding: 0 calc(20 * var(--s)); background: var(--red); color: white; font: 520 16px/1.2 var(--sg); white-space: nowrap; transition: background .2s, border-color .2s; }
 .btn svg { width: calc(21 * var(--s)); height: calc(18 * var(--s)); flex: none; transition: transform .2s; }
-.btn-top { background: transparent; border: 1px solid #ffffff50; min-height: 42px; font-size: 14px; gap: calc(20 * var(--s)); }
 .sp { display: none; }
 .hero { grid-row: 2; grid-column: 1; align-self: center; min-width: 0; padding: calc(18 * var(--s)) 0 calc(24 * var(--s)); }
 .hero-kicker { margin: 0 0 calc(21 * var(--s)); display: flex; align-items: center; gap: calc(12 * var(--s)); color: var(--lab); font: 400 13px/1.5 var(--jb); }
@@ -75,12 +74,11 @@ h1 .ln > span { display: block; }
 .hero-secondary svg { width: calc(14 * var(--s)); height: calc(12 * var(--s)); transform: rotate(-40deg); }
 .visual { grid-column: 2; grid-row: 2; align-self: stretch; min-height: 0; margin: calc(27 * var(--s)) 0 calc(27 * var(--s)); display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .visual-image { min-height: 0; position: relative; overflow: hidden; border: 1px solid #ffffff25; background: #171415; }
+.plate-toggle { position:absolute; z-index:2; }
 .visual-image::before { content: ''; position: absolute; inset: 0; z-index:1; background: linear-gradient(180deg,#100b0e45,transparent 24%,transparent 76%,#100b0e75); pointer-events:none; }
 .plate-images,.plate-images img { position:absolute; inset:0; width:100%; height:100%; }
 .plate-images img { object-fit:cover; object-position:center 47%; filter:saturate(.79) contrast(1.035); }
 .plate-images img[data-photo-layer=lax] { object-position:center top; }
-.visual-tag,.plate-toggle { position:absolute; z-index:2; }
-.visual-tag { top:max(8px,calc(17 * var(--s))); left:max(8px,calc(20 * var(--s))); padding:2px 6px; color:#fff; background:#0e0b0dc9; font:400 13px/1.4 var(--jb); }
 .plate-toggle { top:4px; right:4px; width:44px; height:44px; display:grid; place-items:center; color:#fff; }
 .plate-toggle::before { content:''; position:absolute; inset:6px; border:1px solid #ffffff4d; border-radius:4px; background:#0e0b0de3; transition:background-color .18s,border-color .18s,transform .2s var(--ease-out); }
 .plate-toggle svg { position:relative; grid-area:1/1; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
@@ -91,16 +89,13 @@ h1 .ln > span { display: block; }
 .plate-credit { display:flex; align-items:baseline; justify-content:space-between; min-width:0; gap:7px; margin-top:calc(11 * var(--s)); color:var(--lab); font:400 12px/1.45 var(--jb); }
 .plate-credit a { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:color .18s; }
 .plate-credit a:focus-visible { outline-offset:1px; }
-.plate-credit strong { color: #e3ddd7; font: 450 14px/1.45 var(--sg); }
+.plate-credit strong { color: #e3ddd7; font: 520 15px/1.45 var(--sg); }
 .plate-source { flex:none; text-align:right; }
-.stats { grid-row: 3; grid-column: 1/-1; display: flex; align-items: center; gap: calc(38 * var(--s)); border-top: 1px solid #ffffff26; min-width: 0; }
+.stats { grid-row: 3; grid-column: 1/-1; display: flex; align-items: center; gap: clamp(26px,4vw,70px); border-top: 1px solid #ffffff26; min-width: 0; }
 .stat { display: flex; flex-direction: column; gap: calc(5 * var(--s)); }
-.stat:first-child { min-width: calc(285 * var(--s)); }
-.stat:nth-child(3) { min-width: calc(130 * var(--s)); }
+.stat + .stat { border-left:1px solid #ffffff27; padding-left:clamp(20px,4vw,70px); }
 .num { color: var(--ink); font: 400 var(--number-size)/1.25 var(--jb); white-space: nowrap; }
 .lab { color: var(--lab); font: 400 14px/1.5 var(--sg); }
-.rule-v { width: 1px; height: calc(58 * var(--s)); background: #ffffff24; transform-origin: center; }
-.stats-meta { margin-left: auto; text-align: right; color: var(--lab); font: 400 13px/1.5 var(--sg); }
 .burger { display: none; position: fixed; z-index: 6; right: var(--g); top: max(3px,calc(var(--by) * var(--s) - 6px)); width: 44px; height: 44px; align-items: center; justify-content: center; flex-direction: column; gap: calc(6 * var(--s)); }
 .burger i { width: calc(28 * var(--s)); height: calc(2 * var(--s)); display: block; background: #fff; transition: transform .26s,opacity .2s,width .26s; }
 .burger i:last-child { width: calc(17 * var(--s)); align-self: flex-end; margin-right: calc((44px - 28 * var(--s)) / 2); }
@@ -140,14 +135,13 @@ h1 .ln > span { display: block; }
   .nav-entry > a:hover, .nav-entry > button:hover, .dropdown a:hover, .menu-sub a:hover, .mrow:hover { color: #fff; }
   .dropdown a:hover,.menu-sub a:hover { background: #ffffff0e; }
   .btn:hover { background: #a31720; }
-  .btn-top:hover { background: #ffffff10; border-color: #fff; }
   .btn:hover svg { transform: translateX(calc(3 * var(--s))); }
   .plate-title:hover strong, .plate-source:hover, .hero-secondary:hover { color: white; }
   .plate-toggle:hover::before { background:#151a17; border-color:#ffffff9c; }
 }
 @media (max-width:1250px) { :root { --title-size: 55px; --body-size: 17px; --number-size: 28px; } }
 @media (max-width:1023px) {
-  .desktop-nav,.btn-top { display: none; }
+  .desktop-nav { display:none; }
   .burger { display: flex; }
   .menu { display: block; }
 }
@@ -159,9 +153,7 @@ h1 .ln > span { display: block; }
   .hero-kicker { margin-bottom: calc(16 * var(--s)); }
   .sub { margin-top: calc(16 * var(--s)); }
   .hero-actions { margin-top: calc(20 * var(--s)); }
-  .stats { grid-row: 4; gap: calc(22 * var(--s)); }
-  .stat:first-child { min-width: calc(225 * var(--s)); }
-  .stat:nth-child(3) { min-width: calc(100 * var(--s)); }
+  .stats { grid-row: 4; }
 }
 @media (max-width:599px) {
   :root { --s: min(100vw / 430,100vh / 620,1.02px); --g: calc(26 * var(--s)); --by: 20; --title-size: 42px; --body-size: 15px; --number-size: 20px; }
@@ -171,7 +163,6 @@ h1 .ln > span { display: block; }
   .logo b { font-size: 16px; }
   .visual { grid-column: 1; grid-row: 2; margin: calc(14 * var(--s)) 0 calc(13 * var(--s)); }
   .visual-image { background-position: 50% 46%; }
-  .visual-tag { top: 8px; left: 8px; }
   .plate-credit { margin-top: calc(8 * var(--s)); }
   .plate-credit strong { font-size: 13px; }
   .hero { grid-row: 3; padding: calc(5 * var(--s)) 0 calc(22 * var(--s)); }
@@ -180,14 +171,9 @@ h1 .ln > span { display: block; }
   .hero-actions { gap: calc(18 * var(--s)); margin-top: calc(20 * var(--s)); }
   .btn { padding: 0 calc(16 * var(--s)); gap: calc(16 * var(--s)); font-size: 14px; }
   .hero-secondary { font-size: 14px; }
-  .stats { grid-row: 4; justify-content: space-between; gap: calc(10 * var(--s)); }
-  .stat:first-child, .stat:nth-child(3) { min-width: 0; }
+  .stats { grid-row: 4; gap:clamp(20px,8vw,36px); }
   .lab { font-size: 13px; }
-  .rule-v { height: calc(43 * var(--s)); }
-  .bg { opacity: .3; }
-  .bg2 { display: block; }
 }
-@media (max-width:740px) and (max-aspect-ratio:1/1) { .stats-meta { display: none; } }
 @media (max-width:370px) { :root { --title-size: 35px; --number-size: 19px; } }
 @media (max-width:700px) and (min-aspect-ratio:1/1) {
   :root { --s: min(100vw / 1505,100vh / 700); --g: calc(50 * var(--s)); }
@@ -198,21 +184,19 @@ h1 .ln > span { display: block; }
 @media (max-height:480px) and (min-aspect-ratio:1/1) {
   :root { --title-size: 38px; --body-size: 14px; --number-size: 20px; }
   .hero { padding-block: 5px; }
-  .stats-meta { display: none; }
 }
 @media (max-width:700px) and (min-aspect-ratio:1/1) { :root { --title-size: 31px; } }
 @media (max-width:530px) and (min-aspect-ratio:1/1) { :root { --title-size: 27px; } }
 @media (max-width:650px) and (min-aspect-ratio:1/1) { .plate-credit { gap:2px; flex-direction:column; } .plate-credit a { max-width:100%; } .plate-credit a:focus-visible { outline-offset:-2px; } }
 /* The photograph is never part of a hidden entrance state. */
 .visual-image { isolation:isolate; border-color:#ffffff30; border-radius:4px; box-shadow:0 16px 36px #0005; }
-.plate-count { position:absolute; z-index:2; left:max(8px,calc(20 * var(--s))); bottom:max(10px,calc(19 * var(--s))); font:400 12px/1.2 var(--jb); color:#fff; background:#0e0b0dbf; padding:4px 6px; border-radius:2px; }
-.plate-track { display:flex; position:absolute; z-index:2; height:2px; width:min(28%,148px); left:50%; bottom:9px; transform:translateX(-50%); gap:3px; pointer-events:none; }
+.plate-track { display:flex; position:absolute; z-index:2; height:2px; inset:auto 0 0; gap:2px; pointer-events:none; }
 .plate-track span { overflow:hidden; flex:1; background:#ffffff40; }
 .plate-track span[data-past] { background:#f7f4ef9c; }
 .plate-track span[data-frame]::after { content:''; display:block; height:100%; background:#fff; transform-origin:left; animation:plate-time 2s linear both paused; }
 .plate-track[data-running] span[data-frame]::after { animation-play-state:running; }
 @keyframes plate-time { from{transform:scaleX(0)} to{transform:scaleX(1)} }
-.hero-kicker { color:#e1dad4; }
+.hero-kicker { color:#d5ccc8; font:500 14px/1.5 var(--sg); }
 /* Keep the first photo and all controls visible while the typography settles. */
 .hero-kicker,.hero h1 .ln > span,.hero .sub,.hero-actions,.stats .stat {
   animation:ink-in .64s var(--ease-out) both; animation-delay:var(--ink-beat,0ms);
@@ -222,8 +206,7 @@ h1 .ln > span { display: block; }
 .hero .sub { --ink-beat:130ms; }
 .hero-actions { --ink-beat:175ms; }
 .stats .stat { --ink-beat:140ms; }
-.stats .stat:nth-of-type(3) { --ink-beat:190ms; }
-.stats .stat:nth-of-type(5) { --ink-beat:235ms; }
+.stats .stat + .stat { --ink-beat:190ms; }
 .hero-actions:focus-within { animation:none; }
 @keyframes ink-in { from { opacity:.78; transform:translateY(9px); } to { opacity:1; transform:none; } }
 
@@ -238,7 +221,6 @@ h1 .ln > span { display: block; }
 .menu-item[aria-current],.mrow[aria-current] { color:#fff; }
 .mrow[aria-current]::after { content:''; height:2px; width:24px; background:#e16b71; margin-right:12px; }
 @media (hover:hover) { .btn-cta:hover { transform:translateY(-2px); box-shadow:0 10px 24px #12090072; } }
-@media (max-height:430px) and (min-aspect-ratio:1/1) { .plate-count { font-size:10px; padding:2px 4px; bottom:7px; } .plate-track { bottom:5px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
 </style>
 <script>
@@ -374,20 +356,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div></div>
         <div class="nav-entry"><a href="workbench.html#photos">机场实景</a></div>
       </nav>
-      <a class="btn btn-top" href="workbench.html#report=5&chart=P01"><span>进入工作台</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </header>
     <div class="sp sp-a"></div>
     <main class="hero" aria-labelledby="hero-title">
-      <p class="hero-kicker">1987—2026 · 美国国内航班</p>
+      <p class="hero-kicker">美国国内航班，1987—2026</p>
       <h1 id="hero-title"><span class="ln"><span>航班延误传播</span></span><span class="ln"><span>与周转缓冲配置</span></span></h1>
-      <p class="sub">追踪延误如何传到同一架飞机的下一程，<br>比较总预算不变时，周转缓冲加在哪里更有效。</p>
-      <div class="hero-actions"><a class="btn btn-cta" href="workbench.html#report=5&chart=P01"><span>探索研究图表</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="hero-secondary" href="course-reports.html#report-01">浏览五册报告 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <p class="sub">一架飞机晚到，下一班会晚多久？<br>可用的周转时间不变，留给哪些航班更有效？</p>
+      <div class="hero-actions"><a class="btn btn-cta" href="workbench.html#report=5&chart=P01"><span>查看图表</span><svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="hero-secondary" href="course-reports.html#report-01">读报告 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     </main>
     <figure class="visual" aria-label="机场实景轮播">
       <div class="visual-image">
         <div class="plate-images" data-photo="ord" role="img" aria-label="国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央"><img src="assets/ord-plate.webp" width="960" height="640" alt="" aria-hidden="true" data-photo-layer="ord" fetchpriority="high"></div>
-        <span class="visual-tag" aria-hidden="true">ORD</span>
-        <span class="plate-count" aria-hidden="true">01 / 08</span><div class="plate-track" aria-hidden="true"></div>
+        <div class="plate-track" aria-hidden="true"></div>
         <button class="plate-toggle" type="button" aria-label="暂停照片轮播" title="暂停照片轮播" hidden>
           <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v16h3zM18 4h-3v16h3z"/></svg>
           <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
@@ -396,11 +376,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <figcaption class="plate-credit"><a class="plate-title" href="workbench.html#photos"><strong>芝加哥奥黑尔机场</strong></a><a class="plate-source" href="https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/" target="_blank" rel="noopener">NASA / ISS · 2021 ↗</a></figcaption>
     </figure>
     <div class="sp sp-b"></div>
-    <section class="stats" aria-label="冻结研究数据">
-      <div class="stat"><span class="num" id="home-records">183,494,601</span><span class="lab">航段报告</span></div><div class="rule-v r1" aria-hidden="true"></div>
-      <div class="stat"><span class="num" id="home-months">348</span><span class="lab">已覆盖月</span></div><div class="rule-v r2" aria-hidden="true"></div>
+    <section class="stats" aria-label="研究数据规模">
+      <div class="stat"><span class="num" id="home-records">183,494,601</span><span class="lab">航段记录</span></div>
       <div class="stat"><span class="num" id="home-charts">110</span><span class="lab">交互图表</span></div>
-      <div class="stats-meta">来源：美国交通统计局（BTS）</div>
     </section>
     <div class="sp sp-c"></div>
   </div>
@@ -498,6 +476,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   matchMedia('(min-width:1024px)').addEventListener('change',event=>{if(event.matches)setMenu(false,false);else closeGroups(desktop);});
 })();
 </script>
-<script src="assets/airport.js?v=6" defer></script>
+<script src="assets/airport.js?v=7" defer></script>
 </body>
 </html>

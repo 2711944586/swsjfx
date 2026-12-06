@@ -12,15 +12,15 @@
     editionRoute();
     const photoProject=document.documentElement.dataset.editionRoute==='photos';
     for(const [href,as] of photoProject ? [['assets/ord-plate.webp','image']] : [
-      ['assets/catalog.js','script'],['assets/workbench.js?v=8','script']]){
+      ['assets/catalog.js','script'],['assets/workbench.js?v=9','script']]){
       const hint=document.createElement('link');hint.rel='preload';hint.as=as;hint.href=href;
       if(as==='image')hint.fetchPriority='high';
       document.head.append(hint);
     }
     window.addEventListener('hashchange',editionRoute);
   </script>
-  <link rel="stylesheet" href="assets/workbench.css?v=8">
-  <script defer src="assets/airport.js?v=6"></script>
+  <link rel="stylesheet" href="assets/workbench.css?v=9">
+  <script defer src="assets/airport.js?v=7"></script>
   <script defer src="assets/course-routes.js"></script>
   <script defer src="assets/final-plates.js"></script>
 </head>
@@ -95,7 +95,7 @@
         </div>
         <button class="directory-position" id="directory-position" type="button" title="定位当前图表" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="1"/></svg>
-          <span id="directory-section"></span><span id="directory-step"></span>
+          <span>定位当前图</span><span id="directory-step" class="sr-only"></span>
           <span class="directory-progress" aria-hidden="true"><span></span></span>
         </button>
         <nav class="chart-list" id="chart-list" aria-label="当前报告的图表"></nav>
@@ -103,29 +103,33 @@
     </aside>
     <main id="main" class="main">
       <section class="intro" aria-labelledby="report-title">
-        <div class="intro-line">
-          <div class="module-tag" id="module-tag"></div>
-          <div class="report-files" role="group" aria-label="报告原件与图册"><a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a><a class="report-pdf" id="report-word" hidden>下载 Word</a><a class="report-pdf" id="report-gallery" href="course-reports.html#report-05" hidden>期末图册</a></div>
-        </div>
-        <div class="report-heading"><h1 id="report-title">航班延误与周转缓冲</h1>
-        <p id="report-subtitle">时空异质性、风险排序与等预算回放</p></div>
+        <span id="module-tag" class="sr-only"></span>
+        <h1 id="report-title">航班延误与周转缓冲</h1>
         <details class="report-overview">
-          <summary>研究概述<span aria-hidden="true" class="disclosure-chevron"></span></summary>
-          <p id="report-abstract" class="report-abstract"></p>
-          <dl class="metrics">
-            <div><dt>航段报告</dt><dd id="total-records"></dd></div>
-            <div><dt>已覆盖月</dt><dd id="total-months"></dd></div>
-            <div><dt>晚到至少 15 分钟</dt><dd id="total-arr15"></dd></div>
-            <div><dt>图表 / 图种</dt><dd id="total-charts"></dd></div>
-          </dl>
+          <summary>报告与数据<span aria-hidden="true" class="disclosure-chevron"></span></summary>
+          <div class="report-body">
+            <div class="report-files" role="group" aria-label="报告原件与图册">
+              <a class="report-pdf" id="report-pdf" hidden target="_blank" rel="noopener"></a>
+              <a class="report-pdf" id="report-word" hidden>下载 Word</a>
+              <a class="report-pdf" id="report-gallery" href="course-reports.html#report-05" hidden>报告图册</a>
+            </div>
+            <p id="report-subtitle">时空异质性、风险排序与等预算回放</p>
+            <p id="report-abstract" class="report-abstract"></p>
+            <dl class="metrics">
+              <div><dt>航段记录</dt><dd id="total-records"></dd></div>
+              <div><dt>覆盖月份</dt><dd id="total-months"></dd></div>
+              <div><dt>晚到至少 15 分钟</dt><dd id="total-arr15"></dd></div>
+              <div><dt>图表 / 图种</dt><dd id="total-charts"></dd></div>
+            </dl>
+            <p class="report-source">数据：美国交通统计局（BTS） · 快照 <span id="snapshot"></span></p>
+          </div>
         </details>
       </section>
       <details class="chapter-reader" id="chapter-reader">
-        <summary><span class="reader-index">章节阅读</span><strong id="reader-current"></strong><span class="disclosure-chevron" aria-hidden="true"></span></summary>
+        <summary><strong id="reader-current"></strong><span class="disclosure-chevron" aria-hidden="true"></span></summary>
         <div class="reader-body">
           <nav id="reader-nav" class="reader-nav" aria-label="本册章节"></nav>
           <article class="reader-article" aria-labelledby="reader-heading">
-            <div class="reader-kicker" id="reader-kicker"></div>
             <h2 id="reader-heading" tabindex="-1"></h2>
             <div id="reader-prose"></div>
             <section id="reader-synthesis" class="reader-synthesis" aria-labelledby="synthesis-heading" hidden>
@@ -140,9 +144,9 @@
       </details>
       <section class="figure" aria-labelledby="figure-title">
         <div class="figure-head">
-          <div><div class="figure-code" id="figure-code"></div><h2 id="figure-title" tabindex="-1"></h2></div>
+          <h2 id="figure-title" tabindex="-1"></h2><span class="figure-code" id="figure-code"></span>
         </div>
-        <div class="notes"><h3>图表结论</h3><p id="reading"></p></div>
+        <div class="notes"><p id="reading"></p></div>
         <div class="viewbar">
           <div role="group" aria-label="查看方式" class="views">
             <button type="button" data-view="plot" aria-pressed="true">图形</button>
@@ -177,24 +181,23 @@
           <summary>关联分析<span class="disclosure-chevron" aria-hidden="true"></span></summary><p id="argument"></p>
         </details>
         <details class="figure-detail" id="related-detail" hidden>
-          <summary>同章图表<span id="related-count"></span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
+          <summary>同章图表<span id="related-count" class="sr-only"></span><span class="disclosure-chevron" aria-hidden="true"></span></summary>
           <nav id="related" class="related" aria-label="同章图表"></nav>
         </details>
-        <div class="figure-reference" id="figure-reference" hidden>
-          <span>报告出处</span><a id="figure-pdf-ref" hidden target="_blank" rel="noopener"></a><a id="figure-stage-ref" hidden></a>
-        </div>
-        <details class="figure-detail provenance">
-          <summary>统计口径与数据来源<span class="disclosure-chevron" aria-hidden="true"></span></summary>
+        <details class="figure-detail provenance" id="figure-provenance">
+          <summary>口径与出处<span class="disclosure-chevron" aria-hidden="true"></span></summary>
+          <div class="figure-reference" id="figure-reference" hidden>
+            <a id="figure-pdf-ref" hidden target="_blank" rel="noopener"></a><a id="figure-stage-ref" hidden></a>
+          </div>
           <p id="note"></p><p id="sources"></p><div id="links"></div>
         </details>
       </section>
       <section id="comparison" aria-labelledby="compare-title" hidden>
-        <header><div><span class="module-tag">对照板</span><h2 id="compare-title"></h2></div><button id="unpin" type="button">移除对照</button></header>
+        <header><div><h2 id="compare-title"></h2></div><button id="unpin" type="button">移除对照</button></header>
         <div id="compare-plot" role="region" aria-labelledby="compare-title"></div>
         <div id="compare-surface" class="surface-plot" role="region" aria-labelledby="compare-title" hidden></div>
         <p id="compare-reading"></p>
       </section>
-      <footer>美国 BTS 报告承运人样本 <span id="snapshot"></span></footer>
     </main>
   </div>
   <div id="message" class="toast" role="status" hidden></div>
@@ -210,7 +213,7 @@
       function startWorkbench(){
         if(started||location.hash==='#photos')return;
         started=true;
-        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=8')).catch(()=>{
+        loadScript('assets/catalog.js').then(()=>loadScript('assets/workbench.js?v=9')).catch(()=>{
           started=false;
           document.getElementById('loading').setAttribute('data-error','');
           document.getElementById('loading-text').textContent='工作台未载入，请刷新页面重试';
