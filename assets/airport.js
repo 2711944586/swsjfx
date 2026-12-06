@@ -11,7 +11,93 @@
     atl:['亚特兰大哈茨菲尔德－杰克逊国际机场','2025','国际空间站拍摄的亚特兰大夜景，机场位于画面中部偏左','https://images.nasa.gov/details/iss073e0982081'],
   };
   const $=id=>document.getElementById(id);
-  const image=$('airport-photo'),stage=image.parentElement,status=$('photo-status');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const ease='cubic-bezier(.2,.75,.25,1)';
+  const caption=key=>{
+    const [name,date,alt,source,agency='NASA / ISS',code=key.toUpperCase()]=photos[key];
+    return {name,alt,source,code,credit:`${agency} · ${date}`};
+  };
+  async function decodePhoto(key){
+    const image=new Image();
+    image.dataset.photoLayer=key;image.src=`assets/${key}-aerial.jpg`;
+    await image.decode();
+    return image;
+  }
+
+  function photoLayers(stage,current=null){
+    let outgoing,fade;
+    motion.addEventListener('change',()=>{if(motion.matches)fade?.finish();});
+    return (image,duration,zoom=1)=>{
+      fade?.cancel();outgoing?.remove();
+      outgoing=current;
+      if(outgoing){
+        if(outgoing.id){image.id=outgoing.id;outgoing.removeAttribute('id');}
+        outgoing.setAttribute('aria-hidden','true');
+      }
+      stage.insertBefore(image,outgoing?outgoing.nextSibling:stage.firstChild);
+      current=image;
+      if(motion.matches||!image.animate){outgoing?.remove();outgoing=fade=null;return;}
+      // Keep the previous photograph opaque under the incoming layer.
+      const animation=fade=image.animate([
+        {opacity:0,transform:`scale(${zoom})`},{opacity:1,transform:'none'},
+      ],{duration,easing:ease});
+      animation.finished.then(()=>{
+        if(fade===animation){outgoing?.remove();outgoing=fade=null;}
+      },()=>{});
+    };
+  }
+
+  function carousel(stage){
+    const keys=Object.keys(photos),show=photoLayers(stage);
+    const toggle=document.querySelector('.plate-toggle'),tag=document.querySelector('.visual-tag');
+    const title=document.querySelector('.plate-title'),source=document.querySelector('.plate-source');
+    const frame=stage.closest('.frame');
+    let cursor=1,pending,timer,paused=motion.matches;
+
+    function prepare(){
+      const item={key:keys[cursor],image:null,failed:false};
+      decodePhoto(item.key).then(image=>{item.image=image;},()=>{item.failed=true;});
+      return item;
+    }
+    function advance(){
+      if(!pending.image&&!pending.failed)return;
+      if(pending.image&&pending.key!==stage.dataset.photo){
+        const {key,image}=pending,{name,alt,source:href,credit,code}=caption(key);
+        image.alt='';image.setAttribute('aria-hidden','true');
+        show(image,640,1.024);
+        stage.dataset.photo=key;stage.setAttribute('aria-label',alt);
+        tag.textContent=code;title.firstElementChild.textContent=name;title.title=name;
+        source.href=href;source.textContent=`${credit} ↗`;
+      }
+      cursor=(cursor+1)%keys.length;pending=prepare();
+    }
+    function sync(){
+      clearInterval(timer);
+      if(paused||document.hidden||frame.inert)return;
+      pending??=prepare();
+      timer=setInterval(advance,2000);
+    }
+    function setPaused(value){
+      paused=value;
+      const label=paused?'播放照片轮播':'暂停照片轮播';
+      toggle.toggleAttribute('data-paused',paused);
+      toggle.setAttribute('aria-label',label);toggle.title=label;
+      sync();
+    }
+    toggle.hidden=false;
+    toggle.addEventListener('click',()=>setPaused(!paused));
+    for(const link of [title,source])link.addEventListener('focus',()=>setPaused(true));
+    document.addEventListener('visibilitychange',sync);
+    new MutationObserver(sync).observe(frame,{attributes:true,attributeFilter:['inert']});
+    motion.addEventListener('change',()=>{if(motion.matches)setPaused(true);});
+    setPaused(paused);
+  }
+
+  const home=document.querySelector('.plate-images');
+  if(home){carousel(home);return;}
+  const first=$('airport-photo');
+  if(!first)return;
+  const stage=first.parentElement,status=$('photo-status'),showPhoto=photoLayers(stage,first);
   const choices=document.querySelector('.photo-choices');
   const buttons=[...choices.querySelectorAll('button[data-airport]')];
   const open=$('open-photos'),charts=document.querySelector('.workbench-jump');
@@ -23,22 +109,20 @@
 
   async function select(button){
     const turn=++request,key=button.dataset.airport;
-    const [name,date,alt,source,agency='NASA / ISS',code=key.toUpperCase()]=photos[key];
+    const {name,alt,source,credit,code}=caption(key);
     buttons.forEach(node=>node.removeAttribute('data-pending'));
-    if(button===selected&&image.naturalWidth){setStatus();return;}
+    if(button===selected&&$('airport-photo').naturalWidth){setStatus();return;}
     button.setAttribute('data-pending','');
     setStatus(`正在载入 ${code}…`);
-    const preview=new Image();preview.src=`assets/${key}-aerial.jpg`;
     try{
-      await preview.decode();
+      const preview=await decodePhoto(key);
       if(turn!==request)return;
-      image.src=preview.src;image.alt=alt;
+      preview.alt=alt;showPhoto(preview,440);
       stage.dataset.photo=key;
-      stage.classList.toggle('satellite',key.startsWith('den'));
       $('airport-code').textContent=code;
       $('airport-name').textContent=name;
-      const credit=$('airport-credit');
-      credit.href=source;credit.textContent=`${agency} · ${date}`;
+      const attribution=$('airport-credit');
+      attribution.href=source;attribution.textContent=credit;
       selected=button;
       buttons.forEach(node=>node.setAttribute('aria-pressed',String(node===selected)));
       setStatus();
@@ -49,8 +133,8 @@
     }
   }
 
-  image.addEventListener('error',()=>setStatus('照片未载入，可重新选择'));
-  if(image.complete&&!image.naturalWidth)setStatus('照片未载入，可重新选择');
+  first.addEventListener('error',()=>{if(request===0)setStatus('照片未载入，可重新选择');});
+  if(first.complete&&!first.naturalWidth)setStatus('照片未载入，可重新选择');
   for(const button of buttons){
     const [name,date]=photos[button.dataset.airport];
     button.title=`${name} · ${date}`;
