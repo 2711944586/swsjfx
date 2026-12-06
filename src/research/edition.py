@@ -441,7 +441,7 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--publish',action='store_true',help='Replace all five PDFs after validation')
+    parser.add_argument('--publish',action='store_true',help='Replace the final research PDF after validation')
     parser.add_argument('--site-only',action='store_true')
     parser.add_argument('--charts-only',action='store_true')
     parser.add_argument('--reuse-charts',action='store_true')

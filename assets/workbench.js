@@ -453,8 +453,12 @@
   }
   $('featured').replaceChildren(...['D02','D07','D13','D20','P36'].map((key,i)=>{
     const n=i+1,c=catalog.get(key),a=document.createElement('a');
-    a.href=`#report=${n}&chart=${key}`;a.dataset.story=key;a.dataset.report=n;
-    const img=new Image();img.src=`assets/tile-${key}.webp`;img.alt='';img.loading='lazy';img.width=360;img.height=210;
+    const courseURL=window.courseReportURL?.(n,key);
+    a.href=courseURL || `#report=${n}&chart=${key}`;a.dataset.story=key;a.dataset.report=n;
+    const img=new Image();const courseId=courseURL?.split('#')[1];
+    img.src=courseId && /^\d{2}-\d{2}$/.test(courseId) ? `docs/publication/course-reports/figures/${courseId}.svg` : `assets/tile-${key}.webp`;
+    if(courseId)img.style.objectFit='contain';
+    img.alt='';img.loading='lazy';img.width=360;img.height=210;
     const label=document.createElement('span');label.textContent=`0${n}　${labels[i]}`;
     const title=document.createElement('strong');title.textContent=c.title;
     a.append(img,label,title);return a;

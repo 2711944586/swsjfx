@@ -22,7 +22,8 @@ EDITIONS=('index.html','workbench.html','workbench.js','course-reports.css')
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',
       'src/course_reports.py','src/course_site.py','src/course_release.py','src/course_chart_details.py',
       'src/import_course_reports.py','src/research/edition.py','src/research/pages_release.py',
-      'scripts/update-publication.ps1','tests/verify_course_reports.py','tests/verify_course_site.py')
+      'scripts/update-publication.ps1','tests/verify_course_reports.py','tests/verify_course_site.py',
+      'tests/verify_landing.py','tests/verify_workbench.py')
 
 
 def checksum(data): return hashlib.sha256(data).hexdigest()

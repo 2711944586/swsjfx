@@ -12,6 +12,10 @@ from src.course_reports import WORK
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *_): pass
 
+    def handle(self):
+        try: super().handle()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError): pass
+
 
 def verify(base, out):
     with sync_playwright() as pw:

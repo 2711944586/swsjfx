@@ -38,7 +38,7 @@ def site_files():
     html=f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>商务数据分析与应用｜实验报告与图册</title><link rel="stylesheet" href="assets/course-reports.css"></head>
-<body><header class="open"><div class="wrap"><a href="index.html">← 返回研究首页</a><div class="eyebrow">东北大学 · 商务数据分析与应用</div>
+<body><header class="open"><div class="wrap"><a class="brand" href="index.html">← 返回研究首页</a><div class="eyebrow">东北大学 · 商务数据分析与应用</div>
 <h1>实验报告与图册</h1><p>从公开档案、样本预处理，到延误统计与周转挖掘。按册查阅摘要、报告和与正文一致的 SVG 原图。</p>
 </div></header><nav class="toc" aria-label="实验报告目录"><div class="wrap">{''.join(nav)}</div></nav>
 <main class="wrap">{''.join(sections)}</main><footer><div class="wrap"><a href="workbench.html#report=5">进入期末研究交互工作台 →</a></div></footer></body></html>'''

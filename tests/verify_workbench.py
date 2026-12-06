@@ -24,6 +24,55 @@ def open_chart(page, report, ident):
     expect(page.locator(READY)).to_be_visible(timeout=10000)
 
 
+def choose_airport(page, key):
+    choice = page.locator(f'button[data-airport={key}]')
+    choice.click()
+    expect(choice).to_have_attribute('aria-pressed', 'true')
+    page.wait_for_function('key => { const image = document.querySelector("#airport-photo"); '
+                           'return image.src.endsWith(key+"-aerial.jpg") && image.complete && image.naturalWidth > 0; }',
+                           arg=key)
+
+
+def check_gallery(page):
+    page.goto(URL + '#photos')
+    page.reload()
+    for selector in ('.opening-copy', '.story-index', '#gallery', '.report-strip', '.workspace'):
+        expect(page.locator(selector)).to_be_hidden()
+    expect(page.locator('#open-photos')).to_have_attribute('aria-current', 'page')
+    for width, height in ((1887, 928), (390, 844), (320, 568), (568, 320)):
+        page.set_viewport_size({'width': width, 'height': height})
+        choose_airport(page, 'atl')
+        assert page.evaluate('document.documentElement.scrollWidth === innerWidth && '
+                             'document.documentElement.scrollHeight === innerHeight'), (width, height)
+        for selector in ('.photo-stage', '.photo-choices'):
+            box = page.locator(selector).bounding_box()
+            assert box and box['y'] >= 0 and box['y'] + box['height'] <= height + 1, (width, height, selector, box)
+        assert page.locator('.photo-stage').bounding_box()['height'] > 100, (width, height)
+        page.locator('button[data-airport=atl]').press('Home')
+        expect(page.locator('button[data-airport=ord]')).to_be_focused()
+        expect(page.locator('button[data-airport=ord]')).to_have_attribute('aria-pressed', 'true')
+        page.screenshot(path=QA / f'photo-gallery-{width}.png')
+    page.locator('.workbench-jump').click()
+    expect(page.locator(READY)).to_be_visible()
+    expect(page.locator('#figure-code')).to_contain_text('P19')
+    page.set_viewport_size({'width': 1440, 'height': 1000})
+
+
+def check_photo_retry(browser):
+    page = browser.new_page()
+    photo_url = '**/assets/dfw-aerial.jpg'
+    page.route('**/assets/plotly.min.js', lambda route: route.abort())
+    page.route(photo_url, lambda route: route.abort())
+    page.goto(URL + '#photos')
+    page.locator('button[data-airport=dfw]').click()
+    expect(page.locator('#photo-status')).to_contain_text('DFW 照片未载入')
+    expect(page.locator('button[data-airport=ord]')).to_have_attribute('aria-pressed', 'true')
+    page.unroute(photo_url)
+    choose_airport(page, 'dfw')
+    expect(page.locator('#photo-status')).to_be_hidden()
+    page.close()
+
+
 def surface(page, report, ident, label):
     open_chart(page, report, ident)
     canvas = page.locator('#surface canvas')
@@ -59,6 +108,7 @@ def main():
     QA.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
+        check_photo_retry(browser)
         page = browser.new_page(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
         errors = []
         page.on('pageerror', lambda error: errors.append(str(error)))
@@ -76,15 +126,26 @@ def main():
         page.wait_for_function("document.querySelector('#airport-photo').complete && document.querySelector('#airport-photo').naturalWidth===1200")
         page.locator('[data-airport=den84]').click()
         expect(page.locator('#airport-code')).to_have_text('DEN · 1984')
+        choose_airport(page, 'den84')
         for code in ('BOS','LAX','SEA','ATL'):
             page.locator(f'[data-airport={code.lower()}]').click()
             expect(page.locator('#airport-code')).to_have_text(code)
             expect(page.locator('#airport-credit')).to_have_attribute('href', re.compile(r'^https://images\.nasa\.gov/details/'))
             page.wait_for_function('code => { const image = document.querySelector("#airport-photo"); return image.src.endsWith(code.toLowerCase()+"-aerial.jpg") && image.complete && image.naturalWidth >= 1200; }', arg=code)
         expect(page.locator('#featured a')).to_have_count(5)
+        course_url = page.evaluate("window.courseReportURL?.(3,'D13')")
         page.locator('#featured [data-story=D13]').click()
-        expect(page.locator('#figure-code')).to_contain_text('D13')
-        expect(page.locator('#module-tag')).to_contain_text('03')
+        if course_url:
+            page.wait_for_url(f'**/{course_url}')
+            fragment = course_url.split('#', 1)[1]
+            expect(page.locator(f'[id="{fragment}"]')).to_be_visible()
+            page.go_back()
+            page.goto(f'{URL}#report=3&chart=D13')
+            page.wait_for_url(f'**/{course_url}')
+            page.goto(URL)
+        else:
+            expect(page.locator('#figure-code')).to_contain_text('D13')
+            expect(page.locator('#module-tag')).to_contain_text('03')
         page.locator('[data-story=P23]').click()
         expect(page.locator('#figure-code')).to_contain_text('P23')
         page.locator('#chapter-reader > summary').click()
@@ -106,9 +167,18 @@ def main():
         expect(page.locator('#opening')).to_be_hidden()
         page.locator('#open-photos').click()
         expect(page.locator('#airport-gallery')).to_be_visible()
+        expect(page.locator('.workspace')).to_be_hidden()
+        assert page.url.endswith('#photos')
+        page.locator('.workbench-jump').click()
         expect(page.locator('#figure-code')).to_contain_text('P32')
+        expect(page.locator(READY)).to_be_visible()
         page.locator('#chapter-reader').screenshot(path=QA/'reader-desktop.png')
+        check_gallery(page)
+        # Exercise the bundled chart data independently of the course gallery redirects.
+        if course_url:
+            page.route('**/assets/course-routes.js', lambda route: route.fulfill(status=200, body=''))
         page.goto(URL)
+        page.reload()
         page.screenshot(path=QA/'web-opening-desktop.png')
         assert {x['id'] for x in catalog['charts']} == {p.stem for p in (SITE / 'charts').glob('*.js')}
         for item in catalog['charts']:
@@ -139,7 +209,7 @@ def main():
         page.locator('[data-view=data]').click()
         expect(page.locator('#row-count')).to_contain_text('315 条')
 
-        open_chart(page, 3, 'P11')
+        open_chart(page, 5, 'P11')
         selector = page.locator('#series')
         expect(selector).to_be_visible()
         original = page.evaluate('document.querySelector("#plot").data.length')
@@ -167,10 +237,38 @@ def main():
         page.locator('#unpin').click()
         expect(page.locator('#comparison')).to_be_hidden()
         open_chart(page, 5, 'P19')
+        current_group = page.locator('.chapter-group[data-current]')
+        expect(page.locator('.chapter-group[open]')).to_have_count(1)
+        expect(current_group).to_have_js_property('open', True)
+        expect(current_group.locator('[aria-current=true]')).to_have_attribute('data-id', 'P19')
+        expect(page.locator('#kind')).to_be_hidden()
+        page.locator('#kind-toggle').press('Enter')
+        page.locator('#kind').select_option(index=1)
+        expect(page.locator('#kind-toggle')).to_have_attribute('data-filtered', '')
+        page.locator('#kind').select_option('')
+        page.locator('#kind-toggle').press('Enter')
+        first_chapter = page.locator('.chapter-group').first
+        first_chapter.locator('summary').press('Enter')
+        expect(first_chapter).to_have_js_property('open', True)
+        first_chapter.locator('summary').press('Enter')
+        expect(first_chapter).to_have_js_property('open', False)
+        expect(page.locator('#total-records')).to_be_hidden()
+        page.locator('.report-overview > summary').click()
+        expect(page.locator('#total-records')).to_be_visible()
+        page.locator('.report-overview > summary').click()
+        expect(page.locator('#related button').first).to_be_hidden()
+        page.locator('#related-detail > summary').click()
+        expect(page.locator('#related button').first).to_be_visible()
+        page.locator('#related-detail > summary').click()
         page.screenshot(path=QA / 'web-desktop.png', full_page=True)
-        for ident, report in [('S04', 3), ('M04', 4)]:
+        for ident, report in [('S04', 5)]:
             surface(page, report, ident, 'desktop')
-        open_chart(page, 4, 'M04')
+        if course_url:
+            page.unroute('**/assets/course-routes.js')
+            page.goto(URL+'?verify=course-route#report=4&chart=M04')
+            page.wait_for_url('**/course-reports.html#04-16')
+            expect(page.locator('[id="04-16"] img')).to_have_attribute('src', re.compile(r'/04-16\.svg$'))
+        open_chart(page, 5, 'S04')
         page.locator('#pin').click()
         expect(page.locator('#compare-surface canvas')).to_be_visible()
         page.locator('[data-id=M05]').click()
@@ -197,11 +295,29 @@ def main():
         expect(page.locator('#query')).to_be_hidden()
         page.locator('#directory-toggle').click()
         expect(page.locator('#query')).to_be_visible()
+        panel = page.locator('#directory-panel').bounding_box()
+        assert panel and panel['y'] + panel['height'] <= 844, panel
+        page.screenshot(path=QA / 'directory-touch.png')
+        page.locator('.report-strip').click(position={'x': 3, 'y': 4})
+        expect(page.locator('#query')).to_be_hidden()
+        page.locator('#directory-toggle').click()
+        page.locator('#query').fill('no-such-chart')
+        expect(page.locator('#count')).to_have_text('0 幅')
+        page.locator('.directory-empty button').press('Enter')
+        expect(page.locator('#query')).to_be_focused()
+        expect(page.locator('#query')).to_have_value('')
+        page.keyboard.press('Escape')
+        expect(page.locator('#directory-toggle')).to_be_focused()
+        expect(page.locator('#query')).to_be_hidden()
+        page.locator('#directory-toggle').press('Enter')
         page.locator('#query').fill('P22')
         page.locator('[data-id=P22]').click()
         expect(page.locator('#query')).to_be_hidden()
         expect(page.locator('#figure-code')).to_contain_text('P22')
+        expect(page.locator('#directory-current')).to_have_text('P22')
+        expect(page.locator('#figure-title')).to_be_focused()
         expect(page.locator(READY)).to_be_visible()
+        assert page.locator('#figure-title').bounding_box()['y'] >= page.locator('.sidebar').bounding_box()['y'] + 48
         assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
         for ident in ('P05', 'P36'):
             open_chart(page, 5, ident)
@@ -211,7 +327,7 @@ def main():
             assert plot.locator('.modebar').count() == 0
             assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
             plot.screenshot(path=QA / f'web-{ident}-mobile.png')
-        for ident, report in [('S04', 3), ('M04', 4)]:
+        for ident, report in [('S04', 5)]:
             surface(page, report, ident, 'mobile')
         assert not errors, errors[:5]
         page.goto(URL)

@@ -75,7 +75,7 @@ h1 .ln > span { display: block; }
 .visual-image::after { content: ''; position: absolute; inset: 0; z-index:1; border: calc(13 * var(--s)) solid #00000015; pointer-events: none; }
 .plate-images,.plate-images img { position:absolute; inset:0; width:100%; height:100%; }
 .plate-images img { object-fit:cover; object-position:center 47%; }
-.plate-images img[data-airport=lax] { object-position:center top; }
+.plate-images img[data-photo-layer=lax] { object-position:center top; }
 .visual-tag,.visual-cross,.plate-toggle { position:absolute; z-index:2; }
 .visual-tag { top:max(8px,calc(17 * var(--s))); left:max(8px,calc(20 * var(--s))); padding:2px 6px; color:#fff; background:#151a17bb; font:400 13px/1.4 var(--jb); }
 .visual-cross { right:calc(20 * var(--s)); bottom:calc(18 * var(--s)); width:calc(26 * var(--s)); height:calc(26 * var(--s)); border-right:1px solid #fff9; border-bottom:1px solid #fff9; }
@@ -88,6 +88,7 @@ h1 .ln > span { display: block; }
 .plate-toggle:focus-visible { outline-offset:-4px; }
 .plate-credit { display:flex; align-items:baseline; justify-content:space-between; min-width:0; gap:7px; margin-top:calc(11 * var(--s)); color:var(--lab); font:400 12px/1.45 var(--jb); }
 .plate-credit a { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; transition:color .18s; }
+.plate-credit a:focus-visible { outline-offset:1px; }
 .plate-credit strong { color: #e1e3dd; font: 450 14px/1.45 var(--sg); }
 .plate-source { flex:none; text-align:right; }
 .stats { grid-row: 3; grid-column: 1/-1; display: flex; align-items: center; gap: calc(38 * var(--s)); border-top: 1px solid #ffffff26; min-width: 0; }
@@ -207,7 +208,7 @@ html.intro .hero-secondary, html.intro .stats-meta, html.intro .visual-image, ht
 }
 @media (max-width:700px) and (min-aspect-ratio:1/1) { :root { --title-size: 31px; } }
 @media (max-width:530px) and (min-aspect-ratio:1/1) { :root { --title-size: 27px; } }
-@media (max-width:650px) and (min-aspect-ratio:1/1) { .plate-credit { gap:2px; flex-direction:column; } .plate-credit a { max-width:100%; } }
+@media (max-width:650px) and (min-aspect-ratio:1/1) { .plate-credit { gap:2px; flex-direction:column; } .plate-credit a { max-width:100%; } .plate-credit a:focus-visible { outline-offset:-2px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; } }
 </style>
 <script>
@@ -891,6 +892,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   setTimeout(start,1200);setTimeout(finish,4000);
 })();
 </script>
-<script src="assets/airport.js" defer></script>
+<script src="assets/airport.js?v=3" defer></script>
 </body>
 </html>

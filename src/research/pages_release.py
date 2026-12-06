@@ -115,20 +115,24 @@ def prepare(*, from_build=False, frontend_only=False):
         public_path = f'publication/{i:02}.pdf'
         if deployed is not None:
             report = deployed['reports'][str(i)]
-            if report['path']!=public_path or report['pages']!=info['pages'] or report['sha256']!=deployed['files'][public_path]:
+            if report['path']!=public_path or not isinstance(report['pages'],int) or report['pages']<1 or report['sha256']!=deployed['files'][public_path]:
                 raise ValueError(f'Deployed report does not match the publication manifest: {public_path}')
             with urlopen(WEB+public_path+'?release='+deployed['release'], timeout=30) as response:
                 files[public_path] = response.read()
             if checksum(files[public_path])!=report['sha256']:
                 raise ValueError(f'Deployed report digest differs: {public_path}')
+            reports[str(i)] = report
         else:
             local = AUDIT.parent/f'{i:02}.pdf' if from_build else REPORTS/f'{name}.pdf'
             if checksum(local.read_bytes())!=info['sha256'] or (i<5 and info['pages']<25):
                 raise ValueError(f'Report {i:02} is not the verified publication')
             files[public_path] = public_report(local, info['pages'], name.split('-',1)[1])
-        reports[str(i)] = dict(path=public_path,pages=info['pages'],sha256=checksum(files[public_path]))
+            reports[str(i)] = dict(path=public_path,pages=info['pages'],sha256=checksum(files[public_path]))
     files['assets/catalog.js'] += b'\nwindow.REPORT_FILES=' + encoded(reports) + b';\n'
-    manifest = dict(snapshot=root,reports=reports,charts=len(keys),files={k:checksum(v) for k,v in sorted(files.items())})
+    # A frontend publication must retain entries owned by the course-report release.
+    hashes = dict(deployed['files']) if deployed else {}
+    hashes.update({k:checksum(v) for k,v in files.items()})
+    manifest = dict(snapshot=root,reports=reports,charts=len(keys),files=dict(sorted(hashes.items())))
     manifest['release'] = checksum(encoded(manifest))[:16]
     files['publication/manifest.json'] = encoded(manifest) + b'\n'
     for rel,data in files.items():
