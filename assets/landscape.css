@@ -1,0 +1,23 @@
+@media screen { html:has(.landscape-notice[open]) { overflow: hidden; } }
+@media print { .landscape-notice { display: none !important; } }
+
+.landscape-notice {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 24px;
+  border: 0;
+  box-sizing: border-box;
+  background: #101012;
+  color: #f7f4ef;
+  text-align: center;
+  font: 16px/1.6 system-ui, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+}
+.landscape-notice[open] { display: grid; align-content: safe center; justify-items: center; }
+.landscape-notice svg { width: 48px; height: 48px; color: #e85f54; }
+.landscape-notice h2 { margin: 16px 0 4px; font: 650 1.35rem/1.4 system-ui, 'PingFang SC', 'Microsoft YaHei UI', sans-serif; }
+.landscape-notice p { margin: 0; max-width: 24ch; color: #c8c2bd; }
