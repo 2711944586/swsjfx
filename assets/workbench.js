@@ -14,6 +14,7 @@
   const option=(value,text)=>new Option(text,value);
   const compactDirectory=matchMedia('(max-width: 740px)');
   const chapterChoices=new Map();
+  const workbenchJump=document.querySelector('.workbench-jump');
   const cfg={displaylogo:false,responsive:true,scrollZoom:false,modeBarButtonsToRemove:['autoScale2d','toggleSpikelines']};
   const plotConfig=node=>({...cfg,displayModeBar:node.clientWidth<560?false:'hover'});
   let report=5,id='',spec=null,view='plot',shown=[],page=0,table=[],renderToken=0,scene=null,pinned=null,compareScene=null,compareTurn=0;
@@ -79,6 +80,7 @@
     const key=available.includes(preferred)?preferred:n===5?'P19':available[0];
     const kinds=[...new Set(available.flatMap(k=>catalog.get(k).kinds))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
     $('kind').replaceChildren(option('','全部图种'),...kinds.map(k=>option(k,k)));
+    setKindFilter(false);
     document.querySelectorAll('#reports button').forEach((b,i)=>{
       if(i+1===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
     });
@@ -117,9 +119,10 @@
       const current=selected.includes(activeKey);
       group.toggleAttribute('data-current',current);group.open=filtering||(chapterChoices.get(index)??current);
       const heading=document.createElement('summary');heading.className='chapter-label';
+      const number=document.createElement('span');number.className='chapter-number';number.setAttribute('aria-hidden','true');number.textContent=String(index+1).padStart(2,'0');
       const label=document.createElement('span');label.textContent=ch.title;
       const chevron=document.createElement('span');chevron.className='disclosure-chevron';chevron.setAttribute('aria-hidden','true');
-      heading.append(label,chevron);
+      heading.append(number,label,chevron);
       heading.onclick=()=>{if(!filtering)chapterChoices.set(index,!group.open);};
       const links=document.createElement('div');links.className='chapter-charts';
       for(const key of selected){
@@ -136,11 +139,12 @@
       const empty=document.createElement('div');empty.className='directory-empty';
       const text=document.createElement('p');text.textContent='无匹配图表';
       const clear=btn('清除筛选',()=>{
-        $('query').value='';$('kind').value='';renderList();$('query').focus();
+        $('query').value='';$('kind').value='';setKindFilter(false);renderList();$('query').focus();
       });
       empty.append(text,clear);frag.append(empty);
     }
     list.replaceChildren(frag);list.scrollTop=0;
+    $('kind-toggle').toggleAttribute('data-filtered',Boolean(kind));
     set('count',`${shown.length} 幅`);arrows();revealActiveChart();
   }
 
@@ -170,7 +174,7 @@
   }
 
   function syncUrl(){
-    const hash=`#report=${report}&chart=${id}`;
+    const hash=workbenchJump.dataset.chartRoute;
     if(location.hash!==hash)history.pushState(null,'',hash);
   }
 
@@ -178,6 +182,7 @@
     if(!catalog.has(key))return;
     const token=++renderToken;
     id=key;spec=null;view='plot';page=0;table=[];$('pin').disabled=true;
+    workbenchJump.dataset.chartRoute=`#report=${report}&chart=${id}`;
     $('picked').hidden=true;$('flat-mode').hidden=true;$('series-wrap').hidden=true;$('row-filter').value='';
     selectDirectoryChart(key);
     arrows();if(update)syncUrl();
@@ -432,40 +437,15 @@
     set('message',message);$('message').hidden=false;
     clearTimeout(messageTimer);messageTimer=setTimeout(()=>{$('message').hidden=true;},3300);
   }
-  const airportPhotos={
-    ord:['芝加哥奥黑尔机场','2021','国际空间站俯拍芝加哥奥黑尔机场，跑道和航站区位于画面中央','https://www.nasa.gov/image-article/ohare-international-airport-chicago-illinois/'],
-    dfw:['达拉斯－沃思堡机场','2006','国际空间站拍摄的达拉斯－沃思堡机场，可见平行跑道和周边道路','https://science.nasa.gov/earth/earth-observatory/dallas-fort-worth-international-airport-tx-6710/'],
-    den:['丹佛国际机场','2011','Landsat 5 记录 2011 年丹佛国际机场与周边农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN'],
-    den84:['丹佛国际机场建设前','1984','Landsat 5 记录 1984 年机场建设前的原址农田','https://science.nasa.gov/earth/denver-airport-growth-colorado/','USGS / Landsat 5','DEN · 1984'],
-    bos:['波士顿洛根国际机场','2024','国际空间站拍摄的波士顿洛根国际机场，跑道沿马萨诸塞湾伸展','https://images.nasa.gov/details/iss072e311839'],
-    lax:['洛杉矶国际机场','2026','洛杉矶国际机场位于照片上部，紧邻太平洋海岸','https://images.nasa.gov/details/iss074e0622240','NASA / Chris Williams'],
-    sea:['西雅图－塔科马国际机场','2026','西雅图－塔科马国际机场位于画面左侧，三条平行跑道穿过城市中部','https://images.nasa.gov/details/iss074e0723701','NASA / Chris Williams'],
-    atl:['亚特兰大哈茨菲尔德－杰克逊国际机场','2025','国际空间站拍摄的亚特兰大夜景，机场位于画面中部偏左','https://images.nasa.gov/details/iss073e0982081'],
-  };
-  for(const button of document.querySelectorAll('[data-airport]')){
-    button.onclick=()=>{
-      const key=button.dataset.airport,[name,date,alt,source,agency="NASA / ISS",code=key.toUpperCase()]=airportPhotos[key];
-      const img=$('airport-photo'),credit=$('airport-credit');
-      img.src=`assets/${key}-aerial.jpg`;img.alt=alt;credit.href=source;
-      img.closest('.photo-stage').classList.toggle('satellite',key.startsWith('den'));
-      img.closest('.photo-stage').dataset.airport=key;
-      set('airport-name',name);set('airport-credit',`${agency} · ${date}`);set('airport-code',code);
-      document.querySelectorAll('[data-airport]').forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
-    };
-  }
-  $('open-photos').onclick=()=>{
-    $('opening').hidden=false;
-    $('airport-gallery').scrollIntoView({block:'center'});
-    document.querySelector('[data-airport][aria-pressed=true]').focus({preventScroll:true});
-  };
-  document.querySelector('.workbench-jump').onclick=event=>{
+  workbenchJump.onclick=event=>{
+    if(location.hash==='#photos')return;
     event.preventDefault();$('figure-title').focus({preventScroll:true});$('main').scrollIntoView({block:'start'});
   };
   function fromHash(){
     const p=match();const n=Number(p.get('report'))||5;
     $('opening').hidden=$('gallery').hidden=Boolean(p.has('report')||p.has('chart'));
+    if(location.hash==='#photos')return;
     selectReport(n,p.get('chart')||'',false);
-    if(location.hash==='#photos')requestAnimationFrame(()=>$('airport-gallery').scrollIntoView({block:'center'}));
   }
   $('featured').replaceChildren(...['D02','D07','D13','D20','P36'].map((key,i)=>{
     const n=i+1,c=catalog.get(key),a=document.createElement('a');
@@ -547,14 +527,24 @@
     $('pin').setAttribute('aria-pressed','false');
   };
   function setDirectory(open){
-    $('directory-toggle').setAttribute('aria-expanded',String(open));
-    if(open)revealActiveChart();
+    const toggle=$('directory-toggle');
+    if((toggle.getAttribute('aria-expanded')==='true')===open)return;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open){toggle.scrollIntoView({block:'start'});revealActiveChart();}
   }
+  function setKindFilter(open){
+    $('kind-toggle').setAttribute('aria-expanded',String(open));
+    $('kind-filter').hidden=!open;
+  }
+  $('kind-toggle').onclick=()=>setKindFilter($('kind-filter').hidden);
   $('directory-toggle').onclick=()=>setDirectory($('directory-toggle').getAttribute('aria-expanded')==='false');
   document.querySelector('.sidebar').addEventListener('keydown',event=>{
     if(event.key==='Escape'&&compactDirectory.matches&&$('directory-toggle').getAttribute('aria-expanded')==='true'){
       event.preventDefault();setDirectory(false);$('directory-toggle').focus();
     }
+  });
+  document.addEventListener('pointerdown',event=>{
+    if(compactDirectory.matches&&!event.target.closest('.sidebar'))setDirectory(false);
   });
   compactDirectory.addEventListener('change',()=>{setDirectory(false);revealActiveChart();});
   $('query').oninput=()=>renderList();$('kind').onchange=()=>renderList();
