@@ -201,6 +201,10 @@ def publish(files, reports, *, labs_only=False, report_only=None):
                   *sorted(FIGURE_SOURCE.glob('*.svg')),
                   *(REPORT_ART/f'{key}.svg' for key in PRINT_REFINEMENTS)]:
             files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    elif report_only == '05':
+        # public_files() already added the final-report source allowlist; do not
+        # copy the course-report tree or workbench during a fifth-report release.
+        pass
     else:
         for p in TEXT:
             files[p]=(ROOT/p).read_bytes()
