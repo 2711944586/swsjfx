@@ -42,7 +42,7 @@ def git_blob(data):
     return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
 
 
-def prepare(*, from_build=False, frontend_only=False, site=SITE, package=PACKAGE):
+def prepare(*, from_build=False, frontend_only=False, charts_only=False, site=SITE, package=PACKAGE):
     audit = json.loads(AUDIT.read_text(encoding='utf-8'))
     root = audit['snapshot']
     from .report_charts import ADDITIONS
@@ -62,14 +62,19 @@ def prepare(*, from_build=False, frontend_only=False, site=SITE, package=PACKAGE
             raise ValueError(f'Unexpected private path or credential in {path}')
         files[path] = data
     deployed = None
-    if frontend_only:
+    if frontend_only and charts_only:
+        raise ValueError('Choose either --frontend-only or --charts-only')
+    if frontend_only or charts_only:
         with urlopen(WEB+'publication/manifest.json', timeout=20) as response:
             deployed = json.load(response)
-        if deployed['snapshot']!=root or deployed['charts']!=len(keys) or (
-            {p:h for p,h in deployed['files'].items() if p.startswith('charts/')} !=
-            {p:checksum(data) for p,data in files.items() if p.startswith('charts/')}
-        ):
+        published_charts={p:h for p,h in deployed['files'].items() if p.startswith('charts/')}
+        local_charts={p:checksum(data) for p,data in files.items() if p.startswith('charts/')}
+        if deployed['snapshot']!=root or deployed['charts']!=len(published_charts):
+            raise ValueError('The published chart manifest is inconsistent with this frozen snapshot')
+        if frontend_only and (deployed['charts']!=len(keys) or published_charts!=local_charts):
             raise ValueError('Chart data changed; frontend-only publication stopped')
+        if charts_only and not set(published_charts).issubset(local_charts):
+            raise ValueError('Chart-only publication would remove an existing chart; no update performed')
     if deployed is not None:
         # Preserve the published gallery content and report files, including local edits not yet released.
         from src.course_site import with_landscape_notice
@@ -81,11 +86,13 @@ def prepare(*, from_build=False, frontend_only=False, site=SITE, package=PACKAGE
         files[gallery]=with_landscape_notice(live_gallery)
         reports = deployed['reports']
         index_path='assets/course-pdf-pages.js'
-        # An unchanged index can safely stay in place: the workbench hides links if the PDF hash differs.
-        if checksum(files[index_path])!=deployed['files'].get(index_path):
-            index=json.loads(files[index_path].decode('utf-8').strip().removeprefix('window.COURSE_PDF_INDEX=').removesuffix(';'))
-            if set(index)!={'1','2','3','4'} or any(entry['sha256']!=reports[n]['sha256'] for n,entry in index.items()):
-                raise ValueError('Course PDF page index does not match the live editions; regenerate it before publication')
+        # These modes preserve published reports, so keep their verified page index too;
+        # local signed PDFs can legitimately have different hashes from the public editions.
+        with urlopen(WEB+index_path+'?release='+deployed['release'], timeout=20) as response:
+            live_index=response.read()
+        if checksum(live_index)!=deployed['files'].get(index_path):
+            raise ValueError('Live PDF page index does not match the publication manifest')
+        files[index_path]=live_index
     else:
         from src.course_release import public_files
         course, reports = public_files()
@@ -120,7 +127,7 @@ def credential():
     return fields['password']
 
 
-def publish(files, manifest, *, frontend_only=False, expected_baseline=None, protected=None):
+def publish(files, manifest, *, frontend_only=False, charts_only=False, expected_baseline=None, protected=None):
     headers={'Authorization':'Bearer '+credential(),'Accept':'application/vnd.github+json','Content-Type':'application/json',
              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'Flight-study-release'}
 
@@ -153,7 +160,7 @@ def publish(files, manifest, *, frontend_only=False, expected_baseline=None, pro
             raise RuntimeError('A protected remote file differs from Pages; no update performed')
         if any(path.startswith('charts/') and path in current for path in files):
             raise RuntimeError('An existing chart would be replaced; no update performed')
-    if frontend_only:
+    if frontend_only or charts_only:
         manifest_path='publication/manifest.json'
         blob=api('git/blobs/'+current[manifest_path]['sha'])
         baseline_manifest=json.loads(base64.b64decode(blob['content']))
@@ -169,6 +176,8 @@ def publish(files, manifest, *, frontend_only=False, expected_baseline=None, pro
                 raise RuntimeError('Frontend publication would change the existing course gallery content')
     if frontend_only and any(p.startswith('charts/') or p.endswith(('.pdf','.docx')) for p in todo):
         raise RuntimeError('Remote chart data or PDFs changed; frontend-only publication stopped')
+    if charts_only and any(p.endswith(('.pdf','.docx')) for p in todo):
+        raise RuntimeError('Chart-only publication cannot replace published reports')
     if not todo:
         return head
     print(f"Updating {len(todo)} publication files: {', '.join(sorted(todo))}",flush=True)
@@ -197,6 +206,7 @@ def publish(files, manifest, *, frontend_only=False, expected_baseline=None, pro
     if api(f'git/ref/heads/{BRANCH}')['object']['sha']!=head:
         raise RuntimeError('The source branch advanced during preparation; no update performed')
     title=('Add report-sourced workbench charts' if expected_baseline is not None else
+           'Publish workbench charts and frontend' if charts_only else
            'Publish workbench frontend' if frontend_only else 'Publish expanded reports and workbench')
     commit=api('git/commits',dict(message=f"{title} ({manifest['release']})",tree=target,parents=[head]))['sha']
     advanced=api(f'git/refs/heads/{BRANCH}',dict(sha=commit,force=False),method='PATCH')
@@ -233,6 +243,7 @@ def main():
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--from-build',action='store_true',help='Use verified build proofs if a report file is open in Windows')
     mode.add_argument('--frontend-only',action='store_true',help='Keep the published chart data and public PDFs unchanged')
+    mode.add_argument('--charts-only',action='store_true',help='Update chart data and frontend while preserving all published reports and existing chart IDs')
     mode.add_argument('--add-report-charts',action='store_true',help='Add the report figures without changing any published charts or reports')
     parser.add_argument('--site-directory',type=Path,default=SITE)
     parser.add_argument('--package-directory',type=Path,default=PACKAGE)
@@ -257,14 +268,16 @@ def main():
             if not staged.is_file():parser.error('Stage and verify the isolated frontend release before pushing')
             reviewed=staged.read_bytes()
         files,manifest=prepare(from_build=args.from_build,frontend_only=args.frontend_only,
-                               site=args.site_directory,package=args.package_directory)
+                               charts_only=args.charts_only,site=args.site_directory,
+                               package=args.package_directory)
         if reviewed is not None and reviewed!=files['publication/manifest.json']:
             raise RuntimeError('The staged frontend changed; verify the new candidate before pushing')
         baseline=protected=None
         receipt=receipt_dir/'pages-release.json'
         extra_paths=()
     if args.push:
-        commit=publish(files,manifest,frontend_only=args.frontend_only,expected_baseline=baseline,protected=protected)
+        commit=publish(files,manifest,frontend_only=args.frontend_only,charts_only=args.charts_only,
+                       expected_baseline=baseline,protected=protected)
         receipt.write_bytes(encoded(dict(commit=commit,url=WEB,verified=False,**manifest)))
         verified=verify_web(manifest,attempts=16,extra_paths=extra_paths)
         receipt.write_bytes(encoded(dict(commit=commit,url=WEB,verified=verified,**manifest)))

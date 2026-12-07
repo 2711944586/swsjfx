@@ -49,7 +49,7 @@ python -m src.course_release --push
 
 仅更新前四册时，先运行 `python -m src.course_reports --public`，再使用 `$env:PYTHONPATH = (Get-Location).Path; python tests/verify_course_reports.py --public --word-render` 检查公开校样；发布命令改为 `python -m src.course_release --labs-only --push`，保留已经上线的第 05 册和工作台数据。
 
-发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。发布回执 `.build/course-reports/receipt.json` 记录远程提交及线上散列验收。刻意更新冻结交互数据时再使用 `python -m src.research.pages_release --push`。
+发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。发布回执 `.build/course-reports/receipt.json` 记录远程提交及线上散列验收。只更新交互图及工作台、保留五册报告时，先通过工作台验收，再运行 `python -m src.research.pages_release --charts-only --push`；该模式要求保留全部已发布图号，并禁止替换 PDF/Word。只有在确实要同时更新公开报告和整套站点数据时，才使用 `python -m src.research.pages_release --push`。
 
 ### 仅补报告同源交互图
 

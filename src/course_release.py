@@ -36,7 +36,7 @@ def git_blob(data):
 FINAL_SOURCES=('README.md','docs/data-dictionary.md','src/course_release.py',
                'src/research/edition.py','src/research/edition_narrative.py',
                'src/research/final_study.py','src/research/final_vectors.py','src/research/fixed_word.py',
-               'src/research/report_chart_release.py','docs/publication/editorial-study.tex',
+               'src/research/report_chart_release.py','src/research/pages_release.py','docs/publication/editorial-study.tex',
                'docs/publication/final-study/README.md','tests/verify_final_study.py',
                'tests/verify_workbench.py','docs/reproduce.md')
 
