@@ -21,7 +21,7 @@ from src.course_site import LANDSCAPE_ASSETS, site_files
 from src.research.pages_release import ALLOWED_ASSETS, API, BRANCH, REPO, WEB, credential
 
 SITE = BUILD / 'workbench'
-FINAL_PROOF = BUILD / 'public'
+FINAL_PROOF = BUILD / 'research' / 'editorial' / 'public'
 
 
 def encoded(data):

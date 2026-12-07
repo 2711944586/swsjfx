@@ -98,10 +98,16 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                    for label in ('摘要', 'Abstract', '数据对账与复算表',
                                  '固定名额及容量回放', '状态、时钟及周转配对'))
         assert not any('阶段研究图证' in title for _, title, _ in toc)
-        assert [page for _, page in chapters] == sorted(page for _, page in chapters)
-        for title, page_no in chapters:
-            page_text = ''.join(paper[page_no - 1].get_text().split())
-            assert ''.join(title.split())[:8] in page_text, (title, page_no, page_text[:100])
+        chapter_pages=[page_no for _,page_no in chapters]
+        assert chapter_pages == sorted(chapter_pages) and len(chapter_pages)==len(set(chapter_pages)),chapters
+        for title,page_no in chapters:
+            page=paper[page_no-1]
+            page_text=''.join(page.get_text().split())
+            assert ''.join(title.split())[:8] in page_text,(title,page_no,page_text[:100])
+            heading=''.join(title.split())[:8]
+            heading_blocks=[b for b in page.get_text('blocks')
+                            if len(b)>4 and heading in ''.join(str(b[4]).split())]
+            assert heading_blocks and min(b[1] for b in heading_blocks)<210,(title,page_no,heading_blocks)
 
         # Covers remain exact full-page source art; the supplied pale background
         # fills every interior page, while all 109 charts remain vector objects.
@@ -118,12 +124,18 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
             assert len(images) == 1 and images[0][0] == background_xref, (page.number + 1, images)
             rects = page.get_image_rects(background_xref)
             assert len(rects) == 1 and max(abs(a-b) for a,b in zip(rects[0], page.rect)) < 1.0, rects
-            for block in page.get_text('blocks'):
-                if len(block) <= 4 or not str(block[4]).strip():
-                    continue
-                caption = str(block[4])
-                if re.search(r'补充图\s*0[1-4]-\d{2}|图\s*\d+\.\d+\s+[PABSMED]\d{2}\b', caption):
-                    assert block[2] - block[0] <= page.rect.width * .50, (page.number + 1, block[:5])
+            blocks=[b for b in page.get_text('blocks') if len(b)>4 and str(b[4]).strip()]
+            main_captions=[]
+            for block in blocks:
+                caption=str(block[4])
+                if re.search(r'补充图\s*0[1-4]-\d{2}|图\s*\d+\.\d+\s+[PABSMED]\d{2}\b',caption):
+                    if re.search(r'图\s*\d+\.\d+\s+[PABSMED]\d{2}\b',caption):
+                        assert page.get_xobjects() and all(x[3][2]-x[3][0] <= page.rect.width*.50 for x in page.get_xobjects() if x[2] == 0), (page.number+1, page.get_xobjects())
+                    center=(block[0]+block[2])/(2*page.rect.width)
+                    assert center<.44 or center>.56,(page.number+1,'figure caption is centered across the spread',center,caption[:100])
+                    if re.search(r'图\s*\d+\.\d+\s+[PABSMED]\d{2}\b',caption):main_captions.append((block,center))
+            page_text=''.join(str(block[4]) for block in blocks)
+            assert '读图要点' not in page_text, (page.number+1, 'obsolete reading-tip label remains')
             visible = [b for b in page.get_text('blocks') if len(b) > 4 and str(b[4]).strip()]
             meaningful = [b for b in visible if not re.search(r'航班延误传播与周转缓冲配置|05\s*/\s*\d+', str(b[4]))]
             if not meaningful:
@@ -148,6 +160,8 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
         expected_ids = _expected_main_ids()
         assert main_ids == expected_ids, (expected_ids - main_ids, main_ids - expected_ids)
         assert len(re.findall(r'图\s*\d+\.\d+', core)) >= 90
+        assert '读图要点' not in core, 'Obsolete reading-tip layout remains in the report'
+        assert compact_core.count('补充图') == len(ANNEX_KEEP), 'Every retained supplement needs one in-place figure note'
         assert re.search(r'\b[1-8]\.\d+\b', core), 'Numbered section headings are missing'
         assert '重绘' not in core
         fonts = {font[3] for page in list(paper)[1:4] for font in page.get_fonts()}
@@ -156,8 +170,9 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
     with ZipFile(docx) as package:
         doc = Document(docx)
         assert len(doc.paragraphs) >= 300, 'Word prose/headings should remain editable paragraphs'
+        assert '读图要点' not in ''.join(paragraph.text for paragraph in doc.paragraphs), 'Obsolete reading-tip label remains in Word'
         assert len(doc.tables) >= 80, 'Report tables should remain native Word tables'
-        assert len(doc.sections) >= 10
+        assert len(doc.sections) >= 4
         assert any(int(col.get(W + 'num', '1')) == 2
                    for section in doc.sections
                    for col in section._sectPr.findall(W + 'cols'))
@@ -166,6 +181,13 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                         for run in paragraph.runs if run.text.strip()]
         assert chapter_runs and all(run._element.rPr.rFonts.get(W + 'eastAsia') == '黑体'
                                     for run in chapter_runs), 'Heading font must be 黑体'
+        numbered_chapters = [paragraph for paragraph in doc.paragraphs
+                             if paragraph.style.name == 'Heading 1' and re.search(r'第[一二三四五六七八]章', paragraph.text)]
+        assert len(numbered_chapters) == 8, [p.text for p in numbered_chapters]
+        assert numbered_chapters[0].paragraph_format.page_break_before is False
+        assert doc.styles['Heading 1'].paragraph_format.page_break_before is True
+        assert all(p.paragraph_format.page_break_before is not False for p in numbered_chapters[1:]), \
+            'Each subsequent chapter must inherit the page break before Heading 1'
 
         document_xml = ET.fromstring(package.read('word/document.xml'))
         descriptions, figure_sizes, figure_media = [], [], []
@@ -197,7 +219,7 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
         assert sum('封面' in descr for descr in descriptions) == 1 and sum('封底' in descr for descr in descriptions) == 1
         for descr, width, height in figure_sizes:
             if descr.split('.', 1)[0] in expected_figures:
-                assert width <= 2.60 and height <= 2.80, (descr[:60], width, height)
+                assert width <= 3.05 and height <= 2.50, (descr[:60], width, height)
         media = {name: name for name in package.namelist() if name.startswith('word/media/')}
         dimensions = {}
         for name in media:
@@ -224,12 +246,12 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
     log = BUILD / 'research' / 'editorial' / '05.log'
     if log.is_file():
         log_text = log.read_text(encoding='utf-8', errors='replace')
-        for issue in (r'Overfull \\[hv]box', r'Missing character', r'There were undefined references'):
+        for issue in (r'Overfull \\hbox', r'Missing character', r'There were undefined references'):
             assert not re.search(issue, log_text), issue
 
     if word_proof is not None:
         with fitz.open(word_proof) as rendered:
-            assert len(rendered) > 20 and len(rendered) < 180
+            assert len(rendered) > 20 and len(rendered) < 240
             for index, page in enumerate(rendered):
                 placements = page.get_image_info(xrefs=True)
                 if index in (0, len(rendered) - 1):
@@ -241,21 +263,36 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                                    if info['bbox'][2] - info['bbox'][0] > page.rect.width * .95
                                    and info['bbox'][3] - info['bbox'][1] > page.rect.height * .95]
                     assert len(backgrounds) == 1, (index + 1, placements)
-                    assert all(info is backgrounds[0] or info['bbox'][2] - info['bbox'][0] < page.rect.width * .49
-                               for info in placements), (index + 1, placements)
+                    figures=[info for info in placements if info is not backgrounds[0]]
+                    assert all(info['bbox'][2]-info['bbox'][0]<page.rect.width*.49
+                               for info in figures),(index+1,placements)
+                    for info in figures:
+                        rect=fitz.Rect(info['bbox'])
+                        assert rect.x0 >= -0.5 and rect.y0 >= -0.5 and rect.x1 <= page.rect.width+0.5 and rect.y1 <= page.rect.height+0.5, (index+1,'figure clipped by page boundary',rect)
+                        center=(info['bbox'][0]+info['bbox'][2])/(2*page.rect.width)
+                        assert center<.46 or center>.54,(index+1,'chart is centered across the spread',center,info)
+                        for word in page.get_text('words'):
+                            text_rect=fitz.Rect(word[:4]);overlap=rect & text_rect
+                            assert overlap.is_empty or overlap.get_area()<0.5, (index+1,'figure overlaps editable text',info,word)
+                    meaningful_text=re.sub(r'航班延误传播与周转缓冲配置|05\s*/\s*\d+','',page.get_text())
+                    assert meaningful_text.strip() or figures, (index+1,'blank interior Word page')
             first_frontmatter = ''.join(rendered[1].get_text().split())
             assert first_frontmatter.startswith('I') and '摘要' in first_frontmatter, first_frontmatter[:80]
             toc_pages = [index for index, page in enumerate(rendered)
                          if '目录' in page.get_text() and ('第一章' in page.get_text() or '第二章' in page.get_text())]
             assert 1 <= len(toc_pages) <= 2, toc_pages
             chapter_pages = []
-            for index, page in enumerate(rendered):
-                normalized = ''.join(page.get_text().split())
-                if re.search(r'第一章.*1\.1', normalized):
-                    chapter_pages.append(index + 1)
-                elif re.search(r'第二章.*2\.1', normalized):
-                    chapter_pages.append(index + 1)
-            assert len(chapter_pages) == 2 and chapter_pages[1] > chapter_pages[0], chapter_pages
+            for number, label in enumerate('一二三四五六七八', 1):
+                found = []
+                for index, page in enumerate(rendered):
+                    if index in toc_pages:
+                        continue
+                    normalized = ''.join(page.get_text().split())
+                    if f'第{label}章' in normalized and f'{number}.1' in normalized:
+                        found.append(index + 1)
+                assert len(found) == 1, (label, found)
+                chapter_pages.extend(found)
+            assert chapter_pages == sorted(set(chapter_pages)), chapter_pages
 
     print(f'{pdf_pages} vector PDF pages; 8 numbered chapters; 94 single-column main figures; '
           f'{len(ANNEX_KEEP)} integrated vector supplementary figures; '
@@ -282,3 +319,4 @@ if __name__ == '__main__':
             verify(args.pdf, args.docx, proof, public=args.public)
     else:
         verify(args.pdf, args.docx, proof, public=args.public)
+

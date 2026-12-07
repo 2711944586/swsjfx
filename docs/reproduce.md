@@ -45,7 +45,7 @@ python tests/verify_course_site.py --site .build/workbench
 python -m src.course_release --push
 ```
 
-仅更新第 05 册时，先运行 `python -m src.research.final_study --reuse-charts --public` 生成使用脱敏封面封底的公开校样，再用 `python -m src.course_release --report-only 05 --push` 发布。此流程不替换前四册或工作台数据，也不覆盖本地署名版。
+仅更新第 05 册时，先运行 `python -m src.research.final_study --reuse-charts --public` 生成使用脱敏封面封底的公开校样；随后用 `python tests/verify_final_study.py --public --word-render --pdf .build/research/editorial/public/05.pdf --docx ".build/research/editorial/public/05-期末研究报告.docx"` 检查这对公开文件。通过后再运行 `python -m src.course_release --report-only 05 --push` 发布。此流程不替换前四册或工作台数据，也不覆盖本地署名版。
 
 仅更新前四册时，先运行 `python -m src.course_reports --public`，再使用 `$env:PYTHONPATH = (Get-Location).Path; python tests/verify_course_reports.py --public --word-render` 检查公开校样；发布命令改为 `python -m src.course_release --labs-only --push`，保留已经上线的第 05 册和工作台数据。
 

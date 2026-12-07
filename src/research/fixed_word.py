@@ -7,7 +7,7 @@ import fitz
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches, Pt, RGBColor
@@ -46,7 +46,7 @@ def defs(s):
 
 
 def replace_args(source,macro,count,render):
-    pat=re.compile(r'\\'+re.escape(macro)+r'\s*'); out=[];pos=0
+    pat=re.compile(r'\\'+re.escape(macro)+r'(?![A-Za-z@])\s*'); out=[];pos=0
     while m:=pat.search(source,pos):
         out.append(source[pos:m.start()]); values=[];stop=m.end()
         for _ in range(count):
@@ -99,11 +99,14 @@ def source_ast(build):
         return image_map[key][0]
     def chart(key,title,note):
         image(key);cap='图 '+key+'：'+title+('。'+note if note else '')
-        return r'\begin{figure}\centering\includegraphics[width=.84\linewidth]{'+str((image_dir/f'{key}.png').as_posix())+'}'+r'\caption{'+cap+'}\end{figure}'
+        return r'\begin{figure}\centering\includegraphics[width=.84\linewidth]{'+str((image_dir/f'{key}.png').as_posix())+'}'+r'\caption{'+cap+r'}\end{figure}'
     body=replace_args(body,'ColumnChart',3,chart);body=replace_args(body,'Chart',3,chart)
     def phase(key,volume,title,note):
         image(key,True);cap='补充图 '+key+'（'+volume+'）：'+title+('。'+note if note else '')
-        return r'\begin{figure}\centering\includegraphics[width=.84\linewidth]{'+str((image_dir/f'{key}.png').as_posix())+'}'+r'\caption{'+cap+'}\end{figure}'
+        return r'\begin{figure}\centering\includegraphics[width=.84\linewidth]{'+str((image_dir/f'{key}.png').as_posix())+'}'+r'\caption{'+cap+r'}\end{figure}'
+    def phase_pair(k1,v1,t1,n1,k2,v2,t2,n2):
+        return phase(k1,v1,t1,n1)+'\n'+phase(k2,v2,t2,n2)
+    body=replace_args(body,'StudySupplementPair',8,phase_pair)
     body=replace_args(body,'StudySupplement',4,phase)
     body=replace_args(body,'PhasePlate',4,phase).replace(r'\end{document}','')
     body=re.sub(r'\\Needspace\s*\{[^{}]*\}','',body)
@@ -122,6 +125,7 @@ def source_ast(build):
 \usepackage{graphicx,booktabs,longtable,tabularx,array,hyperref,amsmath,url}
 \newcommand{\BodyCols}[1]{#1}\newcommand{\StudyWide}[1]{#1}
 \newcommand{\EvidenceTopic}[1]{\subsection{#1}}
+\newcommand{\StudyEvidencePair}[3]{#1\par#2\par#3\par}
 \newcommand{\EvidencePair}[3]{#1#2#3}\newcommand{\EvidenceBrief}[3]{#1#2#3}
 \newcommand{\EvidenceSplit}[3]{#1#2#3}\newcommand{\EvidenceWide}[3]{#1#2#3}
 \newcommand{\SideReading}[1]{#1}\newcommand{\ReportNote}[1]{\par #1\par}
@@ -129,7 +133,7 @@ def source_ast(build):
 """
     source=prefix+body+'\n\\end{document}\n'
     (image_dir/'word-import.tex').write_text(source,encoding='utf-8')
-    parsed=subprocess.run(['pandoc','-f','latex','-t','json','--wrap=none'],input=source,text=True,capture_output=True)
+    parsed=subprocess.run(['pandoc','-f','latex','-t','json','--wrap=none'],input=source,text=True,encoding='utf-8',capture_output=True)
     if parsed.returncode:raise RuntimeError('Pandoc import failed:\n'+parsed.stderr[-5000:])
     return json.loads(parsed.stdout),image_map
 
@@ -307,13 +311,26 @@ def styles(doc):
     update.set(qn('w:val'),'true');doc.settings.element.append(OxmlElement('w:doNotAutoCompressPictures'))
 
 
-def add_figure(doc,entry,caption,key):
-    png,svg=entry
-    with Image.open(png) as im:w,h=im.size
-    scale=min(Inches(2.55)/w,Inches(2.75)/h)
-    p=doc.add_paragraph();p.alignment=WD_ALIGN_PARAGRAPH.CENTER;p.paragraph_format.space_before=Pt(5);p.paragraph_format.space_after=Pt(2);p.paragraph_format.keep_with_next=True;p.paragraph_format.keep_together=True
-    pic=p.add_run().add_picture(str(png),width=int(w*scale),height=int(h*scale));pic._inline.docPr.set('descr',key+'. '+caption)
-    c=doc.add_paragraph(style='Caption');c.alignment=WD_ALIGN_PARAGRAPH.LEFT;c.paragraph_format.keep_together=True;c.add_run(caption)
+def add_figure(doc, entry, caption, key):
+    """Keep the image and caption in one column, without locking the next paragraph."""
+    png, _ = entry
+    with Image.open(png) as image:
+        width, height = image.size
+    scale = min(Inches(3.00) / width, Inches(2.42) / height)
+    p = doc.add_paragraph()
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    fmt = p.paragraph_format
+    fmt.first_line_indent = Pt(0)
+    fmt.space_before, fmt.space_after = Pt(4), Pt(3)
+    # The body uses exact leading, which would clip an inline drawing.
+    fmt.line_spacing = 1.0
+    fmt.keep_together = fmt.keep_with_next = True
+    pic = p.add_run().add_picture(str(png), width=int(width * scale), height=int(height * scale))
+    pic._inline.docPr.set('descr', key + '. ' + caption)
+    c = doc.add_paragraph(caption, style='Caption')
+    c.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    c.paragraph_format.keep_together = True
+
 
 def _chapter_name(n):
     numerals='零一二三四五六七八九'
@@ -360,8 +377,6 @@ def to_word(ast,images,build,result,title):
                 body_section=doc.add_section(WD_SECTION.NEW_PAGE);body_section.page_width=Pt(WIDTH);body_section.page_height=Pt(HEIGHT)
                 body_section.left_margin=body_section.right_margin=Pt(47);body_section.top_margin=Pt(51);body_section.bottom_margin=Pt(47);body_section.header_distance=Pt(24);body_section.footer_distance=Pt(24);body_section.different_first_page_header_footer=False
                 columns(body_section,2);page_number(body_section,False);state['body']=True
-            wide_heading=state['body'] and sty=='Heading 1' and text not in ('摘要','Abstract','目录') and text.lower()!='references'
-            if wide_heading:flow_section(1)
             if text=='目录':
                 p=doc.add_paragraph();p.paragraph_format.space_before=Pt(0);p.paragraph_format.space_after=Pt(14);p.paragraph_format.keep_with_next=True;setfont(p.add_run(display),17,True,'17364B','SimHei')
             elif text=='从哪一个问题开始读':
@@ -371,7 +386,6 @@ def to_word(ast,images,build,result,title):
                 if sty=='Heading 1' and text not in ('摘要','Abstract','目录') and text.lower()!='references':p.paragraph_format.page_break_before=True
                 if text=='研究问题与运行数据基础':p.paragraph_format.page_break_before=False
                 setfont(p.add_run(display),17 if sty=='Heading 1' else 12.5 if sty=='Heading 2' else 10.8,True,'17364B','SimHei')
-            if wide_heading:flow_section(2)
             if text=='目录' and not state['toc']:
                 toc(doc);state['toc']=True
             return
@@ -382,10 +396,11 @@ def to_word(ast,images,build,result,title):
                 if rows:
                     wide=len(rows[0])>=5 and state['body']
                     if wide:
-                        sec=doc.add_section(WD_SECTION.CONTINUOUS);sec.page_width=Pt(WIDTH);sec.page_height=Pt(HEIGHT);sec.left_margin=sec.right_margin=Pt(47);sec.top_margin=Pt(51);sec.bottom_margin=Pt(47);columns(sec,1)
+                        # Reserve the full text width only for genuinely wide evidence tables.
+                        section=flow_section(1);page_number(section,False,restart=False)
                     add_table(doc,rows);state['tables']+=1
                     if wide:
-                        sec=doc.add_section(WD_SECTION.CONTINUOUS);sec.page_width=Pt(WIDTH);sec.page_height=Pt(HEIGHT);sec.left_margin=sec.right_margin=Pt(47);sec.top_margin=Pt(51);sec.bottom_margin=Pt(47);columns(sec,2);page_number(sec,False,restart=False)
+                        section=flow_section(2);page_number(section,False,restart=False)
                 return
             for child in children:handle(child)
             return
@@ -403,7 +418,8 @@ def to_word(ast,images,build,result,title):
             if pic:
                 path,caption=pic;key=path.stem
                 if key not in images:raise KeyError(f'Figure not found in vector index: {path}')
-                add_figure(doc,images[key],caption,key);state['images']+=1;return
+                add_figure(doc,images[key],caption,key)
+                state['images']+=1;return
             if not text:return
             p=doc.add_paragraph()
             for node in nodes:

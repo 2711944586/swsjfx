@@ -43,15 +43,18 @@
   \AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}%
   \null\clearpage\ClearShipoutPictureBG%
   \AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{study-background.png}}}}
+% Images, captions and the surrounding prose follow the newspaper-style
+% column flow. Only genuine multi-field tables interrupt that flow.
 \newcommand{\StudyImage}[2]{%
-  \includegraphics[width=66mm,height=75mm,keepaspectratio]{charts/#1-column.pdf}%
-}
+  \includegraphics[width=\linewidth,height=63mm,keepaspectratio]{charts/#1-column.pdf}}
 \newcommand{\StudySupplement}[4]{%
-  \par\Needspace{.22\textheight}\smallskip\noindent\makebox[\linewidth][c]{\begin{minipage}{78mm}%
-  \centering\includegraphics[width=66mm,height=66mm,keepaspectratio]{phase-figures/#1.pdf}\par
-  {\raggedright\fontsize{11bp}{15bp}\selectfont\color{muted}
-  \textbf{补充图 #1（#2）}　#3\if\relax\detokenize{#4}\relax\else。#4\fi\par}%
-  \end{minipage}}\par\smallskip}
+  \par\smallskip\noindent\begin{minipage}{78mm}%
+    \includegraphics[width=\linewidth,height=63mm,keepaspectratio]{phase-figures/#1.pdf}\par\smallskip
+    {\raggedright\fontsize{10.8bp}{14.5bp}\selectfont\color{muted}%
+    \textbf{补充图 #1（#2）}　#3。#4\par}%
+  \end{minipage}\par\smallskip}
+\newcommand{\StudySupplementPair}[8]{%
+  \StudySupplement{#1}{#2}{#3}{#4}\StudySupplement{#5}{#6}{#7}{#8}}
 
 \newcommand{\StudyText}{\fontsize{12bp}{17bp}\selectfont}
 \AtBeginDocument{\StudyText}
@@ -60,34 +63,33 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcommand{\Lead}[1]{\par\noindent #1\par\smallskip}
 \newcommand{\LegendText}[3]{%
-  \captionof{figure}{\textbf{#1\enspace #2}\if\relax\detokenize{#3}\relax\else。#3\fi}\label{fig:#1}}
-\newcommand{\Chart}[3]{%
-  \par\smallskip\noindent\makebox[\linewidth][c]{\begin{minipage}{78mm}%
-  \StudyImage{#1}{}\par
-  \LegendText{#1}{#2}{#3}%
-  \end{minipage}}\par\smallskip}
+  % A native caption command can escape multicols and span both columns.
+  % Step the figure counter explicitly and keep the complete caption in the
+  % same column box as its chart.
+  \refstepcounter{figure}\label{fig:#1}%
+  \par\noindent\parbox[t]{78mm}{\raggedright
+    \fontsize{10.8bp}{14.2bp}\selectfont
+    \textbf{图 \thefigure\enspace #1\enspace #2}%
+    \if\relax\detokenize{#3}\relax\else。#3\fi}}
+\newcommand{\Chart}[3]{\ColumnChart{#1}{#2}{#3}}
 \newcommand{\ReportNote}[1]{\par\smallskip\noindent #1\par}
 
 \newif\ifstudyflow
 \newcommand{\StartFlow}{\par\studyflowtrue\begin{multicols}{2}\raggedcolumns\StudyText}
 \newcommand{\StopFlow}{\par\end{multicols}\studyflowfalse}
-\newcommand{\StudyWide}[1]{\ifstudyflow\StopFlow #1\Needspace{48mm}\StartFlow\else #1\fi}
-\newcommand{\BodyCols}[1]{\ifstudyflow #1\par\else\begin{multicols}{2}\raggedcolumns\StudyText #1\end{multicols}\fi}
+\newcommand{\StudyWide}[1]{\ifstudyflow\StopFlow #1\StartFlow\else #1\fi}
+\newcommand{\BodyCols}[1]{\ifstudyflow #1\par\else\StartFlow #1\StopFlow\fi}
 \newcommand{\ColumnChart}[3]{%
-  \par\smallskip\noindent\makebox[\linewidth][c]{\begin{minipage}{78mm}%
-  \StudyImage{#1}{-column}\par
-  \LegendText{#1}{#2}{#3}%
-  \end{minipage}}\par\smallskip}
-% A measured spread: the illustration and its interpretation cannot drift into different columns.
-\newlength{\EvidenceColumn}
-\newcommand{\EvidencePair}[3]{%
-  \par\medskip\noindent #1\par\smallskip
-  \noindent #2\par\medskip\noindent #3\par\medskip}
+  \par\smallskip\noindent\begin{minipage}{78mm}%
+    \raggedright\StudyImage{#1}{-column}\par\LegendText{#1}{#2}{#3}%
+  \end{minipage}\par\smallskip}
+\newcommand{\EvidencePair}[3]{#1\par #2\par #3\par}
+\newcommand{\StudyEvidencePair}[3]{#1\par #2\par #3\par}
 \newcommand{\EvidenceWide}[3]{%
   \par\medskip\noindent\begin{minipage}{\linewidth}%
   #1#2\BodyCols{#3}%
   \end{minipage}\par\smallskip}
-\newcommand{\SideReading}[1]{\par\noindent\begin{minipage}{\linewidth}\BodyCols{#1}\end{minipage}\par}
+\newcommand{\SideReading}[1]{\par\BodyCols{#1}\par}
 \newcommand{\EvidenceBrief}[3]{%
   \par\medskip\noindent\begin{minipage}{\linewidth}%
   #1#2\par\setlength{\parindent}{2em}\indent#3\par%

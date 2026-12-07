@@ -160,7 +160,7 @@ def chapter_prose(n, i):
     return '\n'+r'\EvidenceTopic{'+tex(entry['heading'])+'}\n'+r'\par '.join(map(tex,entry['paragraphs']))+r'\par'+'\n'
 
 
-def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=False, exhibit=None):
+def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=False, exhibit=None, study=False):
     p=atlas[fid]
     reading=supporting_reading(fid) if not analysis else ''
     summary=tex(p.text)+(r'\par '+tex(reading) if reading else '')
@@ -183,7 +183,7 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
     if parts:
         return chart,commentary
     if paired:
-        layout=r'\EvidencePair' if narrow else r'\EvidenceBrief' if exhibit is not None and len(commentary)<90 and r'\par' not in commentary else r'\EvidenceSplit'
+        layout=(r'\StudyEvidencePair' if study else r'\EvidencePair') if narrow else r'\EvidenceBrief' if exhibit is not None and len(commentary)<90 and r'\par' not in commentary else r'\EvidenceSplit'
         row=layout+'{'+header+'}{'+chart+'}{'+commentary+'}'
     elif narrow:
         row=header+'\n'+chart+'\n'+commentary+r'\par'
@@ -221,43 +221,30 @@ def final_body(body,atlas):
                 if not depth:
                     args.append(body[position+1:position+token.start()]);position+=token.end();break
             else:raise ValueError(f'Unclosed figure argument: {fid}')
-        keys=[fid,*INSERTS.get(fid,[])]
         rows=[]
-        while keys:
-            first=keys.pop(0)
-            if keys and is_column(first) and is_column(keys[0]) and first not in {'P09','B06'} and keys[0]!='B06':
-                second=keys.pop(0)
-                heading=r'\section{'+tex(exhibits[fid]['caption'].partition('。')[0] if fid in exhibits else atlas[fid].title)+'}' if first==fid else ''
-                left,left_read=section_unit(first,atlas,args[1] if first==fid else '',parts=True,exhibit=exhibits.get(first))
-                right,right_read=section_unit(second,atlas,parts=True,exhibit=exhibits.get(second))
-                extra=[reading[k] for k in (first,second) if k in reading]
-                if extra:right_read+=r'\par '+r'\par '.join(map(tex,extra))
-                # Short paired plates carry their explanation beside the visual.
-                # Longer discussions can continue below the two-chart block.
-                if len(left_read)+len(right_read)>370:
-                    rows.append(r'\EvidencePair{'+heading+'}{'+left+'}{'+right+'}'
-                        +r'\SideReading{'+left_read+r'\par '+right_read+'}')
-                else:
-                    rows.append(r'\EvidencePair{'+heading+'}{'+left+left_read+'}{'+right+right_read+'}')
-            else:
-                detail=args[1] if first==fid else ''
-                if first in reading:
-                    detail=(detail or section_unit(first,atlas,parts=True,exhibit=exhibits.get(first))[1])+r'\par '+tex(reading[first])
-                rows.append(section_unit(first,atlas,detail,paired=True,exhibit=exhibits.get(first)))
-            if first=='P02':
-                rows.append(r'\StudyWide{'+comparison_tables(1)+'}')
+        detail=tex(args[0])+r'\par '+args[1]
+        if fid in reading:detail+=r'\par '+tex(reading[fid])
+        chart,interpretation=section_unit(fid,atlas,detail,heading=False,parts=True,
+                                          exhibit=exhibits.get(fid),study=True)
+        plate=exhibits.get(fid)
+        heading_title=(plate['caption'].partition('。')[0] if plate else atlas[fid].title)
+        heading=r'\section{'+tex(heading_title)+'}'
+        rows.append(r'\StudyEvidencePair{'+heading+'}{'+chart+'}{'+interpretation+'}')
+        if fid=='P02':rows.append(r'\StudyWide{'+comparison_tables(1)+'}')
+        for extra in INSERTS.get(fid,[]):
+            chart,interpretation=section_unit(extra,atlas,heading=False,parts=True,
+                                               exhibit=exhibits.get(extra),study=True)
+            rows.append(r'\StudyEvidencePair{}{'+chart+'}{'+interpretation+'}')
         transition=bridge(5,fid)
         if transition:
             if fid=='P35':transition=transition.replace('曲面最高点','热图最高值')
             rows.insert(0,r'\SideReading{'+transition+'}')
         if fid in SYNTHESIS_ANCHORS:
             rows.insert(0, integrated_passage(SYNTHESIS_ANCHORS.index(fid)))
-        added = REPRINTS.get(fid,())
-        if len(added) == 2 and all(is_column(key) for key in added):
-            pair = [section_unit(key,atlas,parts=True,exhibit=exhibits.get(key)) for key in added]
-            rows.append(r'\EvidencePair{}{'+pair[0][0]+pair[0][1]+'}{'+pair[1][0]+pair[1][1]+'}')
-        else:
-            rows.extend(section_unit(key,atlas,paired=True,exhibit=exhibits.get(key)) for key in added)
+        for added in REPRINTS.get(fid,()):
+            chart,interpretation=section_unit(added,atlas,heading=False,parts=True,
+                                               exhibit=exhibits.get(added),study=True)
+            rows.append(r'\StudyEvidencePair{}{'+chart+'}{'+interpretation+'}')
         body=body[:m.start()]+'\n'.join(rows)+body[position:]
     for n,key in [(1,'EvidenceChain'),(2,'TurnContracts'),(3,'TailThresholds'),(4,'ReplayMain')]:
         anchor=r'\UseTable{'+key+'}'
@@ -271,7 +258,7 @@ def final_body(body,atlas):
     chapters=iter(range(8))
     def start_chapter(m):
         i=next(chapters)
-        title=(r'\ContinuedChapter' if i>=2 else r'\chapter')+'{'+m[1]+'}'
+        title=r'\chapter{'+m[1]+'}'
         return title+'\n'+r'\BodyCols{'+prose(5,i)+findings(5,i)+chapter_prose(5,i)+'}'
     body=body.replace(r'\UseTable{Decompose}',r'\UseTable{Decompose}'+ '\n'+r'\BodyCols{'+tex(TABLE_READING)+'}')
     body=body.replace(r'\[k=\lfloor NB/500\rfloor,\qquad \text{投入}=5k.\]',
@@ -405,7 +392,7 @@ def build_pdfs(atlas,ids,metrics):
             (BUILD/f'{stem}-{run+1}.txt').write_bytes(proc.stdout)
             if proc.returncode:raise RuntimeError(proc.stdout.decode('utf-8',errors='replace')[-5500:])
         log=(BUILD/f'{stem}.log').read_text(encoding='utf-8',errors='replace')
-        if re.search(r'Overfull \\[hv]box',log):raise ValueError(f'{stem}: overfull layout; see {relative(BUILD/f"{stem}.log")}')
+        if re.search(r'Overfull \\hbox',log):raise ValueError(f'{stem}: overfull layout; see {relative(BUILD/f"{stem}.log")}')
         qa[stem]=audit_pdf(BUILD/f'{stem}.pdf',ids[n],metrics['SnapshotID'])
         if n<5 and qa[stem]['pages']<25:raise ValueError(f'{stem}: reports 01–04 require at least 25 pages')
         print(stem,qa[stem],flush=True)

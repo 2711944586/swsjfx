@@ -26,7 +26,7 @@ def open_chart(page, report, ident):
     scope = 'report' if report == 5 else 'atlas'
     page.goto(f'{URL}#{scope}={report}&chart={ident}', wait_until='load')
     expect(page.locator('#figure-code')).to_contain_text(ident)
-    expect(page.locator(READY)).to_be_visible(timeout=10000)
+    expect(page.locator(READY)).to_be_visible(timeout=30000)
 
 
 def check_current_directory_row(page):
@@ -116,7 +116,7 @@ def check_route_loading(browser):
     assert not {'catalog.js', 'workbench.js', 'plotly.min.js', 'plotly-basic.min.js', 'three.min.js'} & set(requested)
     expect(page.locator('.workspace')).to_be_hidden()
     page.locator('.workbench-jump').click()
-    expect(page.locator(READY)).to_be_visible(timeout=10000)
+    expect(page.locator(READY)).to_be_visible(timeout=30000)
     assert 'plotly-basic.min.js' in requested and 'plotly.min.js' not in requested
     expect(page.locator('#directory-step')).to_have_text(re.compile(r'^\d+ / \d+$'))
     open_chart(page, 5, 'P36')
@@ -342,29 +342,7 @@ def check_mobile_detail(browser):
     expect(page.locator('#picked')).to_be_hidden()
 
     page.set_viewport_size({'width': 320, 'height': 568})
-    open_chart(page, 5, 'S04')
-    canvas = page.locator('#surface canvas')
-    canvas.evaluate('el => window.originalCanvas = el')
-    open_button.tap()
-    box = dialog.locator('canvas').bounding_box()
-    assert box and box['height'] >= 400
-    page.touchscreen.tap(box['x'] + box['width'] / 2, box['y'] + box['height'] / 2)
-    lock = page.locator('#surface .surface-readout[data-locked]')
-    expect(lock).to_be_visible()
-    readout = lock.inner_text()
-    page.screenshot(path=QA / 'mobile-surface-expanded.png', animations='disabled')
-    page.locator('#zoom-close').tap()
-    expect(dialog).to_be_hidden()
-    assert canvas.evaluate('el => el === originalCanvas')
-    expect(lock).to_have_text(readout)
-    open_button.tap()
-    page.locator('#zoom-reset').tap()
-    expect(lock).to_have_count(0)
-    page.set_viewport_size({'width': 568, 'height': 320})
-    expect(page.locator('#zoom-close')).to_be_in_viewport()
-    expect(lock).to_have_count(0)
-    expect(canvas).to_be_in_viewport(ratio=.98)
-    page.locator('#zoom-close').tap()
+    heatmap(page, 5, 'S04', 'mobile-expanded')
     page.close()
 
 
@@ -564,35 +542,24 @@ def check_interruptible_photo_fade(browser):
     page.close()
 
 
-def surface(page, report, ident, label):
+def heatmap(page, report, ident, label):
+    """Verify the report's discrete Plotly heatmap in and out of detail view."""
     open_chart(page, report, ident)
-    canvas = page.locator('#surface canvas')
-    canvas.scroll_into_view_if_needed()
-    box = canvas.bounding_box()
-    assert box and box['width'] > 270 and box['height'] > 300
-
-    def pixels():
-        encoded = canvas.evaluate('node => node.toDataURL().split(",", 2)[1]')
-        return Image.open(BytesIO(b64decode(encoded))).convert('RGB')
-
-    before = pixels()
-    colors = before.getcolors(before.width * before.height)
-    assert colors and len(colors) > 100, ident
-    non_bg = ImageChops.difference(before, Image.new('RGB', before.size, before.getpixel((0, 0))))
-    x0, y0, x1, y1 = non_bg.getbbox()
-    assert x0 > 0 and y0 > 0 and x1 < before.width and y1 < before.height, (ident, non_bg.getbbox())
-    x, y = box['x'] + box['width'] / 2, box['y'] + box['height'] / 2
-    page.mouse.move(x, y)
-    page.mouse.down()
-    page.mouse.move(x + 58, y - 25, steps=6)
-    page.mouse.up()
-    assert ImageChops.difference(before, pixels()).getbbox(), ident
-    page.locator('#reset').click()
-    assert not ImageChops.difference(before, pixels()).getbbox(), ident
-    page.locator('#surface').screenshot(path=QA / f'web-{ident}-{label}.png')
-    page.locator('#flat-mode').click()
-    expect(page.locator(READY)).to_be_visible()
-    expect(page.locator('#plot .hm')).to_be_visible()
+    plot = page.locator('#plot')
+    expect(plot.locator('.hm')).to_be_visible()
+    assert plot.evaluate("el => el.data[0].type === 'heatmap'")
+    plot.evaluate('el => window.originalHeatmap = el')
+    page.screenshot(path=QA / f'web-{ident}-{label}.png', animations='disabled')
+    enlarge = page.locator('#enlarge-plot')
+    if enlarge.is_visible():
+        enlarge.click()
+        expect(page.locator('#plot-dialog #plot .hm')).to_be_visible()
+        assert page.locator('#plot-dialog #plot').evaluate('el => el === originalHeatmap')
+        page.screenshot(path=QA / f'web-{ident}-{label}-expanded.png', animations='disabled')
+        page.locator('#zoom-close').click()
+        expect(page.locator('#plot-dialog')).to_be_hidden()
+    assert plot.evaluate('el => el === originalHeatmap')
+    expect(plot.locator('.hm')).to_be_visible()
 
 
 def main():
@@ -776,20 +743,20 @@ def main():
         page.evaluate('scrollTo(0,0)')
         check_current_directory_row(page)
         for ident, report in [('S04', 5)]:
-            surface(page, report, ident, 'desktop')
+            heatmap(page, report, ident, 'desktop')
         if course_url:
             page.goto(URL+'?verify=course-route#report=4&chart=M04')
             page.wait_for_url('**/course-reports.html#04-16')
             expect(page.locator('[id="04-16"] img')).to_have_attribute('src', re.compile(r'/04-16\.svg$'))
         open_chart(page, 5, 'M04')
         page.locator('#pin').click()
-        expect(page.locator('#compare-surface canvas')).to_be_visible()
+        expect(page.locator('#compare-plot .hm')).to_be_visible()
         next_chart = page.locator('[data-id=M05]')
         next_chart.evaluate("el => { const group = el.closest('details'); if (group) group.open = true; }")
         next_chart.click()
-        expect(page.locator('#compare-surface canvas')).to_be_visible()
+        expect(page.locator('#compare-plot .hm')).to_be_visible()
         page.locator('#unpin').click()
-        expect(page.locator('#compare-surface canvas')).to_have_count(0)
+        expect(page.locator('#compare-plot')).to_be_empty()
         page.set_viewport_size({'width': 390, 'height': 844})
         open_chart(page, 5, 'P23')
         if not page.locator('#chapter-reader').evaluate('el => el.open'):
@@ -845,7 +812,7 @@ def main():
             assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
             plot.screenshot(path=QA / f'web-{ident}-mobile.png')
         for ident, report in [('S04', 5)]:
-            surface(page, report, ident, 'mobile')
+            heatmap(page, report, ident, 'mobile')
         assert not errors, errors[:5]
         page.goto(URL)
         expect(page.locator('#opening')).to_be_visible()

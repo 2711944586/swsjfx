@@ -84,6 +84,17 @@ def supplement_command(plate):
             + tex(title) + '}{' + tex(note) + '}')
 
 
+def supplement_pair_command(first, second):
+    plates_by_id={plate['id']:plate for plate in plates()}
+    arguments=[]
+    for ident in (first,second):
+        plate=plates_by_id[ident]
+        title,_,note=plate['caption'].partition('。')
+        source=f"第{ident[:2]}册 {tex(plate['number'])}"
+        arguments.extend((ident,tex(source),tex(title),tex(note)))
+    return r'\StudySupplementPair{'+'}{'.join(arguments)+'}'
+
+
 def integrate_supplements(body):
     by_id = {plate['id']: plate for plate in plates() if plate['id'] in ANNEX_KEEP}
     placed = [key for keys in SUPPLEMENT_PLACEMENTS.values() for key in keys]
@@ -95,9 +106,15 @@ def integrate_supplements(body):
         if start < 0:
             raise ValueError(f'Missing supplement insertion section: {heading}')
         section_end = start + len(marker)
-        next_heading = re.search(r'\\(?:section|chapter)\{', body[section_end:])
-        end = section_end + next_heading.start() if next_heading else len(body)
-        figures = '\n' + '\n'.join(supplement_command(by_id[key]) for key in keys) + '\n'
+        # Insert each source-plate supplement after its matching figure and
+        # interpretation, not at the end of a chapter with otherwise empty space.
+        next_unit = re.search(r'\\(?:StudyEvidencePair|section|chapter)(?:\{|\b)', body[section_end:])
+        end = section_end + next_unit.start() if next_unit else len(body)
+        if heading=='数据到决策的核查顺序' and len(keys)==2:
+            entries=[supplement_pair_command(*keys)]
+        else:
+            entries=[supplement_command(by_id[key]) for key in keys]
+        figures = '\n' + '\n'.join(entries) + '\n'
         body = body[:end] + figures + body[end:]
     return body
 
@@ -181,12 +198,13 @@ def vectorize_study_charts(atlas, ids, chart_dir, *, only=None):
             data,layout,height=compact(plate)
             # Print chart labels at a true single-column reading size. The SVG
             # paths, scales and data remain vector; only the typography grows.
+            minimum_label_size=10 if fid=='B01' else 16
             def promote_labels(node):
                 if isinstance(node,dict):
                     for role in ('font','tickfont','textfont','labelfont','rangefont'):
                         value=node.get(role)
                         if isinstance(value,dict) and 'size' in value:
-                            value['size']=max(16,float(value['size']))
+                            value['size']=max(minimum_label_size,float(value['size']))
                     for value in node.values():promote_labels(value)
                 elif isinstance(node,list):
                     for value in node:promote_labels(value)
