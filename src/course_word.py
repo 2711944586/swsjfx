@@ -10,7 +10,7 @@ import fitz
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor
@@ -145,9 +145,10 @@ def table(doc,b,*,single_column=False,compact=False):
     code,note=(match[1],match[2]) if match else ('',cap)
     title,tail=split_caption(note)
     if b.get('continuation'):title+='（续）';tail=''
+    roomy=b.get('wide_readable',False) and compact
     caption=para(doc.add_paragraph(style='Caption'),14,5 if compact else 6,3)
     caption.paragraph_format.keep_with_next=True
-    run(caption,' '.join(filter(None,(code,title))),9.2 if compact else 10,heading=True)
+    run(caption,' '.join(filter(None,(code,title))),9.8 if roomy else 9.2 if compact else 10,heading=True)
     source_rows=b['rows']
     if b.get('wide') and not b.get('native_grid'):
         headers=source_rows[0]
@@ -159,7 +160,7 @@ def table(doc,b,*,single_column=False,compact=False):
         widths=table_widths(rows,wide=False,compact=compact,available=FULL if single_column else COLUMN)
     tab=doc.add_table(rows=len(rows),cols=len(rows[0]));tab.autofit=False
     tab.alignment=WD_TABLE_ALIGNMENT.CENTER
-    pad=1.0 if compact else 2.0
+    pad=1.3 if roomy else 1.0 if compact else 2.0
     pads=[(0 if i==0 else pad,0 if i==len(widths)-1 else pad) for i in range(len(widths))]
     for col,w,(l,r) in zip(tab.columns,widths,pads): col.width=Pt(w+l+r)
     borders=xml(tab._tbl.tblPr,'w:tblBorders')
@@ -172,15 +173,15 @@ def table(doc,b,*,single_column=False,compact=False):
         for ci,(cell,value,(l,r)) in enumerate(zip(tab.rows[ri].cells,row,pads)):
             cell.width=Pt(widths[ci]+l+r)
             cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
-            p=para(cell.paragraphs[0],8.7 if compact else 12.2)
+            p=para(cell.paragraphs[0],10.7 if roomy else 8.7 if compact else 12.2)
             p.alignment=WD_ALIGN_PARAGRAPH.CENTER if compact or single_column or ri==0 else WD_ALIGN_PARAGRAPH.LEFT
-            run(p,str(value),7.3 if compact else 9.5,heading=ri==0)
+            run(p,str(value),8.3 if roomy else 7.3 if compact else 9.5,heading=ri==0)
             margins=xml(cell._tc.get_or_add_tcPr(),'w:tcMar')
             for side,x in (('top',0),('left',l),('bottom',0),('right',r)):
                 xml(margins,'w:'+side,w=round(x*20),type='dxa')
             if ri==0:xml(cell._tc.get_or_add_tcPr(),'w:shd',fill='EEF2F4')
-    if tail:run(para(doc.add_paragraph(),10.0 if compact else 13.5,3 if compact else 5,5 if compact else 8),tail,8.0 if compact else 9.5,muted=True)
-    else:para(doc.add_paragraph(),3 if compact else 6)
+    if tail:run(para(doc.add_paragraph(),11.2 if roomy else 10.0 if compact else 13.5,4 if roomy else 3 if compact else 5,6 if roomy else 5 if compact else 8),tail,8.5 if roomy else 8.0 if compact else 9.5,muted=True)
+    else:para(doc.add_paragraph(),4 if roomy else 3 if compact else 6)
     return caption
 
 
@@ -243,8 +244,7 @@ def word(result, report, pages):
     folio(sect.footer.paragraphs[0])
     from .course_reports import cover_source
     from src.project_paths import ROOT
-    if report.get('key') not in (None,'01'):
-        page_background(sect,ROOT/'封面封底'/'背景.png')
+    page_background(sect,ROOT/'封面封底'/'背景.png')
     cover(doc,cover_source(report['key'],'front',report.get('cover_mode','local')))
     def front(title):
         p=para(doc.add_paragraph(),13,6,8);p.paragraph_format.page_break_before=True
@@ -271,8 +271,7 @@ def word(result, report, pages):
     para(head,11);rule(head,5)
     head.paragraph_format.tab_stops.add_tab_stop(Pt(FULL),WD_TAB_ALIGNMENT.RIGHT)
     run(head,report['title']+'\t商务数据分析与应用',8.5,muted=True)
-    if report.get('key') not in (None,'01'):
-        page_background(body,ROOT/'封面封底'/'背景.png')
+    page_background(body,ROOT/'封面封底'/'背景.png')
     cols=body._sectPr.find(qn('w:cols'))
     if cols is None:cols=xml(body._sectPr,'w:cols')
     cols.set(qn('w:num'),'2');cols.set(qn('w:space'),str(round(COLUMN_GAP*20)));cols.set(qn('w:equalWidth'),'1')
@@ -291,29 +290,37 @@ def word(result, report, pages):
             cols.set(qn('w:space'),str(round(COLUMN_GAP*20)))
             cols.set(qn('w:equalWidth'),'1')
             active_single=single
-        blocks=page.get('wide',[]) if 'wide' in page else [b for column in page['columns'] for b in column]
-        for b in blocks:
-            # Keep the final Chapter 3 explanation with its concluding chart
-            # so the next chapter can continue in the adjacent column.
-            if (b['kind']=='figure' and b.get('id')=='01-16'
-                    and previous_block is not None and previous_block['kind']=='paragraph'
-                    and previous_single==single):
-                previous_para.paragraph_format.keep_with_next=True
-            p=unit(doc,b,report_key=report.get('key'),single_column=single)
-            if b.get('page_start'):
-                p.paragraph_format.page_break_before=True
-            if b['kind']=='chapter':
-                p.paragraph_format.page_break_before=False
-                if single and seen_chapter and not changed_section:
+        if 'wide' in page:
+            groups=[page['wide']]
+        elif not single and len(page.get('columns',[]))==2:
+            # Preserve the measured left/right column split. Flattening both
+            # columns into one stream makes Word fit both into the first column,
+            # leaving the opposite side conspicuously empty in shorter pages.
+            groups=[page['columns'][0],page['columns'][1]]
+        else:
+            groups=[b for column in page.get('columns',[]) for b in column]
+            groups=[groups]
+        for group_index,blocks in enumerate(groups):
+            if group_index:
+                p=para(doc.add_paragraph(),1)
+                p.add_run().add_break(WD_BREAK.COLUMN)
+            for b in blocks:
+                # Keep the final Chapter 3 explanation with its concluding chart
+                # so the next chapter can continue in the adjacent column.
+                if (b['kind']=='figure' and b.get('id')=='01-16'
+                        and previous_block is not None and previous_block['kind']=='paragraph'
+                        and previous_single==single):
+                    previous_para.paragraph_format.keep_with_next=True
+                p=unit(doc,b,report_key=report.get('key'),single_column=single)
+                if b.get('page_start'):
                     p.paragraph_format.page_break_before=True
-                elif not single and seen_chapter and not changed_section:
-                    # Follow the two-column flow: begin the next chapter in
-                    # the next column instead of wasting the page remainder.
-                    br_run=OxmlElement('w:r')
-                    br=OxmlElement('w:br');br.set(qn('w:type'),'column');br_run.append(br)
-                    p._p.insert(1,br_run)
-                seen_chapter=True
-            previous_block,previous_para,previous_single=b,p,single
+                if b['kind']=='chapter':
+                    # The first chapter follows the body section break. Every later
+                    # major chapter begins on a fresh page; a section change already
+                    # starts a new page, so do not add a second break in that case.
+                    p.paragraph_format.page_break_before=seen_chapter and not changed_section
+                    seen_chapter=True
+                previous_block,previous_para,previous_single=b,p,single
     back=doc.add_section(WD_SECTION.NEW_PAGE)
     para(doc.paragraphs[-1],1)
     back.header.is_linked_to_previous=False;back.footer.is_linked_to_previous=False

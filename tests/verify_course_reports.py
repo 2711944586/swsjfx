@@ -51,7 +51,7 @@ def inspect(key, pdf, docx, *, public=False):
                 background_info=[info for info in image_info
                                  if info['bbox'][2]-info['bbox'][0]>=page.rect.width*.95
                                  and info['bbox'][3]-info['bbox'][1]>=page.rect.height*.95]
-                background_count=0 if key=='01' else 1
+                background_count=1
                 assert len(background_info)==background_count,(pdf,i,'page background',background_info)
                 chart_info=[info for info in image_info if info not in background_info]
                 assert len(images)==expected_rasters+background_count,(pdf,i,ids,images)
@@ -95,8 +95,16 @@ def inspect(key, pdf, docx, *, public=False):
             if label=='参考文献':continue
             page_text=''.join(paper[page_no-1].get_text().split())
             assert ''.join(label.split())[:8] in page_text,(pdf,label,page_no)
+        chapter_pages=[page_no for _,label,page_no in chapter_rows]
+        assert len(chapter_pages)==len(set(chapter_pages)),(pdf,chapter_rows)
         numbered=[p for label,p in ((label,page_no) for _,label,page_no in chapter_rows) if label.startswith(('第一章','第二章','第三章','第四章','第五章'))]
         assert len(numbered)>=4 and all(b>a for a,b in zip(numbered,numbered[1:])),(pdf,numbered)
+        for _,label,page_no in chapter_rows:
+            page=paper[page_no-1]
+            normalized=''.join(label.split())[:8]
+            matches=[fitz.Rect(block[:4]) for block in page.get_text('blocks')
+                     if normalized in ''.join(str(block[4]).split())]
+            assert matches and min(rect.y0 for rect in matches)<220,(pdf,label,page_no,matches)
         hanging='，。；：？！、（）【】《》“”‘’'
         for page in paper[3:-1]:
             for block in page.get_text('rawdict')['blocks']:
@@ -174,6 +182,12 @@ def compare_native(pdf, proof):
         assert len(word)>=4+sum(b['kind']=='chapter' for b in report['body']),(pdf,len(word))
         assert len(word.get_page_images(0))==1 and len(word.get_page_images(len(word)-1))==1
         assert all(not page.get_text().strip() for page in (word[0],word[-1]))
+        for page in list(word)[1:-1]:
+            infos=page.get_image_info(xrefs=True)
+            backgrounds=[info for info in infos
+                         if info['bbox'][2]-info['bbox'][0]>=page.rect.width*.95
+                         and info['bbox'][3]-info['bbox'][1]>=page.rect.height*.95]
+            assert len(backgrounds)==1,(pdf,page.number+1,backgrounds)
         body=[page for page in list(word)[3:-1]]
         images=[]
         for page in body:
@@ -181,7 +195,6 @@ def compare_native(pdf, proof):
             backgrounds=[info for info in infos
                          if info['bbox'][2]-info['bbox'][0]>=page.rect.width*.95
                          and info['bbox'][3]-info['bbox'][1]>=page.rect.height*.95]
-            if report_key!='01':assert len(backgrounds)==1,(pdf,page.number+1,backgrounds)
             images.extend((page,info) for info in infos if info not in backgrounds)
         figure_order=[b['id'] for b in units(report) if b['kind']=='figure']
         wide_figures={b['id']:bool(b.get('wide')) for b in units(report) if b['kind']=='figure'}
@@ -195,14 +208,17 @@ def compare_native(pdf, proof):
             if block['kind']=='chapter':
                 label=''.join((block.get('number','')+' '+block.get('title','')).split())
                 assert label[:8] in text,(pdf,label)
-        # The native Word file is allowed to reflow, but each numbered major
-        # chapter must still begin on a later page than the preceding chapter.
+        # The native Word file may reflow, but every major chapter heading
+        # must occupy its own later page rather than continuing in the next column.
+        chapter_blocks=[b for b in units(report) if b['kind']=='chapter']
+        normalized_pages=[''.join(page.get_text().split()) for page in body]
         chapter_pages=[]
-        for page in body:
-            page_text=''.join(page.get_text().split())
-            for phrase in ('第一章','第二章','第三章','第四章','第五章'):
-                if phrase in page_text:chapter_pages.append(page.number+1);break
-        assert len(chapter_pages)>=4 and all(b>a for a,b in zip(chapter_pages,chapter_pages[1:])),chapter_pages
+        for block in chapter_blocks:
+            label=''.join((block.get('number','')+' '+block.get('title','')).split())[:8]
+            matches=[i+1 for i,text in enumerate(normalized_pages) if label in text]
+            assert len(matches)==1,(pdf,label,matches)
+            chapter_pages.append(matches[0])
+        assert all(b>a for a,b in zip(chapter_pages,chapter_pages[1:])),(pdf,chapter_pages)
         return len(paper),len(word),len(images)
 
 

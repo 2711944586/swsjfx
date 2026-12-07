@@ -1,28 +1,44 @@
-"""Publish course report downloads and their shared SVG gallery."""
+"""Publish allowlisted report editions and their matching editable files to Pages."""
+from __future__ import annotations
+
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
-from pathlib import Path
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 import fitz
 
-from src.course_reports import FIGURE_SOURCE, WORK, SOURCE, REPORT_ART, PRINT_REFINEMENTS
+from src.project_paths import ROOT, BUILD, REPORTS, REPORT_NAMES
+from src.course_reports import SOURCE, FIGURE_SOURCE, WORK, REPORT_ART, PRINT_REFINEMENTS
 from src.course_site import LANDSCAPE_ASSETS, site_files
-from src.project_paths import ROOT, REPORT_NAMES, REPORTS
-from src.research.pages_release import API, WEB, REPO, BRANCH, SITE, ALLOWED_ASSETS, credential, encoded, git_blob
+from src.research.pages_release import ALLOWED_ASSETS, API, BRANCH, REPO, WEB, credential
 
-FINAL_PROOF=ROOT/'.build/research/editorial/public'
-FINAL_SOURCES=('src/course_release.py','src/research/edition.py','src/research/edition_narrative.py',
-               'src/research/final_study.py','src/research/edition_narrative.py','src/research/final_vectors.py','src/research/fixed_word.py',
-               'docs/publication/editorial-study.tex','docs/publication/final-study/README.md',
-               'tests/verify_final_study.py','docs/reproduce.md')
+SITE = BUILD / 'workbench'
+FINAL_PROOF = BUILD / 'public'
+
+
+def encoded(data):
+    """Serialize release metadata in a stable UTF-8 form for GitHub's API."""
+    return json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+
+
+def git_blob(data):
+    """Calculate the object ID GitHub assigns to a Git blob with these bytes."""
+    return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
+
+FINAL_SOURCES=('README.md','docs/data-dictionary.md','src/course_release.py',
+               'src/research/edition.py','src/research/edition_narrative.py',
+               'src/research/final_study.py','src/research/final_vectors.py','src/research/fixed_word.py',
+               'src/research/report_chart_release.py','docs/publication/editorial-study.tex',
+               'docs/publication/final-study/README.md','tests/verify_final_study.py',
+               'tests/verify_workbench.py','docs/reproduce.md')
 
 EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js',*LANDSCAPE_ASSETS)
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',

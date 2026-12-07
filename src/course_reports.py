@@ -117,11 +117,10 @@ def cover_files(key, mode, job):
     for side in ('front', 'back'):
         source=cover_source(key,side,mode)
         shutil.copyfile(source,job/f'{side}{source.suffix}')
-    if key != '01':
-        background=ROOT/'封面封底'/'背景.png'
-        if not background.is_file():
-            raise FileNotFoundError(background)
-        shutil.copyfile(background,job/'background.png')
+    background=ROOT/'封面封底'/'背景.png'
+    if not background.is_file():
+        raise FileNotFoundError(background)
+    shutil.copyfile(background,job/'background.png')
 
 
 def figure_width(block, *, available=COLUMN, native=False):
@@ -161,23 +160,24 @@ def table_tex(b):
         header += '（续）'
         tail = ''
     compact=b.get('compact_table',False)
-    title_cmd='CompactTableTitle' if compact else 'TableTitle'
-    note_cmd='CompactTableNote' if compact else 'TableNote'
-    size,leading=('7.4bp','9.3bp') if compact else ('9.5bp','13.5bp')
-    pad='0.8bp' if compact else ('5.5bp' if b.get('wide') else '2bp')
+    roomy=b.get('wide_readable',False)
+    title_cmd='WideTableTitle' if roomy else 'CompactTableTitle' if compact else 'TableTitle'
+    note_cmd='WideTableNote' if roomy else 'CompactTableNote' if compact else 'TableNote'
+    size,leading=('8.5bp','11.2bp') if roomy else ('7.4bp','9.3bp') if compact else ('9.5bp','13.5bp')
+    pad='1bp' if roomy else '0.8bp' if compact else ('5.5bp' if b.get('wide') else '2bp')
     widths=table_widths(rows,wide=b.get('wide',False),compact=compact)
     centered=b.get('center_table',False)
     align=r'>{\centering\arraybackslash}' if centered else r'>{\raggedright\arraybackslash}'
     table_align=r'\centering' if centered else ''
     lines=[r'\vskip4bp' if compact else r'\vskip7bp',
            '\\'+title_cmd+'{'+tex(title)+'}{'+tex(header)+'}',
-           r'\begingroup\fontsize{'+size+'}{'+leading+r'}\selectfont\setlength{\tabcolsep}{'+pad+r'}\renewcommand{\arraystretch}{'+('1.08' if compact else '1.18')+'}',
+           r'\begingroup\fontsize{'+size+'}{'+leading+r'}\selectfont\setlength{\tabcolsep}{'+pad+r'}\renewcommand{\arraystretch}{'+('1.13' if roomy else '1.08' if compact else '1.18')+'}',
            table_align+r'\begin{tabular}{@{}'+''.join(align+r'p{%.3fbp}'%w for w in widths)+r'@{}}\toprule',
            r'\rowcolor{tabfill} '+' & '.join(r'{\heiti '+tex(s)+'}' for s in rows[0])+r' \\\midrule']
     lines.extend(' & '.join(tex(s) for s in row)+r' \\' for row in rows[1:])
     lines.append(r'\bottomrule\end{tabular}\par\endgroup')
     if tail: lines.append('\\'+note_cmd+'{'+tex(tail)+'}')
-    return '\n'.join(lines)+(r'\vskip5bp' if compact else r'\vskip10bp')
+    return '\n'.join(lines)+(r'\vskip7bp' if roomy else r'\vskip5bp' if compact else r'\vskip10bp')
 
 
 
@@ -267,6 +267,8 @@ def units(report):
                 b.pop('single_column',None)
                 b['scale']=min(b.get('scale',1),.90)
             b['_chapter_index']=chapter
+            if kind == 'table' and b.get('wide'):
+                b['wide_readable']=True
             if not backmatter and chapter==main_chapters:
                 # Keep the data-heavy closing chapter in one continuous page-width
                 # column, so its compact tables and short explanations share pages.
@@ -279,6 +281,8 @@ def units(report):
                 b['single_column']=True
                 if kind == 'chapter':
                     b['page_start']=True
+        if not first_report and kind == 'table' and b.get('wide'):
+            b['wide_readable']=True
         if kind == 'table' and first_report and chapter == 4 and not backmatter and len(b['rows']) > 15:
             # Long chapter-4 data tables continue in compact, header-repeating
             # segments so a short page remainder is not left unused.
@@ -409,7 +413,7 @@ def layout(blocks, *, flow_chapters=False):
 
 
 def flow_layout(blocks):
-    """Keep chapter transitions in the next available column to avoid orphan pages."""
+    """Start every major chapter on a fresh page and pack only within chapters."""
     pages=[]; columns=[]; current=[]; used=0.0; i=0
 
     def close_column():
@@ -438,19 +442,24 @@ def flow_layout(blocks):
                 if group and nxt.get('page_start'):
                     break
                 if group and group_height+nxt['h']>BODY_HEIGHT:
-                    # Never leave a section/chapter label at the foot of a
-                    # full-width page without the block it introduces.
-                    if len(group)>1 and group[-1]['kind'] in HEADINGS:
+                    # Keep an attached heading with the next table after the
+                    # current page fills; reprocess it instead of dropping it.
+                    if group[-1]['kind'] in HEADINGS:
                         heading=group.pop();group_height-=heading['h'];i-=1
-                    pages.append({'wide':group,'single_column':all(x.get('single_column') for x in group)})
+                    if group:
+                        pages.append({'wide':group,'single_column':all(x.get('single_column') for x in group)})
                     group=[];group_height=0.0
+                    continue
                 if nxt['h']>BODY_HEIGHT:
                     raise RuntimeError(f"A wide table block exceeds page height: {nxt.get('caption',nxt.get('text',''))}")
                 group.append(nxt);group_height+=nxt['h'];i+=1
             if group:pages.append({'wide':group,'single_column':all(x.get('single_column') for x in group)})
             continue
         if b['kind']=='chapter':
-            close_column()
+            close_page()
+            # The marker also prevents the later density rebalancers from
+            # pulling this chapter back onto the preceding chapter's page.
+            b['page_start']=True
             current.append(b);used=b['h'];i+=1
             continue
         if current and used+b['h']>BODY_HEIGHT:
@@ -465,12 +474,14 @@ def flow_layout(blocks):
     # If the final two-column page has only one short column, rebalance a
     # suffix from the preceding right column. This keeps the last exhibit
     # from being stranded on a mostly blank page while preserving reading order.
-    normal_pages=[page for page in pages if 'wide' not in page]
-    if (len(normal_pages)>=2
+    normal_pages=(pages[-2:] if len(pages)>=2 and all('wide' not in page for page in pages[-2:]) else [])
+    if (len(normal_pages)==2
             and len(normal_pages[-2].get('columns',[]))==2
             and len(normal_pages[-1].get('columns',[]))==2
-            and not normal_pages[-1]['columns'][1]):
-        previous,last=normal_pages[-2:]
+            and not normal_pages[-1]['columns'][1]
+            and {b.get('_chapter_index') for col in normal_pages[-2]['columns'] for b in col}
+                == {b.get('_chapter_index') for col in normal_pages[-1]['columns'] for b in col}):
+        previous,last=normal_pages
         left,right=previous['columns']
         tail=last['columns'][0]
         best=None
@@ -564,8 +575,7 @@ def flow_layout(blocks):
         # chapter across its intentional page boundary. Empty trailing columns
         # are allowed here so a lone figure can share the spread with preceding
         # material rather than leave an otherwise blank half-page.
-        chapter_ids={b.get('_chapter_index') for b in sequence}
-        if len(chapter_ids)!=1 or any(b.get('page_start') for b in sequence):
+        if any(b.get('page_start') for b in sequence):
             page_index+=1
             continue
         # Distribute the sequence over four similarly filled columns. Each
@@ -592,38 +602,52 @@ def flow_layout(blocks):
                 pages[page_index]={'columns':groups[:2]}
                 pages[page_index+1]={'columns':groups[2:]}
         page_index+=1
-    # Reflow the first report's third chapter as one continuous sequence. The
-    # greedy pass can strand its final chart on a mostly empty page even when
-    # all content fits comfortably into four balanced columns.
-    chapter_pages=[]
-    for page_index,page in enumerate(pages):
-        blocks=(page.get('wide',[]) if 'wide' in page else
-                [b for column in page.get('columns',[]) for b in column])
-        if blocks and all(b.get('_chapter_index')==3 for b in blocks):
-            chapter_pages.append(page_index)
+    # Repack short multi-page runs from one chapter into balanced columns.
+    # First try fewer pages; if indivisible exhibits prevent that, retain the
+    # original page count but distribute the material evenly across its columns.
+    run=[]
     runs=[]
-    for page_index in chapter_pages:
-        if not runs or page_index!=runs[-1][-1]+1:runs.append([page_index])
-        else:runs[-1].append(page_index)
-    for run in reversed(runs):
-        if len(run)<2 or any('wide' in pages[i] for i in run):
+    for page_index,page in enumerate(pages):
+        blocks=[b for column in page.get('columns',[]) for b in column] if 'wide' not in page else []
+        chapter_ids={b.get('_chapter_index') for b in blocks}
+        eligible=(blocks and len(chapter_ids)==1
+                  and not any(b.get('page_start') for b in blocks))
+        chapter_id=next(iter(chapter_ids)) if eligible else None
+        if eligible and (not run or page_index==run[-1][0]+1 and chapter_id==run[-1][1]):
+            run.append((page_index,chapter_id))
+        else:
+            if run:runs.append([item[0] for item in run])
+            run=[]
+            if eligible:run.append((page_index,chapter_id))
+    if run:runs.append([item[0] for item in run])
+    for page_ids in reversed(runs):
+        if len(page_ids)<2 or len(page_ids)>3 or any('wide' in pages[i] for i in page_ids):
             continue
-        sequence=[b for i in run for column in pages[i]['columns'] for b in column]
+        sequence=[b for i in page_ids for column in pages[i]['columns'] for b in column]
+        total=sum(b['h'] for b in sequence)
+        reduced_pages=1 if total<=BODY_HEIGHT*2 else 2 if total<=BODY_HEIGHT*4 else 0
+        targets=[]
+        if reduced_pages and reduced_pages<len(page_ids):targets.append(reduced_pages*2)
+        targets.append(len(page_ids)*2)
         allowed=[cut for cut in range(1,len(sequence))
                  if sequence[cut-1]['kind'] not in HEADINGS
                  and not sequence[cut].get('page_start')]
-        total=sum(b['h'] for b in sequence);best=None
-        for cuts in combinations(allowed,3):
-            bounds=(0,*cuts,len(sequence))
-            groups=[sequence[a:z] for a,z in zip(bounds,bounds[1:])]
-            heights=[sum(b['h'] for b in group) for group in groups]
-            if max(heights)>BODY_HEIGHT or min(heights)<BODY_HEIGHT*.35:
-                continue
-            score=(min(heights),-sum((height-total/4)**2 for height in heights))
-            if best is None or score>best[0]:best=(score,groups)
+        best=None
+        for target_columns in targets:
+            for cuts in combinations(allowed,target_columns-1):
+                bounds=(0,*cuts,len(sequence))
+                groups=[sequence[a:z] for a,z in zip(bounds,bounds[1:])]
+                heights=[sum(b['h'] for b in group) for group in groups]
+                minimum=BODY_HEIGHT*(.30 if target_columns< len(page_ids)*2 else .20)
+                if max(heights)>BODY_HEIGHT or min(heights)<minimum:
+                    continue
+                score=(min(heights),-sum((height-total/target_columns)**2 for height in heights))
+                if best is None or score>best[0]:best=(score,groups)
+            if best:break
         if best:
             groups=best[1]
-            pages[run[0]:run[-1]+1]=[{'columns':groups[:2]},{'columns':groups[2:]}]
+            rebuilt=[{'columns':groups[i:i+2]} for i in range(0,len(groups),2)]
+            pages[page_ids[0]:page_ids[-1]+1]=rebuilt
     return pages
 
 
@@ -631,8 +655,7 @@ def write_job(job, report, pages):
     title = tex(report['title'])
     lines = [r'\input{layout}', r'\hypersetup{pdftitle={'+title+'}}',
              r'\begin{document}', r'\Card{front'+Path(job/'front.png' if (job/'front.png').exists() else job/'front.jpg').suffix+r'}']
-    if report.get('title') != '商务数据采集实验报告':
-        lines.append(r'\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{background.png}}}')
+    lines.append(r'\AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{background.png}}}')
     lines.append(r'\Footer{2}\hypertarget{abstract}{}\pdfbookmark[0]{摘要}{abstract-nav}\FrontHeading{'+title+r'}{摘\enspace 要}')
     for p in report['abstract'][:-1]:
         lines.append(r'\AbstractParagraph{'+tex(p)+'}')
@@ -655,18 +678,19 @@ def write_job(job, report, pages):
         else:
             lines.append(r'\noindent\hbox to \textwidth{')
             for j,column in enumerate(page['columns']):
-                column_box=r'\vtop' if report.get('title')=='商务数据采集实验报告' else r'\vbox'
+                # Match the first report's top-aligned column composition. A
+                # bottom-aligned \vbox makes short columns float downward and
+                # creates artificial whitespace above them.
+                column_box=r'\vtop'
                 lines.append(column_box+r'{\hsize=\CourseColumnWidth\linewidth=\CourseColumnWidth\offinterlineskip')
-                if report.get('title')=='商务数据采集实验报告':
-                    # A zero-height first box makes the top edges align even
-                    # when one column opens with a tall chart/table box.
-                    lines.append(r'\null\nointerlineskip')
+                # The zero-height first box makes \vtop align the actual
+                # column edges even when the first items have different heights.
+                lines.append(r'\null\nointerlineskip')
                 lines.extend(box(b, navigation=True) for b in column)
                 lines.append('}')
                 if j==0: lines.append(r'\hskip\columnsep plus 1fil minus 8pt')
             lines.append(r'}\par\newpage')
-    if report.get('title') != '商务数据采集实验报告':
-        lines.append(r'\ClearShipoutPictureBG')
+    lines.append(r'\ClearShipoutPictureBG')
     lines.extend([r'\Card{back'+Path(job/'back.png' if (job/'back.png').exists() else job/'back.jpg').suffix+r'}',r'\end{document}'])
     (job/'report.tex').write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
