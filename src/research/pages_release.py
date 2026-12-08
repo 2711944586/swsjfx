@@ -257,11 +257,15 @@ def verify_web(manifest, attempts=1, extra_paths=()):
                 paths = ('index.html','workbench.html','course-reports.html','charts/P36.js','charts/D21.js','charts/D22.js',*(f'assets/{x}' for x in ALLOWED_ASSETS),*(r['path'] for r in manifest['reports'].values()),
                          *(quote(r['word'], safe='/') for r in manifest['reports'].values()),
                          *(p for p in manifest['files'] if p.startswith('charts/')),*extra_paths)
-                for name in dict.fromkeys(paths):
-                    with urlopen(WEB+name+'?release='+manifest['release'],timeout=20) as res:
+                def check_served(name):
+                    with urlopen(WEB+name+'?release='+manifest['release'],timeout=30) as res:
                         if checksum(res.read())!=manifest['files'][unquote(name)]:
                             raise ValueError(f'Served file digest differs: {name}')
-                print(f'Verified public Pages: {WEB}',flush=True)
+                paths = tuple(dict.fromkeys(paths))
+                # Parallel fetches keep the full edition, chart and font audit bounded.
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    list(pool.map(check_served, paths))
+                print(f'Verified {len(paths)} live Pages files: {WEB}',flush=True)
                 return True
         except (OSError,ValueError):
             pass
