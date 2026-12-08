@@ -11,21 +11,21 @@ GROUPS = {
 }
 
 
-def long_table(title, headers, rows, note, left=1, cols=None, *, widths=None, left_columns=None, spacing=1.22):
+def long_table(title, headers, rows, note, left=1, cols=None, *, widths=None, left_columns=None, spacing=1.07, leading=12):
     if widths is None:
         widths = {5:(53,25,25,37,32),6:(22,30,30,28,33,29),7:(18,29,25,25,25,25,25)}[len(headers)]
     assert sum(widths)==172 and len(widths)==len(headers), (title,widths)
-    leading = set(range(left)) if left_columns is None else left_columns
-    spec='@{}'+''.join('>{\\'+('raggedright' if i in leading else 'raggedleft')+
+    left_aligned = set(range(left)) if left_columns is None else left_columns
+    spec='@{}'+''.join('>{\\'+('raggedright' if i in left_aligned else 'raggedleft')+
         r'\arraybackslash}p{\dimexpr '+str(w)+'mm-'+str(1 if i in (0,len(widths)-1) else 2)+r'\tabcolsep\relax}'
         for i,w in enumerate(widths))+'@{}'
     head=' & '.join(r'\textbf{'+tex(v)+'}' for v in headers)+r'\\\midrule'
     def cell(value):
         return tex(value).replace(r'\_',r'\_\allowbreak ')
     body=[' & '.join(map(cell,row))+r'\\' for row in rows]
-    return '\n'.join([r'\Needspace{38mm}\begingroup\fontsize{11bp}{15bp}\selectfont\setlength{\tabcolsep}{3.5pt}',
+    return '\n'.join([rf'\Needspace{{26mm}}\begingroup\fontsize{{9.5bp}}{{{leading}bp}}\selectfont\setlength{{\tabcolsep}}{{3.5pt}}',
        r'\renewcommand{\arraystretch}{'+f'{spacing:.2f}'+r'}',
-       r'\setlength{\parskip}{0pt}\setlength{\LTpre}{6pt}\setlength{\LTpost}{5pt}\setlength{\LTcapwidth}{\linewidth}',
+       r'\setlength{\parskip}{0pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{3pt}\setlength{\LTcapwidth}{\linewidth}',
        r'\begin{longtable}{'+spec+'}',r'\caption{'+tex(title)+r'}\\',r'\toprule',head,r'\endfirsthead',
        r'\multicolumn{'+str(len(headers))+r'}{@{}l@{}}{\textbf{表 \thetable\quad '+tex(title)+r'（续）}}\\[2pt]',
        r'\toprule',head,r'\endhead',r'\midrule\endfoot',r'\bottomrule\endlastfoot',*body,

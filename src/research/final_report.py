@@ -40,16 +40,17 @@ def command(name, value):
     return '\\expandafter\\def\\csname '+name+'\\endcsname{'+value+'}\n'
 
 
-def table(title, headers, rows, note, left=1, cols=None):
+def table(title, headers, rows, note, left=1, cols=None, *, compact=False):
     col = '@{}' + (cols or ('Y'*left + 'r'*(len(headers)-left))) + '@{}'
     entries = [' & '.join(r'\textbf{'+tex(item)+'}' for item in headers)+r'\\\midrule']
     for row in rows:
         if len(row) != len(headers):
             raise ValueError(f'Wrong number of cells in {title}: {row}')
         entries.append(' & '.join(tex(item) for item in row)+r'\\')
+    leading = r'\fontsize{9.5bp}{12bp}\selectfont\renewcommand{\arraystretch}{1.06}' if compact else r'\fontsize{11bp}{15bp}\selectfont'
     return '\n'.join([
         r'\par\medskip\noindent\begin{minipage}{\linewidth}',
-        r'\captionof{table}{'+tex(title)+'}',r'\fontsize{11bp}{15bp}\selectfont',
+        r'\captionof{table}{'+tex(title)+'}',leading,
         r'\begin{tabularx}{\linewidth}{'+col+'}',r'\toprule',*entries,
         r'\bottomrule\end{tabularx}',r'\ReportNote{'+tex(note)+'}',r'\end{minipage}\par\medskip'])
 

@@ -213,7 +213,7 @@ def finish(pdf, qa, *, publish=False):
 # In ordinary 2-D plots the page can show through the paper and plotting area.
 # Keep the panels of maps, heatmaps and other diagrams where fill carries meaning.
 TRANSPARENT_TRACES = frozenset({'bar', 'scatter', 'scattergl', 'box', 'violin', 'histogram'})
-VECTOR_STYLE = 'single-column-transparent-v1'
+VECTOR_STYLE = 'single-column-label-spacing-v5'
 
 
 def vectorize_study_charts(atlas, ids, chart_dir, *, only=None):
@@ -236,29 +236,16 @@ def vectorize_study_charts(atlas, ids, chart_dir, *, only=None):
             plate=atlas[fid]
             if any(trace.get('type') in {'surface','scatter3d','mesh3d','volume','isosurface'} for trace in plate.data):
                 raise ValueError(f'{fid}: 3-D/WebGL artwork must be replaced by a readable 2-D vector plate')
-            data,layout,height=compact(plate)
+            data,layout,height=compact(plate, study_print=True)
             if (all(trace.get('type') in TRANSPARENT_TRACES for trace in data)
                     and not layout.get('shapes') and not layout.get('images')
                     and layout.get('plot_bgcolor') in (None, 'white', '#fff', '#ffffff')):
                 layout.update(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
-            # Print chart labels at a true single-column reading size. The SVG
-            # paths, scales and data remain vector; only the typography grows.
-            minimum_label_size=10 if fid=='B01' else 16
-            def promote_labels(node):
-                if isinstance(node,dict):
-                    for role in ('font','tickfont','textfont','labelfont','rangefont'):
-                        value=node.get(role)
-                        if isinstance(value,dict) and 'size' in value:
-                            value['size']=max(minimum_label_size,float(value['size']))
-                    for value in node.values():promote_labels(value)
-                elif isinstance(node,list):
-                    for value in node:promote_labels(value)
-            promote_labels(layout);promote_labels(data)
             uri=page.evaluate("""async ({data,layout,w,h})=>{
                 const node=document.getElementById('plot'); Plotly.purge(node);
                 data.forEach(t=>{if(t.type==='scattergl')t.type='scatter';if(t.type==='heatmap')t.zsmooth=false;});
                 await Plotly.newPlot(node,data,{...layout,width:w,height:h,autosize:false,
-                    uniformtext:{minsize:15,mode:'hide'}},{staticPlot:true,displayModeBar:false});
+                    uniformtext:{minsize:12,mode:'hide'}},{staticPlot:true,displayModeBar:false});
                 await document.fonts.ready;
                 return Plotly.toImage(node,{format:'svg',width:w,height:h});
             }""",json.loads(json_text(dict(data=data,layout=layout,w=310,h=height))))

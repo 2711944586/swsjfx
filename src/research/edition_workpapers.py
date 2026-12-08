@@ -5,6 +5,7 @@ from itertools import groupby
 import pandas as pd
 
 from .edition_charts import read
+from .editorial_appendix import long_table
 from .final_report import dec, integer, table
 from .publication import tex
 
@@ -21,13 +22,12 @@ def signed(x):
     return f'{x:+.2f}' if pd.notna(x) else '未报告'
 
 
-def evidence(group, title, headers, rows, note, *paragraphs, second=""):
+def evidence(group, title, headers, rows, note, *paragraphs, second="", breakable=False):
     rows = list(rows)
     if not rows or len(rows) > 24:
         raise ValueError(f'Unsupported evidence layout: {title} ({len(rows)} rows)')
-    grid = table(title, headers, rows, note)
-    if len(rows) >= 18:
-        grid = r"{\renewcommand{\arraystretch}{1.05}" + grid + "}"
+    grid = (long_table(title, headers, rows, note, spacing=1.02, leading=10.5) if breakable
+            else table(title, headers, rows, note, compact=True))
     return group, grid, paragraphs, second
 
 
@@ -246,7 +246,7 @@ def inference():
             ((z,integer(r.requested),integer(r.inserted),f'{r.spent_pct:.2f}%',dec(r.proxy_per_100),dec(lower.loc[z,'proxy_per_100']),signed(diff[z])) for z,r in m.iterrows()),
             'replay-capacity-rebuilt；效率 0.70；请求、实际、投入率列为均值打分规则，末三列单位为代理分钟／百实际投入分钟。',
             f'均值规则投入率最低的月份为 {u}（{m.spent_pct.min():.2f}%）。相对均值打分，保守方案在 {diff.gt(0).sum()} 个观测月分数较高；整体投入接近并不能说明两规则把分钟放在同一批单位。',
-            '把请求与实际上限分开保存后，可以复核“未放入导致少算分钟”和“同样分钟分给不同场景”两类差距。现场运行还要比较最大单元所占份额，并保存未满足容量的原因。')
+            '把请求与实际上限分开保存后，可以复核“未放入导致少算分钟”和“同样分钟分给不同场景”两类差距。现场运行还要比较最大单元所占份额，并保存未满足容量的原因。', breakable=True)
 
 
 def supplement(volume, title='专题复算与分组对照'):
@@ -254,7 +254,7 @@ def supplement(volume, title='专题复算与分组对照'):
     opener = r'\ContinuedChapter' if volume in (1, 3) else r'\chapter'
     chunks = []
     if volume in (1, 3):
-        chunks.append(r'\Needspace{'+('105mm' if volume == 1 else '132mm')+'}')
+        chunks.append(r'\Needspace{50mm}')
     chunks.append(opener+'{'+tex(title)+'}')
     # Keep the full time-series evidence, with targeted examples of extreme months.
     # Repeated subgroup grids can be recovered from the frozen source tables.

@@ -210,7 +210,7 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
         doc = Document(docx)
         assert len(doc.paragraphs) >= 300, 'Word prose/headings should remain editable paragraphs'
         assert '读图要点' not in ''.join(paragraph.text for paragraph in doc.paragraphs), 'Obsolete reading-tip label remains in Word'
-        assert len(doc.tables) >= 80, 'Report tables should remain native Word tables'
+        assert len(doc.tables) >= 93, 'Report tables should remain native Word tables'
         assert len(doc.sections) >= 4
         assert any(int(col.get(W + 'num', '1')) == 2
                    for section in doc.sections
@@ -258,7 +258,10 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
         assert sum('封面' in descr for descr in descriptions) == 1 and sum('封底' in descr for descr in descriptions) == 1
         for descr, width, height in figure_sizes:
             if descr.split('.', 1)[0] in expected_figures:
-                assert width <= 3.05 and height <= 2.50, (descr[:60], width, height)
+                # Four-panel plates need vertical space for separate axis labels.
+                key = descr.split('.', 1)[0]
+                max_height = {'P05': 67/25.4, 'P36': 77/25.4}.get(key, 2.50)
+                assert width <= 3.05 and height <= max_height + .001, (descr[:60], width, height)
         media = {name: name for name in package.namelist() if name.startswith('word/media/')}
         dimensions = {}
         for name in media:

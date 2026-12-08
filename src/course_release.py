@@ -35,6 +35,8 @@ def git_blob(data):
 
 FINAL_SOURCES=('README.md','docs/data-dictionary.md','src/course_release.py',
                'src/research/edition.py','src/research/edition_narrative.py','src/research/edition_workpapers.py',
+               'src/research/editorial_style.py','src/research/editorial_appendix.py','src/research/final_report.py',
+               'docs/publication/final-study-body.tex',
                'src/research/final_study.py','src/research/final_vectors.py','src/research/fixed_word.py',
                'src/research/report_chart_release.py','src/research/pages_release.py','docs/publication/editorial-study.tex',
                'docs/publication/final-study/README.md','tests/verify_final_study.py',
@@ -192,6 +194,20 @@ def publish(files, reports, *, labs_only=False, report_only=None):
     catalog=read_old('assets/catalog.js')
     catalog,n=re.subn(rb'window\.REPORT_FILES=.*?;\s*$',b'window.REPORT_FILES='+encoded(manifest['reports'])+b';\n',catalog,flags=re.S)
     if n!=1: raise ValueError('Expected the existing report navigation metadata')
+    if '5' in reports:
+        # The supplemental targets are physical page numbers tied to the
+        # exact PDF. Change them in the very same commit as the downloads.
+        from src.research.final_study import supplement_page_index
+        index = supplement_page_index(FINAL_PROOF/'05.pdf', require_all=True)
+        if index['sha256'] != reports['5']['sha256']:
+            raise ValueError('Supplement page index refers to another PDF edition')
+        prefix = b'window.FLIGHT_EDITION='
+        edition, report_files = catalog.split(b'\nwindow.REPORT_FILES=', 1)
+        if not edition.startswith(prefix) or not edition.endswith(b';'):
+            raise ValueError('Expected the existing workbench catalogue')
+        workbench = json.loads(edition[len(prefix):-1])
+        workbench['finalSupplements'] = index
+        catalog = prefix + encoded(workbench) + b';\nwindow.REPORT_FILES=' + report_files
     files['assets/catalog.js']=catalog
     manifest['files'].update({p:checksum(data) for p,data in files.items()})
     manifest.pop('release',None);manifest['release']=checksum(encoded(manifest))[:16]
@@ -272,7 +288,7 @@ def publish(files, reports, *, labs_only=False, report_only=None):
 
 
 def verify_web(manifest, attempts=21):
-    revision='?course='+manifest['release']; check=['index.html','workbench.html','course-reports.html','assets/course-routes.js','assets/final-plates.js','assets/workbench.css','assets/workbench.js',
+    revision='?course='+manifest['release']; check=['index.html','workbench.html','course-reports.html','assets/course-routes.js','assets/catalog.js','assets/final-plates.js','assets/workbench.css','assets/workbench.js',
            *[v['path'] for v in manifest['reports'].values()],*[v['word'] for v in manifest['reports'].values()],
            'docs/publication/course-reports/covers/05-front.jpg','docs/publication/course-reports/covers/05-back.jpg']
     def verify(path):

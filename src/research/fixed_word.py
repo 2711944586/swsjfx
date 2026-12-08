@@ -120,8 +120,20 @@ def source_ast(build):
     body=re.sub(r'\\setlength\s*\{[^{}]*\}\s*\{[^{}]*\}','',body)
     for key,value in sorted(defs(evidence).items(),key=lambda item:-len(item[0])):
         body=re.sub(r'\\'+re.escape(key)+r'(?:\{\})?',lambda _m,v=value:v,body)
+    def import_longtable(match):
+        title, header, rows = match.groups()
+        # Word repeats the first native row automatically. Drop TeX's separate
+        # continuation header before Pandoc reads the cells and numeric values.
+        return ('\n'+r'\textbf{'+title+'}\n\n'+r'\begin{tabular}{}'+'\n'
+                +header+rows+r'\end{tabular}')
+
+    body = re.sub(
+        r'(?ms)^\\begin\{longtable\}[^\n]+\n\\caption\{([^\n]*)\}\\\\\n'
+        r'(.*?)\\endfirsthead.*?\\endlastfoot(.*?)^\\end\{longtable\}',
+        import_longtable, body,
+    )
     body=body.replace(r'\begin{tabularx}{\linewidth}',r'\begin{tabular}').replace(r'\end{tabularx}',r'\end{tabular}')
-    body=re.sub(r'\\begin\{(?:tabular|longtable)\}\s*\{[^{}]*\}',r'\begin{tabular}{l}',body)
+    body=re.sub(r'\\begin\{tabular\}\s*\{[^{}]*\}', lambda _: r'\begin{tabular}{}', body)
     body=re.sub(r'\\(?:toprule|midrule|bottomrule|hline|endhead|endfirsthead|endfoot|endlastfoot)\b(?:\[[^]]*\])?','',body)
     body=re.sub(r'\\multicolumn\s*\{\d+\}\s*\{[^{}]*\}\s*','',body)
     prefix=r"""\documentclass{ctexrep}
@@ -149,7 +161,9 @@ def text_of(nodes):
         elif kind=='LineBreak':parts.append('\n')
         elif kind in ('Strong','Emph','SmallCaps'):parts.append(text_of(value))
         elif kind=='Span':parts.append(text_of(value[1]))
-        elif kind=='Quoted':parts.append(text_of(value[1]))
+        elif kind=='Quoted':
+            opening, closing = ('‘', '’') if value[0]['t'] == 'SingleQuote' else ('“', '”')
+            parts.append(opening + text_of(value[1]) + closing)
         elif kind=='Math':parts.append(value[1])
         elif kind=='Code':parts.append(value[1])
         elif kind=='Link':parts.append(text_of(value[1]))
@@ -291,20 +305,27 @@ def border(cell):
         node=OxmlElement('w:'+edge);node.set(qn('w:val'),'single');node.set(qn('w:sz'),'4');node.set(qn('w:color'),'D5DCE1');edges.append(node)
 
 
-def add_table(doc,rows):
+def add_table(doc,rows,*,appendix=False):
     if not rows:return
     ncol=max(len(r) for r in rows);table=doc.add_table(rows=len(rows),cols=ncol);table.alignment=WD_TABLE_ALIGNMENT.CENTER;table.autofit=True
-    size=8 if ncol<=3 else 7.2 if ncol<=5 else 6.6
+    size = 8.5 if appendix else (8 if ncol <= 3 else 7.2 if ncol <= 5 else 6.6)
+    row_padding = Pt(0.35 if appendix else 1)
+    # Reprint the column headings when a native table flows onto another page.
+    table.rows[0]._tr.get_or_add_trPr().append(OxmlElement('w:tblHeader'))
     for i,row in enumerate(rows):
         for j,value in enumerate(row):
             cell=table.cell(i,j);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER;cell.text='';p=cell.paragraphs[0]
-            p.paragraph_format.space_before=Pt(1);p.paragraph_format.space_after=Pt(1);p.paragraph_format.line_spacing=Pt(size+2)
+            p.paragraph_format.space_before=row_padding;p.paragraph_format.space_after=row_padding;p.paragraph_format.line_spacing=Pt(size+2)
+            p.paragraph_format.first_line_indent=Pt(0)
             p.alignment=WD_ALIGN_PARAGRAPH.LEFT if j==0 else WD_ALIGN_PARAGRAPH.CENTER
             setfont(p.add_run(value),size,i==0,'191D20' if i==0 else '25292D')
             border(cell)
             if i==0:
                 sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E8EEF2');cell._tc.get_or_add_tcPr().append(sh)
-    doc.add_paragraph().paragraph_format.space_after=Pt(1)
+    gap = doc.add_paragraph().paragraph_format
+    gap.space_after = Pt(1)
+    if appendix:
+        gap.line_spacing = Pt(2)
 
 
 def toc(doc):
@@ -330,7 +351,7 @@ def add_figure(doc, entry, caption, key):
     png, _ = entry
     with Image.open(png) as image:
         width, height = image.size
-    height_mm = 39 if "-" in key else 55
+    height_mm = {"P36": 77, "P05": 67}.get(key, 39 if "-" in key else 55)
     scale = min(Pt(min(COLUMN, 216)) / width, Pt(height_mm * 72 / 25.4) / height)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -369,12 +390,19 @@ def to_word(ast,images,build,result,title):
     body_section=None
     def flow_section(count):
         sec=doc.add_section(WD_SECTION.CONTINUOUS);sec.page_width=Pt(WIDTH);sec.page_height=Pt(HEIGHT);sec.left_margin=sec.right_margin=Pt(SIDE);sec.top_margin=Pt(TOP);sec.bottom_margin=Pt(BOTTOM);sec.header_distance=Pt(24);sec.footer_distance=Pt(24);columns(sec,count);return sec
+    def start_appendices():
+        # Consecutive audit tables can share pages without balancing short
+        # runs of two-column text between each pair of tables.
+        if not state['appendix']:
+            state['appendix'] = True
+            page_number(flow_section(1), False, restart=False)
+
     def handle(block):
         nonlocal body_section
         kind=block['t']
         if kind=='Header':
             level,_,inlines=block['c'];text=text_of(inlines).strip()
-            if APPENDIX_MARKER in text:state['appendix']=True;return
+            if APPENDIX_MARKER in text:start_appendices();return
             if text in ('摘要','Abstract','目录') or text.lower().startswith('references'):
                 sty='Heading 1';display=text
             elif level<=1:
@@ -408,6 +436,8 @@ def to_word(ast,images,build,result,title):
                     p.paragraph_format.page_break_before = True
                 if sty=='Heading 1' and text not in ('摘要','Abstract','目录') and text.lower()!='references':p.paragraph_format.page_break_before=True
                 if text=='研究问题与运行数据基础':p.paragraph_format.page_break_before=False
+                if sty == 'Heading 1' and state['appendix'] and state['app'] in (2, 3, 4):
+                    p.paragraph_format.page_break_before = False
                 setfont(p.add_run(display),19 if sty=='Heading 1' else 12.5 if sty=='Heading 2' else 10.8,True,'191D20','SimHei')
             if text=='目录' and not state['toc']:
                 toc(doc);state['toc']=True
@@ -417,11 +447,11 @@ def to_word(ast,images,build,result,title):
             if any(c in ('tabular','longtable','tabularx') for c in attr[1]):
                 rows=table_rows(block)
                 if rows:
-                    wide=len(rows[0])>=5 and state['body']
+                    wide=len(rows[0])>=5 and state['body'] and not state['appendix']
                     if wide:
                         # Reserve the full text width only for genuinely wide evidence tables.
                         section=flow_section(1);page_number(section,False,restart=False)
-                    add_table(doc,rows);state['tables']+=1
+                    add_table(doc,rows,appendix=state['appendix']);state['tables']+=1
                     if wide:
                         section=flow_section(2);page_number(section,False,restart=False)
                 return
@@ -433,7 +463,7 @@ def to_word(ast,images,build,result,title):
                 if body_section is None:
                     body_section=doc.add_section(WD_SECTION.NEW_PAGE);columns(body_section,2);page_number(body_section,False)
                 state['body']=True;return
-            if APPENDIX_MARKER in text:state['appendix']=True;return
+            if APPENDIX_MARKER in text:start_appendices();return
             if TOC_MARKER in text:
                 if not state['toc']:toc(doc);state['toc']=True
                 return
@@ -446,11 +476,10 @@ def to_word(ast,images,build,result,title):
             if not text:return
             p=doc.add_paragraph()
             if not state['body']:
-                # Keep the reading guide below the contents on its own front-matter page.
                 p.paragraph_format.line_spacing = Pt(15)
                 p.paragraph_format.space_after = Pt(3)
             elif state['appendix']:
-                p.paragraph_format.line_spacing = Pt(15.2)
+                p.paragraph_format.line_spacing = Pt(14)
                 p.paragraph_format.space_after = Pt(3)
             for node in nodes:
                 t=node['t'];val=node.get('c')
@@ -458,6 +487,7 @@ def to_word(ast,images,build,result,title):
                 elif t in ('Str',):setfont(p.add_run(val))
                 elif t=='Strong':setfont(p.add_run(text_of(val)),bold=True)
                 elif t=='Emph':p.add_run(text_of(val)).italic=True
+                elif t=='Quoted':setfont(p.add_run(text_of([node])))
                 elif t=='Math':setfont(p.add_run(math_text(val[1])),size=9.5,latin='Cambria Math')
                 elif t=='Code':setfont(p.add_run(val[1]),size=9,latin='Consolas')
                 elif t=='Link':setfont(p.add_run(text_of(val[1])),color='1D526D')

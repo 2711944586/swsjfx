@@ -53,6 +53,8 @@
 \expandafter\def\csname StudyHeightS01\endcsname{48mm}
 \expandafter\def\csname StudyHeightS03\endcsname{48mm}
 \expandafter\def\csname StudyHeightP13\endcsname{49mm}
+\expandafter\def\csname StudyHeightP36\endcsname{77mm}
+\expandafter\def\csname StudyHeightP05\endcsname{67mm}
 \newcommand{\StudyImage}[2]{%
   \edef\studyheight{\ifcsname StudyHeight#1\endcsname\csname StudyHeight#1\endcsname\else55mm\fi}%
   \includegraphics[width=\linewidth,height=\studyheight,keepaspectratio]{charts/#1-column.pdf}}
