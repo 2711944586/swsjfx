@@ -49,7 +49,8 @@ TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','d
       'scripts/update-publication.ps1','tests/verify_course_reports.py','tests/verify_course_site.py',
       'tests/verify_landing.py','tests/verify_workbench.py','tests/verify_final_study.py',
       'src/research/final_study.py','docs/publication/final-study/artwork.json',
-      'docs/publication/final-study-body.tex','docs/publication/editorial-study.tex','docs/publication/final-study/README.md')
+      'docs/publication/final-study-body.tex','docs/publication/editorial-study.tex','docs/publication/final-study/README.md',
+      'docs/audit/editorial-review.md')
 
 
 def checksum(data): return hashlib.sha256(data).hexdigest()

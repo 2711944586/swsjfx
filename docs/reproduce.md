@@ -24,7 +24,7 @@ Git 中的 `data/snapshot/research.json.gz` 和 `scenario-monthly.csv.gz` 是无
 | 单独构建交互工作台 | `python -m src.research.edition --site-only` | 打开 `.build/workbench/index.html` 进入首页，或打开 `workbench.html` 直接浏览五册报告及图表 |
 | 从本地冻结输入复算 | `pwsh -NoProfile -File ./scripts/rebuild-research.ps1` | DuckDB 分区复算、推断、模型、缓存边回放、中国归档校验及新版校样 |
 
-将 `.build/workbench/` 整个目录放到静态站点。首页 `index.html` 内嵌字体、机场照片、样式与动画代码，动态视频使用远程地址，离线时显示机场照片。`workbench.html` 读取相对路径下的字体、图表和交互库，支持离线阅读。网站只需要 `assets/` 和 `charts/` 中的绘图数据及前端库，不需要 Python、Shiny 服务或源归档。可选用 `python -m http.server 8790 --bind 127.0.0.1 --directory .build/workbench` 测试 HTTP 访问。历史发布脚本 `scripts/publish-pages.ps1` 只支持 `.build/site/`，不用于新版工作台。
+将 `.build/workbench/` 整个目录放到静态站点。首页 `index.html` 内嵌字体、机场照片、样式与动画代码，动态视频使用远程地址，离线时显示机场照片。`workbench.html` 读取相对路径下的字体、图表和交互库，支持离线阅读。网站只需要 `assets/` 和 `charts/` 中的绘图数据及前端库，不需要 Python、Shiny 服务或源归档。可选用 `python -m http.server 8790 --bind 127.0.0.1 --directory .build/workbench` 测试 HTTP 访问。当前工作台通过 `src.research.pages_release` 发布。
 
 ## GitHub Pages
 
@@ -37,10 +37,18 @@ python tests/verify_workbench.py
 python -m src.research.pages_release --frontend-only --push
 ```
 
-前端发布要求正式成品和图表数据的摘要与线上一致。去掉 `--push` 只生成 `.build/pages/`，不改远程。更新报告或图册、但不改变任何交互数据时，运行：
+前端发布要求正式成品和图表数据的摘要与线上一致。去掉 `--push` 只生成 `.build/pages/`，不改远程。五册报告更新时可保留线上交互图数据。按下列顺序构建脱敏校样、校订页码索引并发布：
 
 ```powershell
-python -m src.research.edition --site-only
+$env:PYTHONPATH = (Get-Location).Path
+python -m src.course_reports --public
+python -m src.research.final_study --public
+python tests/verify_course_reports.py --public --word-render
+python tests/verify_final_study.py --public --word-render --pdf .build/research/editorial/public/05.pdf --docx ".build/research/editorial/public/05-期末研究报告.docx"
+python -m src.course_pdf_index --output web/edition/course-pdf-pages.json
+python -m src.research.edition --site-only --public-proofs
+python tests/verify_landing.py
+python tests/verify_workbench.py
 python tests/verify_course_site.py --site .build/workbench
 python -m src.course_release --push
 ```
@@ -131,8 +139,9 @@ Python 3.11+，依赖见 `requirements.txt`。排版需要 XeLaTeX、ctex、中�
 ## 本地 BTS 下载缓存
 
 新版报告、图表与工作台从 `data/research/tables/`、`data/research/audit/` 和 `data/figure-data/` 的冻结结果重建。原始 BTS ZIP 下载副本并不是该出版流程的输入。恢复取证时，按 `data/manifest/acquisition.json` 的产品、月分区和来源重新取得 ZIP，再与 `data/research/audit/archive-verification.json` 对应的 SHA-256 核对；产品重新发布后，若摘要不同不得称作原始冻结副本。没有 ZIP 的机器不能执行原文件 CRC、列头或 SHA-256 的当次复核，也不能直接运行从 ZIP 起步的重建步骤。衍生的 Parquet、其他来源原件和全部冻结结果应继续保留。
-## 目录与命名
 
-交付 PDF 只保存在 `reports/`。校样和可复用矢量图存放于 `.build/research/editorial/`；离线站点为 `.build/workbench/`，带公开 PDF 的部署包为 `.build/pages/`。旧版校样、重复渲染图和临时测试目录不必留在交付树，旧版命令如仍需使用，应重新生成其输出。不要清理 `data/` 或目录清单引用的历史图源。版面复核可运行 `python tests/measure_page_density.py`。工具先屏蔽背景，再测量版心上下留白，用于定位需人工复核的页面。
+## 出版文件与构建目录
 
-统一用 `reports/01-…` 至 `reports/05-…` 作为五册成品路径，同一册 PDF 和 Word 保持同名。站点前端放 `web/edition/`，新增交互图规格放 `src/research/report_charts.py`，验收脚本放 `tests/`。临时预览放入对应任务的 `.build/` 子目录，不以 `new`、`final`、`最新版` 等后缀在 `reports/` 保留并行副本。留存公开版校验基线、现行校样和正在修订的文件；仅删除可按已有入口重建、且无现行引用的旧站生成件和临时渲染。
+`reports/` 集中存放五册正式 PDF 和 Word。前四册正文在 `docs/publication/course-reports/`，第五册正文在 `docs/publication/final-study-body.tex`。网站源码在 `web/edition/`，交互图规格在 `src/research/report_charts.py`。
+
+`.build/course-reports/` 和 `.build/research/editorial/` 保存校样及图件缓存。`.build/workbench/` 是离线站点，`.build/pages/` 是部署包。`python tests/measure_page_density.py` 可以在屏蔽背景后测量 PDF 版心的上下留白，辅助定位需要翻页查看的位置。完成验证及发布后，可清理 `.build/` 中的校样、日志和站点副本。长期保留的文件检查值在 `docs/audit/public-reports.json` 和 `data/research/audit/edition-publication.json`。保存于 `data/` 的冻结结果、原始归档和逐行分区根据用途管理。
