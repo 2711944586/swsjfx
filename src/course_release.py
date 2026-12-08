@@ -217,9 +217,6 @@ def publish(files, reports, *, labs_only=False, report_only=None):
         workbench['finalSupplements'] = index
         catalog = prefix + encoded(workbench) + b';\nwindow.REPORT_FILES=' + report_files
     files['assets/catalog.js']=catalog
-    manifest['files'].update({p:checksum(data) for p,data in files.items()})
-    manifest.pop('release',None);manifest['release']=checksum(encoded(manifest))[:16]
-    files['publication/manifest.json']=encoded(manifest)+b'\n'
     if report_only=='01':
         for name in ('src/course_reports.py','src/course_word.py','src/course_release.py','tests/verify_course_reports.py'):
             files[name]=(ROOT/name).read_bytes()
@@ -247,6 +244,9 @@ def publish(files, reports, *, labs_only=False, report_only=None):
             files['web/edition/'+p]=(ROOT/'web/edition'/p).read_bytes()
         for p in SOURCE.rglob('*'):
             if p.is_file(): files[p.relative_to(ROOT).as_posix()]=p.read_bytes()
+    manifest['files'].update({p:checksum(data) for p,data in files.items()})
+    manifest.pop('release',None);manifest['release']=checksum(encoded(manifest))[:16]
+    files['publication/manifest.json']=encoded(manifest)+b'\n'
     forbidden=('.build/','data/raw/','data/warehouse/','封面封底/')
     assert all(not p.startswith(forbidden) and len(data)<26*1024**2 for p,data in files.items())
     desired={p:git_blob(data) for p,data in files.items()}
@@ -296,7 +296,7 @@ def publish(files, reports, *, labs_only=False, report_only=None):
 
 
 def verify_web(manifest, attempts=21):
-    revision='?course='+manifest['release']; check=['index.html','workbench.html','course-reports.html','assets/course-routes.js','assets/catalog.js','assets/final-plates.js','assets/workbench.css','assets/workbench.js',
+    revision='?course='+manifest['release']; check=['index.html','workbench.html','course-reports.html','assets/course-routes.js','assets/catalog.js','assets/final-plates.js','assets/workbench.css','assets/workbench.js','assets/course-pdf-pages.js',
            *[v['path'] for v in manifest['reports'].values()],*[v['word'] for v in manifest['reports'].values()],
            'docs/publication/course-reports/covers/05-front.jpg','docs/publication/course-reports/covers/05-back.jpg']
     def verify(path):
