@@ -491,6 +491,7 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH, *, public=False):
     edition=json.loads(json_text(dict(charts=[],reports=docs,figureRefs=figure_refs,
         snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'])))
     from src.course_site import generate_site, report_metadata, report_paths
+    from .final_study import supplement_page_index
     final_pdf, _ = report_paths('05', REPORT_NAMES[-1], public=public)
     if public:
         names = fitz.open(final_pdf)
@@ -503,12 +504,23 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH, *, public=False):
         finally:
             names.close()
     destinations=final_destinations(final_pdf,require_all=False) if final_pdf.is_file() else {}
+    if final_pdf.is_file():
+        index = supplement_page_index(final_pdf, require_all=public)
+        edition['finalSupplements'] = index
+        chapters = edition['reports']['5']['chapters']
+        listed = {key for chapter in chapters for key in chapter['ids']}
+        for key, entry in index['charts'].items():
+            if key not in listed:
+                chapters[entry['chapter']]['ids'].append(key)
+    final_charts = {key for chapter in edition['reports']['5']['chapters'] for key in chapter['ids']}
     additions=build_report_charts()
     new_rows=[]
     for ident,f in (*atlas.items(),*additions.items()):
         added=ident in additions
         kinds=list(dict.fromkeys(CANONICAL_KIND.get(k,k) for k in f.kinds))
-        reports=([lab(ident),5] if ident in destinations else [lab(ident)]) if added else [n for n in ids if ident in ids[n]]
+        reports = [lab(ident)] if added else [n for n in ids if n != 5 and ident in ids[n]]
+        if ident in final_charts or ident in destinations:
+            reports.append(5)
         rows=new_rows if added else edition['charts']
         rows.append(dict(id=ident,title=f.title,kinds=kinds,encoding=f.kinds,sources=f.sources,
                          note=f.note,text=f.text,argument={n:r[ident] for n,r in READING.items() if ident in r},reports=reports,height=f.height))

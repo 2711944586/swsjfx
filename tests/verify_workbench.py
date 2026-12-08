@@ -481,6 +481,32 @@ def check_course_pdf_index(browser):
     page.close()
 
 
+def check_final_supplement_links(browser):
+    import fitz
+
+    page = browser.new_page(reduced_motion='reduce')
+    open_chart(page, 5, 'E14')
+    index = page.evaluate('FLIGHT_EDITION.finalSupplements')
+    assert len(index['charts']) == 15
+    assert index['sha256'] == page.evaluate('REPORT_FILES[5].sha256')
+    with fitz.open(SITE / 'publication' / '05.pdf') as pdf:
+        for key, entry in index['charts'].items():
+            open_chart(page, 5, key)
+            page.locator('#figure-provenance summary').click()
+            link = page.locator('#figure-pdf-ref')
+            expect(link).to_have_attribute('href', f"publication/05.pdf#page={entry['page']}")
+            expect(link).to_contain_text(entry['id'])
+            text = re.sub(r'\s+', '', pdf[entry['page'] - 1].get_text())
+            assert f"补充图{entry['id']}（" in text, (key, entry)
+    open_chart(page, 5, 'E14')
+    page.evaluate("REPORT_FILES[5].sha256 = '0'.repeat(64)")
+    page.evaluate("location.hash = '#report=5&chart=A05'")
+    expect(page.locator('#figure-code')).to_contain_text('A05')
+    page.locator('#figure-provenance summary').click()
+    expect(page.locator('#figure-pdf-ref')).to_be_hidden()
+    page.close()
+
+
 def check_added_report_charts(browser):
     page = browser.new_page(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
     inputs = {'E14': '01-03', 'E15': '01-17', 'E16': '02-16', 'E17': '03-30', 'E18': '04-23'}
@@ -579,6 +605,7 @@ def main():
         check_same_slot_compare(browser)
         check_course_pdf_index(browser)
         check_added_report_charts(browser)
+        check_final_supplement_links(browser)
         check_interruptible_photo_fade(browser)
         page = browser.new_page(viewport={'width': 1440, 'height': 1000}, accept_downloads=True)
         errors = []

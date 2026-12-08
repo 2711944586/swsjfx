@@ -650,11 +650,16 @@
     const pdf=window.REPORT_FILES?.[report],pdfLink=$('figure-pdf-ref');
     const index=window.COURSE_PDF_INDEX?.[report];
     const page=index&&index.sha256===pdf?.sha256?index.charts[key]:null;
-    pdfLink.hidden=!pdf||(!dest&&!page);
+    const supplements=report===5?window.FLIGHT_EDITION.finalSupplements:null;
+    const supplement=supplements?.sha256===pdf?.sha256?supplements?.charts[key]:null;
+    pdfLink.hidden=!pdf||(!dest&&!page&&!supplement);
     if(pdf&&dest){pdfLink.href=`${pdf.path}#nameddest=${dest}`;pdfLink.textContent=`期末报告原图 · 图 ${dest.slice(7)} ↗`;}
     else if(pdf&&page){
       pdfLink.href=`${pdf.path}#page=${page.page}`;
       pdfLink.textContent=page.figure?`报告原图 · ${page.figure} ↗`:`报告相关论述 · § ${page.section} ↗`;
+    }else if(pdf&&supplement){
+      pdfLink.href=`${pdf.path}#page=${supplement.page}`;
+      pdfLink.textContent=`期末报告补充图 ${supplement.id} ↗`;
     }else pdfLink.removeAttribute('href');
     const phase=report===5?window.finalPlateIndex?.[key]:null;
     const route=phase?`course-reports.html#final-${phase}`:report===5?null:window.courseReportURL?.(report,key);

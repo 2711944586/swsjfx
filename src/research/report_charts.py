@@ -60,7 +60,9 @@ def add_to_catalog(edition, rows, destinations):
         for number, chapter in zip((lab(key), 5), chapters):
             if number == 5 and key not in destinations:
                 continue
-            edition['reports'][str(number)]['chapters'][chapter]['ids'].append(key)
+            chapters_for_volume = edition['reports'][str(number)]['chapters']
+            if not any(key in entry['ids'] for entry in chapters_for_volume):
+                chapters_for_volume[chapter]['ids'].append(key)
     edition['charts'].extend(rows)
     edition['figureRefs'].update(destinations)
     edition['kinds'] = len({kind for row in edition['charts'] for kind in row['kinds']})

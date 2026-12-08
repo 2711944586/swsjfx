@@ -18,7 +18,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote, unquote
 from urllib.request import Request, urlopen
 
-from src.project_paths import BUILD
+from src.project_paths import BUILD, ROOT
 from .edition import PHOTO_ASSETS, PLATE_ASSETS
 
 REPO = '2711944586/swsjfx'
@@ -112,6 +112,13 @@ def prepare(*, from_build=False, frontend_only=False, charts_only=False, site=SI
         if any(checked[k]!=reports['5'][k] for k in ('sha256','word_sha256')):
             raise ValueError('Promote the verified local PDF and Word together before staging Pages')
     files['assets/catalog.js'] = edition.encode('utf-8') + b'\nwindow.REPORT_FILES=' + encoded(reports) + b';\n'
+    if frontend_only:
+        # Publish the source that recreates the report navigation and its checks.
+        for path in ('README.md', 'docs/reproduce.md', 'web/edition/workbench.js',
+                     'src/research/edition.py', 'src/research/final_study.py',
+                     'src/research/report_charts.py', 'src/research/pages_release.py',
+                     'tests/verify_workbench.py'):
+            files[path] = (ROOT / path).read_bytes()
     # A frontend publication must retain entries owned by the course-report release.
     hashes = dict(deployed['files']) if deployed else {}
     hashes.update({k:checksum(v) for k,v in files.items()})

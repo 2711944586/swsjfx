@@ -66,6 +66,8 @@ python -m src.research.pages_release --push
 
 发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。发布回执 `.build/course-reports/receipt.json` 记录远程提交及线上散列验收。只更新交互图及工作台、保留五册报告时，先通过工作台验收，再运行 `python -m src.research.pages_release --charts-only --push`；该模式要求保留全部已发布图号，并禁止替换 PDF/Word。只有在确实要同时更新公开报告和整套站点数据时，才使用 `python -m src.research.pages_release --push`。
 
+第五册补充图的页码由报告 PDF 的印刷图注生成，链接只用于 SHA-256 相同的版本。修改补充图导航后，使用 `python -m src.research.edition --site-only --public-proofs` 生成包含公开版页码的站点，验收首页和工作台后按前端发布流程部署。
+
 ### 仅补报告同源交互图
 
 | 工作台图号 | 实验报告原图 | 第 05 册本地 / 线上附录图号 |

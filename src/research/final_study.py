@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from base64 import b64decode
+from bisect import bisect_right
 import json
 import re
 from pathlib import Path
@@ -95,6 +96,32 @@ def supplement_pair_command(first, second):
     return r'\StudySupplementPair{'+'}{'.join(arguments)+'}'
 
 
+def supplement_page_index(pdf, *, require_all=False):
+    """Locate the printed supplement labels in this exact PDF edition."""
+    chart_by_plate = SUPPLEMENT_CHARTS
+    entries = {}
+    with fitz.open(pdf) as paper:
+        chapter_pages = [page for level, title, page in paper.get_toc()
+                         if level == 1 and re.match(r'^第[一二三四五六七八]章', title)]
+        for page in paper:
+            text = re.sub(r'\s+', '', page.get_text())
+            for match in re.finditer(r'补充图(0[1-4]-\d{2})（第0[1-4]册图\d+\.\d+）', text):
+                ident = match[1]
+                if ident not in chart_by_plate:
+                    continue
+                key = chart_by_plate[ident]
+                if key in entries:
+                    raise ValueError(f'Supplement {ident} appears more than once in {pdf.name}')
+                page_number = page.number + 1
+                chapter = bisect_right(chapter_pages, page_number) - 1
+                if chapter < 0:
+                    raise ValueError(f'Supplement {ident} has no numbered chapter in {pdf.name}')
+                entries[key] = {'id': ident, 'page': page_number, 'chapter': chapter}
+    if require_all and entries.keys() != set(chart_by_plate.values()):
+        raise ValueError(f'Incomplete supplement PDF page index: {pdf.name}')
+    return {'sha256': sha256(pdf.read_bytes()).hexdigest(), 'charts': entries}
+
+
 def integrate_supplements(body):
     by_id = {plate['id']: plate for plate in plates() if plate['id'] in ANNEX_KEEP}
     placed = [key for keys in SUPPLEMENT_PLACEMENTS.values() for key in keys]
@@ -171,7 +198,7 @@ def install_art(job, ids, atlas, *, cover_mode="local"):
 def finish(pdf, qa, *, publish=False):
     output = pdf.parent / FINAL_REPORT_NAME
     companion = output.with_suffix('.docx')
-    # The report uses ~202 dpi, with PNG (not lossy JPEG) inside Word.
+    # Embed each chart as a separate high-resolution PNG with its original alpha.
     word(pdf, companion, '期末研究报告：航班延误传播与周转缓冲配置', scale=PRINT_SCALE)
     qa['word_sha256'] = sha256(companion.read_bytes()).hexdigest()
     if publish:
