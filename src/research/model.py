@@ -23,6 +23,7 @@ RULES = ('volume', 'historic_minutes', 'ridge', 'gradient')
 
 
 def build_panel(cube):
+    # 用 t-2 月记录确定候选。t 月结局在最后连接，避免影响发行集合。
     cube = cube.copy()
     cube['period'] = pd.PeriodIndex(cube['month'], freq='M')
     columns = ['period', *KEY]
@@ -51,6 +52,7 @@ def build_panel(cube):
 
 
 def evaluate(scored, label):
+    # 名额按全部候选计算，覆盖分钟的分母只取结局可用的候选。
     rows = []
     for month, m in scored.groupby('month', sort=True):
         observed = m['label_observed']
@@ -80,6 +82,7 @@ def summarize(panel):
             d = (pairs[rule] - pairs['volume']).to_numpy()
             if not len(d):
                 continue
+            # 每月先作同名额差值。连续月份组成重采样块。
             from .estimate import bootstrap
             interval,_,_=bootstrap(d[:,None],lambda z:z[...,0]/len(d),3,periods=pd.PeriodIndex(pairs.index,freq='M').asi8)
             lo, hi = interval

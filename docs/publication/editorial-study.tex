@@ -55,6 +55,10 @@
 \expandafter\def\csname StudyHeightP13\endcsname{49mm}
 \expandafter\def\csname StudyHeightP36\endcsname{77mm}
 \expandafter\def\csname StudyHeightP05\endcsname{67mm}
+% These three charts follow full-width tables on chapter opening pages.
+\expandafter\def\csname StudyHeightP21\endcsname{31mm}
+\expandafter\def\csname StudyHeightP28\endcsname{43mm}
+\expandafter\def\csname StudyHeightP38\endcsname{37mm}
 \newcommand{\StudyImage}[2]{%
   \edef\studyheight{\ifcsname StudyHeight#1\endcsname\csname StudyHeight#1\endcsname\else55mm\fi}%
   \includegraphics[width=\linewidth,height=\studyheight,keepaspectratio]{charts/#1-column.pdf}}
@@ -109,7 +113,7 @@
 \newcommand{\EvidenceSplit}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}#1#2\end{minipage}\par\SideReading{#3}\smallskip}
 \newcommand{\ContinuedChapter}[1]{\chapter{#1}}
 \newcommand{\EvidenceTopic}[1]{\section{#1}}
-% A chapter-only table of contents leaves room for the reading guide.
+% Keep the front-matter contents on one page.
 \makeatletter
 \newcommand{\StudyContents}{%
   \begingroup

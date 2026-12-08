@@ -12,7 +12,7 @@ python scripts/restore-snapshots.py
 
 Git 中的 `data/snapshot/research.json.gz` 和 `scenario-monthly.csv.gz` 是无损压缩副本。脚本用大小和 SHA-256 校验展开结果，不覆盖内容不同的已有文件。更新冻结快照时，压缩副本和 `compressed-snapshots.json` 要同步提交；其余分析和绘图文件无需还原。
 
-`docs/publication/frozen/` 仅留作历史校样，不是当前交付的编译入口。要更新期末报告的文字或复算图，修改 TeX、`src/research/` 或对应冻结源表，而不是编辑生成的 PDF。
+期末报告由 `docs/publication/final-study-body.tex`、`editorial-study.tex` 和 `src/research/` 生成。图件与复算表按冻结源表重新组装，校样写入 `.build/`。
 
 ## 主工作流
 
@@ -64,7 +64,7 @@ python tests/verify_workbench.py
 python -m src.research.pages_release --push
 ```
 
-发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。发布回执 `.build/course-reports/receipt.json` 记录远程提交及线上散列验收。只更新交互图及工作台、保留五册报告时，先通过工作台验收，再运行 `python -m src.research.pages_release --charts-only --push`；该模式要求保留全部已发布图号，并禁止替换 PDF/Word。只有在确实要同时更新公开报告和整套站点数据时，才使用 `python -m src.research.pages_release --push`。
+发布使用允许名单，包括五册 PDF、Word、图册 SVG、站点所需资源和可重建源码。不会提交工作区中其他文件或原始数据。完整发布的回执 `.build/pages-release.json` 记录远程提交及线上散列验收。按册发布的回执位于 `.build/course-reports/receipt.json`。只更新交互图及工作台、保留五册报告时，先通过工作台验收，再运行 `python -m src.research.pages_release --charts-only --push`；该模式要求保留全部已发布图号，并禁止替换 PDF/Word。只有在确实要同时更新公开报告和整套站点数据时，才使用 `python -m src.research.pages_release --push`。
 
 第五册补充图的页码由报告 PDF 的印刷图注生成，链接只用于 SHA-256 相同的版本。修改补充图导航后，使用 `python -m src.research.edition --site-only --public-proofs` 生成包含公开版页码的站点，验收首页和工作台后按前端发布流程部署。
 

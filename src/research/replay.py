@@ -36,6 +36,7 @@ def main():
                      ['eligible','capacity_blocks','requested','inserted','proxy','max_unit_blocks'])
     capped['spent_pct']=100*capped.inserted/capped.requested
     capped['proxy_per_100']=100*capped.proxy/capped.inserted
+    # 同月各规则共享容量和预算，检查实际放置量后再比较代理分数。
     paired=capped.groupby(['month','cap_pct','efficiency'])[['eligible','inserted','requested']].nunique()
     if paired.max().max()!=1 or (capped.inserted>capped.requested).any() or (capped.proxy>capped.inserted).any():
         raise ValueError('Capacity scenarios do not share the same feasible resources')

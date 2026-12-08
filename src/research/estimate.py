@@ -243,6 +243,7 @@ def turn_effects():
         by_week = subset.groupby('operating_week')[cols].sum().sort_index()
         weeks = pd.DatetimeIndex(by_week.index).to_numpy(dtype='datetime64[D]').astype('int64') // 7
         weekly = by_week.to_numpy()
+        # 同机和异机共享同一批先序晚到、准点分母。
         def eval3(x):
             same = rate(x[...,3],x[...,1])-rate(x[...,2],x[...,0])
             other = rate(x[...,5],x[...,1])-rate(x[...,4],x[...,0])
@@ -262,6 +263,7 @@ def replay():
         raise ValueError('Fixed-budget scenarios are not paired by minutes and eligibility')
     if (data.proxy>data.inserted).any() or (data.loc[data.efficiency.eq(0),'proxy']!=0).any():
         raise ValueError('Proxy violates physical or zero-efficiency checks')
+    # 先按月、预算和效率配对，再计算各规则的分钟差。
     table = data.pivot(index=keys,columns='strategy',values='proxy_per_100').reset_index()
     table['risk_vs_uniform'] = table.risk-table.uniform
     table['risk_vs_volume'] = table.risk-table.volume

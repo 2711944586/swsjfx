@@ -29,6 +29,8 @@ AUDIT = BUILD / 'research' / 'editorial' / 'edition-audit.json'
 ALLOWED_ASSETS = ('catalog.js','course-pdf-pages.js','landing-ambient.mp4','course-reports.css','landscape.css','landscape.js','plotly.min.js','plotly-basic.min.js','plotly-basic-LICENSE.txt','surface.js','three-LICENSE.txt','three.min.js','workbench.css','workbench.js','airport.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','noto-ui-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS,*PLATE_ASSETS)
 API = 'https://api.github.com'
 WEB = 'https://2711944586.github.io/swsjfx/'
+RETIRED_DRAFTS = ('docs/audit/ai-work-log.md', 'docs/audit/prior-release-review.md')
+RETIRED_PROOFS = 'docs/publication/frozen/'
 
 
 def encoded(data):
@@ -194,8 +196,19 @@ def publish(files, manifest, *, frontend_only=False, charts_only=False, expected
         raise RuntimeError('Remote chart data or PDFs changed; frontend-only publication stopped')
     if charts_only and any(p.endswith(('.pdf','.docx')) for p in todo):
         raise RuntimeError('Chart-only publication cannot replace published reports')
-    if not todo:
+    retired = []
+    if not (frontend_only or charts_only or expected_baseline is not None):
+        # This directory held copies of the generated TeX proofs and chart PDFs.
+        retired = sorted(path for path, item in current.items()
+                         if item['type'] == 'blob' and path not in files
+                         and (path in RETIRED_DRAFTS or path.startswith(RETIRED_PROOFS)))
+        previous_charts = {path for path in current if re.fullmatch(r'charts/[PABSMED]\d{2}\.js', path)}
+        if not previous_charts.issubset(files):
+            raise RuntimeError('A full publication must retain every published interactive chart')
+    if not todo and not retired:
         return head
+    if retired:
+        print(f'Removing {len(retired)} archived proof and draft files', flush=True)
     print(f"Updating {len(todo)} publication files: {', '.join(sorted(todo))}",flush=True)
     binary = {path:data for path,data in todo.items() if path.endswith(('.pdf','.docx','.jpg','.webp','.woff2','.mp4')) or len(data)>200000}
 
@@ -214,10 +227,12 @@ def publish(files, manifest, *, frontend_only=False, charts_only=False, expected
             raise RuntimeError(f'Existing publication path is not a regular file: {path}')
         entries.append(dict(path=path,type='blob',mode='100644',**(
             {'sha':hashes[path]} if path in hashes else {'content':data.decode('utf-8')})))
+    entries.extend(dict(path=p, type='blob', mode=current[p]['mode'], sha=None) for p in retired)
     target=api('git/trees',dict(base_tree=tree,tree=entries))['sha']
     verified=api(f'git/trees/{target}?recursive=1')
     remote_files={t['path']:t['sha'] for t in verified['tree']}
-    if verified.get('truncated') or any(remote_files.get(p)!=git_blob(d) for p,d in files.items()):
+    if (verified.get('truncated') or any(remote_files.get(p)!=git_blob(d) for p,d in files.items())
+            or any(p in remote_files for p in retired)):
         raise RuntimeError('Publication tree failed byte verification')
     if api(f'git/ref/heads/{BRANCH}')['object']['sha']!=head:
         raise RuntimeError('The source branch advanced during preparation; no update performed')

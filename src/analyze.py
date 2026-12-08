@@ -138,6 +138,7 @@ def q1(conn, files, audit):
 
 
 def scenario_cube(conn, files, exclude='true'):
+    # 审核场景按出发机场和当地计划起飞时段分组，结局来自起飞延误。
     # exclude is one of the static, predeclared holdout predicates below.
     return conn.execute(f'''
         select strftime(FlightDate,'%Y-%m') as month, OriginAirportID as airport_id,

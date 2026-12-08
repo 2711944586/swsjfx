@@ -117,8 +117,15 @@ def public_files(*, labs_only=False, report_only=None):
         files['assets/course-pdf-pages.js'] = b'window.COURSE_PDF_INDEX=' + encoded(page_index) + b';\n'
         files['web/edition/course-pdf-pages.json'] = (ROOT/'web/edition/course-pdf-pages.json').read_bytes()
     if not report_only and not labs_only:
+        scan = json.loads((ROOT/'data/research/audit/scan.json').read_text(encoding='utf-8'))
+        files['docs/audit/public-reports.json'] = encoded({
+            'snapshot': scan['frozen_snapshot'],
+            'sha256': {f'reports/{name}.pdf': reports[str(i)]['sha256']
+                       for i, name in enumerate(REPORT_NAMES, 1)},
+        }) + b'\n'
         for name in set(TEXT + FINAL_SOURCES + ('src/course_pdf_index.py', 'src/research/report_charts.py',
-                                                'tests/measure_page_density.py', 'AGENTS.md')):
+                                                'tests/measure_page_density.py', 'AGENTS.md', 'src/analyze.py',
+                                                'src/research/estimate.py', 'src/research/model.py', 'src/research/replay.py')):
             files[name]=(ROOT/name).read_bytes()
         for path in (SOURCE/'README.md', SOURCE/'course-layout.tex', *(SOURCE/f'0{i}.json' for i in range(1,5))):
             files[path.relative_to(ROOT).as_posix()] = path.read_bytes()

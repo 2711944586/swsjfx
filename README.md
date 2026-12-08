@@ -1,42 +1,63 @@
 # 航班延误与周转缓冲
 
-[在线阅读与交互图表](https://2711944586.github.io/swsjfx/) · [实验图册](https://2711944586.github.io/swsjfx/course-reports.html) · [本地复现与发布](docs/reproduce.md)
+航班晚点在哪里积累？前序晚到后，哪些飞机周转值得优先核查？月度审核席位与可调整的周转时间都有限，项目分别比较名单排序和分钟配置。机场累计晚到分钟用于安排巡查规模。同机与异机配对用于定位短周转问题。月度留出以晚起飞分钟衡量审核名单的覆盖，等预算回放以代理吸收分钟比较配置规则。
 
-这项研究先定位晚到分钟集中在哪里，再用异机对照检查同机前后序的额外关联，最后在固定名额和等分钟预算下比较排序与配置规则。五册共用冻结快照 `8c153046166b`：截至 2026 年 9 月，含 348 个可读 BTS 报告月、183,494,601 条航段报告。样本不补齐缺年；回放比较的是代理吸收，不是实际节省的分钟。
+[交互工作台](https://2711944586.github.io/swsjfx/) · [五册报告图册](https://2711944586.github.io/swsjfx/course-reports.html) · [复现与发布手册](docs/reproduce.md)
 
 ## 五册报告
 
-| 册 | PDF | Word | 本册回答的问题 |
+| 册 | PDF | 可编辑 Word | 内容 |
 | --- | --- | --- | --- |
-| 01 | [商务数据采集实验报告](reports/01-商务数据采集实验报告.pdf) | [下载](reports/01-商务数据采集实验报告.docx) | 取得了哪些档案；两个来源能比到什么程度？ |
-| 02 | [商务数据预处理实验报告](reports/02-商务数据预处理实验报告.pdf) | [下载](reports/02-商务数据预处理实验报告.docx) | 哪些记录进入到港率、衔接和天气的不同分母？ |
-| 03 | [商务数据统计分析实验报告](reports/03-商务数据统计分析实验报告.pdf) | [下载](reports/03-商务数据统计分析实验报告.docx) | 延误何时、何地聚集；改用单位负担或尾部阈值后有什么变化？ |
-| 04 | [商务数据挖掘分析实验报告](reports/04-商务数据挖掘分析实验报告.pdf) | [下载](reports/04-商务数据挖掘分析实验报告.docx) | 相同名额或分钟预算下，风险规则比按量和均匀规则多获得什么？ |
-| 05 | [期末研究报告](reports/05-期末研究报告.pdf) | [下载](reports/05-期末研究报告.docx) | 八章正文与五个附录；从时序、空间、同机周转、留出排序到等预算回放给出可复核证据。 |
+| 01 | [采集实验报告](reports/01-商务数据采集实验报告.pdf) | [Word](reports/01-商务数据采集实验报告.docx) | 确定哪些月份和产品可比，从报告量回查来源档案。 |
+| 02 | [预处理实验报告](reports/02-商务数据预处理实验报告.pdf) | [Word](reports/02-商务数据预处理实验报告.docx) | 核对到港结局与取消状态，重建同机连接、异机对照及天气样本。 |
+| 03 | [统计分析实验报告](reports/03-商务数据统计分析实验报告.pdf) | [Word](reports/03-商务数据统计分析实验报告.docx) | 定位晚到分钟集中的时段和机场，区分班量、单位负担与长尾。 |
+| 04 | [挖掘分析实验报告](reports/04-商务数据挖掘分析实验报告.pdf) | [Word](reports/04-商务数据挖掘分析实验报告.docx) | 在相同名额和预算下比较审核排序与缓冲投放。 |
+| 05 | [期末研究报告](reports/05-期末研究报告.pdf) | [Word](reports/05-期末研究报告.docx) | 将延误分布、周转对照、名单覆盖和分钟回放接到运营试点。 |
 
-五册采用同一 A4 版心和浅色背景，大章另起页。第 05 册正文双栏排版，94 幅正文图和 15 幅补充图均在所属栏内居中，图注随图排版。普通柱图、折线及散点图按图面条件透出浅色页底，热图和地图保留底色。第 05 册的附录使用紧凑表格，长表在续页重复表头。Word 附录采用通栏排版。Word 保留可编辑的正文、标题、自动目录及原生表格，图表以独立图片对象插入。图册的 86 幅实验原图各有交互入口，工作台共 115 幅，可悬停查看数值、筛选、比较和导出数据。报告跳图页码随公开 PDF 重新生成。第五册的 15 幅补充图可以按章在工作台查阅，图表来源处可跳到对应 PDF 页。本机五册保留原封面署名，线上下载使用脱敏封面。
+五册按 A4 版心组织，章首另起页。第 05 册正文采用双栏，图在所在栏内居中，附录长表续页重复表头。Word 的文字、标题、目录和表格可直接编辑，图表作为独立对象插入。报告图册有 86 个实验图位，研究工作台有 115 幅交互图，可悬停查看原值、切换系列、比较和导出数据。网页跳图页码随公开版 PDF 更新。公开版使用脱敏封面，署名版在本机编译。
 
-## 文件各放在哪里
+## 数据从哪里来
 
-| 路径 | 用途 |
+五册共用冻结快照 `8c153046166b`。BTS 报告承运人档案覆盖 1987 年 10 月至 1989 年 12 月、2000 年 1 月至 2026 年 9 月，共 348 个月、183,494,601 条航段报告。营销承运人、T-100、FAA 和 NOAA 资料按共同月份、市场或机场核验。中国民航数据按官方机场年度口径汇总。
+
+| 路径 | 内容与查找方式 |
 | --- | --- |
-| `reports/` | 本机五册 PDF 与配套 Word。公开版单独使用脱敏封面构建。 |
-| `docs/publication/` | `course-reports/` 为前四册的文字、XeLaTeX 模板和 SVG；其余目录服务期末稿与历史冻结复算。 |
-| `src/research/`、`src/project_paths.py` | 冻结结果复算、报告和站点构建、发布、统一路径。 |
-| `web/edition/` | 当前工作台的前端与实拍素材。 |
-| `data/research/`、`data/snapshot/`、`data/manifest/` | 冻结分析结果、快照、血缘和审计；随项目共享。字段、类型、单位和读取方式见[数据格式说明](docs/data-dictionary.md)。 |
-| `data/figure-data/`、`docs/figures/` | 绘图输入、图表与图源；随项目共享，可直接复核和修改。 |
-| `scripts/`、`tests/` | 构建入口与验收。生成件集中到 `.build/`。 |
+| `data/raw/` | 本地来源归档及外部输入，按来源组织。下载清单和地址在 `data/manifest/`。 |
+| `data/warehouse/` | 本地逐行 Parquet 航段和周转缓存。按月读取，复算时保留来源月。 |
+| `data/manifest/` | 下载回执、表头、行数、散列及外部资料清单。从月或数据产品回查源包。 |
+| `data/snapshot/` | 汇总快照和月度场景面板。`research.json.gz` 与 `scenario-monthly.csv.gz` 是随仓库共享的压缩副本，恢复脚本校验后生成同名解压文件。 |
+| `data/research/tables/` | 报告使用的冻结分析表。`month-metrics.csv` 查月度状态和延误，`turn-effects.csv` 查同机与异机估计，`model-month.csv` 和 `model-effects.csv` 查名单覆盖，`replay-pairs.csv` 和 `replay-capacity-rebuilt.csv` 查预算与容量。 |
+| `data/research/audit/` | 数据版本、表级血缘、统计设计及复算记录。`scan.json` 记录快照标识，`lineage.json` 记录来源及文件关联。 |
+| `data/figure-data/`、`docs/figures/` | 逐图绘图数据和可打印图。按图号找同名数据和图件。 |
+| `docs/china_flight_data/` | 中国机场年表及对应来源资料。 |
+| `docs/audit/` | 图表登记、结果追溯表和公开报告校验值。 |
 
-## 构建与核对
+CSV 使用 UTF-8 和表头，Parquet 保存字段类型。比率、百分点、分钟和每百投入分钟各有单位。完整字段定义、缺失值约定、读取示例及表级统计口径见[数据集格式与字段说明](docs/data-dictionary.md)。公开仓库提供冻结汇总、绘图数据和审计。原始归档、逐行分区、本地封面和署名配置保存在工作机。
+
+## 从结果追到脚本
+
+| 环节 | 脚本与入口 |
+| --- | --- |
+| 项目路径 | `src/project_paths.py` 定义数据、出版源码、交付和临时目录，脚本从仓库根目录解析路径。 |
+| 取得和入库 | `src/acquire.py`、`src/ingest.py` 处理 BTS 月包和航段分区。`src/marketing.py`、`src/t100.py`、`src/faa.py`、`src/opsnet.py`、`src/weather.py` 处理相应外部资料。 |
+| 航段统计和同机周转 | `src/analyze.py` 计算互斥结局、时序和场景汇总。`src/turns.py` 用尾号、时序和机场重建周转，并在合格边内回放配置。 |
+| 研究复算 | `src/research/scan.py` 核对分区、复算月表。`estimate.py` 负责分层估计和时间块重采样，`model.py` 负责滞后特征、固定名额和留出评价，`replay.py` 从缓存周转复核等预算及容量结果。`scripts/rebuild-research.ps1` 按依赖顺序执行。 |
+| 01–04 出版 | `docs/publication/course-reports/01.json` 至 `04.json` 保存段落、图表与章节顺序。`course-layout.tex` 和 `print-figures/` 提供排版和图源。`src/course_reports.py` 生成 PDF，并调用 `src/course_word.py` 生成 Word。 |
+| 05 出版 | `docs/publication/final-study-body.tex` 是正文和双语摘要，`editorial-study.tex` 定义版式。`docs/publication/final-study/` 保存五册的图件匹配。`src/research/final_study.py` 组装正文、附录和图件，`fixed_word.py` 将同一稿件写成原生 Word。 |
+| 交互网站 | `web/edition/` 保存工作台、首页和静态资源。`src/research/edition.py` 组装场景和图表，`src/course_pdf_index.py` 从公开 PDF 生成页码索引。浏览器运行交互图，可静态托管。 |
+| 验收与发布 | `tests/verify_course_reports.py`、`tests/verify_final_study.py` 校验报告与 Word 校样，`tests/verify_landing.py`、`tests/verify_workbench.py` 校验站点。`src/research/pages_release.py` 按允许名单生成发布包、提交并验证线上文件。 |
+| 生成件 | `.build/` 存放 TeX 日志、图件缓存、Word 渲染、公开校样和站点发布包。正式本机成品在 `reports/`。 |
+
+## 本机编译
+
+在仓库根目录执行。前四册和期末报告使用 XeLaTeX。Word 渲染验证使用已安装的桌面 Word。字体、封面路径、依赖和按册构建命令见[复现与发布手册](docs/reproduce.md)。
 
 ```powershell
+python -m pip install -r requirements.txt
 python scripts/restore-snapshots.py
 python -m src.course_reports
 python -m src.research.final_study --publish
 python -m src.research.edition --site-only
 ```
 
-前四册的重建、字体、Word 版式和校验方法见[实验报告源码](docs/publication/course-reports/README.md)。研究工作台的交互数据另需恢复冻结快照并安装 `requirements.txt`；五册报告和工作台一起更新时，按[完整发布流程](docs/reproduce.md)构建并验收脱敏校样，再发布到 Pages。
-
-原始 BTS/FAA/天气档案及逐行 `data/warehouse/` 分区不纳入公开仓库；冻结的分析表、审计、结果快照和全部绘图输入则随仓库共享。克隆后可直接复核报告、结果和图表；若需从原始航段重新执行完整采集/清洗流程，须按来源说明另行取得相应输入。图号、来源与字典详见[新版图表设计](docs/upgrade/edition-design.md)、[图形与实拍来源](docs/upgrade/edition-design-sources.md)和[数据字典](docs/upgrade/02_data_inventory.md)。
+工作台入口为 `.build/workbench/index.html`。从冻结表复核报告只需共享数据。重新扫描全部航段或重建周转时，再根据清单恢复本地归档和分区。五册公开版和工作台同时更新时，按[完整发布流程](docs/reproduce.md#github-pages)生成脱敏校样、重建跳图页码并核对线上散列。

@@ -119,6 +119,17 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
         assert len(paper) >= 35
         assert '摘要' in ''.join(paper[1].get_text().split())
         assert 'Abstract' in paper[2].get_text()
+        assert '关键词' in paper[1].get_text() and 'Keywords' in paper[2].get_text()
+        # Keep the caption and body text above the running page number.
+        for page in list(paper)[1:-1]:
+            for block in page.get_text('dict', flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
+                for line in block.get('lines', []):
+                    y0, y1 = line['bbox'][1::2]
+                    if y1 <= page.rect.height - 54:
+                        continue
+                    text = ''.join(span['text'] for span in line['spans']).strip()
+                    is_folio = y0 >= page.rect.height - 42 and re.fullmatch(r'\d+|I{1,3}', text)
+                    assert not text or is_folio, (page.number + 1, y0, text)
         cn = re.sub(r'\s+', '', paper[1].get_text())
         en = paper[2].get_text()
         assert len(re.findall(r'[\u3400-\u9fff]', cn)) >= 260, 'Chinese abstract is too short'

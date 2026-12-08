@@ -32,16 +32,16 @@ SUPPLEMENT_CHARTS = {
     '03-02': 'S02', '04-18': 'M06', '04-19': 'D18',
 }
 SUPPLEMENT_PLACEMENTS = {
-    '数据到决策的核查顺序': ('02-02', '02-06'),
+    '各章使用的证据': ('02-02', '02-06'),
     '报告承运人版月度覆盖': ('01-03', '01-04', '01-16'),
     '从归档到配置的证据机制': ('01-06', '01-11'),
     '全体报告记录的互斥状态': ('01-12',),
     '同机重建字段缺失的月度序列': ('02-05',),
     '同机与异机对照的构造': ('02-04',),
-    '为什么同时保留极端阈值和分位数': ('02-07',),
+    '长延误的频率和深度': ('02-07',),
     '同月参照下的逐年晚点点阵': ('03-02',),
     '机场天气匹配的三种观测状态': ('02-10',),
-    '代理吸收并非运营实验结果': ('04-19',),
+    '代理分钟的计算': ('04-19',),
     '等预算回放的四联诊断': ('04-18',),
 }
 # New artwork wins where it answers the same question, even with a different encoding.
@@ -137,7 +137,7 @@ def integrate_supplements(body):
         # interpretation, not at the end of a chapter with otherwise empty space.
         next_unit = re.search(r'\\(?:StudyEvidencePair|section|chapter)(?:\{|\b)', body[section_end:])
         end = section_end + next_unit.start() if next_unit else len(body)
-        if heading=='数据到决策的核查顺序' and len(keys)==2:
+        if heading=='各章使用的证据' and len(keys)==2:
             entries=[supplement_pair_command(*keys)]
         else:
             entries=[supplement_command(by_id[key]) for key in keys]

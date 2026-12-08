@@ -1,9 +1,9 @@
 {
   "1": {
-    "sha256": "503a78cf907ca9fe4ff37beae3283f2ce38399432750cbd2a8514abe1d484436",
+    "sha256": "98d3e5c1f8052c4885e6f10be98844de46a2023417f92d3f068d56567b41b3b2",
     "charts": {
       "E02": {
-        "page": 5,
+        "page": 4,
         "figure": "图1.1"
       },
       "A01": {
@@ -11,63 +11,63 @@
         "figure": "图1.2"
       },
       "E14": {
-        "page": 6,
+        "page": 5,
         "figure": "图1.3"
       },
       "A05": {
-        "page": 6,
+        "page": 5,
         "figure": "图1.4"
       },
       "D01": {
-        "page": 6,
+        "page": 5,
         "figure": "图1.5"
       },
       "A02": {
-        "page": 7,
+        "page": 6,
         "figure": "图2.1"
       },
       "E01": {
-        "page": 8,
+        "page": 7,
         "figure": "图2.2"
       },
       "A04": {
-        "page": 8,
+        "page": 7,
         "figure": "图2.3"
       },
       "A06": {
-        "page": 9,
+        "page": 8,
         "figure": "图2.4"
       },
       "D02": {
-        "page": 9,
+        "page": 8,
         "figure": "图2.5"
       },
       "D03": {
-        "page": 9,
+        "page": 8,
         "figure": "图2.6"
       },
       "A07": {
-        "page": 10,
+        "page": 9,
         "figure": "图3.1"
       },
       "P38": {
-        "page": 10,
+        "page": 9,
         "figure": "图3.2"
       },
       "P39": {
-        "page": 11,
+        "page": 10,
         "figure": "图3.3"
       },
       "S10": {
-        "page": 11,
+        "page": 10,
         "figure": "图3.4"
       },
       "D04": {
-        "page": 11,
+        "page": 10,
         "figure": "图3.5"
       },
       "E15": {
-        "page": 12,
+        "page": 11,
         "figure": "图4.0"
       },
       "P02": {
@@ -79,13 +79,13 @@
         "section": "1.5"
       },
       "P40": {
-        "page": 11,
+        "page": 10,
         "section": "3.4"
       }
     }
   },
   "2": {
-    "sha256": "4ee7f5be0d86d6718791daf468a9e7c124eb1f1cb3effbd7495f6e6535ce41ee",
+    "sha256": "63952ed10aee883b242ba19bf1f50ff45a984c18deeb49ab24ee0d2f6a51f548",
     "charts": {
       "B02": {
         "page": 5,
@@ -162,7 +162,7 @@
     }
   },
   "3": {
-    "sha256": "72082947aa0df56363a7311f21a9b86683fdbd3d950a12db2968b2bb4c33adaf",
+    "sha256": "71952bddb880d068384a24fbe0f884170165c8febe9bd26f75d0aaf36bbbb374",
     "charts": {
       "E10": {
         "page": 5,
@@ -343,7 +343,7 @@
     }
   },
   "4": {
-    "sha256": "fc2de82016428081fd084f21cfc1df90f8a02409720f0b120d1330dad6b1e4dd",
+    "sha256": "3c79951f95c930be141152936dec67db5170d8776b750b1fa04f05bfdf35cd9d",
     "charts": {
       "P22": {
         "page": 4,

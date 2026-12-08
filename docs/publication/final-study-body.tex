@@ -3,49 +3,49 @@
 \pagenumbering{arabic}\setcounter{page}{2}
 \chapter*{摘\quad 要}
 \addcontentsline{toc}{chapter}{摘要}
+晚到的航班抵达机场后，下一班往往还要使用同一架飞机。运行团队既要查清哪些延误沿着这样的衔接累积，也要决定把有限的审核席位和周转时间放在哪里。大型机场的累计分钟可以指示巡查规模，具体干预还需要辨认短周转、共同拥堵以及可安排的时间。本文从机场与航线的延误分布入手，依次考察同机衔接、月度审核名单和周转分钟配置。
 
-给机场排查晚点的分析人员有限，能挪给周转的分钟也有限。一份按累计延误排序的名单可以估计工作量，却不足以判断哪些连接应当先查、先试。本文利用美国 BTS 报告承运人版 \NMonths{} 个可读月份的 \NRecords{} 条航段报告，先定位晚到分钟的集中处，再把分析单位从机场和航线缩小到可配对的周转边，最后分别评估固定筛查名额与固定分钟预算。
+美国运输统计局（BTS）报告承运人档案共纳入 \NMonths{} 个来源月、\NRecords{} 条航段报告。\NArrivals{} 次有效正常到港中，\NLate{} 次晚到至少 15 分钟，加权晚点率为 \ArrRate\%。以全体报告计，取消率为 \CancelRate\%。累计晚到分钟反映一个机场承担的延误总量，每报告航段分钟与极端分位数则帮助定位单位负担偏高的机场和时段。结合班量与取消率，可以解释部分月份为何在实际执行航班减少的同时呈现较低的到港晚点率。
 
-\NArrivals{} 次有效正常到港中，\NLate{} 次晚到至少 15 分钟，加权晚点率为 \ArrRate\%。取消率为 \CancelRate\%，以全体航段报告计。按机场部署人手时使用累计晚到分钟估计工作量，按每报告行分钟和到港尾部分位数选择需要复查的场景。两类指标经常给出不同的机场次序。
+在 \NEdges{} 条可配周转边中，先序晚到和准点两组的后序晚起飞率之差，同机比同期异机参照高 \TurnEffect{} 个百分点，四周块重采样的 95\% 区间为 \TurnCI{}。计划间隔较长时，这一额外关联缩小。以机场、承运人和时段为审核场景，在 2025 年 1 月至 2026 年 9 月逐月留出，每月抽取 10\% 的候选时，梯度提升比历史班量多覆盖 \ModelEffect{} 个百分点的可观测晚起飞分钟，月等权的 95\% 区间为 \ModelCI{}。
 
-在 \NEdges{} 条可配边中，同机晚到组与准点组的后序晚起飞率差，比相同时空的异机参照率差高 \TurnEffect{} 个百分点，四周块重采样的 95\% 区间为 \TurnCI{}。差值在较长计划间隔层缩小，提供了按间隔分层核查的依据。调度与恢复动作仍可能影响组间差异。2025 年 1 月至 2026 年 9 月的时序留出中，每月审核 10\% 候选场景时，梯度提升比历史班量规则多覆盖 \ModelEffect{} 个百分点的可观测晚到分钟，月等权的 95\% 区间为 \ModelCI{}。历史发行时点仍需核验。
-
-每百条合格边投入 50 分钟、代理效率设为 0.70 时，风险规则相对均匀投放多吸收 \ReplayEffect{} 分钟／百实际投入分钟，区间为 \ReplayCI{}。这一差额用于设置试点中的比较规则。实际测试还需同时记录可执行分钟、航班完成率和调度代价。跨源核验按各自发布粒度进行，中国民航聚合数据单列。
+当每百条合格边可投入 50 分钟、回放效率设为 0.70 时，风险投放比均匀投放每百实际投入分钟多吸收 \ReplayEffect{} 个代理分钟，区间为 \ReplayCI{}。据此可先对高负担场景中的短周转开展影子审核，记录月初实际取得的输入，再在门位、机组与机队条件许可的情况下比较等分钟安排。现场评价以实际可放置分钟、后序晚起飞、航班完成率和运行代价为依据。
 
 数据冻结至 2026 年 9 月，快照标识为 \SnapshotID{}。
 
-\textbf{关键词}\quad 航班延误、同机周转、时序留出、风险排序、等预算回放
+\textbf{关键词}\quad 航班延误、同机周转、固定审核名额、风险排序、周转缓冲
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-Airline operations teams face two distinct constraints. They can review only a share of the monthly candidate scenarios, and they have a limited number of minutes to allocate to aircraft turns. We start with the distribution of observed delay burden and then examine which aircraft turns and operational scenarios warrant review under those constraints. The data cover \NRecords{} BTS Reporting Carrier reports in \NMonths{} observed months. The arrival delay rate uses \NArrivals{} eligible arrivals, and the cancellation rate uses all reports.
+A late aircraft often has another flight waiting for it at the same airport. Operations teams need to know which connections to investigate first and where a small allowance of additional turn time might be most valuable. Those decisions call for different evidence. We measure where arrival-delay minutes accumulate, compare consecutive flights using the same aircraft with nearby flights using other aircraft, and evaluate how much delay different rules capture under a common review quota and a common allocation budget.
 
-Among \NEdges{} matched turn opportunities, the difference in subsequent departure-delay rates between late and on-time inbound flights is \TurnEffect{} percentage points larger for same-aircraft turns than for nearby turns involving other aircraft. The 95\% four-week block interval is \TurnCI{}. Scheduling and operational recovery may still contribute to this difference. In the January 2025 to September 2026 temporal holdout, gradient boosting captures \ModelEffect{} percentage points more observable delay minutes than historical volume at a monthly review quota of 10\%. The historical dates on which the lagged inputs became available remain unverified.
+The BTS Reporting Carrier archive supplies \NRecords{} flight reports from \NMonths{} observed months. Of \NArrivals{} eligible arrivals, \NLate{} arrived at least 15 minutes late, a flight-weighted rate of \ArrRate\%. Cancellations accounted for \CancelRate\% of all reports. We use total delay minutes to locate the operational workload and minutes per report and upper-tail quantiles to distinguish airports with heavier delays per flight from those with more flights.
 
-At 50 minutes per 100 eligible turns and a proxy efficiency of 0.70, risk targeting absorbs \ReplayEffect{} more proxy minutes per 100 allocated minutes than uniform allocation. We propose a prospective test that records actual uptake, completion rates, and operating costs under a common budget. External U.S. sources are aligned at the level at which they report. Chinese civil aviation aggregates are analyzed separately.
+Across \NEdges{} matched turns, we compare onward departure-delay rates following late and on-time inbound flights. That rate difference was \TurnEffect{} percentage points larger for same-aircraft turns than for matched turns using other aircraft. The 95\% interval from four-week block resampling was \TurnCI{}. The gap narrowed at longer scheduled turn intervals. In the January 2025 to September 2026 holdout, reviewing 10\% of issued airport, carrier and time-of-day scenarios each month, gradient boosting captured \ModelEffect{} percentage points more observable departure-delay minutes than historical volume. The 95\% interval across equally weighted months was \ModelCI{}.
 
-\textbf{Keywords}\quad flight delays, aircraft turns, temporal holdout, risk ranking, budget-matched replay
+With 50 minutes per 100 eligible turns and a replay efficiency of 0.70, risk targeting absorbed \ReplayEffect{} more proxy minutes per 100 minutes placed than uniform allocation. A field trial can start with shadow review of short turns in high-burden scenarios, recording which inputs are available when the list is issued. A subsequent common-budget trial can track minutes actually placed, onward delays, completion rates and operating costs alongside the gate, crew and fleet constraints.
 
+\textbf{Keywords}\quad flight delays, aircraft turns, fixed review quota, risk ranking, turnaround buffers
 \setcounter{tocdepth}{0}
 \StudyContents
 \chapter{研究问题与运行数据基础}
 \BodyCols{
-记录一班航班晚到多久，与决定要不要给它的后续航段多留五分钟，相隔着几个观察层级。本文先从报告行核算机场和航线的工作量，再用尾号和时刻重建周转边。模型排序以月度场景为对象，配置回放则以场景中的合格周转边为对象。每个环节都保留入选条件，便于从最后的配置结果追查到最初的记录。
+一班飞机晚到二十分钟，运行人员既要安置已经受到影响的旅客，也要确认下一段是否仍用这架飞机、原定周转还有多少余量。如果同一时段多数出港航班都已晚起飞，检查重点还要放到门位、天气与地面运行。本文把这类现场判断拆成三个可核查的问题。延误负担主要落在哪里，晚到和后序迟发在同机衔接中怎样伴随出现，以及审核席位和周转分钟分别投到哪里。
 
-\subsection*{运营决策是一个有限资源问题}
+\subsection*{巡查规模与周转余量}
 一个机场一年承担上千万晚到分钟，可能仅仅因为航班规模大，也可能因为在同规模下尾部事件更重。如果把总量榜当作风险榜，检查人员会重复访问繁忙机场而忽视单位成本；若一律以单位率分配，又可能把大量受影响航班挡在审核之外。本文把第一种指标用于定位需配资源的体量，把第二种指标用于寻找效率异常，再以尾部区别轻微频繁事件与少数严重事件。
 
-延误在运行网络中既可能随飞机衔接，也可能在地面、空域和机组约束下同时发生。机场网络排队研究和系统性延误研究给出两种不同层级的解释\cite{pyrgiotis,fleurquin}。本研究没有随机的排班或换机干预，因此将异机连接作为同期参照，而不是把模型中的任意关联解释成干预效果。
+机场网络中的排队会让许多飞机同时等待，同机衔接则让一次晚到沿特定尾号接到下一个航段。机场网络排队研究和系统性延误研究分别讨论这两个层级\cite{pyrgiotis,fleurquin}。因此先比较同期异机，再细查同机的间隔和恢复动作。
 
-\subsection*{四个不同的观察单位}
+\subsection*{从航段到月度审核场景}
 原始单位是承运人报告的一次计划航段，不是乘客，也不是机场吞吐量。机场层以航段按目的地汇总；时段层按计划起飞当地时刻切分；周转边连接同机的两个连续航段；预测场景由机场、承运人和时段构成，在月度上发行。不同单位意味着不能把月场景分数施加到单条航班，也不能把机场年吞吐量还原为单个航空器状态。
 
 研究使用的美国分区为 1987 年 10 月至 1989 年 12 月，以及 2000 年 1 月至 2026 年 9 月。分析时对有覆盖月份重新计算闭合账；缺档不插值。较早时期只作长历史对照，结构估计、同机机制和排序使用各自较新的窗口。中国机场年报保留官方聚合粒度，其证据与美国航班分母隔离。
 
-\subsection*{数据到决策的核查顺序}
-先从来源覆盖和互斥状态账确定哪些记录可以分析，再按规模、频率和尾部深度定位问题。接着在共同支持内比较同机与异机；最后分别核对固定名额能覆盖多少分钟、等分钟投入能吸收多少代理分钟。各环节只使用对应的分母和观察单位，前一步的相关性不能直接当作后一步的收益。
+\subsection*{各章使用的证据}
+时序和网络章节用完整的月度状态账判断负担变化。周转章将对象缩小到能够找到参照的连接，排序章回到月度机场、承运人与时段，回放章再把五分钟块落到符合条件的边上。审核清单覆盖了多少分钟，与这些连接还能安排多少缓冲，分别在相应章节计算。
 
-\subsection*{分母先于比较}
+\subsection*{晚点率与取消率的分母}
 设 $R$ 为报告行数，$A$ 为有效正常到港数，$L_{15}$ 为其中至少晚到 15 分钟的行数，$C$ 为取消数。两项常用百分比分别为
 \[r_{15}=100L_{15}/A,\qquad r_C=100C/R.\]
 若机场甲取消更多，剩余到港可能反而有更低的 $r_{15}$。这种选择，不会通过把两个比率加总解决。下文的统计图分别给出两个分母，涉及尾部与周转时再增加样本选择条件。}
@@ -74,15 +74,15 @@ At 50 minutes per 100 eligible turns and a proxy efficiency of 0.70, risk target
 
 \chapter{时序结构、节假日和延误尾部}
 \BodyCols{
-上一章的月度闭合账给出了每个自然月的报告数和有效到港数。这里先从同月比较入手，沿星期和计划起飞小时进一步缩小排查时间。若班量和晚点率给出不同信号，再看严重延误是否在少数班次集中，由此决定是按时段增配常规值守，还是专查长尾事件。
+值班安排需要先识别反复出现压力的月份和小时，再分辨常见晚点与需要应急处置的长延误。上一章给出了各月有效到港与取消的分母。本章从相同自然月比较开始，进一步按星期和当地计划起飞小时定位延误，最后查看长尾由多大比例的航班构成。
 
-\subsection*{记录加权而不是月平均}
+\subsection*{跨期合并时的权重}
 日、月、机场的合并率均先累计分子与分母，再取比值。若把每个月的百分比直接平均，小样本月份会被赋予与大月相同的权重。研究另外报告节日年度等权差，因为此时问题是“一个典型年度的节日差异”，而非“所有节日航班的整体差异”。两种权重各有对象，不能替换。
 
-\subsection*{为什么同时保留极端阈值和分位数}
+\subsection*{长延误的频率和深度}
 ARR15 是便于沟通的门槛；在燃油、旅客转接和机队调度上，60 分钟与 180 分钟的事件却并非 ARR15 的同质子集。使用超越概率可观察同一百分点背后的严重度。用累积频数计算阶梯分布，不平滑掉频数为零的分钟，也不把长尾事件裁出分母。分位数能辨别“整体右移”与“长尾变厚”，但分位数之间的差不等于多出多少延误总时长。
 
-\subsection*{比较需要共同时间窗口}
+\subsection*{年度比较的共同月份}
 对于年度比较，先取相同月份，再检查共同承运人支持。季节分解只在连续的近期月份上运行，不能拿填补出来的历史缺档作为真实输入。整体变化和构成变化分别报告，可避免把样本分布的转变全部归到业务表现。}
 \PlatePage{P05}{2020 年的断点需要同时核对执行规模、取消与有效到港。三个面板按月对齐，让取消增加和剩余航段条件率的变化可以在同一时间位置查看。}{
 三个面板以自然月对齐：面板一给出观察规模，面板二将有效正常到港作为分母，面板三改用全体报告。在标示的 2020 年窗口中，规模和取消同步出现明显变化，但有效到港率不能代表所有计划航班表现。取消增加可能改变实际执行的线路及航班组成。
@@ -131,15 +131,15 @@ ARR15 是便于沟通的门槛；在燃油、旅客转接和机队调度上，60
 
 \chapter{机场、承运人与航线网络}
 \BodyCols{
-时段只决定什么时候核查。要把任务交给具体单位，还要知道负担落在哪些机场和进港方向，同规模的机场是否重现这种差异。以下用报告量解释总分钟中的规模部分，用相同机场月份考察承运人差异，最后在有向航线中定位可调阅的记录。
+上一章找到了经常出现延误的时间。本章确定这些分钟由哪些机场、承运人和进港方向承担。先将机场总量拆成报告量和单位负担，再用共同机场月份比较承运人，最后落到有方向的城市对，以便从机场榜单回查具体航线。
 
-\subsection*{总量回答调度优先级，率回答诊断优先级}
+\subsection*{机场规模和单位负担}
 机场承担的分钟可写成规模与单位负担的乘积。设机场 $i$ 有 $R_i$ 条报告、累计晚到 $M_i$ 分钟，则 $M_i=R_i(M_i/R_i)$。在巡检人员同时要保护业务总量和改善单位表现的情况下，两个排序应并列。只有把暴露量、尾部和对照区间放在一起，才能决定是增加治理规模还是优先检查本地过程。
 
-\subsection*{区间回答重复观察的不确定性}
+\subsection*{按周估计机场差异}
 机场比较将本机场与其余机场的同周数据配平后重采样连续四周块。这样不会把同日或同一轮天气下的几百次航班视为独立样本。只有到港至少一万次、至少 52 个有支持周的机场进入推断。图中标记 BY 校正，通过门槛说明在本比较族中存在差异，不是永久榜单。
 
-\subsection*{构成如何改变承运人比较}
+\subsection*{共同机场月份的承运人差异}
 承运人可能选择不同机场、不同月份与航线。取共同机场月份、共享权重表后可比较相应率。它固定已定义的构成，但不会消除同一机场内航段长度、出港波和班型的区别；结论只推广到支持集。
 
 网络侧把机场视为节点、起点到终点视为有向边。航线样本门槛统一为年报告量不少于 52，避免用偶见连线主导密度。网络中心性和流量不直接识别一条航线改变后对全网造成的影响，后续仍需航段配对。}
@@ -180,23 +180,23 @@ ARR15 是便于沟通的门槛；在燃油、旅客转接和机队调度上，60
 
 \chapter{同机周转、异机对照与共同环境}
 \BodyCols{
-某个机场的晚到分钟很多，并不能从地理榜单得知哪架飞机影响了下一班。这里追踪同一尾号在同一机场的相邻计划航段，再在相近时空找异机边。两支路共同经历的运行压力使异机结果有比较价值，余下的率差还需要放回计划间隔与配对覆盖中解释。
+机场和航线汇总能指出晚到分钟集中在哪里。要追查这些分钟是否沿着飞机衔接累积，需要回到同一尾号在同一机场的两段运行。本文为这些周转在相近地点和时段寻找异机参照，并按计划间隔、天气和配对覆盖核对差值。
 
-Fleurquin 等\cite{fleurquin}从美国机场网络研究延误如何经飞机轮转和衔接扩散，显示了网络环境与单次运行之间的区别。本研究不复刻其仿真，而是在匹配支持内用异机对照把共同机场环境与同一飞机的到达约束分开；两者分别回答网络能否扩散、以及给定场景里晚到是否更集中在同一架飞机的连续航段。
+Fleurquin 等\cite{fleurquin}用美国机场网络研究飞机轮转和衔接怎样使延误扩散。本章把视角缩小到一次周转，在类似时空条件下比较前序晚到后的两种后序起飞表现。
 
 
-\subsection*{一次可用的衔接}
+\subsection*{周转的判定条件}
 先序到港后，后序仍是同一架飞机、从同一机场起飞，计划间隔在 20 至 240 分钟，并满足可审计时序。无尾号、状态不可用、时区异常与无法连续连接的记录不授予同机身份。字段建立的链不能看到转接旅客、机组和维修记录，也不能捕捉未记录的换机逻辑。
 
-\subsection*{两条差与一个额外关联}
+\subsection*{同机与异机的后序晚起飞率差}
 记 $S$ 与 $O$ 为同机、异机后序结局，$A$ 为先序至少晚到 15 分钟，定义
 \[\Delta_Y=\Pr(Y=1\mid A)-\Pr(Y=1\mid\neg A).\]
 观测对照量是 $100(\Delta_S-\Delta_O)$。异机参照让同期共同环境进入对照，但不保证两组在没有同机连接时行为相同。上式是“额外关联”，不满足试验差分估计所需的识别条件。四周块区间反映时间依赖，不修正未测混杂。
 
-\subsection*{三个诊断互相补充}
+\subsection*{间隔、天气与周转链}
 条件转移矩阵检查原始模式，按间隔分层的率差检查额外关联，天气覆盖表检查对照可辨性。最后检查链长：单个边可能和邻边共享航班，也可能因为观测窗截断让链看起来很短。
 
-现场验证可以将短周转作为重点层，在同机场、同航司和同运营时段记录是否实际加缓冲与换机。天气和门位应作为并行约束，不能从观测率差直接反推可省分钟。}
+现场核查可从短计划间隔开始，结合调度记录查清机位何时可用、飞机是否替换，以及实际地面准备时间。按同一机场、承运人和时段登记这些动作，后续便能在相近运行条件下观察调整周转时间后的表现。}
 \UseTable{TurnMain}
 
 \PlatePage{P21}{同机场同时段的航班可能一起遇到拥堵。保留一条不共享飞机的参照支路，才能将同机后班的率差放在同一时空条件下衡量。}{
@@ -239,7 +239,7 @@ Fleurquin 等\cite{fleurquin}从美国机场网络研究延误如何经飞机轮
 
 \chapter{事前场景排序与时序留出}
 \BodyCols{
-周转对照能指出短间隔层值得检查，运营人员每月能查的是有限个场景。把机场、执行承运人和时段合成一个审核对象后，先锁定可发行的候选及名额，再比较不同分数挑出多少可观察晚到分钟。候选在月初确定，结局在事后汇总。
+现场每月能检查的场景有限。把机场、执行承运人和时段组合成审核对象，可以让同一席位对应一组能由运行团队复查的周转。以月初的候选集合为准，各规则使用相同席位，待目标月结束后再核算覆盖到的可观测晚点分钟。
 
 \subsection*{预测对象是月度场景}
 场景由机场、承运人与四小时时段组成。目标月的晚起飞分钟用作结局，滞后两月有 50 条报告才发行。模型从历史量、单位分钟、季节与时段学习排序，保留三个月和十二个月历史的缺失标记。目标月没有结局的候选也保留于发行集合，不让未来可观测性决定当期名额。
@@ -248,10 +248,10 @@ Fleurquin 等\cite{fleurquin}从美国机场网络研究延误如何经飞机轮
 \[100\frac{\sum_{i\in K_t\cap O_t}Y_{it}}{\sum_{i\in O_t}Y_{it}}.\]
 未解决候选另以入选名额为分母。这是给审核团队用的固定容量排序，不是对所有航班的概率校准。
 
-\subsection*{四种留出回答不同问题}
+\subsection*{按时间、机场与承运人留出}
 时间留出检验已知历史下的跨期转移；机场、承运人与联合留出检验训练样本没有相同标识时的迁移。被留出组仍可用真实存在的历史特征，不是新机场冷启动。多个名额和域的区间不作同时置信解释。
 
-训练数据的时间截止与回测发行之间有隔离月，但源表的服务月份没有真实发行回执。必须冻结模型、核对时间戳并做前瞻评分，才能说策略可在运行时点执行。}
+训练标签截至 2024 年 10 月，2025 年 1 月起开始留出评估。两个月间隔按服务月计算。影子审核应随月初名单写入上游文件实际取得时间和版本，以此复核历史设定下的特征在操作时点是否可用。}
 \UseTable{Domains}
 
 \PlatePage{P28}{评分输入能否用于月初筛查，取决于两条时间线。图中可以核实服务月份与目标月的间隔，实际可用日期还要由发行日志确认。}{
@@ -289,19 +289,19 @@ MAE 是有结局候选上每个场景预测与实际分钟的平均绝对差。�
 
 \chapter{等分钟预算配置与容量敏感性}
 \BodyCols{
-上一章在相同审核名额下比较可观察晚点分钟的覆盖。给周转留时间需要另设分钟预算和机会集合。本章从每条边最多给一个五分钟块开始，先做逐月等预算比较，然后加入局部容量约束，核对预算实际落到了哪里。
+审核名单决定先去哪里查。配置周转时间还要落实到具体飞机，并考虑门位和机组能否配合。这里把额外时间切成五分钟块，先比较同样数量的时间块放到哪里，再用局部上限检查每条规则实际能安置多少分钟。
 
-\subsection*{规则要分配同样的投入}
+\subsection*{共同预算与五分钟块}
 按量优先调查历史大场景，均匀以稳定散列近似不看风险分配，风险规则按历史正先序和正后序延误的比例排序。合格机会要求对应历史场景至少有 50 边。每次投入一个 5 分钟块，在共用机会集下取相同的块数。设合格边数为 $N$、预算为每百边 $B$ 分钟，则
 \[k=\lfloor NB/500\rfloor,\qquad \text{投入}=5k.\]
 
-\subsection*{代理吸收并非运营实验结果}
+\subsection*{代理分钟的计算}
 历史场景第 20 百分位周转长作为最低间隔近似。正的先序压力扣除计划间隔超过最低间隔的部分，再受可观测正后序延误和单块上限约束。将边级量乘效率 $\eta$ 后累加，按实际投入归一。定义保证 $\eta=0$ 时为零，且不会多于投入。该分数受已观测延误和投入量约束，衡量算例中的吸收机会。
 
-\subsection*{回放有两种不同的适用范围}
+\subsection*{等预算比较与局部容量试验}
 等预算回放用同样的实际分钟对三条规则做逐月配对。容量试验另为单位设置上限，并加入使用历史均值与保守打分的规则。两实验口径不同，不能把两幅图纵向差当成“容量贡献”。前一项比较规则差，后一项检查加入局部上限后还有多少投入机会。
 
-准实时配置还要考虑门位、机队利用、机组计划及乘客转接代价。没有这些数据，只能提出同预算的受控验证，不能断言效益超过运营成本。}
+现场可将每一个拟放置的五分钟块对应到门位、机组与飞机的安排。实际比较时，在月度吸收机会旁记录为此增加的地面停时、对飞机利用小时的影响及旅客转接变化，以便把分钟收益和运行代价放进同一张试验记录。}
 \UseTable{ReplayMain}
 
 \PlatePage{P34}{将合格边、分钟块和代理效率锁定后，每条规则在相同投入下挑选不同的边。图中按实际投入归一，便于比较三者的吸收机会。}{
@@ -326,18 +326,18 @@ MAE 是有结局候选上每个场景预测与实际分钟的平均绝对差。�
 
 \chapter{外部核验与中国民航聚合证据}
 \BodyCols{
-前六章的延误分母、周转边和评分结局已经固定。外部资料可校验的是覆盖、计数和同步变化，具体能校到哪一级由数据粒度决定。这里由近及远，从计划键重合，到运行规模和气象时点，最后检查中国机场年度汇总能够独立描述哪些结构。
+从档案发现机场某月班量或延误异常时，需要另一套来源判断是档案覆盖变了，还是运行量和压力确有变化。下面依次用营销版核计划键、用 T-100 核市场执行量、用 FAA 和 NOAA 对照机场规模及运行环境。中国机场资料从年度客货运和起降规模展开。
 
-\subsection*{能对齐的校验，不对齐的并列}
+\subsection*{四类来源的共同统计单位}
 营销版和报告版可用计划键核验记录重合，T-100 可核执行量；FAA 登机量检验机场规模，但一个登机人次不是一个计划航段。OPSNET 本场延误与 BTS 晚起飞的统计对象也不同，按机场月份对齐用于量级和走势对照，不要求绝对值或排名相同。
 
-\subsection*{天气资料有观测选择}
+\subsection*{运行时点附近的气象观测}
 NOAA 小时观测在机理分析中作为可变的环境层，尽量选择计划起飞之前最近的合格记录。风暴事件来自另一粒度的公共目录，仅作时点附近的描述性核验。事件的观察区域和报告时间并非处理分配，不能用齐线画法传达因果识别。
 
-\subsection*{中国部分保留年度聚合口径}
+\subsection*{中国机场客货运与起降规模}
 公开文章报告 2025 年中国国内客运航班正常率 \ChinaNormal\%、平均延误 \ChinaDelay{} 分钟\cite{caac-news,caac-def}。机场工作表提供客流、货邮与起降的独立机场级年度数\cite{caac-airports}，表内合计 \ChinaPassengers{} 旅客人次。这不是去重旅客，也不直接构成文章正常率的分母。
 
-跨国家比较至少需要确定责任范围、计划与实际时钟、取消及备降处理、航班类型和筛选口径。公开表没有尾号、计划与实际航段连接键，也没有能还原有效到港分母的逐航班明细。本研究据此仅比较可描述的机场规模结构，不输出“中国 ARR15”或周转传播系数。}
+两地发布指标各有统计单位。本文以中国机场年表观察客流向哪些机场集中、哪些机场贡献年度增量，以美国逐航段档案计算有效到港晚点率和同机周转。比较两地机场规模时使用公开的年度吞吐口径。}
 \UseTable{Crosswalk}
 
 \PlatePage{P38}{报告版与营销版可能描述同一次执行。图中先看共有计划键，再查各自独有键，决定哪些记录可以作字段对照。}{
@@ -377,19 +377,19 @@ NOAA 小时观测在机理分析中作为可变的环境层，尽量选择计划
 
 \chapter{综合结论、试点与适用边界}
 \BodyCols{
-试点需要在月初给出有限的审核名单，并在运行约束内分配有限的周转分钟。历史数据已给出同机短间隔的核查顺序、给定名额下的排序比较及同预算的代理结果。现场要补齐的是评分输入的真实取得时点，以及每一笔周转时间最终是否能落地。
+试点可以从晚到分钟集中的机场开始，选出单位负担和尾部都值得关注的运行时段，在计划间隔较短且有足够参照的周转上做影子审核。月初固定审核席位并记录输入取得时间，月末复查名单覆盖。进入分钟试验时，再把每一次实际增加的时间与最终运行结果对应起来。
 
-\subsection*{从证据转成行动}
+\subsection*{确定试点机场与周转场景}
 按分钟总量确定需要巡查的规模，用每报告行分钟和有效到港分位数决定异常点；同机与异机结果按计划间隔细分。在高负担且配对覆盖足够的机场对短间隔层做核查，避免在时刻和用量完全不同的机场间硬搬阈值。
 
-\subsection*{把留出结果接回运营流程}
+\subsection*{月初名单的发行记录}
 上线前应区分三项检查：历史量基线是否复现、月初算分时是否真的取得每项输入、同一套容量约束能否对三条回放规则一视同仁。任一项无法复核时，保留该月的缺项和失败原因，不用事后补录替代当时可见的数据。
 
-\subsection*{先做影子排序，再试验实际投入}
+\subsection*{影子审核与分钟试验}
 第一阶段不改排班：月初冻结发行候选和三种基线，记录当时可见数据、预测和未解决结局。第二阶段在已批准的门位、机组和机队约束内比较等分钟预算规则，保持相同运力条件。给每次配置记下计划分钟、实际执行分钟和取消原因，同时记录晚起飞、完成率、备降、利用小时和旅客衔接。将暂停阈值在试验前写进同一张记录表，特别核查代理分数改善但完成率或利用小时恶化的月份。
 
-\subsection*{明确不外推的场景}
-超过档案覆盖期的月份没有实证结果。未核验历史发行时点的数据不能冒充可上线特征。异机对照没有使观测研究变成随机干预。不同国家以各自官方聚合粒度为界，缺逐航班时不推算传播参数。
+\subsection*{试点结束后的复核}
+每个试点月保留当时的候选、特征取得时间和实际配置记录。发生换机、机组接续或门位调整时，在对应周转登记，供月末复查。跨机场推广前，用同样的审核席位和项目内的匹配条件重算本机场支持情况。
 
 前瞻窗口结束时，以相同名额复算可观测分钟覆盖率，以相同实际投入比较完成率、延误和代价。若发行时点有缺口，重新核定可用特征后再评估筛查。如果审核覆盖改善而实际运行代价上升，将下一阶段限于影子筛查，等可执行容量与代价都有记录后再决定是否恢复分钟试验。}
 \UseTable{Decision}
