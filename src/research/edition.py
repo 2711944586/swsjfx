@@ -165,6 +165,10 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
     reading=supporting_reading(fid) if not analysis else ''
     summary=tex(p.text)+(r'\par '+tex(reading) if reading else '')
     title,note=(p.title,p.note) if exhibit is None else (exhibit['caption'].split('。',1)+[''])[:2]
+    title=re.sub(r'^图\s*\d+\.\d+\s*', '', title)
+    if exhibit is not None and fid == 'S10':
+        note = ('内圈区分吞吐量排名前七的机场与其余机场，外圈列出前七位。'
+                '2025 年，前七位机场合计占旅客吞吐量的 30.5%，其余 261 个机场合计占 69.5%。')
     if exhibit is not None and fid=='P22':
         from .final_refined_art import mosaic_counts
         rows=mosaic_counts(p); totals=[sum(row) for row in rows]
@@ -174,6 +178,10 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
     arguments='{'+fid+'}{'+tex(title)+'}{'+tex(note)+'}'
     header=(r'\section{'+tex(title)+'}') if heading and analysis else ''
     commentary=analysis or summary
+    if fid == 'S10' and exhibit is not None:
+        # The caption retains the whole distribution, so a repeated sentence
+        # cannot be orphaned at the end of the chapter.
+        commentary = ''
     if fid=='M02' and not paired:commentary=tex('零线两侧的偏差宽窄与名额覆盖衡量不同的误差。')
     from .final_study import study_column, READING
     if exhibit is not None and not analysis and fid in READING:
@@ -409,7 +417,8 @@ def audit_pdf(path,ids,snapshot):
         text='\n'.join(p.get_text() for p in d)
         found=set(re.findall(r'图\s*\d+\.\d+\s+([PABSMED]\d{2})\b',text))
         if set(ids)!=found:raise ValueError(f'{path.stem}: captions differ {set(ids)^found}')
-        if any(len(p.get_text().strip())<65 for p in pages):raise ValueError(f'{path.stem}: sparse pages')
+        sparse = [p.number+1 for p in pages if len(p.get_text().strip()) < 65]
+        if sparse: raise ValueError(f'{path.stem}: sparse pages {sparse}')
         tiny=[]; outside=[]; counts=[]
         for i,p in enumerate(d,1):
             # SVG-derived charts are separate PDF forms. Check the reading
@@ -429,7 +438,9 @@ def audit_pdf(path,ids,snapshot):
                     for span in line_['spans']:
                         t=span['text'].strip(); box=fitz.Rect(span['bbox'])
                         if len(t)>1 and not fitz.Rect(-2,-2,p.rect.width+2,p.rect.height+2).contains(box):outside.append((i,t))
-                        if len(t)>1 and span['size']<10.8 and not re.fullmatch(r'CM(?:R|MI|SY)\d+',span['font']):
+                        # Running furniture and figure notes follow the course typography.
+                        minimum = 8.4 if jackets and (box.y1 < 58 or box.y0 > 785) else 9.4 if jackets else 10.8
+                        if len(t)>1 and span['size']<minimum and not re.fullmatch(r'CM(?:R|MI|SY)\d+',span['font']):
                             tiny.append((i,t,round(span['size'],2)))
             counts.append(len(p.get_text().strip()))
         if outside:raise ValueError((path.stem,outside[:10]))
@@ -472,7 +483,7 @@ def vendor_plotly_basic(site):
             (site/'assets'/target).write_bytes(archive.extractfile(f'package/{source}').read())
 
 
-def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
+def build_site(atlas,docs,ids,metrics,site=WORKBENCH, *, public=False):
     site.mkdir(parents=True,exist_ok=True); (site/'charts').mkdir(exist_ok=True); (site/'assets').mkdir(exist_ok=True)
     for file in ('index.html','workbench.html','landing-ambient.mp4','workbench.css','workbench.js','airport.js','surface.js','space-grotesk.woff2','jetbrains-mono.woff2','noto-sans-sc.woff2','noto-serif-sc.woff2','noto-ui-sc.woff2','font-LICENSE.txt',*PHOTO_ASSETS):
         target=site/file if file in ('index.html','workbench.html') else site/'assets'/file
@@ -490,7 +501,18 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
         raise ValueError('Invalid final report figure destinations')
     edition=json.loads(json_text(dict(charts=[],reports=docs,figureRefs=figure_refs,
         snapshot=metrics['SnapshotID'],records=metrics['NRecords'],months=metrics['NMonths'],arr15=metrics['ArrRate'])))
-    final_pdf=REPORTS/(REPORT_NAMES[-1]+'.pdf')
+    from src.course_site import generate_site, report_metadata, report_paths
+    final_pdf, _ = report_paths('05', REPORT_NAMES[-1], public=public)
+    if public:
+        names = fitz.open(final_pdf)
+        try:
+            destinations_pdf = names.resolve_names()
+            for key, destination in figure_refs.items():
+                page_no = destinations_pdf[destination]['page']
+                if not re.search(r'图\s*\d+\.\d+\s+'+key+r'\b', names[page_no].get_text()):
+                    raise ValueError(f'Final PDF destination differs for {key}: {destination}')
+        finally:
+            names.close()
     destinations=final_destinations(final_pdf,require_all=False) if final_pdf.is_file() else {}
     additions=build_report_charts()
     new_rows=[]
@@ -512,9 +534,12 @@ def build_site(atlas,docs,ids,metrics,site=WORKBENCH):
     if set(course_pages)!={'1','2','3','4'} or any(set(entry['charts'])!={key for ch in edition['reports'][n]['chapters'] for key in ch['ids']} for n,entry in course_pages.items()):
         raise ValueError('Course PDF index differs from the interactive report order')
     write(site/'assets'/'course-pdf-pages.js','window.COURSE_PDF_INDEX='+json_text(course_pages)+';\n')
-    from src.course_site import generate_site, report_metadata
-    generate_site(site)
-    write(site/'assets'/'catalog.js','window.FLIGHT_EDITION='+json_text(edition)+';\nwindow.REPORT_FILES='+json_text(report_metadata())+';\n')
+    report_files = report_metadata(public=public)
+    if public and any(entry['sha256'] != report_files[n]['sha256'] for n, entry in course_pages.items()):
+        raise ValueError('Rebuild the course PDF page index from this public proof')
+    generate_site(site, public=public)
+    write(site/'assets'/'catalog.js','window.FLIGHT_EDITION='+json_text(edition)+';\nwindow.REPORT_FILES='+json_text(report_files)+';\n')
+    dump(site.parent/'workbench-chart-index.json', dict(snapshot=metrics['SnapshotID'], ids=list(atlas)))
     print(f'Workbench {site}: {len(edition["charts"])} interactive figures',flush=True)
 
 
@@ -522,11 +547,13 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--publish',action='store_true',help='Replace the final research PDF after validation')
     parser.add_argument('--site-only',action='store_true')
+    parser.add_argument('--public-proofs',action='store_true',help='Include verified public report pairs in a site-only build')
     parser.add_argument('--site-directory',type=Path,default=WORKBENCH)
     parser.add_argument('--charts-only',action='store_true')
     parser.add_argument('--reuse-charts',action='store_true')
     parser.add_argument('--chart',action='append')
     args=parser.parse_args()
+    if args.public_proofs and not args.site_only:parser.error('--public-proofs requires --site-only')
     if args.publish and (args.site_only or args.charts_only or args.chart):parser.error('publish requires a complete build')
     if args.chart and not args.charts_only:parser.error('--chart requires --charts-only')
     BUILD.mkdir(parents=True,exist_ok=True); atlas=build_dense(build_review_plates(build_plates(editorialize(build_atlas())))); content,docs,ids,body=catalog(atlas)
@@ -539,7 +566,7 @@ def main():
     if args.charts_only:
         render_charts(atlas,only=args.chart); return
     if args.site_only:
-        build_site(atlas,docs,ids,metrics,site=args.site_directory); return
+        build_site(atlas,docs,ids,metrics,site=args.site_directory,public=args.public_proofs); return
     prose_chars=check_prose()
     if not args.reuse_charts:render_charts(atlas)
     document_sources(atlas,content,body,snapshot,ids)

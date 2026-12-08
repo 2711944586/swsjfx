@@ -1,21 +1,21 @@
 \documentclass[UTF8,a4paper,12pt,fontset=none,oneside]{ctexrep}
-\usepackage[a4paper,left=19mm,right=19mm,top=19mm,bottom=19mm,footskip=10mm]{geometry}
+\usepackage[a4paper,left=52bp,right=52bp,top=63bp,bottom=62bp,headheight=22bp,headsep=5bp,footskip=33bp]{geometry}
 \usepackage{fontspec,graphicx,booktabs,tabularx,array,multicol,longtable,caption,fancyhdr,xcolor,amsmath,etoolbox,eso-pic}
 \usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
 \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{\setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular}}
 \IfFontExistsTF{SimHei}{\setCJKsansfont[AutoFakeBold=2]{SimHei}}{\setCJKsansfont[BoldFont=FandolHei-Bold]{FandolHei-Regular}}
 \IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolSong-Regular}}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
-\definecolor{navy}{HTML}{17364B}
-\definecolor{muted}{HTML}{4A4D54}
-\definecolor{ruleblue}{HTML}{CCD8DA}
+\definecolor{navy}{HTML}{191D20}
+\definecolor{muted}{HTML}{3E4951}
+\definecolor{ruleblue}{HTML}{C2C9CE}
 \definecolor{coral}{HTML}{256D75}
 \ctexset{
-  chapter={format=\raggedright\sffamily\bfseries\color{navy}\fontsize{17bp}{23bp}\selectfont,
-    beforeskip=0pt,afterskip=9pt,aftername=\quad,pagestyle=fancy},
-  section={format=\raggedright\sffamily\bfseries\color{navy}\fontsize{14bp}{19bp}\selectfont,
-    beforeskip=6pt,afterskip=6pt},
-  subsection={format=\raggedright\sffamily\bfseries\fontsize{12bp}{17bp}\selectfont}}
+  chapter={format=\raggedright\sffamily\bfseries\color{navy}\fontsize{19bp}{27bp}\selectfont,
+    beforeskip=0pt,afterskip=15bp,aftername=\quad,pagestyle=fancy},
+  section={format=\raggedright\sffamily\bfseries\color{navy}\fontsize{12.5bp}{18bp}\selectfont,
+    beforeskip=9bp,afterskip=5bp},
+  subsection={format=\raggedright\sffamily\bfseries\fontsize{11bp}{17.8bp}\selectfont}}
 \pagestyle{fancy}
 \fancyhf{}
 \providecommand{\StudyShort}{航班延误传播与周转缓冲配置}
@@ -25,16 +25,19 @@
 \providecommand{\CoverEdition}{05}
 \providecommand{\CoverChart}{cover}
 \providecommand{\CoverMaxHeight}{96mm}
-\fancyfoot[L]{\sffamily\color{muted}\fontsize{11bp}{14bp}\selectfont\StudyShort}\fancyfoot[R]{\sffamily\color{navy}\fontsize{11bp}{14bp}\selectfont\CoverEdition\enspace/\enspace\thepage}
-\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.35pt}
-\setlength{\columnsep}{8mm}
+\fancyhead[L]{\rmfamily\color{muted}\fontsize{8.5bp}{10bp}\selectfont 期末研究报告}
+\fancyhead[R]{\rmfamily\color{muted}\fontsize{8.5bp}{10bp}\selectfont 商务数据分析与应用}
+\fancyfoot[C]{\rmfamily\color{muted}\fontsize{9.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height .45bp\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\columnsep}{18bp}
 \setlength{\multicolsep}{3.5pt}
 \setlength{\maxbalancingoverflow}{0pt}
-\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parskip}{4bp plus 1bp minus 2bp}
 \setlength{\parindent}{2em}
 \setlength{\emergencystretch}{2em}
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
 \setcounter{tocdepth}{1}
 \setcounter{secnumdepth}{1}
 \raggedbottom
@@ -46,17 +49,19 @@
 % Images, captions and the surrounding prose follow the newspaper-style
 % column flow. Only genuine multi-field tables interrupt that flow.
 \newcommand{\StudyImage}[2]{%
-  \includegraphics[width=\linewidth,height=63mm,keepaspectratio]{charts/#1-column.pdf}}
+  \includegraphics[width=\linewidth,height=55mm,keepaspectratio]{charts/#1-column.pdf}}
+% The three archive examples are adjacent to a short wide table. Keep each
+% plot and its note together at a size that fits the space beneath it.
 \newcommand{\StudySupplement}[4]{%
-  \par\smallskip\noindent\begin{minipage}{78mm}%
-    \includegraphics[width=\linewidth,height=63mm,keepaspectratio]{phase-figures/#1.pdf}\par\smallskip
-    {\raggedright\fontsize{10.8bp}{14.5bp}\selectfont\color{muted}%
+  \par\smallskip\noindent\begin{minipage}{\columnwidth}%
+    \includegraphics[width=\linewidth,height=39mm,keepaspectratio]{phase-figures/#1.pdf}\par\smallskip
+    {\raggedright\fontsize{9.5bp}{14bp}\selectfont\color{muted}%
     \textbf{补充图 #1（#2）}　#3。#4\par}%
   \end{minipage}\par\smallskip}
 \newcommand{\StudySupplementPair}[8]{%
   \StudySupplement{#1}{#2}{#3}{#4}\StudySupplement{#5}{#6}{#7}{#8}}
 
-\newcommand{\StudyText}{\fontsize{12bp}{17bp}\selectfont}
+\newcommand{\StudyText}{\linespread{1}\fontsize{11bp}{17.8bp}\selectfont}
 \AtBeginDocument{\StudyText}
 \DeclareCaptionFont{study}{\fontsize{11bp}{15bp}\selectfont}
 \captionsetup{font=study,labelfont=bf,labelsep=quad,justification=raggedright,format=hang,singlelinecheck=false,skip=5pt,hypcap=false}
@@ -67,12 +72,11 @@
   % Step the figure counter explicitly and keep the complete caption in the
   % same column box as its chart.
   \refstepcounter{figure}\label{fig:#1}%
-  \par\noindent\parbox[t]{78mm}{\raggedright
-    \fontsize{10.8bp}{14.2bp}\selectfont
-    \textbf{图 \thefigure\enspace #1\enspace #2}%
-    \if\relax\detokenize{#3}\relax\else。#3\fi}}
+  \par\noindent\parbox[t]{\linewidth}{\raggedright
+    {\sffamily\fontsize{10bp}{14.6bp}\selectfont 图 \thefigure\enspace #1\enspace #2\par}%
+    \if\relax\detokenize{#3}\relax\else\vskip2bp{\fontsize{9.5bp}{14bp}\selectfont\color{muted}#3\par}\fi}}
 \newcommand{\Chart}[3]{\ColumnChart{#1}{#2}{#3}}
-\newcommand{\ReportNote}[1]{\par\smallskip\noindent #1\par}
+\newcommand{\ReportNote}[1]{\par\smallskip{\fontsize{9.5bp}{14bp}\selectfont\color{muted}\noindent #1\par}}
 
 \newif\ifstudyflow
 \newcommand{\StartFlow}{\par\studyflowtrue\begin{multicols}{2}\raggedcolumns\StudyText}
@@ -80,7 +84,7 @@
 \newcommand{\StudyWide}[1]{\ifstudyflow\StopFlow #1\StartFlow\else #1\fi}
 \newcommand{\BodyCols}[1]{\ifstudyflow #1\par\else\StartFlow #1\StopFlow\fi}
 \newcommand{\ColumnChart}[3]{%
-  \par\smallskip\noindent\begin{minipage}{78mm}%
+  \par\smallskip\noindent\begin{minipage}{\columnwidth}%
     \raggedright\StudyImage{#1}{-column}\par\LegendText{#1}{#2}{#3}%
   \end{minipage}\par\smallskip}
 \newcommand{\EvidencePair}[3]{#1\par #2\par #3\par}
@@ -137,7 +141,7 @@
   \end{tabularx}\par\medskip
   {\color{ruleblue}\rule{\linewidth}{0.5bp}}\par
   \vspace{14mm}
-  {\fontsize{12bp}{17bp}\selectfont\begin{tabular}{@{}lll@{}}
+  {\fontsize{11bp}{17.8bp}\selectfont\begin{tabular}{@{}lll@{}}
      \textbf{姓名} & \textbf{学号} & \textbf{专业班级}\\\midrule
      #1
    \end{tabular}\par}

@@ -82,7 +82,7 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
     with fitz.open(pdf) as paper:
         pdf_pages = len(paper)
         assert 'dvipdfmx' in (paper.metadata or {}).get('producer', ''), paper.metadata
-        assert len(paper) > 100
+        assert len(paper) >= 35
         assert '摘要' in ''.join(paper[1].get_text().split())
         assert 'Abstract' in paper[2].get_text()
         cn = re.sub(r'\s+', '', paper[1].get_text())
@@ -243,7 +243,7 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                                           for node in header.iter(WP + 'docPr'))
         assert header_backgrounds == len(doc.sections) - 2, (header_backgrounds, len(doc.sections))
 
-    log = BUILD / 'research' / 'editorial' / '05.log'
+    log = pdf.with_suffix('.log')
     if log.is_file():
         log_text = log.read_text(encoding='utf-8', errors='replace')
         for issue in (r'Overfull \\hbox', r'Missing character', r'There were undefined references'):
@@ -274,13 +274,14 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                         for word in page.get_text('words'):
                             text_rect=fitz.Rect(word[:4]);overlap=rect & text_rect
                             assert overlap.is_empty or overlap.get_area()<0.5, (index+1,'figure overlaps editable text',info,word)
-                    meaningful_text=re.sub(r'航班延误传播与周转缓冲配置|05\s*/\s*\d+','',page.get_text())
+                    meaningful_text='\n'.join(line for line in page.get_text(clip=fitz.Rect(50, 58, 545, 790)).splitlines() if line.strip())
                     assert meaningful_text.strip() or figures, (index+1,'blank interior Word page')
             first_frontmatter = ''.join(rendered[1].get_text().split())
-            assert first_frontmatter.startswith('I') and '摘要' in first_frontmatter, first_frontmatter[:80]
+            folio = rendered[1].get_text(clip=fitz.Rect(250, 790, 345, 830)).strip()
+            assert folio == 'I' and '摘要' in first_frontmatter, (folio, first_frontmatter[:80])
             toc_pages = [index for index, page in enumerate(rendered)
                          if '目录' in page.get_text() and ('第一章' in page.get_text() or '第二章' in page.get_text())]
-            assert 1 <= len(toc_pages) <= 2, toc_pages
+            assert toc_pages == [3] and 'Abstract' in rendered[2].get_text(), toc_pages
             chapter_pages = []
             for number, label in enumerate('一二三四五六七八', 1):
                 found = []

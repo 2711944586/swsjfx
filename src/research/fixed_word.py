@@ -7,14 +7,16 @@ import fitz
 from docx import Document
 from docx.enum.section import WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Inches, Pt, RGBColor
+from docx.shared import Pt, RGBColor
 from PIL import Image
 
 WIDTH, HEIGHT, PRINT_SCALE = 595.28, 841.89, 4.2
-GAP, BODY_PT = 22, 10.5
+GAP, BODY_PT = 18, 11
+SIDE, TOP, BOTTOM = 52, 63, 62
+COLUMN = (WIDTH - 2 * SIDE - GAP) / 2
 TOC_MARKER, BODY_MARKER, APPENDIX_MARKER = 'WORD_NATIVE_TOC','WORD_NATIVE_BODY_START','WORD_NATIVE_APPENDIX_START'
 
 
@@ -80,6 +82,7 @@ def source_ast(build):
         body=body.replace(r'\input{'+name+r'.tex}',(build/f'{name}.tex').read_text(encoding='utf-8'))
     body=replace_args(body,'StudyJacket',1,lambda _path: '')
     body=body.replace(r'\let\clearpage\relax','')
+    body=body.replace(r'\StartFlow','').replace(r'\StopFlow','')
     body=re.sub(r'\\\[(.*?)\\\]',lambda m:'$'+m.group(1)+'$',body,flags=re.S)
     body=body.replace(r'\StudyContents',r'\chapter*{目录}'+'\n'+r'\textbf{'+TOC_MARKER+'}')
     body=body.replace(r'\clearpage\pagenumbering{arabic}',r'\textbf{'+BODY_MARKER+'}')
@@ -217,7 +220,7 @@ def cover(doc,path,label):
 
 def page_background(section, path):
     section.different_first_page_header_footer = False
-    section.header_distance = Pt(0)
+    section.header_distance = Pt(29)
     section.header.is_linked_to_previous = False
     p = section.header.paragraphs[0]
     p.paragraph_format.space_before = Pt(0)
@@ -237,6 +240,17 @@ def page_background(section, path):
     for child in list(inline)[1:]: anchor.append(deepcopy(child))
     inline.getparent().replace(inline, anchor)
     anchor.find(qn('wp:docPr')).set('descr', '浅蓝航空主题背景')
+    # The image anchor is page-relative. The running head stays in the text frame.
+    p.paragraph_format.line_spacing = Pt(11)
+    p.paragraph_format.first_line_indent = Pt(0)
+    p.paragraph_format.tab_stops.add_tab_stop(Pt(WIDTH - SIDE * 2), WD_TAB_ALIGNMENT.RIGHT)
+    setfont(p.add_run('期末研究报告\t商务数据分析与应用'), 8.5, color='3E4951')
+    border = OxmlElement('w:pBdr')
+    bottom = OxmlElement('w:bottom')
+    for name, value in {'val': 'single', 'sz': '4', 'space': '5', 'color': 'C2C9CE'}.items():
+        bottom.set(qn('w:' + name), value)
+    border.append(bottom)
+    p._p.get_or_add_pPr().append(border)
 
 
 def image_inline(nodes):
@@ -286,7 +300,7 @@ def add_table(doc,rows):
             cell=table.cell(i,j);cell.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER;cell.text='';p=cell.paragraphs[0]
             p.paragraph_format.space_before=Pt(1);p.paragraph_format.space_after=Pt(1);p.paragraph_format.line_spacing=Pt(size+2)
             p.alignment=WD_ALIGN_PARAGRAPH.LEFT if j==0 else WD_ALIGN_PARAGRAPH.CENTER
-            setfont(p.add_run(value),size,i==0,'17364B' if i==0 else '25292D')
+            setfont(p.add_run(value),size,i==0,'191D20' if i==0 else '25292D')
             border(cell)
             if i==0:
                 sh=OxmlElement('w:shd');sh.set(qn('w:fill'),'E8EEF2');cell._tc.get_or_add_tcPr().append(sh)
@@ -294,14 +308,14 @@ def add_table(doc,rows):
 
 
 def toc(doc):
-    p=doc.add_paragraph();p.paragraph_format.left_indent=Pt(4);p.paragraph_format.line_spacing=Pt(19);p.paragraph_format.space_after=Pt(0)
+    p=doc.add_paragraph();p.paragraph_format.left_indent=Pt(4);p.paragraph_format.line_spacing=Pt(16);p.paragraph_format.space_after=Pt(0)
     add_field(p,' TOC \\o "1-1" \\h \\z \\u ','目录正在更新')
 
 
 def styles(doc):
-    normal=doc.styles['Normal'];set_style(normal,BODY_PT);normal.paragraph_format.line_spacing=Pt(15.2);normal.paragraph_format.space_after=Pt(4);normal.paragraph_format.first_line_indent=Pt(21);normal.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
-    for name,size,before,after in [('Heading 1',17,0,10),('Heading 2',12.5,10,4),('Heading 3',10.8,7,3)]:
-        st=doc.styles[name];set_style(st,size,True,'SimHei','17364B');st.paragraph_format.space_before=Pt(before);st.paragraph_format.space_after=Pt(after);st.paragraph_format.keep_with_next=True;st.paragraph_format.first_line_indent=Pt(0);st.paragraph_format.line_spacing=Pt(size+6)
+    normal=doc.styles['Normal'];set_style(normal,BODY_PT);normal.paragraph_format.line_spacing=Pt(17.8);normal.paragraph_format.space_after=Pt(4);normal.paragraph_format.first_line_indent=Pt(22);normal.paragraph_format.alignment=WD_ALIGN_PARAGRAPH.JUSTIFY
+    for name,size,before,after in [('Heading 1',19,0,15),('Heading 2',12.5,10,4),('Heading 3',10.8,7,3)]:
+        st=doc.styles[name];set_style(st,size,True,'SimHei','191D20');st.paragraph_format.space_before=Pt(before);st.paragraph_format.space_after=Pt(after);st.paragraph_format.keep_with_next=True;st.paragraph_format.first_line_indent=Pt(0);st.paragraph_format.line_spacing=Pt(size+6)
     doc.styles['Heading 1'].paragraph_format.page_break_before=True
     cap=doc.styles['Caption'];set_style(cap,8.5,False,'SimSun','42515A');cap.paragraph_format.line_spacing=Pt(11.5);cap.paragraph_format.space_after=Pt(7);cap.paragraph_format.first_line_indent=Pt(0)
     for name in ('TOC 1','TOC 2','TOC 3'):
@@ -316,7 +330,7 @@ def add_figure(doc, entry, caption, key):
     png, _ = entry
     with Image.open(png) as image:
         width, height = image.size
-    scale = min(Inches(3.00) / width, Inches(2.42) / height)
+    scale = min(Pt(min(COLUMN, 216)) / width, Pt(55 * 72 / 25.4) / height)
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     fmt = p.paragraph_format
@@ -343,17 +357,17 @@ def _chapter_name(n):
 def to_word(ast,images,build,result,title):
     doc=Document();doc.core_properties.title=title;doc.core_properties.subject='可编辑双栏正文、原生表格与逐幅单栏插图';doc.core_properties.author=''
     styles(doc);section=doc.sections[0];section.page_width=Pt(WIDTH);section.page_height=Pt(HEIGHT)
-    section.left_margin=section.right_margin=Pt(47);section.top_margin=Pt(51);section.bottom_margin=Pt(47);section.header_distance=Pt(24);section.footer_distance=Pt(24);section.different_first_page_header_footer=True;page_number(section,True)
+    section.left_margin=section.right_margin=Pt(SIDE);section.top_margin=Pt(TOP);section.bottom_margin=Pt(BOTTOM);section.header_distance=Pt(24);section.footer_distance=Pt(24);section.different_first_page_header_footer=True;page_number(section,True)
     ext='jpg' if r'\StudyJacket{study-front.jpg}' in (build/'final-study-body.tex').read_text(encoding='utf-8') else 'png'
     front=build/f'study-front.{ext}';back=build/f'study-back.{ext}';background=build/'study-background.png'
     if not front.is_file() or not back.is_file() or not background.is_file():raise FileNotFoundError('Local covers/background are missing')
     cover(doc,front,'第五册封面，满版原图')
     frontmatter=doc.add_section(WD_SECTION.NEW_PAGE);frontmatter.page_width=Pt(WIDTH);frontmatter.page_height=Pt(HEIGHT)
-    frontmatter.left_margin=frontmatter.right_margin=Pt(47);frontmatter.top_margin=Pt(51);frontmatter.bottom_margin=Pt(47);frontmatter.header_distance=Pt(24);frontmatter.footer_distance=Pt(24);frontmatter.different_first_page_header_footer=False;page_number(frontmatter,True)
+    frontmatter.left_margin=frontmatter.right_margin=Pt(SIDE);frontmatter.top_margin=Pt(TOP);frontmatter.bottom_margin=Pt(BOTTOM);frontmatter.header_distance=Pt(24);frontmatter.footer_distance=Pt(24);frontmatter.different_first_page_header_footer=False;page_number(frontmatter,True)
     state={'chap':0,'sect':0,'sub':0,'app':0,'appendix':False,'body':False,'images':0,'tables':0,'paragraphs':0,'toc':False}
     body_section=None
     def flow_section(count):
-        sec=doc.add_section(WD_SECTION.CONTINUOUS);sec.page_width=Pt(WIDTH);sec.page_height=Pt(HEIGHT);sec.left_margin=sec.right_margin=Pt(47);sec.top_margin=Pt(51);sec.bottom_margin=Pt(47);sec.header_distance=Pt(24);sec.footer_distance=Pt(24);columns(sec,count);return sec
+        sec=doc.add_section(WD_SECTION.CONTINUOUS);sec.page_width=Pt(WIDTH);sec.page_height=Pt(HEIGHT);sec.left_margin=sec.right_margin=Pt(SIDE);sec.top_margin=Pt(TOP);sec.bottom_margin=Pt(BOTTOM);sec.header_distance=Pt(24);sec.footer_distance=Pt(24);columns(sec,count);return sec
     def handle(block):
         nonlocal body_section
         kind=block['t']
@@ -375,17 +389,25 @@ def to_word(ast,images,build,result,title):
                 state['sub']+=1;sty='Heading 3';display=f"{state['chap']}.{state['sect']}.{state['sub']}　{text}"
             if text=='研究问题与运行数据基础' and body_section is None:
                 body_section=doc.add_section(WD_SECTION.NEW_PAGE);body_section.page_width=Pt(WIDTH);body_section.page_height=Pt(HEIGHT)
-                body_section.left_margin=body_section.right_margin=Pt(47);body_section.top_margin=Pt(51);body_section.bottom_margin=Pt(47);body_section.header_distance=Pt(24);body_section.footer_distance=Pt(24);body_section.different_first_page_header_footer=False
+                body_section.left_margin=body_section.right_margin=Pt(SIDE);body_section.top_margin=Pt(TOP);body_section.bottom_margin=Pt(BOTTOM);body_section.header_distance=Pt(24);body_section.footer_distance=Pt(24);body_section.different_first_page_header_footer=False
                 columns(body_section,2);page_number(body_section,False);state['body']=True
             if text=='目录':
-                p=doc.add_paragraph();p.paragraph_format.space_before=Pt(0);p.paragraph_format.space_after=Pt(14);p.paragraph_format.keep_with_next=True;setfont(p.add_run(display),17,True,'17364B','SimHei')
+                p=doc.add_paragraph()
+                p.paragraph_format.page_break_before=True
+                p.paragraph_format.space_before=Pt(0)
+                p.paragraph_format.space_after=Pt(14)
+                p.paragraph_format.keep_with_next=True
+                p.paragraph_format.first_line_indent=Pt(0)
+                setfont(p.add_run(display),19,True,'191D20','SimHei')
             elif text=='从哪一个问题开始读':
-                p=doc.add_paragraph();p.paragraph_format.space_before=Pt(6);p.paragraph_format.space_after=Pt(7);p.paragraph_format.keep_with_next=True;setfont(p.add_run(display),12,True,'17364B','SimHei')
+                p=doc.add_paragraph();p.paragraph_format.space_before=Pt(6);p.paragraph_format.space_after=Pt(7);p.paragraph_format.keep_with_next=True;setfont(p.add_run(display),12,True,'191D20','SimHei')
             else:
                 p=doc.add_paragraph(style=sty);p.paragraph_format.keep_with_next=True
+                if text == 'Abstract':
+                    p.paragraph_format.page_break_before = True
                 if sty=='Heading 1' and text not in ('摘要','Abstract','目录') and text.lower()!='references':p.paragraph_format.page_break_before=True
                 if text=='研究问题与运行数据基础':p.paragraph_format.page_break_before=False
-                setfont(p.add_run(display),17 if sty=='Heading 1' else 12.5 if sty=='Heading 2' else 10.8,True,'17364B','SimHei')
+                setfont(p.add_run(display),19 if sty=='Heading 1' else 12.5 if sty=='Heading 2' else 10.8,True,'191D20','SimHei')
             if text=='目录' and not state['toc']:
                 toc(doc);state['toc']=True
             return
@@ -422,6 +444,13 @@ def to_word(ast,images,build,result,title):
                 state['images']+=1;return
             if not text:return
             p=doc.add_paragraph()
+            if not state['body']:
+                # Keep the reading guide below the contents on its own front-matter page.
+                p.paragraph_format.line_spacing = Pt(15)
+                p.paragraph_format.space_after = Pt(3)
+            elif state['appendix']:
+                p.paragraph_format.line_spacing = Pt(15.2)
+                p.paragraph_format.space_after = Pt(3)
             for node in nodes:
                 t=node['t'];val=node.get('c')
                 if t in ('Space','SoftBreak','LineBreak'):p.add_run(' ')

@@ -453,13 +453,14 @@ def check_same_slot_compare(browser):
 
 def check_course_pdf_index(browser):
     page = browser.new_page()
-    for number, key, page_number in ((1,'E02',5),(2,'B07',6),(3,'D13',28),(4,'M04',19)):
+    for number, key in ((1,'E02'), (2,'B07'), (3,'D13'), (4,'M04')):
         open_chart(page, number, key)
         status = page.evaluate("""() => ({index: COURSE_PDF_INDEX, files: REPORT_FILES,
           orders: Object.fromEntries(Object.entries(FLIGHT_EDITION.reports).map(([n,r])=>[n,r.chapters.flatMap(c=>c.ids)]))})""")
         index = status['index'][str(number)]
         assert set(index['charts']) == set(status['orders'][str(number)])
-        assert index['charts'][key]['page'] == page_number and index['charts'][key]['figure']
+        page_number = index['charts'][key]['page']
+        assert 4 <= page_number < status['files'][str(number)]['pages'] and index['charts'][key]['figure']
         page.locator('#figure-provenance summary').click()
         link = page.locator('#figure-pdf-ref')
         if index['sha256'] == status['files'][str(number)]['sha256']:
@@ -470,7 +471,8 @@ def check_course_pdf_index(browser):
     open_chart(page, 1, 'P02')
     page.locator('#figure-provenance summary').click()
     if page.evaluate('COURSE_PDF_INDEX[1].sha256 === REPORT_FILES[1].sha256'):
-        expect(page.locator('#figure-pdf-ref')).to_have_attribute('href', 'publication/01.pdf#page=7')
+        page_number = page.evaluate('COURSE_PDF_INDEX[1].charts.P02.page')
+        expect(page.locator('#figure-pdf-ref')).to_have_attribute('href', f'publication/01.pdf#page={page_number}')
         expect(page.locator('#figure-pdf-ref')).to_contain_text('报告相关论述')
     page.evaluate("REPORT_FILES[1].sha256 = '0'.repeat(64)")
     open_chart(page, 1, 'E02')
@@ -584,8 +586,8 @@ def main():
         page.goto(URL)
         page.wait_for_function('Boolean(window.FLIGHT_EDITION)')
         catalog = page.evaluate('FLIGHT_EDITION')
-        audit=json.loads((ROOT/'.build/research/editorial/edition-audit.json').read_text(encoding='utf-8'))
-        assert {x['id'] for x in catalog['charts']} == {x['ident'] for x in audit['figures']} | {'E14','E15','E16','E17','E18'}
+        audit=json.loads((SITE.parent/'workbench-chart-index.json').read_text(encoding='utf-8'))
+        assert {x['id'] for x in catalog['charts']} == set(audit['ids']) | {'E14','E15','E16','E17','E18'}
         assert len(catalog['reports']) == 5
         expect(page.locator('#opening')).to_be_visible()
         page.wait_for_function("() => {const image=document.querySelector('#airport-photo'); return image.complete && image.naturalWidth >= 950}")

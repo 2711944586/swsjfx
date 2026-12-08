@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import fitz
 
-from src.course_reports import SOURCE, WORK, figure_pdf, tex, vector_pdfs
+from src.course_reports import SOURCE, WORK, split_caption, tex, vector_pdfs
 from .fixed_word import PRINT_SCALE, word
 from src.project_paths import PUBLICATION, REPORTS, FINAL_REPORT_NAME
 
@@ -78,7 +78,7 @@ def plates():
 
 
 def supplement_command(plate):
-    title, _, note = plate['caption'].partition('。')
+    title, note = split_caption(plate['caption'])
     source = f"第{plate['id'][:2]}册 {tex(plate['number'])}"
     return (r'\StudySupplement{' + plate['id'] + '}{' + tex(source) + '}{'
             + tex(title) + '}{' + tex(note) + '}')
@@ -89,7 +89,7 @@ def supplement_pair_command(first, second):
     arguments=[]
     for ident in (first,second):
         plate=plates_by_id[ident]
-        title,_,note=plate['caption'].partition('。')
+        title,note=split_caption(plate['caption'])
         source=f"第{ident[:2]}册 {tex(plate['number'])}"
         arguments.extend((ident,tex(source),tex(title),tex(note)))
     return r'\StudySupplementPair{'+'}{'.join(arguments)+'}'
@@ -124,6 +124,14 @@ def turn_on_layout(body):
     body = body.replace(r'\Cover{\StudyTeam}'+'\n'+r'\pagenumbering{arabic}\setcounter{page}{2}',
         r'\StudyJacket{study-front.png}\pagenumbering{Roman}\setcounter{page}{1}', 1)
     body = body.replace(r'\chapter{研究问题', r'\clearpage\pagenumbering{arabic}\chapter{研究问题', 1)
+    # Keep a chapter's ordinary paragraphs and chart boxes in the same column
+    # stream. Wide evidence tables suspend the stream and then resume it.
+    start = body.index(r'\chapter{研究问题')
+    end = body.index(r'\Needspace{52mm}', start)
+    chapters = re.sub(r'(?m)^(\\chapter\{[^{}]+\})', r'\1\n\\StartFlow', body[start:end])
+    chapters = re.sub(r'(?m)^(\\chapter\{)', r'\\StopFlow\n\1', chapters)
+    chapters = chapters.replace(r'\Needspace{72mm}', r'\Needspace{3\baselineskip}')
+    body = body[:start] + chapters.removeprefix('\\StopFlow\n') + '\\StopFlow\n' + body[end:]
     return body.replace(r'\end{document}', r'\StudyJacket{study-back.png}'+'\n'+r'\end{document}',1)
 
 

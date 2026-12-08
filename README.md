@@ -14,13 +14,13 @@
 | 04 | [商务数据挖掘分析实验报告](reports/04-商务数据挖掘分析实验报告.pdf) | [下载](reports/04-商务数据挖掘分析实验报告.docx) | 相同名额或分钟预算下，风险规则比按量和均匀规则多获得什么？ |
 | 05 | [期末研究报告](reports/05-期末研究报告.pdf) | [下载](reports/05-期末研究报告.docx) | 八章正文与五个附录；从时序、空间、同机周转、留出排序到等预算回放给出可复核证据。 |
 
-五册页数以各 PDF 成品为准；05 册沿用浅色背景与双栏正文，大章另起页，图表单栏嵌入并配完整说明，章节内部按正文顺序自然流动。对应的交互图 E14–E18 分别链接五册中的指定图证；图表在 Plotly 工作台中可悬停、筛查和查看证据来源。本地前四册 PDF/Word 使用根目录 `封面封底/` 中保留署名信息的原图，公开网站与发布版使用脱敏封面；本地成品勿直接上传公开站点。
+五册采用同一 A4 版心和浅色背景，大章另起页。第 05 册正文双栏排版，94 幅正文图和 15 幅补充图均在一栏内配图注，宽表按数据列数通栏。Word 保留可编辑的正文和表格。图册的 86 幅实验原图各有交互入口，工作台共 115 幅，可悬停查看数值、筛选、比较和导出数据。报告跳图页码随公开 PDF 重新生成。本机五册保留原封面署名，线上下载使用脱敏封面。
 
 ## 文件各放在哪里
 
 | 路径 | 用途 |
 | --- | --- |
-| `reports/` | 本机五册 PDF 与配套 Word；前四册保留原封面署名，发布版另由脱敏校样构建。原个人课程参考 PDF 已移出项目，不属于交付或部署。 |
+| `reports/` | 本机五册 PDF 与配套 Word。公开版单独使用脱敏封面构建。 |
 | `docs/publication/` | `course-reports/` 为前四册的文字、XeLaTeX 模板和 SVG；其余目录服务期末稿与历史冻结复算。 |
 | `src/research/`、`src/project_paths.py` | 冻结结果复算、报告和站点构建、发布、统一路径。 |
 | `web/edition/` | 当前工作台的前端与实拍素材。 |
@@ -37,6 +37,6 @@ python -m src.research.final_study --publish
 python -m src.research.edition --site-only
 ```
 
-前四册的重建、字体、Word 版式和校验方法见[实验报告源码](docs/publication/course-reports/README.md)。研究工作台的交互数据另需恢复冻结快照并安装 `requirements.txt`；`src.research.edition` 只负责期末稿的正式替换，不会覆盖四份实验报告。五册报告与图册可使用 `python -m src.course_release --push` 同步到远程，不替换已发布的冻结交互数据。
+前四册的重建、字体、Word 版式和校验方法见[实验报告源码](docs/publication/course-reports/README.md)。研究工作台的交互数据另需恢复冻结快照并安装 `requirements.txt`；五册报告和工作台一起更新时，按[完整发布流程](docs/reproduce.md)构建并验收脱敏校样，再发布到 Pages。
 
-原始 BTS/FAA/天气档案及逐行 `data/warehouse/` 分区不纳入公开仓库；冻结的分析表、审计、结果快照和全部绘图输入则随仓库共享。克隆后可直接复核报告、结果和图表；若需从原始航段重新执行完整采集/清洗流程，须按来源说明另行取得相应输入。根目录带个人学号/姓名的课程参考 PDF 也不属于项目交付，不会公开。图号、来源与字典详见[新版图表设计](docs/upgrade/edition-design.md)、[图形与实拍来源](docs/upgrade/edition-design-sources.md)和[数据字典](docs/upgrade/02_data_inventory.md)。
+原始 BTS/FAA/天气档案及逐行 `data/warehouse/` 分区不纳入公开仓库；冻结的分析表、审计、结果快照和全部绘图输入则随仓库共享。克隆后可直接复核报告、结果和图表；若需从原始航段重新执行完整采集/清洗流程，须按来源说明另行取得相应输入。图号、来源与字典详见[新版图表设计](docs/upgrade/edition-design.md)、[图形与实拍来源](docs/upgrade/edition-design-sources.md)和[数据字典](docs/upgrade/02_data_inventory.md)。

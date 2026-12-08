@@ -82,11 +82,8 @@ def public_files(*, labs_only=False, report_only=None):
     for i in indexes:
         name=REPORT_NAMES[i-1]
         key=f'{i:02}'
-        if key=='05' and report_only:
-            stem=FINAL_PROOF/key
-        else:
-            stem=WORK/'public'/key if labs_only or report_only else REPORTS/name
-        word_stem=FINAL_PROOF/name if key=='05' and report_only else stem
+        stem=FINAL_PROOF/key if key=='05' else WORK/'public'/key
+        word_stem=FINAL_PROOF/name if key=='05' else stem
         pdf=stem.with_suffix('.pdf').read_bytes();docx=word_stem.with_suffix('.docx').read_bytes()
         with fitz.open(stream=pdf) as doc:
             if 'dvipdfmx' not in doc.metadata['producer']: raise ValueError(f'Uncompiled report {key}')
@@ -109,7 +106,21 @@ def public_files(*, labs_only=False, report_only=None):
         reports[str(i)]=dict(path=p,pages=pages,sha256=checksum(pdf),word=w,word_sha256=checksum(docx))
         files[p]=files[f'reports/{name}.pdf']=pdf
         files[w]=docx
-    if report_only=='05':
+    if not report_only:
+        from src.course_pdf_index import index
+        page_index = index(WORK/'public')
+        for key, entry in page_index.items():
+            if entry['sha256'] != reports[key]['sha256']:
+                raise ValueError('Course page index refers to another PDF edition')
+        files['assets/course-pdf-pages.js'] = b'window.COURSE_PDF_INDEX=' + encoded(page_index) + b';\n'
+        files['web/edition/course-pdf-pages.json'] = (ROOT/'web/edition/course-pdf-pages.json').read_bytes()
+    if not report_only and not labs_only:
+        for name in set(TEXT + FINAL_SOURCES + ('src/course_pdf_index.py', 'src/research/report_charts.py',
+                                                'tests/measure_page_density.py', 'AGENTS.md')):
+            files[name]=(ROOT/name).read_bytes()
+        for path in (SOURCE/'README.md', SOURCE/'course-layout.tex', *(SOURCE/f'0{i}.json' for i in range(1,5))):
+            files[path.relative_to(ROOT).as_posix()] = path.read_bytes()
+    elif report_only=='05':
         for name in FINAL_SOURCES:
             files[name]=(ROOT/name).read_bytes()
     return files,reports

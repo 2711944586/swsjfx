@@ -5,7 +5,6 @@ Word prose and tables remain native/editable; each chart is inserted separately.
 from __future__ import annotations
 
 import argparse
-from itertools import combinations
 import json
 from pathlib import Path
 import re
@@ -147,7 +146,7 @@ def table_widths(rows, *, wide=False, compact=False, available=None):
 
 def split_caption(text):
     title, _, note = text.partition('。')
-    return title.strip(), note.strip()
+    return re.sub(r'^图\s*\d+\.\d+\s*', '', title.strip()), note.strip()
 
 
 def table_tex(b):
@@ -413,241 +412,63 @@ def layout(blocks, *, flow_chapters=False):
 
 
 def flow_layout(blocks):
-    """Start every major chapter on a fresh page and pack only within chapters."""
-    pages=[]; columns=[]; current=[]; used=0.0; i=0
+    """Pack in reading order, with fixed breaks for chapters and wide exhibits."""
+    from functools import lru_cache
 
-    def close_column():
-        nonlocal current,used,columns
-        if current:
-            columns.append(list(current));current=[];used=0.0
-        if len(columns)==2:
-            pages.append({'columns':[columns[0],columns[1]]})
-            columns=[]
+    def pack(run):
+        wide = bool(run[0].get('wide'))
+        count = len(run)
+        heights = [0.0]
+        for block in run:
+            heights.append(heights[-1] + block['h'])
 
-    def close_page():
-        nonlocal current,used,columns
-        if current:
-            columns.append(list(current));current=[];used=0.0
-        if columns:
-            pages.append({'columns':[columns[0],columns[1] if len(columns)>1 else []]})
-            columns=[]
-
-    while i<len(blocks):
-        b=blocks[i]
-        if b.get('wide'):
-            close_page()
-            group=[];group_height=0.0
-            while i<len(blocks) and blocks[i].get('wide'):
-                nxt=blocks[i]
-                if group and nxt.get('page_start'):
+        def ends(start):
+            for stop in range(start + 1, count + 1):
+                used = heights[stop] - heights[start]
+                if used > BODY_HEIGHT:
                     break
-                if group and group_height+nxt['h']>BODY_HEIGHT:
-                    # Keep an attached heading with the next table after the
-                    # current page fills; reprocess it instead of dropping it.
-                    if group[-1]['kind'] in HEADINGS:
-                        heading=group.pop();group_height-=heading['h'];i-=1
-                    if group:
-                        pages.append({'wide':group,'single_column':all(x.get('single_column') for x in group)})
-                    group=[];group_height=0.0
-                    continue
-                if nxt['h']>BODY_HEIGHT:
-                    raise RuntimeError(f"A wide table block exceeds page height: {nxt.get('caption',nxt.get('text',''))}")
-                group.append(nxt);group_height+=nxt['h'];i+=1
-            if group:pages.append({'wide':group,'single_column':all(x.get('single_column') for x in group)})
-            continue
-        if b['kind']=='chapter':
-            close_page()
-            # The marker also prevents the later density rebalancers from
-            # pulling this chapter back onto the preceding chapter's page.
-            b['page_start']=True
-            current.append(b);used=b['h'];i+=1
-            continue
-        if current and used+b['h']>BODY_HEIGHT:
-            if current[-1]['kind'] in HEADINGS and len(current)>1:
-                heading=current.pop();used-=heading['h'];i-=1
-            close_column()
-            continue
-        if b['h']>BODY_HEIGHT:
-            raise RuntimeError(f"A single column block exceeds page height: {b.get('id',b.get('text',''))}")
-        current.append(b);used+=b['h'];i+=1
-    close_page()
-    # If the final two-column page has only one short column, rebalance a
-    # suffix from the preceding right column. This keeps the last exhibit
-    # from being stranded on a mostly blank page while preserving reading order.
-    normal_pages=(pages[-2:] if len(pages)>=2 and all('wide' not in page for page in pages[-2:]) else [])
-    if (len(normal_pages)==2
-            and len(normal_pages[-2].get('columns',[]))==2
-            and len(normal_pages[-1].get('columns',[]))==2
-            and not normal_pages[-1]['columns'][1]
-            and {b.get('_chapter_index') for col in normal_pages[-2]['columns'] for b in col}
-                == {b.get('_chapter_index') for col in normal_pages[-1]['columns'] for b in col}):
-        previous,last=normal_pages
-        left,right=previous['columns']
-        tail=last['columns'][0]
-        best=None
-        for count in range(1,len(right)):
-            moved=right[-count:]+tail
-            heights=[sum(b['h'] for b in col) for col in (left,right[:-count])]
-            if heights[0]<BODY_HEIGHT*.25 or heights[1]<BODY_HEIGHT*.25:
-                continue
-            for split in range(1,len(moved)):
-                h1=sum(b['h'] for b in moved[:split]);h2=sum(b['h'] for b in moved[split:])
-                if max(h1,h2)>BODY_HEIGHT or min(h1,h2)<BODY_HEIGHT*.24:
-                    continue
-                score=min(h1,h2)
-                if best is None or score>best[0]:best=(score,count,split,moved)
-        if best:
-            _,count,split,moved=best
-            previous['columns'][1]=right[:-count]
-            last['columns']=[moved[:split],moved[split:]]
-    # Rebalance each normal page after a chapter transition or a tall chart
-    # has forced a greedy split. Keep every heading attached to its next block.
-    for page in pages:
-        columns=page.get('columns',[])
-        if 'wide' in page or len(columns)!=2 or not columns[0] or not columns[1]:
-            continue
-        sequence=[*columns[0],*columns[1]]
-        heights=[b['h'] for b in sequence]
-        total=sum(heights)
-        best=None
-        for split in range(1,len(sequence)):
-            if sequence[split-1]['kind'] in HEADINGS:
-                continue
-            left=sum(heights[:split]);right=total-left
-            if max(left,right)>BODY_HEIGHT:
-                continue
-            score=min(left,right)
-            if best is None or score>best[0]:best=(score,split)
-        if best:
-            split=best[1]
-            page['columns']=[sequence[:split],sequence[split:]]
-    # Rebalance adjacent pages at block boundaries. This moves a small number
-    # of blocks across page/column boundaries instead of leaving a short final
-    # column or reserving a large blank area before a table continuation.
-    page_index=0
-    while page_index<len(pages)-1:
-        first,second=pages[page_index:page_index+2]
-        if 'wide' in first and 'wide' in second:
-            if (first.get('single_column') and second.get('single_column')
-                    and not second['wide'][0].get('page_start')
-                    and not any(b.get('page_start') for b in first['wide']+second['wide'])):
-                sequence=[*first['wide'],*second['wide']]
-                n=len(sequence);total=sum(b['h'] for b in sequence)
-                candidates=[]
-                for split in range(1,n):
-                    if sequence[split-1]['kind'] in HEADINGS or sequence[split].get('page_start'):
-                        continue
-                    left=sum(b['h'] for b in sequence[:split]);right=total-left
-                    if max(left,right)>BODY_HEIGHT or min(left,right)<BODY_HEIGHT*.25:
-                        continue
-                    score=(min(left,right),-((left-total/2)**2+(right-total/2)**2))
-                    candidates.append((score,split))
-                if candidates:
-                    _,split=max(candidates)
-                    first['wide']=sequence[:split];second['wide']=sequence[split:]
-            page_index+=1
-            continue
-        if 'wide' in first or 'wide' in second:
-            page_index+=1
-            continue
-        first_columns=first.get('columns',[[],[]]);second_columns=second.get('columns',[[],[]])
-        if len(first_columns)!=2 or len(second_columns)!=2:
-            page_index+=1
-            continue
-        sequence=[b for column in (*first_columns,*second_columns) for b in column]
-        heights=[b['h'] for b in sequence];total=sum(heights)
-        if BODY_HEIGHT*1.2<=total<=BODY_HEIGHT*2:
-            best=None
-            for split in range(1,len(sequence)):
-                if sequence[split-1]['kind'] in HEADINGS:
-                    continue
-                left=sum(heights[:split]);right=total-left
-                if max(left,right)>BODY_HEIGHT:
-                    continue
-                score=min(left,right)
-                if best is None or score>best[0]:best=(score,split)
-            if best:
-                split=best[1]
-                pages[page_index]={'columns':[sequence[:split],sequence[split:]]}
-                del pages[page_index+1]
-                continue
-        # Only rebalance inside one chapter; never pull an appendix or a new
-        # chapter across its intentional page boundary. Empty trailing columns
-        # are allowed here so a lone figure can share the spread with preceding
-        # material rather than leave an otherwise blank half-page.
-        if any(b.get('page_start') for b in sequence):
-            page_index+=1
-            continue
-        # Distribute the sequence over four similarly filled columns. Each
-        # heading remains attached to what it introduces; tables and figures
-        # remain indivisible native blocks.
-        avg=total/4;best=None
-        allowed=[cut for cut in range(1,len(sequence))
-                 if sequence[cut-1]['kind'] not in HEADINGS]
-        for cuts in combinations(allowed,3):
-            bounds=(0,*cuts,len(sequence))
-            groups=[sequence[a:b] for a,b in zip(bounds,bounds[1:])]
-            hs=[sum(b['h'] for b in group) for group in groups]
-            if max(hs)>BODY_HEIGHT or min(hs)<BODY_HEIGHT*.25:
-                continue
-            score=(min(hs),-sum((h-avg)**2 for h in hs))
-            if best is None or score>best[0]:best=(score,cuts,groups)
-        if best:
-            groups=best[2]
-            current=[sum(b['h'] for b in col) for col in
-                     (first_columns[0],first_columns[1],second_columns[0],second_columns[1])]
-            old_spread=max(current)-min(current)
-            new_heights=[sum(b['h'] for b in col) for col in groups]
-            if max(new_heights)-min(new_heights)<old_spread:
-                pages[page_index]={'columns':groups[:2]}
-                pages[page_index+1]={'columns':groups[2:]}
-        page_index+=1
-    # Repack short multi-page runs from one chapter into balanced columns.
-    # First try fewer pages; if indivisible exhibits prevent that, retain the
-    # original page count but distribute the material evenly across its columns.
-    run=[]
-    runs=[]
-    for page_index,page in enumerate(pages):
-        blocks=[b for column in page.get('columns',[]) for b in column] if 'wide' not in page else []
-        chapter_ids={b.get('_chapter_index') for b in blocks}
-        eligible=(blocks and len(chapter_ids)==1
-                  and not any(b.get('page_start') for b in blocks))
-        chapter_id=next(iter(chapter_ids)) if eligible else None
-        if eligible and (not run or page_index==run[-1][0]+1 and chapter_id==run[-1][1]):
-            run.append((page_index,chapter_id))
-        else:
-            if run:runs.append([item[0] for item in run])
-            run=[]
-            if eligible:run.append((page_index,chapter_id))
-    if run:runs.append([item[0] for item in run])
-    for page_ids in reversed(runs):
-        if len(page_ids)<2 or len(page_ids)>3 or any('wide' in pages[i] for i in page_ids):
-            continue
-        sequence=[b for i in page_ids for column in pages[i]['columns'] for b in column]
-        total=sum(b['h'] for b in sequence)
-        reduced_pages=1 if total<=BODY_HEIGHT*2 else 2 if total<=BODY_HEIGHT*4 else 0
-        targets=[]
-        if reduced_pages and reduced_pages<len(page_ids):targets.append(reduced_pages*2)
-        targets.append(len(page_ids)*2)
-        allowed=[cut for cut in range(1,len(sequence))
-                 if sequence[cut-1]['kind'] not in HEADINGS
-                 and not sequence[cut].get('page_start')]
-        best=None
-        for target_columns in targets:
-            for cuts in combinations(allowed,target_columns-1):
-                bounds=(0,*cuts,len(sequence))
-                groups=[sequence[a:z] for a,z in zip(bounds,bounds[1:])]
-                heights=[sum(b['h'] for b in group) for group in groups]
-                minimum=BODY_HEIGHT*(.30 if target_columns< len(page_ids)*2 else .20)
-                if max(heights)>BODY_HEIGHT or min(heights)<minimum:
-                    continue
-                score=(min(heights),-sum((height-total/target_columns)**2 for height in heights))
-                if best is None or score>best[0]:best=(score,groups)
-            if best:break
-        if best:
-            groups=best[1]
-            rebuilt=[{'columns':groups[i:i+2]} for i in range(0,len(groups),2)]
-            pages[page_ids[0]:page_ids[-1]+1]=rebuilt
+                # A break cannot strand a heading at the bottom of a column.
+                if stop == count or run[stop - 1]['kind'] not in HEADINGS:
+                    yield stop, used
+
+        @lru_cache(maxsize=None)
+        def best(start):
+            if start == count:
+                return (0, 0.0), ()
+            answer = (float('inf'), float('inf')), ()
+            for middle, left in ends(start):
+                options = ((middle, 0.0),) if wide or middle == count else ends(middle)
+                for stop, right in options:
+                    score, suffix = best(stop)
+                    # Minimize pages first, then distribute the remaining white
+                    # space between columns and pages of this same run.
+                    cost = (BODY_HEIGHT - left) ** 2
+                    if not wide:
+                        cost += (BODY_HEIGHT - right) ** 2
+                    candidate = (score[0] + 1, score[1] + cost)
+                    if candidate < answer[0]:
+                        answer = candidate, ((start, middle, stop), *suffix)
+            return answer
+
+        _, splits = best(0)
+        if not splits:
+            raise RuntimeError(f"Cannot fit a chapter or wide table block: {run[0].get('anchor')}")
+        for start, middle, stop in splits:
+            if wide:
+                yield {'wide': run[start:stop], 'single_column': True}
+            else:
+                yield {'columns': [run[start:middle], run[middle:stop]]}
+
+    pages = []
+    run = []
+    for block in blocks:
+        if run and (block['kind'] == 'chapter' or block.get('page_start')
+                    or bool(block.get('wide')) != bool(run[0].get('wide'))):
+            pages.extend(pack(run))
+            run = []
+        run.append(block)
+    if run:
+        pages.extend(pack(run))
     return pages
 
 

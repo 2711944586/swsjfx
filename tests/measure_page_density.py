@@ -13,22 +13,37 @@ def measure(paths):
     for i, path in enumerate(paths, 1):
         rows = []
         with fitz.open(path) as doc:
+            # Neutralize the shared background XObject in memory. Its texture
+            # otherwise registers as continuous ink, even on an empty page.
+            backgrounds = {}
+            for page in list(doc)[1:-1]:
+                for image in page.get_image_info(xrefs=True):
+                    x0, y0, x1, y1 = image['bbox']
+                    if image['xref'] and x1-x0 > .95*page.rect.width and y1-y0 > .95*page.rect.height:
+                        backgrounds[image['xref']] = page.number
+            for page_no in set(backgrounds.values()):
+                page = doc[page_no]
+                for xref, number in backgrounds.items():
+                    if number == page_no:
+                        page.delete_image(xref)
+            toc = {page for level, _, page in doc.get_toc() if level == 1}
             for j, page in enumerate(doc, 1):
-                if j == 1:
+                if j in (1, len(doc)):
                     continue
-                clip = fitz.Rect(50,45,545,769)
+                clip = fitz.Rect(51, 58, page.rect.width-51, page.rect.height-59)
                 pix = page.get_pixmap(clip=clip, colorspace=fitz.csGRAY)
                 lines = np.frombuffer(pix.samples_mv, dtype=np.uint8).reshape(pix.height,pix.width)
-                ink = np.flatnonzero(lines.min(axis=1)<220)
-                gap = round(100*(pix.height-ink[-1]-1)/pix.height) if len(ink) else 100
-                text = page.get_text().strip()
-                rows.append([j,gap,len(text),text.splitlines()[:2]])
+                occupied = np.flatnonzero((lines < 218).sum(axis=1) >= 3)
+                gap = round(100*(pix.height-occupied[-1]-1)/pix.height) if len(occupied) else 100
+                top = round(float(occupied[0])*100/pix.height) if len(occupied) else 100
+                text = page.get_text(clip=clip).strip()
+                rows.append([j,gap,len(text),text.splitlines()[:2],top,j in toc])
         report[f'{i:02}'] = rows
     return report
 
 
 def summary(rows):
-    return f'{len(rows)+1} pages, median {median(row[1] for row in rows):g}%, ≥35%: {sum(row[1]>=35 for row in rows)} pages'
+    return f'{len(rows)+2} pages, median {median(row[1] for row in rows):g}%, ≥35%: {sum(row[1]>=35 for row in rows)} pages' + (f', top ≥12%: {sum(row[4]>=12 for row in rows)}' if len(rows[0])>4 else '')
 
 
 def main():

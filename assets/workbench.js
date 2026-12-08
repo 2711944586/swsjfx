@@ -676,7 +676,11 @@
   function prepareWebChart(key,source,width,height,{flat=false,selectData=data=>data}={}){
     const narrow=innerWidth<740;
     const column=narrow&&!shortLandscape.matches?source.column:null;
-    const layout=structuredClone(column?.layout??source.layout);
+    // Compact presets may omit secondary axes used by mobile facet reflow;
+    // retain the source facets, then override only the compacted layout keys.
+    const layout=column?.layout
+      ? {...structuredClone(source.layout),...structuredClone(column.layout)}
+      : structuredClone(source.layout);
     let data=structuredClone(selectData(column?.data??source.data));
     layout.autosize=true;layout.height=Math.max(height,column?.height??0);
     layout.margin={...layout.margin,pad:1};

@@ -15,6 +15,7 @@ import re
 import subprocess
 import time
 from urllib.error import HTTPError
+from urllib.parse import quote, unquote
 from urllib.request import Request, urlopen
 
 from src.project_paths import BUILD
@@ -43,10 +44,10 @@ def git_blob(data):
 
 
 def prepare(*, from_build=False, frontend_only=False, charts_only=False, site=SITE, package=PACKAGE):
-    audit = json.loads(AUDIT.read_text(encoding='utf-8'))
-    root = audit['snapshot']
+    built = json.loads((site.parent/'workbench-chart-index.json').read_text(encoding='utf-8'))
+    root = built['snapshot']
     from .report_charts import ADDITIONS
-    keys = [f['ident'] for f in audit['figures']] + list(ADDITIONS)
+    keys = built['ids'] + list(ADDITIONS)
     script=(site/'assets'/'catalog.js').read_text(encoding='utf-8')
     edition=script.split('\nwindow.REPORT_FILES=',1)[0]
     published=json.loads(edition.removeprefix('window.FLIGHT_EDITION=').strip().removesuffix(';'))
@@ -96,10 +97,18 @@ def prepare(*, from_build=False, frontend_only=False, charts_only=False, site=SI
     else:
         from src.course_release import public_files
         course, reports = public_files()
+        if json.loads(script.split('window.REPORT_FILES=',1)[1].strip().removesuffix(';')) != reports:
+            raise ValueError('Build and test the site using --site-only --public-proofs before a full release')
         files.update(course)
+        # Full publication replaces reports and interaction data in one commit.
+        with urlopen(WEB+'publication/manifest.json', timeout=20) as response:
+            previous = json.load(response)
+        removed = {p for p in previous['files'] if p.startswith('charts/')} - files.keys()
+        if removed:
+            raise ValueError(f'Full release would remove published charts: {sorted(removed)}')
     if from_build:
         final_audit=AUDIT.parent/'final-study-audit.json'
-        checked=json.loads(final_audit.read_text(encoding='utf-8')) if final_audit.exists() else audit['reports']['05']
+        checked=json.loads(final_audit.read_text(encoding='utf-8')) if final_audit.exists() else json.loads(AUDIT.read_text(encoding='utf-8'))['reports']['05']
         if any(checked[k]!=reports['5'][k] for k in ('sha256','word_sha256')):
             raise ValueError('Promote the verified local PDF and Word together before staging Pages')
     files['assets/catalog.js'] = edition.encode('utf-8') + b'\nwindow.REPORT_FILES=' + encoded(reports) + b';\n'
@@ -223,10 +232,12 @@ def verify_web(manifest, attempts=1, extra_paths=()):
             with urlopen(url,timeout=10) as res:
                 observed=json.load(res)
             if observed==manifest:
-                paths = ('index.html','workbench.html','course-reports.html','charts/P36.js','charts/D21.js','charts/D22.js',*(f'assets/{x}' for x in ALLOWED_ASSETS),*(r['path'] for r in manifest['reports'].values()),*extra_paths)
+                paths = ('index.html','workbench.html','course-reports.html','charts/P36.js','charts/D21.js','charts/D22.js',*(f'assets/{x}' for x in ALLOWED_ASSETS),*(r['path'] for r in manifest['reports'].values()),
+                         *(quote(r['word'], safe='/') for r in manifest['reports'].values()),
+                         *(p for p in manifest['files'] if p.startswith('charts/')),*extra_paths)
                 for name in dict.fromkeys(paths):
                     with urlopen(WEB+name+'?release='+manifest['release'],timeout=20) as res:
-                        if checksum(res.read())!=manifest['files'][name]:
+                        if checksum(res.read())!=manifest['files'][unquote(name)]:
                             raise ValueError(f'Served file digest differs: {name}')
                 print(f'Verified public Pages: {WEB}',flush=True)
                 return True

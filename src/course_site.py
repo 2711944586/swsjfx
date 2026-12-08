@@ -8,7 +8,8 @@ from pathlib import Path
 import shutil
 from urllib.parse import quote
 
-from src.course_reports import FIGURE_SOURCE, SOURCE, WORK
+from src.course_reports import FIGURE_SOURCE, SOURCE, WORK, split_caption
+from src.course_pdf_index import PLATES
 from src.project_paths import ROOT, LAB_REPORT_NAMES, FINAL_REPORT_NAME, REPORT_NAMES, REPORTS
 from src.research.final_study import GROUPS, REPLACE, SUMMARY, plates
 from src.research.report_charts import ADDITIONS, lab
@@ -31,10 +32,13 @@ def with_landscape_notice(html):
 
 def card(f, target, *, final=False):
     ident=f['id']; num=escape((f'第{ident[:2]}册 ' if final else '')+f['number'])
+    volume=int(ident[:2]); chart=f['ref'] or PLATES[volume][ident]
     description=escape(f['caption']); url=f'{ASSET_ROOT}/figures/{ident}.svg'
+    title=escape(split_caption(f['caption'])[0])
     return f'''<figure id="{target}">
-  <a class="art" href="{url}" target="_blank" rel="noopener" aria-label="打开{num}的 SVG 原图"><img src="{url}" width="{round(f['width'])}" height="{round(f['height'])}" alt="{num}：{description.split('。')[0]}" loading="lazy" decoding="async"></a>
+  <a class="art" href="{url}" target="_blank" rel="noopener" aria-label="打开{num}的 SVG 原图"><img src="{url}" width="{round(f['width'])}" height="{round(f['height'])}" alt="{num}：{title}" loading="lazy" decoding="async"></a>
   <figcaption><strong>{num}</strong>　{description}</figcaption>
+  <a class="full" href="workbench.html#atlas={volume}&amp;chart={chart}">打开交互图</a>
   <a class="full" href="#{target}" aria-label="{num}的永久链接">定位到此图</a>
 </figure>'''
 
@@ -123,10 +127,23 @@ window.finalPlateMain = {direct};
     return files
 
 
-def report_metadata():
+def report_paths(key, name, *, public=False):
+    if not public:
+        return REPORTS/f'{name}.pdf', REPORTS/f'{name}.docx'
+    if key == '05':
+        from src.project_paths import BUILD
+        job = BUILD/'research'/'editorial'/'public'
+        return job/'05.pdf', job/f'{name}.docx'
+    stem = WORK/'public'/key
+    return stem.with_suffix('.pdf'), stem.with_suffix('.docx')
+
+
+def report_metadata(*, public=False):
     reports={}
     for i,name in enumerate(REPORT_NAMES,1):
-        pdf=REPORTS/f'{name}.pdf'; docx=REPORTS/f'{name}.docx'
+        pdf, docx = report_paths(f'{i:02}', name, public=public)
+        if public and not (pdf.is_file() and docx.is_file()):
+            raise FileNotFoundError(f'Missing public PDF/Word pair for volume {i:02}')
         if not (pdf.is_file() and docx.is_file()): continue
         with fitz.open(pdf) as paper:
             reports[str(i)]={'path':f'publication/{i:02}.pdf', 'pages':len(paper),
@@ -135,12 +152,12 @@ def report_metadata():
     return reports
 
 
-def generate_site(site):
+def generate_site(site, *, public=False):
     for relative,data in site_files().items():
         dest=site/relative;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(data)
     for key,name in zip((*KEYS,'05'),REPORT_NAMES):
-        for ext,rel in [('pdf',f'publication/{key}.pdf'),('docx',f'reports/{name}.docx')]:
-            source=REPORTS/f'{name}.{ext}'
+        sources = report_paths(key, name, public=public)
+        for source, rel in zip(sources, (f'publication/{key}.pdf', f'reports/{name}.docx')):
             if source.is_file():
                 dest=site/rel;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
 
