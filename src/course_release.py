@@ -34,11 +34,11 @@ def git_blob(data):
     return hashlib.sha1(f'blob {len(data)}\0'.encode() + data).hexdigest()
 
 FINAL_SOURCES=('README.md','docs/data-dictionary.md','src/course_release.py',
-               'src/research/edition.py','src/research/edition_narrative.py',
+               'src/research/edition.py','src/research/edition_narrative.py','src/research/edition_workpapers.py',
                'src/research/final_study.py','src/research/final_vectors.py','src/research/fixed_word.py',
                'src/research/report_chart_release.py','src/research/pages_release.py','docs/publication/editorial-study.tex',
                'docs/publication/final-study/README.md','tests/verify_final_study.py',
-               'tests/verify_workbench.py','docs/reproduce.md')
+               'tests/verify_workbench.py','tests/verify_layout.py','docs/reproduce.md')
 
 EDITIONS=('index.html','workbench.html','workbench.js','workbench.css','course-reports.css','airport.js',*LANDSCAPE_ASSETS)
 TEXT=('README.md','.gitignore','requirements.txt','docs/course/submission.md','docs/reproduce.md',

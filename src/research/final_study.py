@@ -183,6 +183,12 @@ def finish(pdf, qa, *, publish=False):
 
 
 
+# In ordinary 2-D plots the page can show through the paper and plotting area.
+# Keep the panels of maps, heatmaps and other diagrams where fill carries meaning.
+TRANSPARENT_TRACES = frozenset({'bar', 'scatter', 'scattergl', 'box', 'violin', 'histogram'})
+VECTOR_STYLE = 'single-column-transparent-v1'
+
+
 def vectorize_study_charts(atlas, ids, chart_dir, *, only=None):
     """Print fifth-volume charts from vector SVG, expanding Plotly heatmap tiles."""
     from src.course_reports import vector_pdfs
@@ -204,6 +210,10 @@ def vectorize_study_charts(atlas, ids, chart_dir, *, only=None):
             if any(trace.get('type') in {'surface','scatter3d','mesh3d','volume','isosurface'} for trace in plate.data):
                 raise ValueError(f'{fid}: 3-D/WebGL artwork must be replaced by a readable 2-D vector plate')
             data,layout,height=compact(plate)
+            if (all(trace.get('type') in TRANSPARENT_TRACES for trace in data)
+                    and not layout.get('shapes') and not layout.get('images')
+                    and layout.get('plot_bgcolor') in (None, 'white', '#fff', '#ffffff')):
+                layout.update(paper_bgcolor='rgba(0,0,0,0)', plot_bgcolor='rgba(0,0,0,0)')
             # Print chart labels at a true single-column reading size. The SVG
             # paths, scales and data remain vector; only the typography grows.
             minimum_label_size=10 if fid=='B01' else 16
@@ -269,10 +279,15 @@ def main():
     chart_atlas=dict(atlas)
     chart_atlas.update(build_report_charts())
     vector_ids=set(ids[5]) | set(SUPPLEMENT_CHARTS.values())
-    cached=a.reuse_charts and all((chart_dir/f'{key}-column.{suffix}').is_file()
-                                   for key in vector_ids for suffix in ('svg','pdf'))
+    style_stamp = chart_dir / 'study-vector-style.txt'
+    cached = (a.reuse_charts and style_stamp.is_file()
+              and style_stamp.read_text(encoding='utf-8').strip() == VECTOR_STYLE
+              and all((chart_dir / f'{key}-column.{suffix}').is_file()
+                      for key in vector_ids for suffix in ('svg', 'pdf')))
     if not cached:
-        vectorize_study_charts(chart_atlas,sorted(vector_ids),chart_dir,only=vector_ids)
+        style_stamp.unlink(missing_ok=True)
+        vectorize_study_charts(chart_atlas, sorted(vector_ids), chart_dir, only=vector_ids)
+        style_stamp.write_text(VECTOR_STYLE + '\n', encoding='utf-8')
     if a.public:
         import os
         job_charts=e.BUILD/'charts';job_charts.mkdir(exist_ok=True)

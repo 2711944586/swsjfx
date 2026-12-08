@@ -48,13 +48,19 @@
   \AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{study-background.png}}}}
 % Images, captions and the surrounding prose follow the newspaper-style
 % column flow. Only genuine multi-field tables interrupt that flow.
+% The short statistical profiles can be slightly smaller to finish their section
+% on the same page instead of sending a few lines to a new sheet.
+\expandafter\def\csname StudyHeightS01\endcsname{48mm}
+\expandafter\def\csname StudyHeightS03\endcsname{48mm}
+\expandafter\def\csname StudyHeightP13\endcsname{49mm}
 \newcommand{\StudyImage}[2]{%
-  \includegraphics[width=\linewidth,height=55mm,keepaspectratio]{charts/#1-column.pdf}}
+  \edef\studyheight{\ifcsname StudyHeight#1\endcsname\csname StudyHeight#1\endcsname\else55mm\fi}%
+  \includegraphics[width=\linewidth,height=\studyheight,keepaspectratio]{charts/#1-column.pdf}}
 % The three archive examples are adjacent to a short wide table. Keep each
 % plot and its note together at a size that fits the space beneath it.
 \newcommand{\StudySupplement}[4]{%
   \par\smallskip\noindent\begin{minipage}{\columnwidth}%
-    \includegraphics[width=\linewidth,height=39mm,keepaspectratio]{phase-figures/#1.pdf}\par\smallskip
+    {\centering\includegraphics[width=\linewidth,height=39mm,keepaspectratio]{phase-figures/#1.pdf}\par}\smallskip
     {\raggedright\fontsize{9.5bp}{14bp}\selectfont\color{muted}%
     \textbf{补充图 #1（#2）}　#3。#4\par}%
   \end{minipage}\par\smallskip}
@@ -85,7 +91,7 @@
 \newcommand{\BodyCols}[1]{\ifstudyflow #1\par\else\StartFlow #1\StopFlow\fi}
 \newcommand{\ColumnChart}[3]{%
   \par\smallskip\noindent\begin{minipage}{\columnwidth}%
-    \raggedright\StudyImage{#1}{-column}\par\LegendText{#1}{#2}{#3}%
+    {\centering\StudyImage{#1}{-column}\par}\LegendText{#1}{#2}{#3}%
   \end{minipage}\par\smallskip}
 \newcommand{\EvidencePair}[3]{#1\par #2\par #3\par}
 \newcommand{\StudyEvidencePair}[3]{#1\par #2\par #3\par}

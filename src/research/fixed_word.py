@@ -97,7 +97,7 @@ def source_ast(build):
             if not target.is_file() or target.stat().st_mtime < pdf.stat().st_mtime:
                 with fitz.open(pdf) as source:
                     if len(source)!=1:raise ValueError((pdf,len(source)))
-                    source[0].get_pixmap(matrix=fitz.Matrix(PRINT_SCALE,PRINT_SCALE),alpha=False).save(target)
+                    source[0].get_pixmap(matrix=fitz.Matrix(PRINT_SCALE,PRINT_SCALE),alpha=True).save(target)
             image_map[key]=(target,svg)
         return image_map[key][0]
     def chart(key,title,note):
@@ -330,9 +330,10 @@ def add_figure(doc, entry, caption, key):
     png, _ = entry
     with Image.open(png) as image:
         width, height = image.size
-    scale = min(Pt(min(COLUMN, 216)) / width, Pt(55 * 72 / 25.4) / height)
+    height_mm = 39 if "-" in key else 55
+    scale = min(Pt(min(COLUMN, 216)) / width, Pt(height_mm * 72 / 25.4) / height)
     p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     fmt = p.paragraph_format
     fmt.first_line_indent = Pt(0)
     fmt.space_before, fmt.space_after = Pt(4), Pt(3)

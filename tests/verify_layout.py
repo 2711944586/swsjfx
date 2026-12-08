@@ -1,4 +1,4 @@
-"""Check the five current PDFs, portable links, and project-owned data paths."""
+"""Check the five current PDF/Word pairs, portable links, and project-owned data paths."""
 
 import argparse
 import json
@@ -6,12 +6,12 @@ import re
 import sys
 from pathlib import Path
 from urllib.parse import unquote
+from zipfile import ZipFile
 
 import fitz
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from project_paths import ROOT, EVIDENCE, PUBLICATION, REGISTRY, REPORTS, REPORT_NAMES, manifest_path
-from report_cover import TEAM
 
 
 def markdown_links():
@@ -29,21 +29,24 @@ def markdown_links():
 
 
 def reports(key):
-    expected = {name + '.pdf' for name in REPORT_NAMES}
-    assert {p.name for p in REPORTS.iterdir() if p.suffix.lower() in ('.pdf', '.docx', '.doc')} == expected
+    expected = {name + ext for name in REPORT_NAMES for ext in ('.pdf', '.docx')}
+    actual = {path.name for path in REPORTS.iterdir()
+              if path.suffix.lower() in ('.pdf', '.docx', '.doc')}
+    assert actual == expected, (sorted(expected - actual), sorted(actual - expected))
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     for name in REPORT_NAMES:
-        assert f'(reports/{name}.pdf)' in readme
+        for ext in ('.pdf', '.docx'):
+            assert f'(reports/{name}{ext})' in readme, (name, ext)
+        with ZipFile(REPORTS / f'{name}.docx') as word:
+            assert 'word/document.xml' in word.namelist(), name
         with fitz.open(REPORTS / f'{name}.pdf') as pdf:
-            cover = pdf[0].get_text(sort=True)
-            assert key in cover, name
-            compact = lambda text: re.sub(r'\s+', '', text)
-            if '公开阅读版' in cover:
-                assert not any(compact(v) in compact(cover) for row in TEAM for v in row), name
-            elif TEAM:
-                for row in TEAM:
-                    assert compact(''.join(row)) in compact(cover), name
-            assert all(p.get_text().strip() for p in pdf), name
+            for page in (pdf[0], pdf[-1]):
+                images = page.get_image_info()
+                assert len(images) == 1, (name, page.number + 1)
+                assert max(abs(a - b) for a, b in zip(images[0]['bbox'], page.rect)) < 1.2, name
+            assert all(page.get_text().strip() for page in list(pdf)[1:-1]), name
+            if name.startswith('05-'):
+                assert key in pdf[1].get_text(), name
 
 
 def figures(registry, has_snapshot):
@@ -102,7 +105,7 @@ def main():
     figures(registry, research.is_file())
     links = markdown_links()
     paths = data_paths(args.local_data)
-    print(f'PASS {key}: five current PDFs, {links} document links, figure paths, {paths} local manifest references')
+    print(f'PASS {key}: five current PDF/Word pairs, {links} document links, figure paths, {paths} local manifest references')
 
 
 if __name__ == '__main__':

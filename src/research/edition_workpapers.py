@@ -23,7 +23,7 @@ def signed(x):
 
 def evidence(group, title, headers, rows, note, *paragraphs, second=""):
     rows = list(rows)
-    if not rows or len(rows) > 24 or not paragraphs:
+    if not rows or len(rows) > 24:
         raise ValueError(f'Unsupported evidence layout: {title} ({len(rows)} rows)')
     grid = table(title, headers, rows, note)
     if len(rows) >= 18:
@@ -189,14 +189,16 @@ def descriptive():
             f'本段密度峰值在 {peak.year} 年，为 {100*peak.density:.2f}%；末期边数为 {integer(last.edges)}，期初为 {integer(first.edges)}。随节点进入样本，可能边数比实际边数增长更快，边多并不等于网更密。',
             '班量集中度比较航班在路线间的分配，延误 Gini 比较负担的不均匀程度。两者同时变化时，再下钻机场对的去返方向和体量；不能把网络集中度直接解释为物理同机传播。')
     t=read('weekday-hour.parquet').query('year>=2024')
-    for a,b in [(0,11),(12,23)]:
-        g=t[t.hour.between(a,b)].groupby('hour').sum(numeric_only=True); arr=100*g.late15/g.arrivals; dep=100*g.dep_late15/g.dep_observed
+    for a, b in [(0, 11), (12, 23)]:
+        g = t[t.hour.between(a, b)].groupby('hour').sum(numeric_only=True)
+        arr, dep = 100 * g.late15 / g.arrivals, 100 * g.dep_late15 / g.dep_observed
+        peak = (f'本时段到港率峰值为 {arr.idxmax():02d}:00（{arr.max():.2f}%），'
+                f'起飞率峰值为 {dep.idxmax():02d}:00（{dep.max():.2f}%）。')
         yield evidence('日内放行与到港结果',f'{a:02d}:00—{b:02d}:00：同一计划时段的晚点率与尾部',
             ['当地计划离港','有效到港（万）','ARR15','ARR60','有效起飞（万）','起飞晚点率'],
             ((f'{h:02d}:00',dec(r.arrivals/1e4),f'{arr[h]:.2f}%',f'{pct(r.late60,r.arrivals):.2f}%',dec(r.dep_observed/1e4),f'{dep[h]:.2f}%') for h,r in g.iterrows()),
-            'weekday-hour；2024 年 1 月至 2026 年 9 月。时点指计划离港，不是到达时钟；两种发生率各有分母。',
-            f'这一半日 ARR15 的峰值在 {arr.idxmax():02d}:00（{arr.max():.2f}%）；起飞晚点率的峰值在 {dep.idxmax():02d}:00（{dep.max():.2f}%）。对排班有用的是相邻的高风险时段能否在各星期持续，而非整日只取一个最高点。',
-            '起飞与到港同方向变化时，仍不宜将绝对百分比相减来估计空中追回。要检验间隔对实际航段的价值，应将有效双端结局对齐到同一航班，并按出发机场和计划间隔重算。')
+            'weekday-hour，2024 年 1 月至 2026 年 9 月。按当地计划起飞小时分组。' + peak,
+            *(['判断晚间高值是否连续出现，可以在图 P08 按星期查看。估计同一航段追回的分钟，需要同时有起飞与到港结局，再按出发机场和计划间隔比较。'] if a == 0 else []))
 
 
 def inference():
@@ -283,7 +285,9 @@ def supplement(volume, title='专题复算与分组对照'):
                 finding = paragraphs[0].replace('表中保留的是年度组成。', '年度组成可由源表逐年核对。')
                 chunks.append(r'\BodyCols{\textbf{'+tex(label)+'}。'+tex(finding+' 详见 '+source+'。')+'}')
             else:
-                chunks.extend([grid, r'\SideReading{'+r'\par '.join(tex(p) for p in paragraphs)+'}'])
+                chunks.append(grid)
+                if paragraphs:
+                    chunks.append(r'\SideReading{'+r'\par '.join(tex(p) for p in paragraphs)+'}')
                 if index in secondary_examples[volume] and second:
                     chunks.append(second)
             index += 1

@@ -76,6 +76,40 @@ def _expected_main_ids() -> set[str]:
     return set(REPLACE) | study_only
 
 
+def _assert_column_center(rect, page, *, tolerance=1.5):
+    # Both layouts use symmetric 52 pt margins and an 18 pt gutter.
+    width = (page.rect.width - 2 * 52 - 18) / 2
+    centers = (52 + width / 2, page.rect.width - 52 - width / 2)
+    actual = (rect.x0 + rect.x1) / 2
+    assert min(abs(actual - center) for center in centers) < tolerance, (
+        page.number + 1, 'figure is not centered in its column', rect, centers)
+    assert rect.width <= width + tolerance, (page.number + 1, rect, width)
+
+
+def _chart_boxes(page):
+    """Recover dvipdfmx chart Form placements, including their page transforms."""
+    forms = {name.encode(): fitz.Rect(box) for _, name, parent, box in page.get_xobjects()
+             if parent == 0}
+    if not forms:
+        return []
+    stack, boxes = [], []
+    matrix = fitz.Matrix(1, 0, 0, 1, 0, 0)
+    number = rb'[-+]?(?:\d+(?:\.\d*)?|\.\d+)'
+    operators = re.compile(rb'(?<!\S)(?:([qQ])(?=\s)|(' + rb'\s+'.join([number]*6)
+                           + rb')\s+cm\b|/(\w+)\s+Do\b)')
+    for match in operators.finditer(page.read_contents()):
+        if match[1] == b'q':
+            stack.append(matrix)
+        elif match[1] == b'Q':
+            matrix = stack.pop()
+        elif match[2]:
+            matrix = fitz.Matrix(*map(float, match[2].split())) * matrix
+        elif match[3] in forms:
+            boxes.append(forms[match[3]] * matrix * page.transformation_matrix)
+    assert len(boxes) == len(forms), (page.number + 1, boxes, forms)
+    return boxes
+
+
 def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: bool = False) -> dict:
     pdf, docx = Path(pdf).resolve(), Path(docx).resolve()
     assert pdf.is_file() and docx.is_file(), (pdf, docx)
@@ -119,7 +153,11 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                 cover = _local_cover(side)
             _cover_pixels(page, cover)
         background_xref = _background_pixels(paper[1], _background())
+        vector_figures = 0
         for page in list(paper)[1:-1]:
+            for box in _chart_boxes(page):
+                _assert_column_center(box, page)
+                vector_figures += 1
             images = page.get_images(full=True)
             assert len(images) == 1 and images[0][0] == background_xref, (page.number + 1, images)
             rects = page.get_image_rects(background_xref)
@@ -159,6 +197,7 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
         main_ids = set(re.findall(r'图\s*\d+\.\d+\s+([A-Z]\d{2})\b', core))
         expected_ids = _expected_main_ids()
         assert main_ids == expected_ids, (expected_ids - main_ids, main_ids - expected_ids)
+        assert vector_figures == len(expected_ids) + len(ANNEX_KEEP), vector_figures
         assert len(re.findall(r'图\s*\d+\.\d+', core)) >= 90
         assert '读图要点' not in core, 'Obsolete reading-tip layout remains in the report'
         assert compact_core.count('补充图') == len(ANNEX_KEEP), 'Every retained supplement needs one in-place figure note'
@@ -226,11 +265,17 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
             with Image.open(package.open(name)) as image:
                 dimensions[name.removeprefix('word/media/')] = image.size
         size_by_descr = {descr: width for descr, width, _ in figure_sizes}
+        # Representative ordinary plot and heatmap exercise both backgrounds.
+        expected_corner_alpha = {'P05': 0, 'P08': 255}
         for descr, filename in figure_media:
             if descr.split('.', 1)[0] in expected_figures:
                 px = dimensions.get(filename, (0, 0))[0]
                 width = size_by_descr.get(descr, 0)
                 assert width and px / width >= 280, (descr[:80], dimensions.get(filename), width)
+            key = descr.split('.', 1)[0]
+            if key in expected_corner_alpha:
+                with Image.open(package.open('word/media/' + filename)) as image:
+                    assert image.convert('RGBA').getpixel((0, 0))[3] == expected_corner_alpha[key], key
         toc_instruction = '\n'.join(text.text or '' for text in document_xml.iter(W + 'instrText'))
         assert re.search(r'TOC\s+\\o\s+"1-1"', toc_instruction), toc_instruction
         assert len([descr for descr in descriptions if descr]) >= len(expected_figures) + 2
@@ -269,8 +314,7 @@ def verify(pdf: Path, docx: Path, word_proof: Path | None = None, *, public: boo
                     for info in figures:
                         rect=fitz.Rect(info['bbox'])
                         assert rect.x0 >= -0.5 and rect.y0 >= -0.5 and rect.x1 <= page.rect.width+0.5 and rect.y1 <= page.rect.height+0.5, (index+1,'figure clipped by page boundary',rect)
-                        center=(info['bbox'][0]+info['bbox'][2])/(2*page.rect.width)
-                        assert center<.46 or center>.54,(index+1,'chart is centered across the spread',center,info)
+                        _assert_column_center(rect, page)
                         for word in page.get_text('words'):
                             text_rect=fitz.Rect(word[:4]);overlap=rect & text_rect
                             assert overlap.is_empty or overlap.get_area()<0.5, (index+1,'figure overlaps editable text',info,word)

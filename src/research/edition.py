@@ -26,7 +26,7 @@ from .edition_content import FINAL_INSERTS, report_content
 from .edition_argument import READING, bridge, counts as bridge_counts
 from .dense_plates import LAB as DENSE_LAB, FINAL as DENSE_FINAL, build_dense
 from .edition_workpapers import supplement
-from .edition_synthesis import ANCHORS as SYNTHESIS_ANCHORS, INTEGRATION, REPRINTS, integrated_passage
+from .edition_synthesis import INTEGRATION, REPRINTS
 from .edition_extra import build_atlas
 from .editorial_charts import CHAPTER_EXTRA, FINAL_EXTRA, editorialize
 from .editorial_style import theme, compact
@@ -166,6 +166,8 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
     summary=tex(p.text)+(r'\par '+tex(reading) if reading else '')
     title,note=(p.title,p.note) if exhibit is None else (exhibit['caption'].split('。',1)+[''])[:2]
     title=re.sub(r'^图\s*\d+\.\d+\s*', '', title)
+    if study and fid == 'P27':
+        note = '半径表示同机减异机的率差，单位为百分点。组号 1–6 对应三种来源质量层下的不利及其他已观测天气。区间和样本量列于附录。'
     if exhibit is not None and fid == 'S10':
         note = ('内圈区分吞吐量排名前七的机场与其余机场，外圈列出前七位。'
                 '2025 年，前七位机场合计占旅客吞吐量的 30.5%，其余 261 个机场合计占 69.5%。')
@@ -212,12 +214,10 @@ def section_unit(fid, atlas, analysis='', heading=True, paired=False, parts=Fals
 
 
 def final_body(body,atlas):
-    from .final_study import REPLACE, plates, study_column, turn_on_layout
+    from .final_study import REPLACE, plates, turn_on_layout
     publication_plates={f['id']:f for f in plates()}
     exhibits={fid:publication_plates[key] for fid,key in REPLACE.items()}
-    is_column=lambda fid:study_column(atlas[fid],exhibits.get(fid))
-    reading=dict(PLATE_READING)
-    reading['P13']=reading['P13'].replace('原因环同时改变了字段与入图样本','两类原因使用不同的字段与样本').replace('两个环上面积近似的类','图形上份额近似的类')
+    reading={key: value for key, value in PLATE_READING.items() if key not in {'P07', 'P13'}}
     reading['P33']=reading['P33'].replace('热图本身','相对误差图')
     for m in reversed(list(re.finditer(r'^\\PlatePage\{(P\d+)\}',body,re.M))):
         fid=m[1]; position=m.end(); args=[]
@@ -230,25 +230,21 @@ def final_body(body,atlas):
                     args.append(body[position+1:position+token.start()]);position+=token.end();break
             else:raise ValueError(f'Unclosed figure argument: {fid}')
         rows=[]
-        detail=tex(args[0])+r'\par '+args[1]
+        # The handwritten lead introduces the comparison before the figure.
+        # Keep methods and numerical interpretation with the following text.
+        detail=args[1].strip()
         if fid in reading:detail+=r'\par '+tex(reading[fid])
         chart,interpretation=section_unit(fid,atlas,detail,heading=False,parts=True,
                                           exhibit=exhibits.get(fid),study=True)
         plate=exhibits.get(fid)
         heading_title=(plate['caption'].partition('。')[0] if plate else atlas[fid].title)
         heading=r'\section{'+tex(heading_title)+'}'
-        rows.append(r'\StudyEvidencePair{'+heading+'}{'+chart+'}{'+interpretation+'}')
+        rows.append(r'\StudyEvidencePair{'+heading+r'\par '+args[0]+'}{'+chart+'}{'+interpretation+'}')
         if fid=='P02':rows.append(r'\StudyWide{'+comparison_tables(1)+'}')
         for extra in INSERTS.get(fid,[]):
             chart,interpretation=section_unit(extra,atlas,heading=False,parts=True,
                                                exhibit=exhibits.get(extra),study=True)
             rows.append(r'\StudyEvidencePair{}{'+chart+'}{'+interpretation+'}')
-        transition=bridge(5,fid)
-        if transition:
-            if fid=='P35':transition=transition.replace('曲面最高点','热图最高值')
-            rows.insert(0,r'\SideReading{'+transition+'}')
-        if fid in SYNTHESIS_ANCHORS:
-            rows.insert(0, integrated_passage(SYNTHESIS_ANCHORS.index(fid)))
         for added in REPRINTS.get(fid,()):
             chart,interpretation=section_unit(added,atlas,heading=False,parts=True,
                                                exhibit=exhibits.get(added),study=True)
@@ -260,18 +256,11 @@ def final_body(body,atlas):
         comparison=r'\StudyWide{'+comparison_tables(n)+'}' if n!=1 else ''
         body=body.replace(anchor,anchor+'\n'+notes+'\n'+comparison,1)
     body=body.replace(r'\UseTable{Features}',r'\UseTable{Features}'+'\n'+r'\SideReading{'+tex(FEATURE_READING)+'}')
-    decision=r'\UseTable{Decision}'
-    body=body.replace(decision, integrated_passage(SYNTHESIS_ANCHORS.index('Decision'))+'\n'+decision,1)
     start=body.index(r'\chapter{研究问题')
-    chapters=iter(range(8))
-    def start_chapter(m):
-        i=next(chapters)
-        title=r'\chapter{'+m[1]+'}'
-        return title+'\n'+r'\BodyCols{'+prose(5,i)+findings(5,i)+chapter_prose(5,i)+'}'
     body=body.replace(r'\UseTable{Decompose}',r'\UseTable{Decompose}'+ '\n'+r'\BodyCols{'+tex(TABLE_READING)+'}')
     body=body.replace(r'\[k=\lfloor NB/500\rfloor,\qquad \text{投入}=5k.\]',
                       r'\par 也就是先求 $k=\lfloor NB/500\rfloor$，投入 $5k$ 分钟。')
-    result=re.sub(r'(?m)^\\chapter\{([^}]+)\}',start_chapter,body[start:])
+    result=body[start:]
     # The report uses the supplied weekday/hour heatmap, not the old surface.
     result=result.replace('小时曲面三个截点能够帮助复查图形', '按时段热图选取的三个时点可用于复查风险差异')
     result=result.replace('曲面高值', '热图高值')
