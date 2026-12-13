@@ -1,0 +1,15 @@
+{
+  "year": 2025,
+  "grain": "country-year",
+  "scope": "国内客运航班",
+  "normal_rate_pct": 91.09,
+  "mean_delay_minutes": 7.0,
+  "underlying_n": null,
+  "article": "https://www.caac.gov.cn/XWZX/MHYW/202604/t20260417_230603.html",
+  "bulletin": "https://www.caac.gov.cn/XXGK/XXGK/TJSJ/202604/t20260417_230601.html",
+  "definitions": "https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202406/t20240611_224429.html",
+  "comparable_to_bts_arr15": false,
+  "comparable_to_bts_cancellation": false,
+  "microdata_status": "Not provided by this publication; no tail, schedule, or realized leg links available.",
+  "raw_sha256": "f2b7230e9987301fe2490e9cca0444a55134cce02ed6abd549f89ebda6b03121"
+}

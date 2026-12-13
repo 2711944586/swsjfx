@@ -1,0 +1,33 @@
+\documentclass[UTF8,fontset=none,a4paper,11pt]{ctexart}
+\input{fonts.tex}
+\input{styles.tex}
+\input{typography.tex}
+
+\setlength{\headheight}{23pt}
+
+% --- cover ------------------------------------------------------------------
+\newcommand{\StudyCover}{%
+  \thispagestyle{empty}
+  \noindent{\sffamily\color{teal}\bfseries\fontsize{11}{15}\selectfont 商务数据分析与应用}\par
+  \vspace{10mm}
+  \noindent{\sffamily\color{gray}\normalsize\FlightNumber\quad\FlightShort}\par
+  \vspace{5mm}
+  \noindent{\color{navy}\sffamily\bfseries\fontsize{25}{33}\selectfont\FlightTitle\par}
+  \vspace{6mm}
+  \noindent{\color{linegray}\rule{\linewidth}{.65pt}}\par
+  \noindent{\fontsize{9}{12}\selectfont\sffamily\color{gray}研究校样 · 未通过最终发布门槛\quad\FlightSnapshot}\par
+  \vspace{9mm}
+  \noindent{\sffamily\bfseries\fontsize{12}{16}\selectfont 摘要}\par
+  \vspace{2mm}
+  {\fontsize{10.5}{15}\selectfont\FlightAbstract\par}
+  \vspace{8mm}
+  \noindent\begin{tabular}{@{}lll@{}}
+  \toprule 姓名&学号&专业班级\\\midrule
+  \FlightTeam
+  \bottomrule
+  \end{tabular}\par
+  \ifnum\FlightNumber=5\noindent{\fontsize{8.8}{12}\selectfont\color{gray}小组分工由成员确认，本校样未填写比例。}\par\fi
+  \vfill
+  \noindent{\fontsize{9}{12}\selectfont\sffamily\color{gray}\FlightDate}\par
+  \clearpage
+}

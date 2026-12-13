@@ -1,0 +1,57 @@
+{
+  "train": [
+    "2021-01",
+    "2024-10"
+  ],
+  "test": [
+    "2025-01",
+    "2026-09"
+  ],
+  "features": [
+    "log_records",
+    "log_rate",
+    "prior3_rate",
+    "prior12_rate",
+    "lag3_missing",
+    "lag12_missing",
+    "season_sin",
+    "season_cos",
+    "daypart_sin",
+    "daypart_cos"
+  ],
+  "candidate_min_t2_records": 50,
+  "domains": [
+    {
+      "domain": "temporal",
+      "training_rows": 96460,
+      "issued_rows": 46489,
+      "observed_rows": 46041
+    },
+    {
+      "domain": "airport",
+      "training_rows": 84915,
+      "issued_rows": 5690,
+      "observed_rows": 5627
+    },
+    {
+      "domain": "carrier",
+      "training_rows": 68281,
+      "issued_rows": 14226,
+      "observed_rows": 14140
+    },
+    {
+      "domain": "joint",
+      "training_rows": 59979,
+      "issued_rows": 1659,
+      "observed_rows": 1649
+    }
+  ],
+  "publication_timestamp_verified": false,
+  "bootstrap_month_block": 3,
+  "bootstrap_draws": 1999,
+  "historical_context_available_for_heldout_groups": true,
+  "feature_missing": "t-3/t-12 missing indicators with t-2 fallback; no missing outcome substituted",
+  "coverage": "Share of realized minutes among issued keys with observed outcomes; unresolved selected keys counted separately.",
+  "score_target": "log1p observed monthly total departure delay minutes (late threshold 15); eligible universe not conditioned on outcomes.",
+  "binary_target": "Training-domain 90th percentile cutoff; evaluation restricted to issued candidates with observed outcomes. Calibration is diagnostic only."
+}

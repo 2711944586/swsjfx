@@ -1,0 +1,18 @@
+{
+  "bootstrap_seed": 41334,
+  "draws": 1999,
+  "airport_weeks_block": 4,
+  "turn_weeks_block": 4,
+  "replay_month_block": 3,
+  "holiday_year_block": 1,
+  "airport_min_arrivals": 10000,
+  "airport_min_weeks": 52,
+  "airport_multiplicity": [
+    "BH exploratory",
+    "BY for arbitrary dependence"
+  ],
+  "holiday_multiplicity": "Holm across three events x five offsets",
+  "network_minimum_annual_records": 52,
+  "status": "observational; no causal identification",
+  "weather": "quality-screened observations no later than scheduled departure, maximum lag 90 minutes; missing separate"
+}

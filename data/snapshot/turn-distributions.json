@@ -1,0 +1,7615 @@
+{
+  "snapshot": "8c153046166b",
+  "retention": [
+    {
+      "tier": 1,
+      "month": "2024-01",
+      "records": 4647,
+      "edges": 2609,
+      "no_tail": 2,
+      "clock_scope": 0,
+      "time_failed": 2,
+      "cancelled": 289,
+      "diverted": 19,
+      "other": 1726
+    },
+    {
+      "tier": 1,
+      "month": "2024-02",
+      "records": 4378,
+      "edges": 2532,
+      "no_tail": 1,
+      "clock_scope": 0,
+      "time_failed": 1,
+      "cancelled": 85,
+      "diverted": 14,
+      "other": 1745
+    },
+    {
+      "tier": 1,
+      "month": "2024-03",
+      "records": 4770,
+      "edges": 2852,
+      "no_tail": 2,
+      "clock_scope": 0,
+      "time_failed": 0,
+      "cancelled": 92,
+      "diverted": 4,
+      "other": 1820
+    },
+    {
+      "tier": 1,
+      "month": "2024-04",
+      "records": 4574,
+      "edges": 2729,
+      "no_tail": 3,
+      "clock_scope": 0,
+      "time_failed": 0,
+      "cancelled": 41,
+      "diverted": 8,
+      "other": 1793
+    },
+    {
+      "tier": 1,
+      "month": "2024-05",
+      "records": 4865,
+      "edges": 2797,
+      "no_tail": 3,
+      "clock_scope": 0,
+      "time_failed": 1,
+      "cancelled": 72,
+      "diverted": 8,
+      "other": 1984
+    },
+    {
+      "tier": 1,
+      "month": "2024-06",
+      "records": 5092,
+      "edges": 2968,
+      "no_tail": 10,
+      "clock_scope": 0,
+      "time_failed": 3,
+      "cancelled": 64,
+      "diverted": 16,
+      "other": 2031
+    },
+    {
+      "tier": 1,
+      "month": "2024-07",
+      "records": 5402,
+      "edges": 3248,
+      "no_tail": 19,
+      "clock_scope": 0,
+      "time_failed": 2,
+      "cancelled": 95,
+      "diverted": 10,
+      "other": 2028
+    },
+    {
+      "tier": 1,
+      "month": "2024-08",
+      "records": 5285,
+      "edges": 3103,
+      "no_tail": 10,
+      "clock_scope": 0,
+      "time_failed": 3,
+      "cancelled": 74,
+      "diverted": 15,
+      "other": 2080
+    },
+    {
+      "tier": 1,
+      "month": "2024-09",
+      "records": 4881,
+      "edges": 2805,
+      "no_tail": 10,
+      "clock_scope": 0,
+      "time_failed": 2,
+      "cancelled": 29,
+      "diverted": 6,
+      "other": 2029
+    },
+    {
+      "tier": 1,
+      "month": "2024-10",
+      "records": 4858,
+      "edges": 2836,
+      "no_tail": 24,
+      "clock_scope": 0,
+      "time_failed": 6,
+      "cancelled": 23,
+      "diverted": 4,
+      "other": 1965
+    },
+    {
+      "tier": 1,
+      "month": "2024-11",
+      "records": 4657,
+      "edges": 2655,
+      "no_tail": 3,
+      "clock_scope": 0,
+      "time_failed": 1,
+      "cancelled": 87,
+      "diverted": 4,
+      "other": 1907
+    },
+    {
+      "tier": 1,
+      "month": "2024-12",
+      "records": 4987,
+      "edges": 2860,
+      "no_tail": 11,
+      "clock_scope": 0,
+      "time_failed": 3,
+      "cancelled": 90,
+      "diverted": 14,
+      "other": 2009
+    },
+    {
+      "tier": 1,
+      "month": "2025-01",
+      "records": 4363,
+      "edges": 2405,
+      "no_tail": 9,
+      "clock_scope": 0,
+      "time_failed": 10,
+      "cancelled": 165,
+      "diverted": 9,
+      "other": 1765
+    },
+    {
+      "tier": 1,
+      "month": "2025-02",
+      "records": 4024,
+      "edges": 2264,
+      "no_tail": 12,
+      "clock_scope": 0,
+      "time_failed": 4,
+      "cancelled": 92,
+      "diverted": 7,
+      "other": 1645
+    },
+    {
+      "tier": 1,
+      "month": "2025-03",
+      "records": 4726,
+      "edges": 2719,
+      "no_tail": 8,
+      "clock_scope": 0,
+      "time_failed": 6,
+      "cancelled": 103,
+      "diverted": 6,
+      "other": 1884
+    },
+    {
+      "tier": 1,
+      "month": "2025-04",
+      "records": 4514,
+      "edges": 2713,
+      "no_tail": 0,
+      "clock_scope": 0,
+      "time_failed": 4,
+      "cancelled": 77,
+      "diverted": 6,
+      "other": 1714
+    },
+    {
+      "tier": 1,
+      "month": "2025-05",
+      "records": 4921,
+      "edges": 2897,
+      "no_tail": 0,
+      "clock_scope": 0,
+      "time_failed": 1,
+      "cancelled": 56,
+      "diverted": 19,
+      "other": 1948
+    },
+    {
+      "tier": 1,
+      "month": "2025-06",
+      "records": 5279,
+      "edges": 3173,
+      "no_tail": 8,
+      "clock_scope": 0,
+      "time_failed": 4,
+      "cancelled": 57,
+      "diverted": 18,
+      "other": 2019
+    },
+    {
+      "tier": 1,
+      "month": "2025-07",
+      "records": 5691,
+      "edges": 3546,
+      "no_tail": 6,
+      "clock_scope": 0,
+      "time_failed": 4,
+      "cancelled": 125,
+      "diverted": 31,
+      "other": 1979
+    },
+    {
+      "tier": 1,
+      "month": "2025-08",
+      "records": 5636,
+      "edges": 3476,
+      "no_tail": 1,
+      "clock_scope": 0,
+      "time_failed": 0,
+      "cancelled": 68,
+      "diverted": 29,
+      "other": 2062
+    },
+    {
+      "tier": 1,
+      "month": "2025-09",
+      "records": 5029,
+      "edges": 2994,
+      "no_tail": 0,
+      "clock_scope": 0,
+      "time_failed": 2,
+      "cancelled": 29,
+      "diverted": 13,
+      "other": 1991
+    },
+    {
+      "tier": 1,
+      "month": "2025-10",
+      "records": 5167,
+      "edges": 3000,
+      "no_tail": 3,
+      "clock_scope": 0,
+      "time_failed": 1,
+      "cancelled": 23,
+      "diverted": 11,
+      "other": 2129
+    },
+    {
+      "tier": 1,
+      "month": "2025-11",
+      "records": 4917,
+      "edges": 2702,
+      "no_tail": 8,
+      "clock_scope": 0,
+      "time_failed": 6,
+      "cancelled": 137,
+      "diverted": 6,
+      "other": 2058
+    },
+    {
+      "tier": 1,
+      "month": "2025-12",
+      "records": 5153,
+      "edges": 2882,
+      "no_tail": 8,
+      "clock_scope": 0,
+      "time_failed": 6,
+      "cancelled": 199,
+      "diverted": 19,
+      "other": 2039
+    },
+    {
+      "tier": 1,
+      "month": "2026-01",
+      "records": 5053,
+      "edges": 2760,
+      "no_tail": 23,
+      "clock_scope": 0,
+      "time_failed": 10,
+      "cancelled": 239,
+      "diverted": 17,
+      "other": 2004
+    },
+    {
+      "tier": 1,
+      "month": "2026-02",
+      "records": 4708,
+      "edges": 2568,
+      "no_tail": 18,
+      "clock_scope": 0,
+      "time_failed": 5,
+      "cancelled": 98,
+      "diverted": 6,
+      "other": 2013
+    },
+    {
+      "tier": 1,
+      "month": "2026-03",
+      "records": 5426,
+      "edges": 2903,
+      "no_tail": 14,
+      "clock_scope": 0,
+      "time_failed": 8,
+      "cancelled": 255,
+      "diverted": 13,
+      "other": 2233
+    },
+    {
+      "tier": 1,
+      "month": "2026-04",
+      "records": 5302,
+      "edges": 2913,
+      "no_tail": 17,
+      "clock_scope": 0,
+      "time_failed": 12,
+      "cancelled": 116,
+      "diverted": 10,
+      "other": 2234
+    },
+    {
+      "tier": 1,
+      "month": "2026-05",
+      "records": 5677,
+      "edges": 3233,
+      "no_tail": 1,
+      "clock_scope": 0,
+      "time_failed": 3,
+      "cancelled": 65,
+      "diverted": 15,
+      "other": 2360
+    },
+    {
+      "tier": 1,
+      "month": "2026-06",
+      "records": 5959,
+      "edges": 3494,
+      "no_tail": 1,
+      "clock_scope": 0,
+      "time_failed": 9,
+      "cancelled": 80,
+      "diverted": 20,
+      "other": 2355
+    },
+    {
+      "tier": 1,
+      "month": "2026-07",
+      "records": 6408,
+      "edges": 3717,
+      "no_tail": 14,
+      "clock_scope": 0,
+      "time_failed": 3,
+      "cancelled": 131,
+      "diverted": 36,
+      "other": 2507
+    },
+    {
+      "tier": 1,
+      "month": "2026-08",
+      "records": 6243,
+      "edges": 3578,
+      "no_tail": 4,
+      "clock_scope": 0,
+      "time_failed": 5,
+      "cancelled": 102,
+      "diverted": 37,
+      "other": 2517
+    },
+    {
+      "tier": 1,
+      "month": "2026-09",
+      "records": 5553,
+      "edges": 3203,
+      "no_tail": 0,
+      "clock_scope": 0,
+      "time_failed": 2,
+      "cancelled": 40,
+      "diverted": 17,
+      "other": 2291
+    },
+    {
+      "tier": 2,
+      "month": "2024-01",
+      "records": 26790,
+      "edges": 14915,
+      "no_tail": 98,
+      "clock_scope": 0,
+      "time_failed": 21,
+      "cancelled": 922,
+      "diverted": 80,
+      "other": 10754
+    },
+    {
+      "tier": 2,
+      "month": "2024-02",
+      "records": 25825,
+      "edges": 14725,
+      "no_tail": 21,
+      "clock_scope": 0,
+      "time_failed": 9,
+      "cancelled": 165,
+      "diverted": 49,
+      "other": 10856
+    },
+    {
+      "tier": 2,
+      "month": "2024-03",
+      "records": 28819,
+      "edges": 16968,
+      "no_tail": 50,
+      "clock_scope": 0,
+      "time_failed": 9,
+      "cancelled": 287,
+      "diverted": 70,
+      "other": 11435
+    },
+    {
+      "tier": 2,
+      "month": "2024-04",
+      "records": 26959,
+      "edges": 15418,
+      "no_tail": 25,
+      "clock_scope": 0,
+      "time_failed": 2,
+      "cancelled": 224,
+      "diverted": 67,
+      "other": 11223
+    },
+    {
+      "tier": 2,
+      "month": "2024-05",
+      "records": 28758,
+      "edges": 16107,
+      "no_tail": 34,
+      "clock_scope": 0,
+      "time_failed": 7,
+      "cancelled": 491,
+      "diverted": 105,
+      "other": 12014
+    },
+    {
+      "tier": 2,
+      "month": "2024-06",
+      "records": 31487,
+      "edges": 18542,
+      "no_tail": 61,
+      "clock_scope": 0,
+      "time_failed": 12,
+      "cancelled": 274,
+      "diverted": 89,
+      "other": 12509
+    },
+    {
+      "tier": 2,
+      "month": "2024-07",
+      "records": 33423,
+      "edges": 19409,
+      "no_tail": 152,
+      "clock_scope": 0,
+      "time_failed": 15,
+      "cancelled": 631,
+      "diverted": 107,
+      "other": 13109
+    },
+    {
+      "tier": 2,
+      "month": "2024-08",
+      "records": 32720,
+      "edges": 19051,
+      "no_tail": 98,
+      "clock_scope": 0,
+      "time_failed": 16,
+      "cancelled": 395,
+      "diverted": 98,
+      "other": 13062
+    },
+    {
+      "tier": 2,
+      "month": "2024-09",
+      "records": 29629,
+      "edges": 16935,
+      "no_tail": 55,
+      "clock_scope": 0,
+      "time_failed": 15,
+      "cancelled": 181,
+      "diverted": 33,
+      "other": 12410
+    },
+    {
+      "tier": 2,
+      "month": "2024-10",
+      "records": 30707,
+      "edges": 17885,
+      "no_tail": 143,
+      "clock_scope": 0,
+      "time_failed": 13,
+      "cancelled": 83,
+      "diverted": 24,
+      "other": 12559
+    },
+    {
+      "tier": 2,
+      "month": "2024-11",
+      "records": 28347,
+      "edges": 15818,
+      "no_tail": 7,
+      "clock_scope": 1,
+      "time_failed": 14,
+      "cancelled": 268,
+      "diverted": 51,
+      "other": 12188
+    },
+    {
+      "tier": 2,
+      "month": "2024-12",
+      "records": 30123,
+      "edges": 16766,
+      "no_tail": 41,
+      "clock_scope": 0,
+      "time_failed": 9,
+      "cancelled": 348,
+      "diverted": 104,
+      "other": 12855
+    },
+    {
+      "tier": 2,
+      "month": "2025-01",
+      "records": 27471,
+      "edges": 14764,
+      "no_tail": 138,
+      "clock_scope": 0,
+      "time_failed": 13,
+      "cancelled": 826,
+      "diverted": 60,
+      "other": 11670
+    },
+    {
+      "tier": 2,
+      "month": "2025-02",
+      "records": 25571,
+      "edges": 13958,
+      "no_tail": 51,
+      "clock_scope": 0,
+      "time_failed": 6,
+      "cancelled": 440,
+      "diverted": 53,
+      "other": 11063
+    },
+    {
+      "tier": 2,
+      "month": "2025-03",
+      "records": 29898,
+      "edges": 17123,
+      "no_tail": 33,
+      "clock_scope": 0,
+      "time_failed": 14,
+      "cancelled": 526,
+      "diverted": 101,
+      "other": 12101
+    },
+    {
+      "tier": 2,
+      "month": "2025-04",
+      "records": 28218,
+      "edges": 15980,
+      "no_tail": 14,
+      "clock_scope": 0,
+      "time_failed": 8,
+      "cancelled": 383,
+      "diverted": 74,
+      "other": 11759
+    },
+    {
+      "tier": 2,
+      "month": "2025-05",
+      "records": 30184,
+      "edges": 16747,
+      "no_tail": 19,
+      "clock_scope": 0,
+      "time_failed": 8,
+      "cancelled": 462,
+      "diverted": 142,
+      "other": 12806
+    },
+    {
+      "tier": 2,
+      "month": "2025-06",
+      "records": 32594,
+      "edges": 18638,
+      "no_tail": 26,
+      "clock_scope": 0,
+      "time_failed": 13,
+      "cancelled": 531,
+      "diverted": 141,
+      "other": 13245
+    },
+    {
+      "tier": 2,
+      "month": "2025-07",
+      "records": 34331,
+      "edges": 19914,
+      "no_tail": 43,
+      "clock_scope": 0,
+      "time_failed": 9,
+      "cancelled": 604,
+      "diverted": 222,
+      "other": 13539
+    },
+    {
+      "tier": 2,
+      "month": "2025-08",
+      "records": 33125,
+      "edges": 19084,
+      "no_tail": 46,
+      "clock_scope": 0,
+      "time_failed": 5,
+      "cancelled": 390,
+      "diverted": 192,
+      "other": 13408
+    },
+    {
+      "tier": 2,
+      "month": "2025-09",
+      "records": 29594,
+      "edges": 16719,
+      "no_tail": 7,
+      "clock_scope": 0,
+      "time_failed": 5,
+      "cancelled": 166,
+      "diverted": 88,
+      "other": 12609
+    },
+    {
+      "tier": 2,
+      "month": "2025-10",
+      "records": 30573,
+      "edges": 17471,
+      "no_tail": 12,
+      "clock_scope": 0,
+      "time_failed": 14,
+      "cancelled": 140,
+      "diverted": 63,
+      "other": 12873
+    },
+    {
+      "tier": 2,
+      "month": "2025-11",
+      "records": 28647,
+      "edges": 15029,
+      "no_tail": 73,
+      "clock_scope": 1,
+      "time_failed": 10,
+      "cancelled": 984,
+      "diverted": 40,
+      "other": 12510
+    },
+    {
+      "tier": 2,
+      "month": "2025-12",
+      "records": 29722,
+      "edges": 16519,
+      "no_tail": 46,
+      "clock_scope": 0,
+      "time_failed": 14,
+      "cancelled": 538,
+      "diverted": 84,
+      "other": 12521
+    },
+    {
+      "tier": 2,
+      "month": "2026-01",
+      "records": 28885,
+      "edges": 14939,
+      "no_tail": 268,
+      "clock_scope": 0,
+      "time_failed": 14,
+      "cancelled": 1194,
+      "diverted": 88,
+      "other": 12382
+    },
+    {
+      "tier": 2,
+      "month": "2026-02",
+      "records": 26906,
+      "edges": 14652,
+      "no_tail": 74,
+      "clock_scope": 0,
+      "time_failed": 12,
+      "cancelled": 411,
+      "diverted": 65,
+      "other": 11692
+    },
+    {
+      "tier": 2,
+      "month": "2026-03",
+      "records": 31570,
+      "edges": 17542,
+      "no_tail": 103,
+      "clock_scope": 0,
+      "time_failed": 27,
+      "cancelled": 934,
+      "diverted": 115,
+      "other": 12849
+    },
+    {
+      "tier": 2,
+      "month": "2026-04",
+      "records": 30585,
+      "edges": 17267,
+      "no_tail": 18,
+      "clock_scope": 0,
+      "time_failed": 17,
+      "cancelled": 448,
+      "diverted": 64,
+      "other": 12771
+    },
+    {
+      "tier": 2,
+      "month": "2026-05",
+      "records": 31720,
+      "edges": 17779,
+      "no_tail": 13,
+      "clock_scope": 0,
+      "time_failed": 12,
+      "cancelled": 401,
+      "diverted": 124,
+      "other": 13391
+    },
+    {
+      "tier": 2,
+      "month": "2026-06",
+      "records": 33729,
+      "edges": 18992,
+      "no_tail": 28,
+      "clock_scope": 0,
+      "time_failed": 20,
+      "cancelled": 715,
+      "diverted": 176,
+      "other": 13798
+    },
+    {
+      "tier": 2,
+      "month": "2026-07",
+      "records": 35138,
+      "edges": 19664,
+      "no_tail": 58,
+      "clock_scope": 0,
+      "time_failed": 15,
+      "cancelled": 637,
+      "diverted": 220,
+      "other": 14544
+    },
+    {
+      "tier": 2,
+      "month": "2026-08",
+      "records": 34491,
+      "edges": 19261,
+      "no_tail": 34,
+      "clock_scope": 0,
+      "time_failed": 109,
+      "cancelled": 510,
+      "diverted": 183,
+      "other": 14394
+    },
+    {
+      "tier": 2,
+      "month": "2026-09",
+      "records": 31226,
+      "edges": 17607,
+      "no_tail": 13,
+      "clock_scope": 0,
+      "time_failed": 83,
+      "cancelled": 210,
+      "diverted": 91,
+      "other": 13222
+    },
+    {
+      "tier": 3,
+      "month": "2024-01",
+      "records": 515834,
+      "edges": 297792,
+      "no_tail": 5193,
+      "clock_scope": 0,
+      "time_failed": 239,
+      "cancelled": 13885,
+      "diverted": 1413,
+      "other": 197312
+    },
+    {
+      "tier": 3,
+      "month": "2024-02",
+      "records": 489018,
+      "edges": 297394,
+      "no_tail": 417,
+      "clock_scope": 0,
+      "time_failed": 60,
+      "cancelled": 2313,
+      "diverted": 887,
+      "other": 187947
+    },
+    {
+      "tier": 3,
+      "month": "2024-03",
+      "records": 558178,
+      "edges": 350709,
+      "no_tail": 786,
+      "clock_scope": 0,
+      "time_failed": 333,
+      "cancelled": 3903,
+      "diverted": 1160,
+      "other": 201287
+    },
+    {
+      "tier": 3,
+      "month": "2024-04",
+      "records": 550652,
+      "edges": 344451,
+      "no_tail": 677,
+      "clock_scope": 0,
+      "time_failed": 123,
+      "cancelled": 3065,
+      "diverted": 1160,
+      "other": 201176
+    },
+    {
+      "tier": 3,
+      "month": "2024-05",
+      "records": 576120,
+      "edges": 356285,
+      "no_tail": 1364,
+      "clock_scope": 0,
+      "time_failed": 156,
+      "cancelled": 6280,
+      "diverted": 2160,
+      "other": 209875
+    },
+    {
+      "tier": 3,
+      "month": "2024-06",
+      "records": 574553,
+      "edges": 362431,
+      "no_tail": 1445,
+      "clock_scope": 0,
+      "time_failed": 161,
+      "cancelled": 6022,
+      "diverted": 1879,
+      "other": 202615
+    },
+    {
+      "tier": 3,
+      "month": "2024-07",
+      "records": 595788,
+      "edges": 360037,
+      "no_tail": 3487,
+      "clock_scope": 0,
+      "time_failed": 245,
+      "cancelled": 13988,
+      "diverted": 2186,
+      "other": 215845
+    },
+    {
+      "tier": 3,
+      "month": "2024-08",
+      "records": 581020,
+      "edges": 357009,
+      "no_tail": 2043,
+      "clock_scope": 0,
+      "time_failed": 175,
+      "cancelled": 10094,
+      "diverted": 1895,
+      "other": 209804
+    },
+    {
+      "tier": 3,
+      "month": "2024-09",
+      "records": 548112,
+      "edges": 342898,
+      "no_tail": 768,
+      "clock_scope": 0,
+      "time_failed": 102,
+      "cancelled": 2456,
+      "diverted": 822,
+      "other": 201066
+    },
+    {
+      "tier": 3,
+      "month": "2024-10",
+      "records": 579932,
+      "edges": 373025,
+      "no_tail": 2154,
+      "clock_scope": 0,
+      "time_failed": 125,
+      "cancelled": 3857,
+      "diverted": 671,
+      "other": 200100
+    },
+    {
+      "tier": 3,
+      "month": "2024-11",
+      "records": 542400,
+      "edges": 341750,
+      "no_tail": 366,
+      "clock_scope": 5,
+      "time_failed": 79,
+      "cancelled": 1898,
+      "diverted": 787,
+      "other": 197515
+    },
+    {
+      "tier": 3,
+      "month": "2024-12",
+      "records": 555471,
+      "edges": 339761,
+      "no_tail": 569,
+      "clock_scope": 0,
+      "time_failed": 105,
+      "cancelled": 3092,
+      "diverted": 1480,
+      "other": 210464
+    },
+    {
+      "tier": 3,
+      "month": "2025-01",
+      "records": 507913,
+      "edges": 292716,
+      "no_tail": 2383,
+      "clock_scope": 0,
+      "time_failed": 194,
+      "cancelled": 12791,
+      "diverted": 1097,
+      "other": 198732
+    },
+    {
+      "tier": 3,
+      "month": "2025-02",
+      "records": 475289,
+      "edges": 279539,
+      "no_tail": 741,
+      "clock_scope": 0,
+      "time_failed": 130,
+      "cancelled": 6069,
+      "diverted": 943,
+      "other": 187867
+    },
+    {
+      "tier": 3,
+      "month": "2025-03",
+      "records": 566248,
+      "edges": 352110,
+      "no_tail": 727,
+      "clock_scope": 0,
+      "time_failed": 194,
+      "cancelled": 5526,
+      "diverted": 1541,
+      "other": 206150
+    },
+    {
+      "tier": 3,
+      "month": "2025-04",
+      "records": 551218,
+      "edges": 346913,
+      "no_tail": 490,
+      "clock_scope": 0,
+      "time_failed": 128,
+      "cancelled": 3950,
+      "diverted": 1226,
+      "other": 198511
+    },
+    {
+      "tier": 3,
+      "month": "2025-05",
+      "records": 570543,
+      "edges": 354415,
+      "no_tail": 713,
+      "clock_scope": 0,
+      "time_failed": 137,
+      "cancelled": 5094,
+      "diverted": 1569,
+      "other": 208615
+    },
+    {
+      "tier": 3,
+      "month": "2025-06",
+      "records": 573702,
+      "edges": 350747,
+      "no_tail": 887,
+      "clock_scope": 0,
+      "time_failed": 189,
+      "cancelled": 8227,
+      "diverted": 2208,
+      "other": 211444
+    },
+    {
+      "tier": 3,
+      "month": "2025-07",
+      "records": 591406,
+      "edges": 360235,
+      "no_tail": 1645,
+      "clock_scope": 0,
+      "time_failed": 238,
+      "cancelled": 13050,
+      "diverted": 2891,
+      "other": 213347
+    },
+    {
+      "tier": 3,
+      "month": "2025-08",
+      "records": 563617,
+      "edges": 352227,
+      "no_tail": 988,
+      "clock_scope": 0,
+      "time_failed": 169,
+      "cancelled": 4990,
+      "diverted": 1941,
+      "other": 203302
+    },
+    {
+      "tier": 3,
+      "month": "2025-09",
+      "records": 527816,
+      "edges": 328697,
+      "no_tail": 212,
+      "clock_scope": 0,
+      "time_failed": 86,
+      "cancelled": 2472,
+      "diverted": 1123,
+      "other": 195226
+    },
+    {
+      "tier": 3,
+      "month": "2025-10",
+      "records": 570104,
+      "edges": 363013,
+      "no_tail": 278,
+      "clock_scope": 0,
+      "time_failed": 112,
+      "cancelled": 2748,
+      "diverted": 996,
+      "other": 202957
+    },
+    {
+      "tier": 3,
+      "month": "2025-11",
+      "records": 536986,
+      "edges": 321559,
+      "no_tail": 2067,
+      "clock_scope": 3,
+      "time_failed": 210,
+      "cancelled": 10926,
+      "diverted": 1013,
+      "other": 201208
+    },
+    {
+      "tier": 3,
+      "month": "2025-12",
+      "records": 547429,
+      "edges": 329482,
+      "no_tail": 799,
+      "clock_scope": 0,
+      "time_failed": 186,
+      "cancelled": 7411,
+      "diverted": 1276,
+      "other": 208275
+    },
+    {
+      "tier": 3,
+      "month": "2026-01",
+      "records": 510065,
+      "edges": 288064,
+      "no_tail": 4347,
+      "clock_scope": 0,
+      "time_failed": 237,
+      "cancelled": 19564,
+      "diverted": 1041,
+      "other": 196812
+    },
+    {
+      "tier": 3,
+      "month": "2026-02",
+      "records": 483423,
+      "edges": 281908,
+      "no_tail": 2405,
+      "clock_scope": 0,
+      "time_failed": 149,
+      "cancelled": 8599,
+      "diverted": 965,
+      "other": 189397
+    },
+    {
+      "tier": 3,
+      "month": "2026-03",
+      "records": 575106,
+      "edges": 338981,
+      "no_tail": 2141,
+      "clock_scope": 0,
+      "time_failed": 457,
+      "cancelled": 14319,
+      "diverted": 1952,
+      "other": 217256
+    },
+    {
+      "tier": 3,
+      "month": "2026-04",
+      "records": 562032,
+      "edges": 348984,
+      "no_tail": 582,
+      "clock_scope": 0,
+      "time_failed": 125,
+      "cancelled": 4221,
+      "diverted": 1237,
+      "other": 206883
+    },
+    {
+      "tier": 3,
+      "month": "2026-05",
+      "records": 574338,
+      "edges": 360151,
+      "no_tail": 311,
+      "clock_scope": 0,
+      "time_failed": 133,
+      "cancelled": 4864,
+      "diverted": 1595,
+      "other": 207284
+    },
+    {
+      "tier": 3,
+      "month": "2026-06",
+      "records": 567889,
+      "edges": 347275,
+      "no_tail": 803,
+      "clock_scope": 0,
+      "time_failed": 184,
+      "cancelled": 8392,
+      "diverted": 2167,
+      "other": 209068
+    },
+    {
+      "tier": 3,
+      "month": "2026-07",
+      "records": 590424,
+      "edges": 350783,
+      "no_tail": 1987,
+      "clock_scope": 0,
+      "time_failed": 221,
+      "cancelled": 13703,
+      "diverted": 3146,
+      "other": 220584
+    },
+    {
+      "tier": 3,
+      "month": "2026-08",
+      "records": 567655,
+      "edges": 338312,
+      "no_tail": 1300,
+      "clock_scope": 2065,
+      "time_failed": 2100,
+      "cancelled": 9304,
+      "diverted": 2640,
+      "other": 211934
+    },
+    {
+      "tier": 3,
+      "month": "2026-09",
+      "records": 533487,
+      "edges": 326441,
+      "no_tail": 594,
+      "clock_scope": 1882,
+      "time_failed": 1889,
+      "cancelled": 3986,
+      "diverted": 1688,
+      "other": 197007
+    }
+  ],
+  "chains": [
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 1563
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 543
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 28
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25634
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 2906
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 382
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 46
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3496
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 330
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 13727
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 23
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 77
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 4
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16365
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 18
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 2
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 7963
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 19887
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 18940
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 21723
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 250
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 1
+    },
+    {
+      "month": "2024-01",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1318
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 102
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 13
+    },
+    {
+      "month": "2024-01",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 7
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15564
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 4239
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 1798
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 525
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 37
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 5
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 510
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 119
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 11
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 9
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 2
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 4
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16535
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25510
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 2883
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 53
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 147
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 19343
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 243
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 13012
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 5
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 14889
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 372
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 1667
+    },
+    {
+      "month": "2024-02",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 19
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 20
+    },
+    {
+      "month": "2024-02",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 7
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16932
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 7306
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 4
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 18053
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 2
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 30
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 6
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2873
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 762
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 61
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1288
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 219
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 36
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 25
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 2
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5256
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25311
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 446
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 96
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 4
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18686
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3358
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 502
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 92
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 13
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 35
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 19654
+    },
+    {
+      "month": "2024-03",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 18075
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 393
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 6
+    },
+    {
+      "month": "2024-03",
+      "kind": "length",
+      "chain_edges": 28,
+      "chains": 2
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 24594
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 90
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5035
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 354
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 776
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3029
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 71
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 2
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15888
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 6307
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17628
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 3
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1118
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 176
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 31
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 22
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 26,
+      "chains": 1
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 18562
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 357
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 16217
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 6
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 28,
+      "chains": 1
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18602
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 552
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2742
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 78
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 53
+    },
+    {
+      "month": "2024-04",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 15
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 22
+    },
+    {
+      "month": "2024-04",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 1
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4904
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 24845
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 642
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 93
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 2
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 18982
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17514
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 10073
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 4
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 1
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3033
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 783
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 81
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 7
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 256
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1843
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 21
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 22
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 2
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20365
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 22016
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 407
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 11
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18584
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 4326
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 615
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 147
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 36
+    },
+    {
+      "month": "2024-05",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 16
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 33
+    },
+    {
+      "month": "2024-05",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 19
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17308
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1510
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 50
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 296
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 29
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 26,
+      "chains": 2
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3678
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 1020
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 95
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 27,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 9
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3733
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 20259
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 784
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 168
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 19
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 64
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 12,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 9227
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16560
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 22091
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 6194
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 146
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 599
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 6
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 5
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 53
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 16
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 13,
+      "chains": 1
+    },
+    {
+      "month": "2024-06",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 21395
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 18814
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 541
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 14
+    },
+    {
+      "month": "2024-06",
+      "kind": "length",
+      "chain_edges": 28,
+      "chains": 1
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 996
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3303
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 107
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 10
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17153
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 19446
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 74
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 5112
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 250
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 646
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 19
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 23171
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5831
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 142
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 858
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 8
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 19216
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 12145
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 7
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 4
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20745
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 24967
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 527
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 10
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 2224
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 284
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 51
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 33
+    },
+    {
+      "month": "2024-07",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 72
+    },
+    {
+      "month": "2024-07",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 18
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 18172
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 2
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 8440
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17467
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 2
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 2
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3115
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 914
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 92
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 3
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 27,
+      "chains": 1
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3071
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 19060
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 705
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 110
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 65
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 14
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 12,
+      "chains": 1
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1248
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 205
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 22
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 48
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 23
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 10
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25280
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4800
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 436
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 116
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2024-08",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 20391
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20923
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 409
+    },
+    {
+      "month": "2024-08",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 18
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4175
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26717
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 206
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 100
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 5
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 625
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 25
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 183
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 15
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17672
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15224
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 4552
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18528
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 1686
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 499
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 33
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 11
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 60
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 10
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 1
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20427
+    },
+    {
+      "month": "2024-09",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 13526
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 317
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 9
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2743
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 704
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 51
+    },
+    {
+      "month": "2024-09",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 6
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 627
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 230
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 36
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 16
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26381
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5222
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 111
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 251
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3247
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 825
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 89
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 27,
+      "chains": 1
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 21257
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 569
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 1699
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 67
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 47
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 17
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15526
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 4341
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 18936
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 2
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 3
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20325
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 12892
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 335
+    },
+    {
+      "month": "2024-10",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 10
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 14
+    },
+    {
+      "month": "2024-10",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 4
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 4460
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15845
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17429
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 1769
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18431
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 534
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 57
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 45
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 11
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25778
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4407
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 93
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 231
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 2
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 1
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 10
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2748
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 675
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 69
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 5
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 27,
+      "chains": 2
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 656
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 32
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 174
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 14
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 26,
+      "chains": 1
+    },
+    {
+      "month": "2024-11",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 12725
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20117
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 322
+    },
+    {
+      "month": "2024-11",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 7
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 549
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 27368
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 3757
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 79
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 2
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17632
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2347
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 655
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 51
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 7266
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17583
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 5
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1389
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 149
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 28
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 17
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3296
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 17528
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 520
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 29
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 112
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 12
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 30,
+      "chains": 1
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 17510
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 22388
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 300
+    },
+    {
+      "month": "2024-12",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 4
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 24
+    },
+    {
+      "month": "2024-12",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 2
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 1696
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 427
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 3
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 15
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 15545
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 2231
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 27609
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 227
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 41
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 1
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 19019
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 5497
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 796
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 90
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 10
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 3
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 11
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 1
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 12665
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2193
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 270
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 5
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 51
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 10
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 23667
+    },
+    {
+      "month": "2025-01",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 14907
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 190
+    },
+    {
+      "month": "2025-01",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 1647
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 416
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 20
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 27,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 15400
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25411
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 2506
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 324
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 40
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 12510
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2549
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 314
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 9
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 53
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 2
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 18
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15973
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 6264
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20920
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 231
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 15206
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 1
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 116
+    },
+    {
+      "month": "2025-02",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 997
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 2
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 12
+    },
+    {
+      "month": "2025-02",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 3
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17805
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2953
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 843
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 65
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 5
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 356
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26545
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4617
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 118
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 1
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 1
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 250
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1041
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 15
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 26
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 6302
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16637
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2548
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 80
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18128
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 627
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 10
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 40
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 18
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 2
+    },
+    {
+      "month": "2025-03",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 16392
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20980
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 444
+    },
+    {
+      "month": "2025-03",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 6
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 6316
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15320
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3059
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 64
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 753
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 368
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25790
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4572
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 104
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2685
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18626
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 616
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 34
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 11
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 101
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 16545
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 19714
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 413
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 10
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1053
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 235
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 25
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 21
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 26,
+      "chains": 1
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 13
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 2
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17314
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 2
+    },
+    {
+      "month": "2025-04",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2025-04",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 2
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3067
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 881
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 77
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17876
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 2
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25845
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4574
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 393
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 130
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16865
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 8063
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 2
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1177
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 253
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 13
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 26
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18604
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 643
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3279
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 13
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 69
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 46
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 6
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 19
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20792
+    },
+    {
+      "month": "2025-05",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 21400
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 459
+    },
+    {
+      "month": "2025-05",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 6
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 10695
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17053
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 6
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 1
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16806
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3510
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 993
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 16
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 109
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 4324
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18453
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 665
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 168
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 69
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 14
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 40
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 9
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 24361
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 20685
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 523
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 13
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 28,
+      "chains": 2
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1754
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 346
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 43
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 30
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 3
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 4
+    },
+    {
+      "month": "2025-06",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 632
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 23123
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5113
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 200
+    },
+    {
+      "month": "2025-06",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 941
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3637
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 129
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 14
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 11110
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 18682
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 1
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 584
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 24007
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5182
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 174
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17128
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1744
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 34
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 361
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 30
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 2
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 31,
+      "chains": 1
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 35
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 4
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 25601
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 22406
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 505
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 29,
+      "chains": 1
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 15
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 4245
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18804
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 674
+    },
+    {
+      "month": "2025-07",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 152
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 58
+    },
+    {
+      "month": "2025-07",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 10
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3031
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 850
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 73
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17145
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 7899
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18472
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 619
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2812
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 45
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 77
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 14
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1082
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 256
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 28
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 19
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26052
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4359
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 307
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 131
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 2
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 1
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17771
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 22234
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 20463
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 470
+    },
+    {
+      "month": "2025-08",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 2
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 19
+    },
+    {
+      "month": "2025-08",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 3
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 5293
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16000
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 2
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 1
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 1
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16455
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 1816
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 17566
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 450
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 40
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 21
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 6
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 15158
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 21583
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 362
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 9
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2437
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 598
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 41
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 2
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 600
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 191
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 14
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 15
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 3
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 26,
+      "chains": 1
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 5
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 3
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26441
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 3636
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 92
+    },
+    {
+      "month": "2025-09",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 158
+    },
+    {
+      "month": "2025-09",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 1
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 7261
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 15618
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26634
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 5034
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 397
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 121
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 3
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 1
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3205
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 713
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 99
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 2
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1217
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 219
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 14
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 26
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2936
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 19695
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 532
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 16
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 79
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 33
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17940
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 15,
+      "chains": 1
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 2
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 12
+    },
+    {
+      "month": "2025-10",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 18638
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 21948
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 403
+    },
+    {
+      "month": "2025-10",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 2
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 644
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2133
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 48
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 1
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 5785
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17782
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 894
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 142
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 19
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 18
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 1
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 8
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 268
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25930
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 3808
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 83
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 2
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2532
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 16238
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 407
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 10
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 46
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 17
+    },
+    {
+      "month": "2025-11",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 15473
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 22004
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 275
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 2
+    },
+    {
+      "month": "2025-11",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16219
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 18887
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 9123
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 4
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2205
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 658
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 52
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 5
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26656
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 3624
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 663
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 83
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 6
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 12
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 31
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 15994
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 481
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 4064
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 29
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 169
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 14
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16887
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 23714
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 319
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 20635
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 8
+    },
+    {
+      "month": "2025-12",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1902
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 190
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 15
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 9
+    },
+    {
+      "month": "2025-12",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 1240
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 385
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 16
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 1
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 19837
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 5805
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26873
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 2350
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 201
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 46
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 90
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 795
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 7
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 8
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 10
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 7
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 24606
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 15708
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 188
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 1
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 15264
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 12593
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 235
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2104
+    },
+    {
+      "month": "2026-01",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 42
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 13
+    },
+    {
+      "month": "2026-01",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 1
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 5428
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16858
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 798
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 94
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 7
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 5
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 1666
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 363
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 30
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 14598
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 15138
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 21606
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 187
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 4
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 215
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25063
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 2741
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 54
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 1
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2298
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 13533
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 260
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 11
+    },
+    {
+      "month": "2026-02",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 5
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 47
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 12,
+      "chains": 1
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 10
+    },
+    {
+      "month": "2026-02",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 1
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 19705
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 8976
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 2
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2600
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 648
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 5
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 80
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16677
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 6
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 22
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 13,
+      "chains": 1
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 23687
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 21605
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 372
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 8
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26011
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4236
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 513
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 146
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 4
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1593
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 257
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 29
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 10
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 16632
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3798
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 519
+    },
+    {
+      "month": "2026-03",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 111
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 30
+    },
+    {
+      "month": "2026-03",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 14
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 6677
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16087
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 3
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 2762
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18166
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 563
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 76
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 56
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 12
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2938
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 725
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 7
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 93
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 25704
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 200
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4639
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 363
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 2
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17275
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 2
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1108
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 318
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 14
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 26
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 31,
+      "chains": 1
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 26,
+      "chains": 1
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 16
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 3
+    },
+    {
+      "month": "2026-04",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 17180
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 21672
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 407
+    },
+    {
+      "month": "2026-04",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 17
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3161
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 764
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 91
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 18124
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 7967
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 16861
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 25,
+      "chains": 1
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 2
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 26224
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4710
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 169
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 392
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 4
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 1
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3333
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 18478
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 643
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 83
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 51
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 22
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 12,
+      "chains": 1
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 24
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 11
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1285
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 321
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 40
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 26
+    },
+    {
+      "month": "2026-05",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 19876
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 22229
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 477
+    },
+    {
+      "month": "2026-05",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 11
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3290
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 867
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 117
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 18014
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 9940
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 2
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 3
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 24002
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4706
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 631
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 220
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 4
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 4
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16702
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 3
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 17918
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 670
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 4370
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 58
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 163
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 15
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1796
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 353
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 12
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 25
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 44
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 8
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 22253
+    },
+    {
+      "month": "2026-06",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 22919
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 447
+    },
+    {
+      "month": "2026-06",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 8
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 11412
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 20353
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 21,
+      "chains": 6
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 10,
+      "chains": 1
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 3096
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 867
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 113
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 6
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1739
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 342
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 30
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 21
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 535
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 24628
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 4819
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 219
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 7
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 20,
+      "chains": 7
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16493
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 2
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 12
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 36
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 4473
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 17555
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 682
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 60
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 115
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 17
+    },
+    {
+      "month": "2026-07",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 26005
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 23871
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 436
+    },
+    {
+      "month": "2026-07",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 12
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2430
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 713
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 61
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 17331
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 24,
+      "chains": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 11,
+      "chains": 1
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 429
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 27221
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 3612
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 110
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 9817
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 19267
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 23367
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 24893
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 418
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 4
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3706
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 16139
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 97
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 614
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 41
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 3
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 30
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 13
+    },
+    {
+      "month": "2026-08",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1306
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 246
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 25
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 23
+    },
+    {
+      "month": "2026-08",
+      "kind": "length",
+      "chain_edges": 22,
+      "chains": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 7,
+      "chains": 2245
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 8,
+      "chains": 577
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 13,
+      "chains": 60
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 19,
+      "chains": 4
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 5,
+      "chains": 16179
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 3,
+      "chains": 3343
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 9,
+      "chains": 450
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 6,
+      "chains": 74
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 17,
+      "chains": 9
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 14,
+      "chains": 36
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 1,
+      "chains": 17608
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 2,
+      "chains": 8312
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 7,
+      "chains": 13
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 8,
+      "chains": 6
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 11,
+      "chains": 206
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 4,
+      "chains": 1349
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 16,
+      "chains": 10
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 15,
+      "chains": 14
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 2,
+      "chains": 23413
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 10,
+      "chains": 393
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 1,
+      "chains": 19097
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 18,
+      "chains": 3
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 4,
+      "chains": 16589
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 23,
+      "chains": 1
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 3,
+      "chains": 27185
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 6,
+      "chains": 3351
+    },
+    {
+      "month": "2026-09",
+      "kind": "length",
+      "chain_edges": 12,
+      "chains": 114
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 5,
+      "chains": 443
+    },
+    {
+      "month": "2026-09",
+      "kind": "late_length",
+      "chain_edges": 9,
+      "chains": 2
+    }
+  ]
+}

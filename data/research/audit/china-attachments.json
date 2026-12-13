@@ -1,0 +1,31 @@
+{
+  "airport_workbook": {
+    "url": "https://www.caac.gov.cn/PHONE/XXGK_17/XXGK/TJSJ/202602/P020260226360830390937.xlsx",
+    "sha256": "0f74dc7bbac864ddc64c6e940f5c4b0710a3d1ad61e77eb0dc0085ba61908794",
+    "bytes": 42924,
+    "retrieved_utc": "2026-12-04T12:06:21.709349+00:00",
+    "sheets": [
+      {
+        "title": "<JCTTL_YB>机场吞吐量排名",
+        "reported_rows": 274,
+        "reported_columns": 13
+      }
+    ],
+    "validated_airport_rows": 268,
+    "reported_totals": {
+      "passengers_2025": 1529045687,
+      "passengers_2024_as_reported": 1459517710,
+      "cargo_tonnes_2025": 21864226.64000002,
+      "movements_2025": 12447526
+    },
+    "passenger_count_missing": 2
+  },
+  "efficiency_report": {
+    "url": "https://www.caac.gov.cn/XXGK/XXGK/ZFGW/202605/P020260507317665694111.pdf",
+    "sha256": "de8f41728aea45dfa0db66dafada28e7f9bbb59f5ba01d0f39e094362796f30e",
+    "bytes": 18586881,
+    "retrieved_utc": "2026-12-04T12:07:25.144750+00:00",
+    "pdf_pages": 147
+  },
+  "grain": "aggregate; no microdata"
+}

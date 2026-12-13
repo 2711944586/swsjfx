@@ -1,0 +1,46 @@
+{
+  "snapshot": "8c153046166b",
+  "status": "passed",
+  "period": [
+    "2024-01",
+    "2025-12"
+  ],
+  "sources": [
+    {
+      "url": "https://www.aspm.faa.gov/opsnet/sys/Delays.asp",
+      "manual": "https://aspmhelp.faa.gov/index/OPSNET_Manual.html",
+      "raw_sha256": "a786711caac3893dea560c892779a28ce18aa46d28cca0377974f09ff5a308f4",
+      "raw_bytes": 534904,
+      "query": "Declared airport panel (12 airports); standard delays report; monthly January 2024–December 2025; grouped by report month and airport."
+    }
+  ],
+  "rows": 288,
+  "metrics": {
+    "airport_months": 288,
+    "airports": 12,
+    "pooled_spearman_occurrence_rate_vs_bts_departure_late_rate": 0.3668151622198378,
+    "within_airport_pearson_after_monthly_airport_demeaning": 0.44068794140221185,
+    "within_airport_cluster_bootstrap_95_ci": [
+      0.34160082328289676,
+      0.5310719374283797
+    ],
+    "annual": [
+      {
+        "year": "2024",
+        "airport_count": 12,
+        "airport_mean_spearman": 0.055944055944055944,
+        "mean_bts_departure_late_rate_pct": 22.266520734064432,
+        "mean_opsnet_occurrence_per_1000_operations": 18.704955723333256,
+        "mean_opsnet_system_impact_minutes_per_1000_operations": 1064.3239185584978
+      },
+      {
+        "year": "2025",
+        "airport_count": 12,
+        "airport_mean_spearman": -0.10489510489510491,
+        "mean_bts_departure_late_rate_pct": 22.884935746591868,
+        "mean_opsnet_occurrence_per_1000_operations": 26.149231884143514,
+        "mean_opsnet_system_impact_minutes_per_1000_operations": 1611.4479678636756
+      }
+    ]
+  }
+}

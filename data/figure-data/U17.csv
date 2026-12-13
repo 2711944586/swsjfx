@@ -1,0 +1,13 @@
+﻿domain,fraction,rule,months,delta_pp,lo_pp,hi_pp,win_months,label
+airport,0.1,historic_minutes,21,0.874599610434,0.424520940548,1.37088498353,15,airport / Historical min
+airport,0.1,ridge,21,1.40578358076,0.591476853039,2.0846447778,19,airport / Ridge
+airport,0.1,gradient,21,1.4460308527,0.674578834404,2.13858789454,18,airport / Gradient
+carrier,0.1,historic_minutes,21,1.76863732545,1.29476560852,2.30335767327,19,carrier / Historical min
+carrier,0.1,ridge,21,2.37476931783,2.1584556429,2.69003148173,21,carrier / Ridge
+carrier,0.1,gradient,21,2.55447317271,2.26302658086,2.91491309333,21,carrier / Gradient
+joint,0.1,historic_minutes,21,0.992870952489,0.211617521169,1.81253974856,9,joint / Historical min
+joint,0.1,ridge,21,1.20025645739,0.657123092389,1.69774797571,12,joint / Ridge
+joint,0.1,gradient,21,1.44185338846,0.777733755773,2.1951094105,13,joint / Gradient
+temporal,0.1,historic_minutes,21,2.68139856291,2.20125531087,3.15725146492,21,temporal / Historical min
+temporal,0.1,ridge,21,3.3082026056,3.06913706223,3.61807594504,21,temporal / Ridge
+temporal,0.1,gradient,21,3.51838212636,3.19891239661,3.92587512244,21,temporal / Gradient

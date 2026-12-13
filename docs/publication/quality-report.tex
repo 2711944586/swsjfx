@@ -1,0 +1,37 @@
+
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=19mm,top=20mm,bottom=19mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,tabularx,calc,fancyhdr,xcolor,caption,float,hyperref,multicol,tcolorbox,enumitem}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{Noto Serif SC}{\setCJKmainfont{Noto Serif SC}}{\setCJKmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{\setCJKsansfont{SimHei}}
+\setmainfont{Times New Roman}\setsansfont{Arial}
+\definecolor{navy}{HTML}{173246}\definecolor{teal}{HTML}{14645F}\definecolor{gray}{HTML}{5A6B72}\definecolor{mist}{HTML}{F2F6F4}\definecolor{ochre}{HTML}{A34C1B}\definecolor{lineg}{HTML}{CBD8D6}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={质量保证报告},pdfauthor={商务数据分析与应用课程项目}}
+\setlength{\parindent}{2\ccwd}\setlength{\parskip}{.25em}\setlength{\columnsep}{7mm}\setlength{\emergencystretch}{2em}\setlength{\headheight}{14pt}
+\linespread{1.16}\raggedbottom\setcounter{secnumdepth}{-1}
+\ctexset{section={format={\sffamily\bfseries\Large\color{navy}},beforeskip=.8em,afterskip=.4em},subsection={format={\sffamily\bfseries\large\color{teal}},beforeskip=.6em,afterskip=.25em},subsubsection={format={\sffamily\bfseries\normalsize\color{navy}},beforeskip=.45em,afterskip=.2em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{gray}质量保证报告}\fancyhead[R]{\small\sffamily\color{teal}中文交付 / 同一证据快照}\fancyfoot[C]{\small\sffamily\color{gray}-- \thepage\ --}\renewcommand{\headrulewidth}{.35pt}
+\captionsetup{font={small},labelformat=empty,justification=raggedright,singlelinecheck=false,skip=3pt}
+\newtcolorbox{finding}{colback=mist,colframe=teal,boxrule=0pt,leftrule=3pt,arc=0pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=6pt}
+\newtcolorbox{limitation}{colback=white,colframe=lineg,boxrule=.4pt,arc=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=4pt,after skip=6pt}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\widefig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\statusfig}[4]{\begin{limitation}\textbf{#1\quad #2}\par\noindent#3\par\noindent{\color{gray}#4}\end{limitation}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}
+\begin{document}
+\thispagestyle{empty}\section*{质量保证报告}
+本报告列出数据快照、全量图位、跨源口径、失败结果和出版检查；状态卡不是伪结果。
+\begin{multicols}{2}
+\end{multicols}
+\widefig{../figures/F01.pdf}{F01 月度覆盖矩阵。报告承运人版覆盖受官方月档实际可得性限制。}{BTS PREZIP 官方目录、data/\allowbreak manifest/\allowbreak catalogue.json}
+\begin{multicols}{2}
+\fig{../figures/F02.pdf}{F02 数据筛选漏斗。衔接边只用于机制与回放，不覆盖未配对航班。 各阶段分母不同，不能把同机边当作原始航班的随机子样本。}{BTS 月度审计、turns.json}
+\fig{../figures/F41.pdf}{F41 报告版与营销版匹配组成。共同键不等于独立航班样本。 营销版是口径核对，不与报告版相加。}{marketing.json}
+\end{multicols}
+\widefig{../figures/F42.pdf}{F42 BTS与T-100一致性散点。T-100 与 BTS 定义和覆盖不同。 只在共同键和共同月份画点；两产品总量不直接相加。}{t100.json}
+\begin{multicols}{2}
+\end{multicols}
+\widefig{../figures/F46.pdf}{F46 来源一致性矩阵。覆盖表不自动判定方向一致；具体差异见 F41–F45。}{marketing.json /\allowbreak  t100.json /\allowbreak  weather-overlap.json /\allowbreak  faa.json /\allowbreak  opsnet.json}
+\begin{multicols}{2}
+\end{multicols}\end{document}

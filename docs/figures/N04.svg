@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="459.212598pt" height="187.086614pt" viewBox="0 0 459.212598 187.086614" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T22:56:20.609308</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 187.086614 
+L 459.212598 187.086614 
+L 459.212598 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 80.39574 133.637925 
+L 446.444358 133.637925 
+L 446.444358 17.109615 
+L 80.39574 17.109615 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 80.39574 133.637925 
+L 80.39574 17.109615 
+" clip-path="url(#p9919208065)" style="fill: none; stroke: #dde5ea; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m1e8803dc3d" d="M 0 0 
+L 0 3 
+" style="stroke: #546473; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1e8803dc3d" x="80.39574" y="133.637925" style="fill: #546473; stroke: #546473; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.8px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #546473" x="80.39574" y="146.642175" transform="rotate(-0 80.39574 146.642175)">1985</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 446.444358 133.637925 
+L 446.444358 17.109615 
+" clip-path="url(#p9919208065)" style="fill: none; stroke: #dde5ea; stroke-width: 0.5; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m1e8803dc3d" x="446.444358" y="133.637925" style="fill: #546473; stroke: #546473; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.8px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #546473" x="446.444358" y="146.642175" transform="rotate(-0 446.444358 146.642175)">2028</text>
+     </g>
+    </g>
+    <g id="text_3">
+     <text style="font-size: 9.5px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #18324a" x="263.420049" y="160.219332" transform="rotate(-0 263.420049 160.219332)">Archive month</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <defs>
+       <path id="m9b900aa523" d="M 0 0 
+L -3 0 
+" style="stroke: #546473; stroke-width: 0.6"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9b900aa523" x="80.39574" y="101.857477" style="fill: #546473; stroke: #546473; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.8px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #546473" x="74.39574" y="105.267477" transform="rotate(-0 74.39574 105.267477)">Reporting Carrier</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m9b900aa523" x="80.39574" y="48.890063" style="fill: #546473; stroke: #546473; stroke-width: 0.6"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.8px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #546473" x="74.39574" y="52.392188" transform="rotate(-0 74.39574 52.392188)">Marketing Carrier</text>
+     </g>
+    </g>
+   </g>
+   <g id="PolyCollection_1">
+    <path d="M 97.034314 116.688353 
+L 97.034314 87.026601 
+L 429.805785 87.026601 
+L 429.805785 116.688353 
+z
+" clip-path="url(#p9919208065)" style="fill: #e8edf1"/>
+   </g>
+   <g id="PolyCollection_2">
+    <path d="M 97.034314 116.688353 
+L 97.034314 87.026601 
+L 116.258722 87.026601 
+L 116.258722 116.688353 
+z
+" clip-path="url(#p9919208065)" style="fill: #168b83"/>
+   </g>
+   <g id="PolyCollection_3">
+    <path d="M 201.565574 116.688353 
+L 201.565574 87.026601 
+L 429.805785 87.026601 
+L 429.805785 116.688353 
+z
+" clip-path="url(#p9919208065)" style="fill: #168b83"/>
+   </g>
+   <g id="PolyCollection_4">
+    <path d="M 355.15061 63.720939 
+L 355.15061 34.059187 
+L 429.805785 34.059187 
+L 429.805785 63.720939 
+z
+" clip-path="url(#p9919208065)" style="fill: #e8edf1"/>
+   </g>
+   <g id="PolyCollection_5">
+    <path d="M 355.15061 63.720939 
+L 355.15061 34.059187 
+L 429.805785 34.059187 
+L 429.805785 63.720939 
+z
+" clip-path="url(#p9919208065)" style="fill: #3978a8"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 80.39574 133.637925 
+L 80.39574 17.109615 
+" style="fill: none; stroke: #66717d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 80.39574 133.637925 
+L 446.444358 133.637925 
+" style="fill: none; stroke: #66717d; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 600; font-size: 10px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #18324a" x="80.39574" y="11.109615" transform="rotate(-0 80.39574 11.109615)">Local archive coverage by product</text>
+   </g>
+  </g>
+  <g id="legend_1">
+   <g id="patch_5">
+    <path d="M 9.419776 177.311614 
+L 28.119776 177.311614 
+L 28.119776 171.361614 
+L 9.419776 171.361614 
+z
+" style="fill: #168b83; stroke: #168b83; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.5px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a33" x="33.219776" y="177.311614" transform="rotate(-0 33.219776 177.311614)">Reporting months present</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 147.47837 177.311614 
+L 166.17837 177.311614 
+L 166.17837 171.361614 
+L 147.47837 171.361614 
+z
+" style="fill: #3978a8; stroke: #3978a8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.5px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a33" x="171.27837" y="177.311614" transform="rotate(-0 171.27837 177.311614)">Marketing months present</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 286.09876 177.311614 
+L 304.79876 177.311614 
+L 304.79876 171.361614 
+L 286.09876 171.361614 
+z
+" style="fill: #e8edf1; stroke: #e8edf1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.5px; font-family: 'Noto Sans SC', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1f2a33" x="309.89876" y="177.311614" transform="rotate(-0 309.89876 177.311614)">Product span with a missing month</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9919208065">
+   <rect x="80.39574" y="17.109615" width="366.048618" height="116.52831"/>
+  </clipPath>
+ </defs>
+</svg>

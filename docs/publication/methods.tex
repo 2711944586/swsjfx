@@ -1,0 +1,98 @@
+
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[margin=19mm,top=20mm,bottom=19mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array,tabularx,calc,fancyhdr,xcolor,caption,float,hyperref,multicol,tcolorbox,enumitem}
+\usepackage{fontspec,xeCJK}
+\IfFontExistsTF{Noto Serif SC}{\setCJKmainfont{Noto Serif SC}}{\setCJKmainfont{SimSun}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKsansfont{Noto Sans CJK SC}}{\setCJKsansfont{SimHei}}
+\setmainfont{Times New Roman}\setsansfont{Arial}
+\definecolor{navy}{HTML}{173246}\definecolor{teal}{HTML}{14645F}\definecolor{gray}{HTML}{5A6B72}\definecolor{mist}{HTML}{F2F6F4}\definecolor{ochre}{HTML}{A34C1B}\definecolor{lineg}{HTML}{CBD8D6}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,pdftitle={方法附录与证据登记},pdfauthor={商务数据分析与应用课程项目}}
+\setlength{\parindent}{2\ccwd}\setlength{\parskip}{.25em}\setlength{\columnsep}{7mm}\setlength{\emergencystretch}{2em}\setlength{\headheight}{14pt}
+\linespread{1.16}\raggedbottom\setcounter{secnumdepth}{-1}
+\ctexset{section={format={\sffamily\bfseries\Large\color{navy}},beforeskip=.8em,afterskip=.4em},subsection={format={\sffamily\bfseries\large\color{teal}},beforeskip=.6em,afterskip=.25em},subsubsection={format={\sffamily\bfseries\normalsize\color{navy}},beforeskip=.45em,afterskip=.2em}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{gray}方法附录与证据登记}\fancyhead[R]{\small\sffamily\color{teal}数据字典、指标合约、差距状态和限制}\fancyfoot[C]{\small\sffamily\color{gray}-- \thepage\ --}\renewcommand{\headrulewidth}{.35pt}
+\captionsetup{font={small},labelformat=empty,justification=raggedright,singlelinecheck=false,skip=3pt}
+\newtcolorbox{finding}{colback=mist,colframe=teal,boxrule=0pt,leftrule=3pt,arc=0pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=6pt}
+\newtcolorbox{limitation}{colback=white,colframe=lineg,boxrule=.4pt,arc=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=4pt,after skip=6pt}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.32\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\widefig}[3]{\begin{center}\includegraphics[width=\linewidth,height=.48\textheight,keepaspectratio]{#1}\end{center}\noindent\textbf{#2}\par\noindent{\color{gray}来源：#3}\par\medskip}
+\newcommand{\statusfig}[4]{\begin{limitation}\textbf{#1\quad #2}\par\noindent#3\par\noindent{\color{gray}#4}\end{limitation}}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}}
+\begin{document}
+\begin{multicols*}{2}
+\section{数据字典与粒度}
+主事实表是 BTS 报告承运人月度逐航班文件。报告记录、有效正常到港、取消、备降、状态冲突、出港延误和到港延误均有独立分母。T-100 是月×航段×承运人；NOAA 是站点×小时；FAA 登机量是机场×年；OPSNET 是机场×月。不同粒度不相加、不拆分到不存在的下级记录。
+\section{指标合约}
+到港晚到率定义为 ArrDelay>=15 且非取消、非备降且有 ArrDelay 的记录除以有效到港记录。晚到分钟是同一分母内的 ArrDelay 累计。取消率以全部报告记录为分母。周转代理仅对通过时间和机尾校验的同机边回放，按条边去重。
+\section{模型与策略}
+Q3 保留历史频率、按量、历史负担和 Ridge 基线。Q4 保留 S0 无新增、S1 均匀、S2 按量、S3 按风险、S4 约束优化和 S5 稳健配置；统一记录预算、实际投入、吸收效率、容量和遗憾值。没有真实成本时只报告分钟和盈亏平衡门槛。
+\section{差距状态}
+目标月数：468；通过审计报告月：348。
+所有大纲编号的逐项状态、影响、所需行动和最终位置见本地审计表 \texttt{docs/audit/traceability.xlsx}。F01--F48 的状态以图表登记为准。\par
+\textbf{F01} 月度覆盖矩阵：已完成但有限制；报告承运人版覆盖受官方月档实际可得性限制。\par
+\textbf{F02} 数据筛选漏斗：已完成但有限制；衔接边只用于机制与回放，不覆盖未配对航班。 各阶段分母不同，不能把同机边当作原始航班的随机子样本。\par
+\textbf{F03} 延误率与取消率对齐图：已完成；两个指标使用不同分母，不能合并成单一服务质量率。\par
+\textbf{F04} 季节子序列：已完成；疫情期与不完整年度单独显示。 2026 年仅显示可用月份，不视为完整年度。\par
+\textbf{F05} 固定覆盖指数折线：已完成但有限制；承运人按 2018–2026 每个审计月均有记录固定。保留疫情期；2026 只到 9 月。\par
+\textbf{F06} 分组差值森林图：已完成但有限制；固定构成仅对共同支持样本成立。 橙点为原始差，青点为固定构成后的差；不是因果分解。\par
+\textbf{F07} 分组留存条：已完成但有限制；33 月按出港机场报告量三分组；排除原因互斥。时间、取消、备降及机尾缺失按筛选优先级归类。\par
+\textbf{F08} 数据可用期甘特图：已完成但有限制；可用期表示取得和审计范围，不表示每条字段都完全可用。\par
+\textbf{F09} 流量与风险四象限：已完成但有限制；保留全期有效到港不少于 1,000 条的机场；点面积随晚到总分钟单调增加。虚线为机场等权中位数，不是运营阈值。\par
+\textbf{F10} 经验累积分布：已完成但有限制；仅使用有效正常到港；保留负值和零。按目的机场总报告量三等分。坐标裁切仅影响绘图区，源表保留全尾。\par
+\textbf{F11} 承运人箱线与离群点：已完成；DOT ID 是稳定分析键，不直接当作商业品牌名。 离群点保留；不因极端值好看而删除。\par
+\textbf{F12} 星期×时段热力图：已完成；时间段按出发地当地计划时间分箱；星期按 FlightDate。 标注为晚到率与出港记录数；分母为未取消且有 DepDelay 的航班。\par
+\textbf{F13} 漏斗区间图：已完成但有限制；Wilson 参考线假定独立同概率，仅显示样本量标尺；机场和日期相关性使越线不等于显著检验。\par
+\textbf{F14} 规模与构成瀑布分解：部分完成；共同承运人月内的组内与构成变化可加总；此处不做总分钟的独立规模项。\par
+\textbf{F15} 分位差图：已完成；分位数描述分布，不代表单次航班风险。 尾部差距大的机场需要与流量、取消和共同天气条件并看。\par
+\textbf{F16} 排名变化斜率图：已完成；仅展示共同有效到港口径。 总负担与单位负担排名方向可能不同。\par
+\textbf{F17} 条件转移热力图：已完成但有限制；条件占比按行计算，仅限有异机对照的同机边；不是因果概率。\par
+\textbf{F18} 航线地理地图：已完成但有限制；路线集合为累计晚到分钟靠前的 60 条，不是全网络；不解释为因果传播。 展示审计汇总中晚到分钟排名靠前的 60 条航线；线宽表示路线晚到分钟，节点面积表示路线端点负担。\par
+\textbf{F19} 同机航段时间轴：已完成但有限制；选取单个连接样例，只保留相对时间，不用于推断总体效应。 单条通过连续性、时序和时钟核验的样例，仅说明时间结构；总体效应见 F17、F23。\par
+\textbf{F20} 聚合传播路径流图：已完成但有限制；边级样本受同机重建与异机匹配条件约束。 流宽按通过异机对照匹配的同机边数；描述性转移，不等于因果传播。\par
+\textbf{F21} 共同事件对齐时间带：已完成但有限制；距机场 50 km 内；对照剔除另一事件窗口重合时段。只比较观察到同机边的小时，不是事件因果估计。\par
+\textbf{F22} 二维密度六边图：已完成但有限制；上游仅正延误，下游早发合并为零；每面板 n 含两轴超过 240 分钟的尾部，完整频数见源表。\par
+\textbf{F23} 同机与异机差值森林图：已完成但有限制；不能把差上加差直接写成因果传播效应。 区间为运营周区块重抽样；异机差不为零时仍需保留共同冲击解释。\par
+\textbf{F24} 传播链长阶梯图：已完成但有限制；月内观测链长下界；前后各两天及其他未衔接出港记录单列。链可因月界、缺机尾和筛选而截断，不估计完整链分布。\par
+\textbf{F25} 特征时点泳道：已完成；主排序只使用登记为事前可得的字段。 事后字段不回流预测；模型失败结果保留。\par
+\textbf{F26} 基线与模型哑铃图：已完成但有限制；目标和留出域必须同时阅读。 不同目标（强度/\allowbreak 总分钟）不合并为“模型普遍胜出”。\par
+\textbf{F27} PR曲线：已完成但有限制；月度场景分类，仅对已观察且符合候选规则的场景评估；不是逐班 D-1。\par
+\textbf{F28} Top-K累计负担覆盖曲线：已完成但有限制；各规则使用共同候选集；统计量按月等权。\par
+\textbf{F29} 校准曲线及频数：已完成但有限制；月度场景分类，仅对已观察且符合候选规则的场景评估；不是逐班 D-1。\par
+\textbf{F30} 机场规模×时段误差矩阵：已完成但有限制；仅含有观察记录的候选；每格少于 30 个场景月不显示。\par
+\textbf{F31} 特征贡献与消融点图：已完成但有限制；保持训练窗、候选集和总分钟排序口径；不等同单条预测特征解释。\par
+\textbf{F32} 滚动评估区间带：已完成但有限制；重抽样单位为测试月份；未纳入逐班和机场内相关结构。 区间为测试月份均值的非参数重抽样区间，不代表单班概率校准或未来运营保证。\par
+\textbf{F33} 同预算配对收益差：已完成但有限制；配对基线为均匀分配。价格、容量和机组约束未取得。 同分钟回放；代理收益不等于真实节省，也不转成美元 ROI。\par
+\textbf{F34} 预算与收益前沿：已完成但有限制；不外推真实成本收益。 效率 70\% 主情景；横轴是同分钟预算，不是货币预算。\par
+\textbf{F35} 敏感性龙卷风图：已完成但有限制；主设定容量 40\%、效率 70\%；按实投归一，仅改变一个假设，不是实际地面容量。\par
+\textbf{F36} 策略资源分配矩阵：已完成；实际使用量和未使用量需结合原始回放表阅读。 所有策略使用共同测试月份和同分钟预算。\par
+\textbf{F37} 遗憾值阶梯图：已完成；不把遗憾值解释为真实货币损失。 遗憾值相对同月可行策略最佳值计算。\par
+\textbf{F38} 候选稳定性点阵：部分完成；策略级胜出月份比例不是机场×承运人×时段的候选入选稳定性。缺少逐候选分配日志。 只在固定预算和效率情景下呈现，换参数需重新计算。\par
+\textbf{F39} 仿真可信度压力带：已完成但有限制；不是概率仿真可信区间。 零效率被保留为边界校验；效率不是已观测运营参数。\par
+\textbf{F40} 资源约束填充条：已完成但有限制；历史机会容量是代理约束。 预算顺延与容量限制按历史机会量构造，不等同真实机位上限。\par
+\textbf{F41} 报告版与营销版匹配组成：已完成；共同键不等于独立航班样本。 营销版是口径核对，不与报告版相加。\par
+\textbf{F42} BTS与T-100一致性散点：已完成；T-100 与 BTS 定义和覆盖不同。 只在共同键和共同月份画点；两产品总量不直接相加。\par
+\textbf{F43} GHCNh与ISD站点差值图：已完成但有限制；点为中位数，条为 P05–P95（不是置信区间）；按源产品质量码筛选和去重，重合来源不构成独立外验。\par
+\textbf{F44} FAA与BTS对齐小倍图：已完成但有限制；FAA 登机量不是延误旅客或逐班外部验证。\par
+\textbf{F45} 天气事件地图与索引：已完成但有限制；事件起点距面板机场不超过 50 km；2,857 个不同事件、3,382 个机场—事件配对。源表保留时间、类别和距离。\par
+\textbf{F46} 来源一致性矩阵：已完成但有限制；覆盖表不自动判定方向一致；具体差异见 F41–F45。\par
+\textbf{F47} 试点二维矩阵：数据不可得/\allowbreak 尚未执行；未形成可审计的机场×承运人×本地时段候选卡。当前只有聚合回放，真实成本、机位、机组和试点对照均待核验。\par
+\textbf{F48} 多情景平行坐标图：已完成但有限制；各线为策略×容量×效率，按月均值。预算轴固定；集中度用最重单元份额，不等于真实场站拥堵。\par
+\textbf{G01} 机场延误负担帕累托分布：已完成但有限制；按全期晚到分钟从高到低累积；虚线表示均等份额。\par
+\textbf{G02} 机场月风险分布与尾部：已完成但有限制；有效到港至少 100 班；每个机场月等权，形状为核密度。\par
+\textbf{G03} 高流量机场年度风险热图：已完成但有限制；目的机场按全期有效到港选取，2026 为不完整年。\par
+\textbf{G04} 全期月份季节热图：已完成但有限制；只显示原生 BTS 月档，补档和原生分开；空格缺少原生月资料。\par
+\textbf{G05} 星期晚到率与区间：已完成但有限制；独立二项近似只提供朴素参考区间，不处理机场、航空公司和日期相关。\par
+\textbf{G06} 到港与出港风险对应：已完成但有限制；同机场月对齐，不代表同一航班的联合结果。\par
+\textbf{G07} 航线流量与晚到负担：已完成但有限制；限累计晚到分钟最高的航线，单位负担用报告记录作分母。\par
+\textbf{G08} 到港延误等级构成：已完成但有限制；早到、准点与重尾分组使用同一有效正常到港分母。\par
+\textbf{G09} 延误原因分钟构成：已完成但有限制；保留逐字段支持量；原因字段缺失不记作零，不用于识别因果。\par
+\textbf{G10} 取消原因结构：已完成但有限制；原因未列单独保留，不与已观察原因合并。\par
+\textbf{G11} OPSNET与BTS机场月对照：已完成但有限制；这是机场月运行压力，不是天气事件或航班级因果证据。 NOAA Storm Events 未取得时，不把 OPSNET 机场月压力写成天气事件。\par
+\textbf{G12} BTS与T-100差异分布：已完成但有限制；只对同键执行量作差，不合并不同来源总量。\par
+\textbf{G13} 报告版与营销版逐月匹配率：已完成但有限制；分子计共同唯一键，分母计报告记录；不是承运量份额。\par
+\textbf{G14} 传播差异分层森林图：已完成但有限制；各留出域支持量不同；同源外检不是独立数据复制。\par
+\textbf{G15} 回放预算与吸收效率响应：已完成但有限制；风险规则，按月效率中位数；零效率未排除。\par
+\textbf{G16} 容量压力情景热图：已完成但有限制；固定 70\% 效率，各格报告月度中位数；容量是情景设定。\par
+\end{multicols*}
+\end{document}

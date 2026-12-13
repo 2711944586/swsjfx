@@ -1,0 +1,176 @@
+\documentclass[UTF8,a4paper,12pt,fontset=none,oneside]{ctexrep}
+\usepackage[a4paper,left=52bp,right=52bp,top=63bp,bottom=62bp,headheight=22bp,headsep=5bp,footskip=33bp]{geometry}
+\usepackage{fontspec,graphicx,booktabs,tabularx,array,multicol,longtable,caption,fancyhdr,xcolor,amsmath,etoolbox,eso-pic}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{\setCJKmainfont[AutoFakeBold=2]{FandolSong-Regular}}
+\IfFontExistsTF{SimHei}{\setCJKsansfont[AutoFakeBold=2]{SimHei}}{\setCJKsansfont[BoldFont=FandolHei-Bold]{FandolHei-Regular}}
+\IfFontExistsTF{SimSun}{\setCJKmonofont{SimSun}}{\setCJKmonofont{FandolSong-Regular}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\definecolor{navy}{HTML}{123F5D}
+\definecolor{muted}{HTML}{395568}
+\definecolor{ruleblue}{HTML}{A3BFCD}
+\definecolor{coral}{HTML}{086C73}
+\ctexset{
+  chapter={format=\raggedright\sffamily\bfseries\color{navy}\fontsize{19bp}{27bp}\selectfont,
+    beforeskip=0pt,afterskip=15bp,aftername=\quad,pagestyle=fancy},
+  section={format=\raggedright\sffamily\bfseries\color{coral}\fontsize{12.5bp}{18bp}\selectfont,
+    beforeskip=9bp,afterskip=5bp},
+  subsection={format=\raggedright\sffamily\bfseries\fontsize{11bp}{17.8bp}\selectfont}}
+\pagestyle{fancy}
+\fancyhf{}
+\providecommand{\StudyShort}{航班延误传播与周转缓冲配置}
+\providecommand{\CoverName}{期末研究报告}
+\providecommand{\CoverTitle}{航班延误传播与周转缓冲配置}
+\providecommand{\CoverSubtitle}{美国国内航班的时空异质性、风险排序与等预算回放}
+\providecommand{\CoverEdition}{05}
+\providecommand{\CoverChart}{cover}
+\providecommand{\CoverMaxHeight}{96mm}
+\fancyhead[L]{\rmfamily\color{muted}\fontsize{8.5bp}{10bp}\selectfont 期末研究报告}
+\fancyhead[R]{\rmfamily\color{muted}\fontsize{8.5bp}{10bp}\selectfont 商务数据分析与应用}
+\fancyfoot[C]{\rmfamily\color{muted}\fontsize{9.5bp}{12bp}\selectfont\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\textcolor{coral}{\rule{30bp}{1.2bp}}\leaders\hrule height .45bp\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\columnsep}{18bp}
+\setlength{\multicolsep}{3.5pt}
+\setlength{\maxbalancingoverflow}{0pt}
+\setlength{\premulticols}{66bp}
+\setlength{\parskip}{4bp plus 1bp minus 2bp}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\clubpenalty=6500\widowpenalty=6500\displaywidowpenalty=6500
+\raggedbottom
+\newcommand{\StudyJacket}[1]{%
+  \clearpage\ClearShipoutPictureBG\thispagestyle{empty}%
+  \AddToShipoutPictureBG*{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}}%
+  \null\clearpage\ClearShipoutPictureBG%
+  \AddToShipoutPictureBG{\AtPageLowerLeft{\includegraphics[width=\paperwidth,height=\paperheight]{study-background.png}}}}
+% Images, captions and the surrounding prose follow the newspaper-style
+% column flow. Only genuine multi-field tables interrupt that flow.
+% The short statistical profiles can be slightly smaller to finish their section
+% on the same page instead of sending a few lines to a new sheet.
+\expandafter\def\csname StudyHeightS01\endcsname{48mm}
+\expandafter\def\csname StudyHeightS03\endcsname{48mm}
+\expandafter\def\csname StudyHeightP13\endcsname{49mm}
+\expandafter\def\csname StudyHeightP36\endcsname{77mm}
+\expandafter\def\csname StudyHeightP05\endcsname{67mm}
+% These three charts follow full-width tables on chapter opening pages.
+\expandafter\def\csname StudyHeightP21\endcsname{31mm}
+\expandafter\def\csname StudyHeightP28\endcsname{43mm}
+\expandafter\def\csname StudyHeightP38\endcsname{37mm}
+\newcommand{\StudyImage}[2]{%
+  \edef\studyheight{\ifcsname StudyHeight#1\endcsname\csname StudyHeight#1\endcsname\else55mm\fi}%
+  \includegraphics[width=\linewidth,height=\studyheight,keepaspectratio]{charts/#1-column.pdf}}
+% The three archive examples are adjacent to a short wide table. Keep each
+% plot and its note together at a size that fits the space beneath it.
+\newcommand{\StudySupplement}[4]{%
+  \par\smallskip\noindent\begin{minipage}{\columnwidth}%
+    {\centering\includegraphics[width=\linewidth,height=39mm,keepaspectratio]{phase-figures/#1.pdf}\par}\smallskip
+    {\raggedright\fontsize{9.5bp}{14bp}\selectfont\color{muted}%
+    \textcolor{coral}{\textbf{补充图 #1（#2）}}　#3。#4\par}%
+  \end{minipage}\par\smallskip}
+\newcommand{\StudySupplementPair}[8]{%
+  \StudySupplement{#1}{#2}{#3}{#4}\StudySupplement{#5}{#6}{#7}{#8}}
+
+\newcommand{\StudyText}{\linespread{1}\fontsize{11bp}{17.8bp}\selectfont}
+\AtBeginDocument{\StudyText}
+\DeclareCaptionFont{study}{\fontsize{11bp}{15bp}\selectfont}
+\captionsetup{font=study,labelfont=bf,labelsep=quad,justification=raggedright,format=hang,singlelinecheck=false,skip=5pt,hypcap=false}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\Lead}[1]{\par\noindent #1\par\smallskip}
+\newcommand{\LegendText}[3]{%
+  % A native caption command can escape multicols and span both columns.
+  % Step the figure counter explicitly and keep the complete caption in the
+  % same column box as its chart.
+  \refstepcounter{figure}\label{fig:#1}%
+  \par\noindent\parbox[t]{\linewidth}{\raggedright
+    {\sffamily\fontsize{10bp}{14.6bp}\selectfont\color{navy}{\color{coral}图 \thefigure\enspace #1}\enspace #2\par}%
+    \if\relax\detokenize{#3}\relax\else\vskip2bp{\fontsize{9.5bp}{14bp}\selectfont\color{muted}#3\par}\fi}}
+\newcommand{\Chart}[3]{\ColumnChart{#1}{#2}{#3}}
+\newcommand{\ReportNote}[1]{\par\smallskip{\fontsize{9.5bp}{14bp}\selectfont\color{muted}\noindent #1\par}}
+
+\newif\ifstudyflow
+\newcommand{\StartFlow}{\par\studyflowtrue\begin{multicols}{2}\raggedcolumns\StudyText}
+\newcommand{\StopFlow}{\par\end{multicols}\studyflowfalse}
+\newcommand{\StudyWide}[1]{\ifstudyflow\StopFlow #1\StartFlow\else #1\fi}
+\newcommand{\BodyCols}[1]{\ifstudyflow #1\par\else\StartFlow #1\StopFlow\fi}
+\newcommand{\ColumnChart}[3]{%
+  \par\smallskip\noindent\begin{minipage}{\columnwidth}%
+    {\centering\StudyImage{#1}{-column}\par}\LegendText{#1}{#2}{#3}%
+  \end{minipage}\par\smallskip}
+\newcommand{\EvidencePair}[3]{#1\par #2\par #3\par}
+\newcommand{\StudyEvidencePair}[3]{#1\par #2\par #3\par}
+\newcommand{\EvidenceWide}[3]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  #1#2\BodyCols{#3}%
+  \end{minipage}\par\smallskip}
+\newcommand{\SideReading}[1]{\par\BodyCols{#1}\par}
+\newcommand{\EvidenceBrief}[3]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}%
+  #1#2\par\setlength{\parindent}{2em}\indent#3\par%
+  \end{minipage}\par\smallskip}
+\newcommand{\EvidenceSplit}[3]{\par\medskip\noindent\begin{minipage}{\linewidth}#1#2\end{minipage}\par\SideReading{#3}\smallskip}
+\newcommand{\ContinuedChapter}[1]{\chapter{#1}}
+\newcommand{\EvidenceTopic}[1]{\section{#1}}
+% Keep the front-matter contents on one page.
+\makeatletter
+\newcommand{\StudyContents}{%
+  \begingroup
+  \patchcmd{\l@chapter}{\vskip 1.0em \@plus\p@}{\vskip .40em \@plus\p@}{}{\PackageError{study}{Could not adjust contents spacing}{Check the chapter TOC macro.}}%
+  \tableofcontents
+  \endgroup}
+\makeatother
+
+\newcommand{\UseTable}[1]{\StudyWide{\csname Evidence#1\endcsname\ifstrequal{#1}{TurnMain}{\clearpage}{}}}
+\newcommand{\PlatePage}[3]{%
+  \section{\csname Title#1\endcsname}
+  \Lead{#2}
+  \Chart{#1}{\csname Title#1\endcsname}{\csname Note#1\endcsname}
+  \BodyCols{#3}}
+\newcommand{\AuditPage}[3]{%
+  \section{#1}\Lead{#2}\UseTable{#3}}
+\newcommand{\Cover}[1]{%
+  \begin{titlepage}\thispagestyle{empty}\setlength{\parindent}{0pt}
+  \vspace*{2mm}
+  {\sffamily\bfseries\fontsize{14bp}{20bp}\selectfont\color{navy} 东北大学\quad｜\quad{}商务数据分析与应用\par}
+  \medskip{\color{ruleblue}\rule{\linewidth}{0.65pt}}\par
+  \vspace{16mm}
+  {\sffamily\bfseries\fontsize{15bp}{21bp}\selectfont\color{coral} \CoverEdition\enspace /\enspace 05\par}
+  \vspace{3mm}
+  {\sffamily\bfseries\fontsize{34bp}{42bp}\selectfont\color{navy} \CoverName\par}
+  \vspace{3mm}
+  {\sffamily\bfseries\fontsize{22bp}{29bp}\selectfont \CoverTitle\par}
+  \smallskip
+  {\fontsize{14bp}{20bp}\selectfont \CoverSubtitle\par}
+  \vspace{13mm}
+  {\color{ruleblue}\rule{\linewidth}{1bp}}\par\medskip
+  {\fontsize{11bp}{15bp}\selectfont\sffamily 美国国内航班 · 冻结证据专刊\par}
+  \vspace{4mm}
+  \begin{tabularx}{\linewidth}{@{}YYY@{}}
+    \sffamily\bfseries\color{navy}\fontsize{23bp}{29bp}\selectfont\NRecords & \sffamily\bfseries\color{navy}\fontsize{23bp}{29bp}\selectfont\NMonths & \sffamily\bfseries\color{navy}\fontsize{23bp}{29bp}\selectfont\ArrRate\%\\
+    航段报告 & 可读来源月 & 加权到港晚点率\\
+  \end{tabularx}\par\medskip
+  {\color{ruleblue}\rule{\linewidth}{0.5bp}}\par
+  \vspace{14mm}
+  {\fontsize{11bp}{17.8bp}\selectfont\begin{tabular}{@{}lll@{}}
+     \textbf{姓名} & \textbf{学号} & \textbf{专业班级}\\\midrule
+     #1
+   \end{tabular}\par}
+  \vfill
+  {\color{muted}\rule{\linewidth}{0.55pt}\par
+    \fontsize{11bp}{16bp}\selectfont 数据冻结至 2026 年 9 月\hfill 快照 \SnapshotID\hfill 2026 年 12 月\par}
+  \end{titlepage}}
+
+\newenvironment{CompactPlate}[3]{%
+  \par\medskip\noindent\begin{minipage}{162mm}%
+  \begin{minipage}[t]{82mm}\vspace{0pt}%
+  \includegraphics[width=82mm]{charts/#1-column.pdf}\par
+  \captionof{figure}{\textcolor{navy}{#1}\enspace #2}\label{fig:#1}%
+  \end{minipage}\hfill\begin{minipage}[t]{72mm}\vspace{0pt}%
+  {\fontsize{11bp}{15bp}\selectfont\color{muted}#3\par}\smallskip
+}{\end{minipage}\end{minipage}\par\medskip}
+
+

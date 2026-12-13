@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商务数据分析与应用｜实验报告与图册</title><link rel="stylesheet" href="assets/course-reports.css"><link rel="stylesheet" href="assets/landscape.css">
+<script defer src="assets/landscape.js"></script>
+</head>
+<body><header class="open"><div class="wrap"><a class="brand" href="index.html">← 返回研究首页</a><div class="eyebrow">东北大学 · 商务数据分析与应用</div>
+<h1>实验报告与图册</h1><p>从一条航段记录出发，追踪前班晚到如何影响下一班起飞。按册阅读研究结果，或从任一幅图进入工作台查看数据。</p>
+</div></header><nav class="toc" aria-label="实验报告目录"><div class="wrap"><a href="#report-01"><span>01</span>数据采集</a><a href="#report-02"><span>02</span>数据预处理</a><a href="#report-03"><span>03</span>统计分析</a><a href="#report-04"><span>04</span>数据挖掘</a><a href="#report-05"><span>05</span>期末研究</a></div></nav>
+<main class="wrap"><section class="report" id="report-01" aria-labelledby="title-01">
+  <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/01-front.jpg" width="768" height="1024" alt="商务数据采集实验报告封面" loading="lazy">
+    <div><div class="serial">第 01 册 · 17 幅图</div><h2 id="title-01">商务数据采集实验报告</h2>
+      <p class="summary">机场某月的航班量突然增加，可能是航班加密，也可能是资料补录，或是同一趟代码共享航班被重复统计。为区分这几种情况，本实验以美国运输统计局（BTS）的报告承运人档案为主表，按来源月核对原始文件和入库行数。两段记录分别覆盖1987年10月至1989年12月、2000年1月至2026年9月，共348个月、183,494,601条航段报告。</p>
+      <div class="actions"><a href="publication/01.pdf">阅读 PDF</a><a href="reports/01-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
+    </div></div><div class="grid"><figure id="01-01">
+  <a class="art" href="docs/publication/course-reports/figures/01-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-01.svg" width="1410" height="617" alt="图1.1：两版档案的月度覆盖" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.1</b>两版档案的月度覆盖</strong><span>横轴为航班来源月，竖线标出本次取得并核验文件的月份。上下两行分别对应报告承运人版与营销承运人版。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E02" aria-label="打开图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-01" aria-label="图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="01-02">
+  <a class="art" href="docs/publication/course-reports/figures/01-02.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-02.svg" width="976" height="879" alt="图1.2：两类月度归档的载荷分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.2</b>两类月度归档的载荷分布</strong><span>每点对应一份ZIP，小提琴形状概括分布，内部箱体标示中位数和四分位数，单位为MiB。报告版包长中位数为24.5 MiB，营销版为31.4 MiB。两版覆盖时段与字段范围不同。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A01" aria-label="打开图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-02" aria-label="图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="01-03">
+  <a class="art" href="docs/publication/course-reports/figures/01-03.svg" target="_blank" rel="noopener" aria-label="打开图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/01-03.svg" width="1413" height="898" alt="图1.3：两类月度归档的覆盖" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.3</b>两类月度归档的覆盖</strong><span>报告版四个年代区间分别取得27、96、108和117个月，合计348个月。虚线标示营销版105个月的总覆盖量。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E14" aria-label="打开图1.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-03" aria-label="图1.3的永久链接">定位到此图</a></div>
+</figure><figure id="01-04">
+  <a class="art" href="docs/publication/course-reports/figures/01-04.svg" target="_blank" rel="noopener" aria-label="打开图1.4的 SVG 原图"><img src="docs/publication/course-reports/figures/01-04.svg" width="1406" height="836" alt="图1.4：2025年相同自然月的产品载荷配对" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.4</b>2025年相同自然月的产品载荷配对</strong><span>每组连接同月两版ZIP大小，可观察两类档案在相同航季下的尺寸差异。营销版全年包长均高于报告版，差值中位数为4.63 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A05" aria-label="打开图1.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-04" aria-label="图1.4的永久链接">定位到此图</a></div>
+</figure><figure id="01-05">
+  <a class="art" href="docs/publication/course-reports/figures/01-05.svg" target="_blank" rel="noopener" aria-label="打开图1.5的 SVG 原图"><img src="docs/publication/course-reports/figures/01-05.svg" width="1460" height="882" alt="图1.5：报告版归档的年度尺寸范围" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.5</b>报告版归档的年度尺寸范围</strong><span>深色带表示第25—75百分位，浅色带表示年度观测最小值至最大值。1990—1999年不在样本中。最大月度归档出现在2024年7月，为32.8 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D01" aria-label="打开图1.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-05" aria-label="图1.5的永久链接">定位到此图</a></div>
+</figure><figure id="01-06">
+  <a class="art" href="docs/publication/course-reports/figures/01-06.svg" target="_blank" rel="noopener" aria-label="打开图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-06.svg" width="1145" height="923" alt="图2.1：ZIP与解压后CSV的尺寸关系" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.1</b>ZIP与解压后CSV的尺寸关系</strong><span>双轴均以MiB计并采用对数刻度，虚线表示不同解压倍率。453份双尺寸归档的CSV/ZIP倍率中位数为9.30。点位相对参考线的变化显示不同月份的展开比例。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A02" aria-label="打开图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-06" aria-label="图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="01-07">
+  <a class="art" href="docs/publication/course-reports/figures/01-07.svg" target="_blank" rel="noopener" aria-label="打开图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-07.svg" width="1151" height="746" alt="图2.2：报告版归档解压倍率分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.2</b>报告版归档解压倍率分布</strong><span>倍率按CSV字节数与ZIP字节数之比计算，组距为0.5。348份双尺寸归档的倍率中位数为9.29，第90百分位为14.33。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E01" aria-label="打开图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-07" aria-label="图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="01-08">
+  <a class="art" href="docs/publication/course-reports/figures/01-08.svg" target="_blank" rel="noopener" aria-label="打开图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/01-08.svg" width="1164" height="929" alt="图2.3：月度分区的行数、体积与每行存储开销" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.3</b>月度分区的行数、体积与每行存储开销</strong><span>点代表报告版分区，颜色表示每行字节数，点面积表示ZIP大小。Parquet每行字节数中位数为13.2。相近行数的分区仍呈现不同体积，显示字段取值与编码结构的影响。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A04" aria-label="打开图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-08" aria-label="图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="01-09">
+  <a class="art" href="docs/publication/course-reports/figures/01-09.svg" target="_blank" rel="noopener" aria-label="打开图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/01-09.svg" width="1460" height="879" alt="图2.4：各产品与年代的累计归档空间" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.4</b>各产品与年代的累计归档空间</strong><span>柱高为已取得ZIP的容量合计（MiB）。营销版统计覆盖本项目保存的近年档案。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A06" aria-label="打开图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-09" aria-label="图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="01-10">
+  <a class="art" href="docs/publication/course-reports/figures/01-10.svg" target="_blank" rel="noopener" aria-label="打开图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/01-10.svg" width="1151" height="748" alt="图2.5：报告版ZIP在月度尺寸分布中的位置" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.5</b>报告版ZIP在月度尺寸分布中的位置</strong><span>每点代表一份归档，横轴按2 MiB分箱。348份归档的尺寸中位数为24.5 MiB，第90百分位为29.1 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D02" aria-label="打开图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-10" aria-label="图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="01-11">
+  <a class="art" href="docs/publication/course-reports/figures/01-11.svg" target="_blank" rel="noopener" aria-label="打开图2.6的 SVG 原图"><img src="docs/publication/course-reports/figures/01-11.svg" width="1142" height="793" alt="图2.6：ZIP与Parquet长度的相对关系" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.6</b>ZIP与Parquet长度的相对关系</strong><span>两轴均以CSV长度为分母，斜线表示列式分区与ZIP的固定倍数。348个月的Parquet/ZIP长度比中位数为0.28。实际查询扫描量还受读取列范围影响。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D03" aria-label="打开图2.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-11" aria-label="图2.6的永久链接">定位到此图</a></div>
+</figure><figure id="01-12">
+  <a class="art" href="docs/publication/course-reports/figures/01-12.svg" target="_blank" rel="noopener" aria-label="打开图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-12.svg" width="1177" height="924" alt="图3.1：2026年9月两版计划键去向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.1</b>2026年9月两版计划键去向</strong><span>蓝色表示两版共有的570,265个一对一键，金色表示营销版独有键，报告版独有键另以浅色标示。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A07" aria-label="打开图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-12" aria-label="图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="01-13">
+  <a class="art" href="docs/publication/course-reports/figures/01-13.svg" target="_blank" rel="noopener" aria-label="打开图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-13.svg" width="448" height="262" alt="图3.2：两版计划键对账的月度河流" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.2</b>两版计划键对账的月度河流</strong><span>中央河层表示一对一记录，外侧河层表示报告版和营销版各自独有的键，厚度以万计。河层反映记录数量，配对率则按报告版行数计算。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=P38" aria-label="打开图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-13" aria-label="图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="01-14">
+  <a class="art" href="docs/publication/course-reports/figures/01-14.svg" target="_blank" rel="noopener" aria-label="打开图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/01-14.svg" width="1856" height="801" alt="图3.3：两源执行量对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.3</b>两源执行量对照</strong><span>左图比较共同键内的月度差值，约为0.04万至0.11万次。右图比较两源全量，差异明显扩大。两面板分别使用独立纵轴。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=P39" aria-label="打开图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-14" aria-label="图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="01-15">
+  <a class="art" href="docs/publication/course-reports/figures/01-15.svg" target="_blank" rel="noopener" aria-label="打开图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/01-15.svg" width="1588" height="965" alt="图3.4：中国机场旅客吞吐量集中度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.4</b>中国机场旅客吞吐量集中度</strong><span>柱形表示2025年机场旅客量份额，折线表示累计占比。排名前七的机场合计占30.5%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=S10" aria-label="打开图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-15" aria-label="图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="01-16">
+  <a class="art" href="docs/publication/course-reports/figures/01-16.svg" target="_blank" rel="noopener" aria-label="打开图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/01-16.svg" width="1193" height="750" alt="图3.5：105个共同月份的产品包长差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.5</b>105个共同月份的产品包长差</strong><span>每条竖线表示同月营销版ZIP减去报告版ZIP，按差值排序。中位差为3.7 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D04" aria-label="打开图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-16" aria-label="图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="01-17">
+  <a class="art" href="docs/publication/course-reports/figures/01-17.svg" target="_blank" rel="noopener" aria-label="打开图4.0的 SVG 原图"><img src="docs/publication/course-reports/figures/01-17.svg" width="2209" height="1118" alt="图4.0：本报告的数据采集与核验流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.0</b>本报告的数据采集与核验流程</strong><span>八类公开来源分别登记并核对文件长度、ZIP内CSV、表头和SHA-256。核验后的来源记录写入data/manifest台账，冻结快照8c153046166b供后续三册实验报告引用。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E15" aria-label="打开图4.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#01-17" aria-label="图4.0的永久链接">定位到此图</a></div>
+</figure></div>
+</section><section class="report" id="report-02" aria-labelledby="title-02">
+  <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/02-front.jpg" width="768" height="1024" alt="商务数据预处理实验报告封面" loading="lazy">
+    <div><div class="serial">第 02 册 · 16 幅图</div><h2 id="title-02">商务数据预处理实验报告</h2>
+      <p class="summary">2020年4月，313,382条航段报告中有130,078班取消。在183,006次具备有效延误记录的正常到港中，9,038班晚到至少15分钟。由此得到的取消率为41.51%，到港晚点率为4.94%。两项指标走势相反，与航班执行规模和到港样本构成的变化有关。</p>
+      <div class="actions"><a href="publication/02.pdf">阅读 PDF</a><a href="reports/02-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
+    </div></div><div class="grid"><figure id="02-01">
+  <a class="art" href="docs/publication/course-reports/figures/02-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/02-01.svg" width="1385" height="705" alt="图1.1：从航段报告到长延误样本" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.1</b>从航段报告到长延误样本</strong><span>各层以报告总数为100%。2000年以来有效到港168,201,852次，其中1,494,521次晚到至少180分钟。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B02" aria-label="打开图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-01" aria-label="图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="02-02">
+  <a class="art" href="docs/publication/course-reports/figures/02-02.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-02.svg" width="1145" height="529" alt="图1.2：航段表的字段类型" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.2</b>航段表的字段类型</strong><span>共33个字段，其中字符型和数值型各16个，日期型1个。图中每个字段各计一次。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B07" aria-label="打开图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-02" aria-label="图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="02-03">
+  <a class="art" href="docs/publication/course-reports/figures/02-03.svg" target="_blank" rel="noopener" aria-label="打开图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/02-03.svg" width="1541" height="1453" alt="图2.1：同机重建字段缺失的月度序列" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.1</b>同机重建字段缺失的月度序列</strong><span>缺尾号峰值在2020-04（28.881%），异常时钟峰值在2012-07（0.000183%），缺到港延误峰值在2018-05（0.057%），缺机场编号在观测期内为0。各项须按列复核。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=P04" aria-label="打开图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-03" aria-label="图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="02-04">
+  <a class="art" href="docs/publication/course-reports/figures/02-04.svg" target="_blank" rel="noopener" aria-label="打开图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-04.svg" width="1773" height="396" alt="图2.2：从当地时刻到合格周转" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.2</b>从当地时刻到合格周转</strong><span>按服务日和时区还原时刻，核对机场连续性与间隔。连接结果记入周转表，原航段保留在相应的状态分组中。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=E04" aria-label="打开图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-04" aria-label="图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="02-05">
+  <a class="art" href="docs/publication/course-reports/figures/02-05.svg" target="_blank" rel="noopener" aria-label="打开图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/02-05.svg" width="409" height="283" alt="图2.3：各月尾号缺失情况" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.3</b>各月尾号缺失情况</strong><span>颜色深浅表示月度缺失率的相对高低，灰色表示该月缺少档案。峰值出现在2020年4月，为28.88%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B03" aria-label="打开图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-05" aria-label="图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="02-06">
+  <a class="art" href="docs/publication/course-reports/figures/02-06.svg" target="_blank" rel="noopener" aria-label="打开图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/02-06.svg" width="2099" height="1363" alt="图2.4：六组质量字段的秩次对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.4</b>六组质量字段的秩次对照</strong><span>每点代表一个报告月，两轴均为异常率的百分位秩。靠近对角线表示该月两项指标的相对排序接近，离对角线越远，两项指标的月度排序相差越大。可先回查远离对角线的月份与字段组合。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B01" aria-label="打开图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-06" aria-label="图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="02-07">
+  <a class="art" href="docs/publication/course-reports/figures/02-07.svg" target="_blank" rel="noopener" aria-label="打开图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/02-07.svg" width="1502" height="833" alt="图2.5：起飞与到港晚点率的滚动分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.5</b>起飞与到港晚点率的滚动分布</strong><span>每个窗口包含12个连续月份，色带覆盖第10至第90百分位，中心线为中位数。两项比率分别使用起飞和到港结果可观测的航段。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B04" aria-label="打开图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-07" aria-label="图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="02-08">
+  <a class="art" href="docs/publication/course-reports/figures/02-08.svg" target="_blank" rel="noopener" aria-label="打开图2.6的 SVG 原图"><img src="docs/publication/course-reports/figures/02-08.svg" width="1547" height="961" alt="图2.6：低频异常的月度分档" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.6</b>低频异常的月度分档</strong><span>实心点大小表示月份数，空心点为零个月。缺延误字段有7个月在1–9条档、1个月在100–999条档。状态冲突有5个月在1–9条档。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D05" aria-label="打开图2.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-08" aria-label="图2.6的永久链接">定位到此图</a></div>
+</figure><figure id="02-09">
+  <a class="art" href="docs/publication/course-reports/figures/02-09.svg" target="_blank" rel="noopener" aria-label="打开图2.7的 SVG 原图"><img src="docs/publication/course-reports/figures/02-09.svg" width="1495" height="1140" alt="图2.7：单月异常频次与环比变化" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.7</b>单月异常频次与环比变化</strong><span>横轴为每十万条报告中的异常数，纵轴为较上月的变化。双轴采用对称对数刻度，便于同时辨认零值附近与较大偏离。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D06" aria-label="打开图2.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-09" aria-label="图2.7的永久链接">定位到此图</a></div>
+</figure><figure id="02-10">
+  <a class="art" href="docs/publication/course-reports/figures/02-10.svg" target="_blank" rel="noopener" aria-label="打开图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/02-10.svg" width="1978" height="763" alt="图3.1：天气状态与异机匹配的分流" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.1</b>天气状态与异机匹配的分流</strong><span>左图为候选边数（对数轴），不利145,298条、其他观测3,547,948条、未匹配543,066条。右图按组显示异机匹配与未配份额。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B06" aria-label="打开图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-10" aria-label="图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="02-11">
+  <a class="art" href="docs/publication/course-reports/figures/02-11.svg" target="_blank" rel="noopener" aria-label="打开图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-11.svg" width="1462" height="1099" alt="图3.2：各月短间隔占比与异机配对率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.2</b>各月短间隔占比与异机配对率</strong><span>每点代表一个月，按年份着色。两项指标都以当月同机候选数为分母，配对率介于78.0%与82.7%之间。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B05" aria-label="打开图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-11" aria-label="图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="02-12">
+  <a class="art" href="docs/publication/course-reports/figures/02-12.svg" target="_blank" rel="noopener" aria-label="打开图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/02-12.svg" width="1445" height="927" alt="图3.3：月度异机匹配率的年度分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.3</b>月度异机匹配率的年度分布</strong><span>每点一个月，纵向错开仅用于缓解重叠。月份等权。数据取自本报告逐月复核表。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=E07" aria-label="打开图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-12" aria-label="图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="02-13">
+  <a class="art" href="docs/publication/course-reports/figures/02-13.svg" target="_blank" rel="noopener" aria-label="打开图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/02-13.svg" width="442" height="276" alt="图3.4：机场天气匹配的三种观测状态" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.4</b>机场天气匹配的三种观测状态</strong><span>匹配窗口为起飞前90分钟，各机场的三组份额合计为100%。图示机场缺少可用观测的比例介于12.0%与14.1%之间。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=P26" aria-label="打开图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-13" aria-label="图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="02-14">
+  <a class="art" href="docs/publication/course-reports/figures/02-14.svg" target="_blank" rel="noopener" aria-label="打开图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/02-14.svg" width="1448" height="789" alt="图3.5：机场月异机配对率的分位数分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.5</b>机场月异机配对率的分位数分布</strong><span>纳入同机候选至少100条的6,268个机场月。各月机场等权，圆点标出中位数，最外层色带从第5百分位延伸至第95百分位。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D07" aria-label="打开图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-14" aria-label="图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="02-15">
+  <a class="art" href="docs/publication/course-reports/figures/02-15.svg" target="_blank" rel="noopener" aria-label="打开图3.6的 SVG 原图"><img src="docs/publication/course-reports/figures/02-15.svg" width="1282" height="836" alt="图3.6：不同天气组内配对率的周际差异" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.6</b>不同天气组内配对率的周际差异</strong><span>横轴为分布两端各去除的比例，纵轴为剩余分布的上下分位差。曲线下降越快，少数极端周对整体跨度的影响越大。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D08" aria-label="打开图3.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-15" aria-label="图3.6的永久链接">定位到此图</a></div>
+</figure><figure id="02-16">
+  <a class="art" href="docs/publication/course-reports/figures/02-16.svg" target="_blank" rel="noopener" aria-label="打开图4.0的 SVG 原图"><img src="docs/publication/course-reports/figures/02-16.svg" width="2115" height="787" alt="图4.0：预处理后的样本去向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.0</b>预处理后的样本去向</strong><span>第三册从有效到港记录统计延误，第四册在可配周转上比较同机与异机。天气分析沿用配对标记，再按机场观测状态分组。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=E16" aria-label="打开图4.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#02-16" aria-label="图4.0的永久链接">定位到此图</a></div>
+</figure></div>
+</section><section class="report" id="report-03" aria-labelledby="title-03">
+  <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/03-front.jpg" width="768" height="1024" alt="商务数据统计分析实验报告封面" loading="lazy">
+    <div><div class="serial">第 03 册 · 30 幅图</div><h2 id="title-03">商务数据统计分析实验报告</h2>
+      <p class="summary">达拉斯／沃思堡机场（DFW）和芝加哥奥黑尔机场（ORD）在2024年1月至2026年9月各累计约1,830万晚到分钟。两地总负担相近，ORD的到港晚点率却高出0.69个百分点，DFW每个报告航段分摊的晚到分钟则多出约半分钟。本文从这类排序差异出发，考察哪些机场需要较多巡查人力，哪些时段和航线值得优先复盘。</p>
+      <div class="actions"><a href="publication/03.pdf">阅读 PDF</a><a href="reports/03-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
+    </div></div><div class="grid"><figure id="03-01">
+  <a class="art" href="docs/publication/course-reports/figures/03-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-01.svg" width="1416" height="837" alt="图1.1：三个完整年同月表现的对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.1</b>三个完整年同月表现的对照</strong><span>以自然月为横轴、有效到港ARR15为纵轴，比较2004、2019、2025年各12个月。晚点高点并不固定在同一月份。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E10" aria-label="打开图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-01" aria-label="图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="03-02">
+  <a class="art" href="docs/publication/course-reports/figures/03-02.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-02.svg" width="1504" height="837" alt="图1.2：同月跨年到港晚点的箱体分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.2</b>同月跨年到港晚点的箱体分布</strong><span>以每月晚点率为一个观测，按时期与自然月分组。各月等权，最后一组包含疫情冲击期。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S02" aria-label="打开图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-02" aria-label="图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="03-03">
+  <a class="art" href="docs/publication/course-reports/figures/03-03.svg" target="_blank" rel="noopener" aria-label="打开图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-03.svg" width="1326" height="792" alt="图1.3：感恩节前后各相对日的配对差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.3</b>感恩节前后各相对日的配对差</strong><span>各年分别与前后相邻周的同星期日期比较。箱体表示四分位区间，中线为中位数，两端为最小值和最大值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S05" aria-label="打开图1.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-03" aria-label="图1.3的永久链接">定位到此图</a></div>
+</figure><figure id="03-04">
+  <a class="art" href="docs/publication/course-reports/figures/03-04.svg" target="_blank" rel="noopener" aria-label="打开图1.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-04.svg" width="2074" height="878" alt="图1.4：同月窗口的年度差与构成分解" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.4</b>同月窗口的年度差与构成分解</strong><span>原始率差减去标准化率差得到构成差。瀑布图中，同向的两项相加，反向的两项相抵。2025与2026年均取1至9月。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P10" aria-label="打开图1.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-04" aria-label="图1.4的永久链接">定位到此图</a></div>
+</figure><figure id="03-05">
+  <a class="art" href="docs/publication/course-reports/figures/03-05.svg" target="_blank" rel="noopener" aria-label="打开图1.5的 SVG 原图"><img src="docs/publication/course-reports/figures/03-05.svg" width="1532" height="660" alt="图1.5：年代内的班量与月度风险" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.5</b>年代内的班量与月度风险</strong><span>年代内每月格宽为有效到港占比，色深为该月加权晚到率，按1–12月排序。同一行的宽度加总为100%。深而宽的区段会抬高年度加权率。深但窄的月未必主导全年。2020年代只覆盖已经观察到的月份。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D09" aria-label="打开图1.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-05" aria-label="图1.5的永久链接">定位到此图</a></div>
+</figure><figure id="03-06">
+  <a class="art" href="docs/publication/course-reports/figures/03-06.svg" target="_blank" rel="noopener" aria-label="打开图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-06.svg" width="1414" height="792" alt="图2.1：计划起飞小时与到港表现" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.1</b>计划起飞小时与到港表现</strong><span>按当地计划起飞小时分列24个柱，比较相邻时段的变化。应与有分母的星期×小时格网区分解读。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E11" aria-label="打开图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-06" aria-label="图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="03-07">
+  <a class="art" href="docs/publication/course-reports/figures/03-07.svg" target="_blank" rel="noopener" aria-label="打开图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-07.svg" width="1498" height="792" alt="图2.2：星期与计划时段的到港风险" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.2</b>星期与计划时段的到港风险</strong><span>每格为对应星期与当地计划起飞小时的有效到港ARR15。色阶用于定位高值带。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S04" aria-label="打开图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-07" aria-label="图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="03-08">
+  <a class="art" href="docs/publication/course-reports/figures/03-08.svg" target="_blank" rel="noopener" aria-label="打开图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-08.svg" width="1193" height="1056" alt="图2.3：2019年与2025年到港延误的分位数对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.3</b>2019年与2025年到港延误的分位数对照</strong><span>横轴为2019年，纵轴为2025年，单位为分钟。对角线上两年分位数相等。第99.9百分位分别为606和752分钟。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E05" aria-label="打开图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-08" aria-label="图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="03-09">
+  <a class="art" href="docs/publication/course-reports/figures/03-09.svg" target="_blank" rel="noopener" aria-label="打开图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-09.svg" width="1459" height="836" alt="图2.4：到港延误中心与极端尾部的年度分位" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.4</b>到港延误中心与极端尾部的年度分位</strong><span>完整自然年，各分位由该年有效正常到港延误分布计算。2025年第99.9百分位为752分钟，第95百分位为91分钟。只看中位数会漏掉这一差距。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P12" aria-label="打开图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-09" aria-label="图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="03-10">
+  <a class="art" href="docs/publication/course-reports/figures/03-10.svg" target="_blank" rel="noopener" aria-label="打开图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/03-10.svg" width="1327" height="837" alt="图2.5：到港延误的分位剖面" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.5</b>到港延误的分位剖面</strong><span>横轴将所选分位依次等距排列，纵轴为分钟。中位数附近两条曲线接近，右端逐渐分离。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S03" aria-label="打开图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-10" aria-label="图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="03-11">
+  <a class="art" href="docs/publication/course-reports/figures/03-11.svg" target="_blank" rel="noopener" aria-label="打开图2.6的 SVG 原图"><img src="docs/publication/course-reports/figures/03-11.svg" width="1938" height="790" alt="图2.6：延误与取消的填报原因" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.6</b>延误与取消的填报原因</strong><span>左图按晚到分钟汇总，前序飞机晚到约占38%，承运人约占32%。右图按取消次数汇总，天气约占35%，承运人约占26%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P13" aria-label="打开图2.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-11" aria-label="图2.6的永久链接">定位到此图</a></div>
+</figure><figure id="03-12">
+  <a class="art" href="docs/publication/course-reports/figures/03-12.svg" target="_blank" rel="noopener" aria-label="打开图2.7的 SVG 原图"><img src="docs/publication/course-reports/figures/03-12.svg" width="1411" height="792" alt="图2.7：晚到航班逐分钟的退出率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.7</b>晚到航班逐分钟的退出率</strong><span>横轴显示15至359分钟。各点分母为延误已达到该分钟的航班数，包含更长的延误。整数分钟附近的波动还可结合填报精度检查。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D10" aria-label="打开图2.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-12" aria-label="图2.7的永久链接">定位到此图</a></div>
+</figure><figure id="03-13">
+  <a class="art" href="docs/publication/course-reports/figures/03-13.svg" target="_blank" rel="noopener" aria-label="打开图2.8的 SVG 原图"><img src="docs/publication/course-reports/figures/03-13.svg" width="1441" height="792" alt="图2.8：中心至尾端的分位跨度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.8</b>中心至尾端的分位跨度</strong><span>各层厚度为相邻分位数之差，顶边是P99与P50的距离。2000年以来，最外层P99与P95之差的月度中位数为96分钟。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D11" aria-label="打开图2.8的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-13" aria-label="图2.8的永久链接">定位到此图</a></div>
+</figure><figure id="03-14">
+  <a class="art" href="docs/publication/course-reports/figures/03-14.svg" target="_blank" rel="noopener" aria-label="打开图2.9的 SVG 原图"><img src="docs/publication/course-reports/figures/03-14.svg" width="1414" height="836" alt="图2.9：2025年长延误相对2019年分布的偏离" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.9</b>2025年长延误相对2019年分布的偏离</strong><span>用2019年各档份额乘以2025年晚点总数，得到基准频数。柱从基准频数的平方根向下延伸，长度为实际频数的平方根。柱底低于零表示实际更多。晚到至少300分钟的实际次数为36,270，基准约30,797。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D21" aria-label="打开图2.9的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-14" aria-label="图2.9的永久链接">定位到此图</a></div>
+</figure><figure id="03-15">
+  <a class="art" href="docs/publication/course-reports/figures/03-15.svg" target="_blank" rel="noopener" aria-label="打开图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-15.svg" width="1502" height="1186" alt="图3.1：高负担机场与机场间集中度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.1</b>高负担机场与机场间集中度</strong><span>2024年1月至2026年9月。上图累计机场按负担从低到高，下图给出前十名的总分钟。DFW的累计晚到为18.30百万分钟，前十机场占36.2%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P14" aria-label="打开图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-15" aria-label="图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="03-16">
+  <a class="art" href="docs/publication/course-reports/figures/03-16.svg" target="_blank" rel="noopener" aria-label="打开图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-16.svg" width="1278" height="928" alt="图3.2：机场规模与晚点率的二维核密度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.2</b>机场规模与晚点率的二维核密度</strong><span>机场等权，横轴为到港数的常用对数。色阶显示具有相近规模和晚点率的机场在样本中的集中程度。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E09" aria-label="打开图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-16" aria-label="图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="03-17">
+  <a class="art" href="docs/publication/course-reports/figures/03-17.svg" target="_blank" rel="noopener" aria-label="打开图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-17.svg" width="1406" height="880" alt="图3.3：机场班量四分组的字母值箱" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.3</b>机场班量四分组的字母值箱</strong><span>有效到港至少一万的机场按班量四等分。内至外为25–75、12.5–87.5、6.25–93.75分位，点为中位。机场等权。层叠区间能比较分布的肩部和较远尾部。机场等权时，低班量组中位21.1%，高班量组中位22.0%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E12" aria-label="打开图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-17" aria-label="图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="03-18">
+  <a class="art" href="docs/publication/course-reports/figures/03-18.svg" target="_blank" rel="noopener" aria-label="打开图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-18.svg" width="1459" height="1232" alt="图3.4：总分钟与单位报告行分钟的排名变化" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.4</b>总分钟与单位报告行分钟的排名变化</strong><span>图示同一批总负担靠前机场。右端在有效到港至少一万的机场中排序。同一机场的两侧名次可能相距很远。配置资源时，先明确目标是压低总负担，还是找出按报告行计的异常。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P16" aria-label="打开图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-18" aria-label="图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="03-19">
+  <a class="art" href="docs/publication/course-reports/figures/03-19.svg" target="_blank" rel="noopener" aria-label="打开图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/03-19.svg" width="413" height="224" alt="图3.5：高频航线的方向弧图" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.5</b>高频航线的方向弧图</strong><span>列出班量最大的22条有向航线。机场按字母排序，蓝弧向右，棕红弧向左。共享端点的弧线显示同一机场涉及的主要方向。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E03" aria-label="打开图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-19" aria-label="图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="03-20">
+  <a class="art" href="docs/publication/course-reports/figures/03-20.svg" target="_blank" rel="noopener" aria-label="打开图3.6的 SVG 原图"><img src="docs/publication/course-reports/figures/03-20.svg" width="1282" height="1248" alt="图3.6：月度指标的秩相关圆阵" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.6</b>月度指标的秩相关圆阵</strong><span>使用2000年起的完整字段对。圆面积表示Spearman秩相关绝对值，均为正相关（蓝色），主对角为1。缺尾号属于数据生成过程。与运营率相关不表示它造成晚点。圆阵提示哪些月度指标需要分别解释。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E08" aria-label="打开图3.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-20" aria-label="图3.6的永久链接">定位到此图</a></div>
+</figure><figure id="03-21">
+  <a class="art" href="docs/publication/course-reports/figures/03-21.svg" target="_blank" rel="noopener" aria-label="打开图3.7的 SVG 原图"><img src="docs/publication/course-reports/figures/03-21.svg" width="1435" height="1249" alt="图3.7：机场网络的社区布局" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.7</b>机场网络的社区布局</strong><span>取2025年报告量至少250条的航线，按连接关系布置节点。点面积表示PageRank，颜色区分机场群。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S07" aria-label="打开图3.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-21" aria-label="图3.7的永久链接">定位到此图</a></div>
+</figure><figure id="03-22">
+  <a class="art" href="docs/publication/course-reports/figures/03-22.svg" target="_blank" rel="noopener" aria-label="打开图3.8的 SVG 原图"><img src="docs/publication/course-reports/figures/03-22.svg" width="1519" height="926" alt="图3.8：流量、风险与两类中心性" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.8</b>流量、风险与两类中心性</strong><span>绘前95个有完整数据的报告量较大节点，每条线为一个机场。轴量纲不共用。机场可以有较高流量但不处于大量最短路径上。联看规模、网络中心性与晚点率比单用任何一个排名稳妥。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S08" aria-label="打开图3.8的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-22" aria-label="图3.8的永久链接">定位到此图</a></div>
+</figure><figure id="03-23">
+  <a class="art" href="docs/publication/course-reports/figures/03-23.svg" target="_blank" rel="noopener" aria-label="打开图3.9的 SVG 原图"><img src="docs/publication/course-reports/figures/03-23.svg" width="1311" height="1292" alt="图3.9：机场环上的班量连线" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.9</b>机场环上的班量连线</strong><span>11座机场按字母顺序等距排列，连线宽度表示班量。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S09" aria-label="打开图3.9的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-23" aria-label="图3.9的永久链接">定位到此图</a></div>
+</figure><figure id="03-24">
+  <a class="art" href="docs/publication/course-reports/figures/03-24.svg" target="_blank" rel="noopener" aria-label="打开图3.10的 SVG 原图"><img src="docs/publication/course-reports/figures/03-24.svg" width="1498" height="878" alt="图3.10：高负担机场的累积次序" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.10</b>高负担机场的累积次序</strong><span>柱为各机场晚到分钟，折线为头部15座机场内部的累计占比。前五座贡献50.2%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D12" aria-label="打开图3.10的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-24" aria-label="图3.10的永久链接">定位到此图</a></div>
+</figure><figure id="03-25">
+  <a class="art" href="docs/publication/course-reports/figures/03-25.svg" target="_blank" rel="noopener" aria-label="打开图3.11的 SVG 原图"><img src="docs/publication/course-reports/figures/03-25.svg" width="1370" height="965" alt="图3.11：航线班量的秩与长尾" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.11</b>航线班量的秩与长尾</strong><span>2025年有效到港至少100次的有向航线。实点为真实班量。浅线为对数坐标下的描述拟合。5,569条方向航线横跨约2.1个数量级。点云在两侧对拟合线的偏离比单个指数更值得读。右端由纳入门槛截断。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D13" aria-label="打开图3.11的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-25" aria-label="图3.11的永久链接">定位到此图</a></div>
+</figure><figure id="03-26">
+  <a class="art" href="docs/publication/course-reports/figures/03-26.svg" target="_blank" rel="noopener" aria-label="打开图3.12的 SVG 原图"><img src="docs/publication/course-reports/figures/03-26.svg" width="1043" height="1190" alt="图3.12：航线负担的三个维度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.12</b>航线负担的三个维度</strong><span>用班量、ARR15和每报告航段晚到分钟的百分位作权重。各顶点对应一个指标，图心附近的航线三项相对位次接近。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D14" aria-label="打开图3.12的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-26" aria-label="图3.12的永久链接">定位到此图</a></div>
+</figure><figure id="03-27">
+  <a class="art" href="docs/publication/course-reports/figures/03-27.svg" target="_blank" rel="noopener" aria-label="打开图4.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-27.svg" width="1460" height="965" alt="图4.1：机场月度运行指标的协方差椭圆" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.1</b>机场月度运行指标的协方差椭圆</strong><span>按各机场经验协方差绘制一个标准差的轮廓，中心为均值。DFW、LAX和MIA提供三个参照位置，长轴方向反映两项指标的月度共变。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P41" aria-label="打开图4.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-27" aria-label="图4.1的永久链接">定位到此图</a></div>
+</figure><figure id="03-28">
+  <a class="art" href="docs/publication/course-reports/figures/03-28.svg" target="_blank" rel="noopener" aria-label="打开图4.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-28.svg" width="1458" height="968" alt="图4.2：风暴前后各小时的晚起飞率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.2</b>风暴前后各小时的晚起飞率</strong><span>镜像两侧分别表示事件与配对时段，从中线向外按相同刻度读数。事件前已经出现的差距作为比较起点。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P42" aria-label="打开图4.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-28" aria-label="图4.2的永久链接">定位到此图</a></div>
+</figure><figure id="03-29">
+  <a class="art" href="docs/publication/course-reports/figures/03-29.svg" target="_blank" rel="noopener" aria-label="打开图4.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-29.svg" width="1404" height="968" alt="图4.3：中国主要机场旅客吞吐量的同比增减" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.3</b>中国主要机场旅客吞吐量的同比增减</strong><span>取2025年旅客量前十二位机场，计算本年与表列上年的差值。向右表示净增，向左表示净减。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P43" aria-label="打开图4.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-29" aria-label="图4.3的永久链接">定位到此图</a></div>
+</figure><figure id="03-30">
+  <a class="art" href="docs/publication/course-reports/figures/03-30.svg" target="_blank" rel="noopener" aria-label="打开图5.0的 SVG 原图"><img src="docs/publication/course-reports/figures/03-30.svg" width="2199" height="860" alt="图5.0：统计分析任务流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图5.0</b>统计分析任务流程</strong><span>由有效到港样本刻画月度周期和长延误，按机场与航线方向定位负担。外部记录提供运行背景，分组表列出各项结果的计算依据。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E17" aria-label="打开图5.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#03-30" aria-label="图5.0的永久链接">定位到此图</a></div>
+</figure></div>
+</section><section class="report" id="report-04" aria-labelledby="title-04">
+  <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/04-front.jpg" width="768" height="1024" alt="商务数据挖掘分析实验报告封面" loading="lazy">
+    <div><div class="serial">第 04 册 · 23 幅图</div><h2 id="title-04">商务数据挖掘分析实验报告</h2>
+      <p class="summary">一架飞机进港晚到后，接飞航班发生延误的可能性有多大？机场拥堵也会让同期起飞的其他飞机等待。本实验从9,535,483条可配周转入手，比较前序晚到与准点时后序航班的晚起飞率。同机的率差为65.26个百分点，异机参照为18.15个百分点。两者相差47.11个百分点，按四周分块重采样得到的95%区间为46.62至47.72个百分点。短周转的差距最为突出。</p>
+      <div class="actions"><a href="publication/04.pdf">阅读 PDF</a><a href="reports/04-%E5%95%86%E5%8A%A1%E6%95%B0%E6%8D%AE%E6%8C%96%E6%8E%98%E5%88%86%E6%9E%90%E5%AE%9E%E9%AA%8C%E6%8A%A5%E5%91%8A.docx">下载 Word</a></div>
+    </div></div><div class="grid"><figure id="04-01">
+  <a class="art" href="docs/publication/course-reports/figures/04-01.svg" target="_blank" rel="noopener" aria-label="打开图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-01.svg" width="1441" height="911" alt="图1.1：前后序延误档的联合马赛克" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.1</b>前后序延误档的联合马赛克</strong><span>列宽表示前序各档占比，格高表示同一档内后序延误的条件比例。前序延误不足15分钟、15至59分钟、至少60分钟的占比分别为81.4%、13.2%、5.4%。对应的后序延误至少60分钟的比例为2.0%、8.4%、77.0%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P22" aria-label="打开图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-01" aria-label="图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="04-02">
+  <a class="art" href="docs/publication/course-reports/figures/04-02.svg" target="_blank" rel="noopener" aria-label="打开图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-02.svg" width="2160" height="750" alt="图1.2：不同计划间隔下的前后序延误" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.2</b>不同计划间隔下的前后序延误</strong><span>横纵轴显示0至150分钟，格宽为10分钟，三幅图共用对数色标。颜色表示连接数，红色虚线表示两段延误时长相等。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P24" aria-label="打开图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-02" aria-label="图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="04-03">
+  <a class="art" href="docs/publication/course-reports/figures/04-03.svg" target="_blank" rel="noopener" aria-label="打开图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-03.svg" width="544" height="236" alt="图1.3：气象分组的额外关联" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图1.3</b>气象分组的额外关联</strong><span>点表示同机率差减去异机率差，分组依据为观测来源质量和天气状态。各层候选数与配对数见第二册的气象核验表。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P27" aria-label="打开图1.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-03" aria-label="图1.3的永久链接">定位到此图</a></div>
+</figure><figure id="04-04">
+  <a class="art" href="docs/publication/course-reports/figures/04-04.svg" target="_blank" rel="noopener" aria-label="打开图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-04.svg" width="1541" height="484" alt="图2.1：训练窗口、隔离月与时序留出" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.1</b>训练窗口、隔离月与时序留出</strong><span>训练标签截至2024年10月，11月和12月作为隔离期，2025年1月起逐月评价。现场试行时还需核实每批历史资料的实际发布日期。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P28" aria-label="打开图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-04" aria-label="图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="04-05">
+  <a class="art" href="docs/publication/course-reports/figures/04-05.svg" target="_blank" rel="noopener" aria-label="打开图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-05.svg" width="1538" height="1497" alt="图2.2：同名额逐月覆盖的偏离" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.2</b>同名额逐月覆盖的偏离</strong><span>四个面板按规则分别呈现真实百分点偏离，基准为该规则自身留出期的月度覆盖中位数。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P29" aria-label="打开图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-05" aria-label="图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="04-06">
+  <a class="art" href="docs/publication/course-reports/figures/04-06.svg" target="_blank" rel="noopener" aria-label="打开图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-06.svg" width="459" height="259" alt="图2.3：固定名额下各规则的逐月名次" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.3</b>固定名额下各规则的逐月名次</strong><span>时间留出每月取前10%。按覆盖率由高到低排序，同值取平均名次，月内使用同一组候选。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M01" aria-label="打开图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-06" aria-label="图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="04-07">
+  <a class="art" href="docs/publication/course-reports/figures/04-07.svg" target="_blank" rel="noopener" aria-label="打开图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/04-07.svg" width="1458" height="744" alt="图2.4：排序增量的累计偏离" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.4</b>排序增量的累计偏离</strong><span>将每月增量减去留出期均值后按时间累加。高于均值的月份推高曲线，低于均值的月份压低曲线。中心化使累计终值回到零。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D15" aria-label="打开图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-07" aria-label="图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="04-08">
+  <a class="art" href="docs/publication/course-reports/figures/04-08.svg" target="_blank" rel="noopener" aria-label="打开图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/04-08.svg" width="1415" height="836" alt="图2.5：增加审核名额后的覆盖斜率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图2.5</b>增加审核名额后的覆盖斜率</strong><span>相邻两档覆盖率之差除以名额占比之差。细线为各月结果，红线为21个月的平均值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D16" aria-label="打开图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-08" aria-label="图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="04-09">
+  <a class="art" href="docs/publication/course-reports/figures/04-09.svg" target="_blank" rel="noopener" aria-label="打开图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-09.svg" width="1943" height="837" alt="图3.1：高负担场景的排序与概率校准" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.1</b>高负担场景的排序与概率校准</strong><span>时间留出使用训练期确定的高负担阈值。左图虚线表示正类占比，右图对角线表示预测概率与实际频率相等。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P32" aria-label="打开图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-09" aria-label="图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="04-10">
+  <a class="art" href="docs/publication/course-reports/figures/04-10.svg" target="_blank" rel="noopener" aria-label="打开图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-10.svg" width="1416" height="835" alt="图3.2：四种留出域的排序表现" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.2</b>四种留出域的排序表现</strong><span>分组柱比较三种规则的平均精确率（AP）。纵轴从0.70起。不同域的正类占比可能不同，优先做域内比较。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M03" aria-label="打开图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-10" aria-label="图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="04-11">
+  <a class="art" href="docs/publication/course-reports/figures/04-11.svg" target="_blank" rel="noopener" aria-label="打开图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-11.svg" width="470" height="262" alt="图3.3：各留出范围内的相对分钟误差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.3</b>各留出范围内的相对分钟误差</strong><span>将组内最大的MAE设为100%，较短的条表示误差较小。跨组比较使用以分钟计的MAE和RMSE原值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P33" aria-label="打开图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-11" aria-label="图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="04-12">
+  <a class="art" href="docs/publication/course-reports/figures/04-12.svg" target="_blank" rel="noopener" aria-label="打开图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/04-12.svg" width="1410" height="837" alt="图3.4：各留出范围的误差尾部" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.4</b>各留出范围的误差尾部</strong><span>横轴为RMSE与MAE之比，两者单位相消。MAE相近时，比值越大，少数大误差对结果的影响越明显。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=E13" aria-label="打开图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-12" aria-label="图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="04-13">
+  <a class="art" href="docs/publication/course-reports/figures/04-13.svg" target="_blank" rel="noopener" aria-label="打开图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/04-13.svg" width="1503" height="836" alt="图3.5：当地各时段的分钟预测偏差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.5</b>当地各时段的分钟预测偏差</strong><span>时间留出中按场景汇总梯度提升的预测值减实际值。正值为高估，负值为低估。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M02" aria-label="打开图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-13" aria-label="图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="04-14">
+  <a class="art" href="docs/publication/course-reports/figures/04-14.svg" target="_blank" rel="noopener" aria-label="打开图3.6的 SVG 原图"><img src="docs/publication/course-reports/figures/04-14.svg" width="1546" height="836" alt="图3.6：概率分箱的偏差方向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图3.6</b>概率分箱的偏差方向</strong><span>横轴为箱内平均预测风险，竖线为实测率减预测率。零线上方表示低估，下方表示高估。各规则分别分箱。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D17" aria-label="打开图3.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-14" aria-label="图3.6的永久链接">定位到此图</a></div>
+</figure><figure id="04-15">
+  <a class="art" href="docs/publication/course-reports/figures/04-15.svg" target="_blank" rel="noopener" aria-label="打开图4.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-15.svg" width="1318" height="1045" alt="图4.1：三规则月度代理构成的三元坐标" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.1</b>三规则月度代理构成的三元坐标</strong><span>每点一个冻结月，固定预算50、效率0.70。将三规则正代理分数除以其和作为坐标。21个冻结月紧密聚集在接近“均匀—风险”一侧的区域，说明这个设定下风险和均匀规则持续贡献了大部分正代理份额。三元位置回答某月哪项规则相对占优，不回答当月总负担或三项策略可否一起实施。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=E06" aria-label="打开图4.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-15" aria-label="图4.1的永久链接">定位到此图</a></div>
+</figure><figure id="04-16">
+  <a class="art" href="docs/publication/course-reports/figures/04-16.svg" target="_blank" rel="noopener" aria-label="打开图4.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-16.svg" width="399" height="226" alt="图4.2：风险规则相对均匀规则的预算响应" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.2</b>风险规则相对均匀规则的预算响应</strong><span>3个预算与4个效率组成12个已回放组合。零效率列用于校验公式。统计不确定性以逐点区间为准。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M04" aria-label="打开图4.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-16" aria-label="图4.2的永久链接">定位到此图</a></div>
+</figure><figure id="04-17">
+  <a class="art" href="docs/publication/course-reports/figures/04-17.svg" target="_blank" rel="noopener" aria-label="打开图4.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-17.svg" width="1359" height="878" alt="图4.3：吸收效率与预算组合下的代理差额" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.3</b>吸收效率与预算组合下的代理差额</strong><span>红点标出实际回放组合，色块和等值线连接相邻格点，具体数值见表4.1。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M05" aria-label="打开图4.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-17" aria-label="图4.3的永久链接">定位到此图</a></div>
+</figure><figure id="04-18">
+  <a class="art" href="docs/publication/course-reports/figures/04-18.svg" target="_blank" rel="noopener" aria-label="打开图4.4的 SVG 原图"><img src="docs/publication/course-reports/figures/04-18.svg" width="1458" height="837" alt="图4.4：和事后最优的差额，累积概率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.4</b>和事后最优的差额，累积概率</strong><span>50分钟／百边、效率0.70。同月三策略最大值作为事后基准。每月等权。零处的阶跃表示当月达到事后最优的频率。向右拖长的尾部表示在部分月份与事后规则差额较大。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M06" aria-label="打开图4.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-18" aria-label="图4.4的永久链接">定位到此图</a></div>
+</figure><figure id="04-19">
+  <a class="art" href="docs/publication/course-reports/figures/04-19.svg" target="_blank" rel="noopener" aria-label="打开图4.5的 SVG 原图"><img src="docs/publication/course-reports/figures/04-19.svg" width="1499" height="926" alt="图4.5：月度代理差额的分位数对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.5</b>月度代理差额的分位数对照</strong><span>每条点带对应一个正效率预算组合，横轴按理论正态分位排列。用两端点位识别偏斜与极值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D18" aria-label="打开图4.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-19" aria-label="图4.5的永久链接">定位到此图</a></div>
+</figure><figure id="04-20">
+  <a class="art" href="docs/publication/course-reports/figures/04-20.svg" target="_blank" rel="noopener" aria-label="打开图4.6的 SVG 原图"><img src="docs/publication/course-reports/figures/04-20.svg" width="1416" height="925" alt="图4.6：配置优势在相邻格点间的变化方向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.6</b>配置优势在相邻格点间的变化方向</strong><span>每个箭头以实际预算和效率四角格均值为输入。向左表示在该格内增加预算会压低风险减均匀的单位优势。向上表示提高效率会拉大优势。箭头由相邻回放组合的差值计算。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D22" aria-label="打开图4.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-20" aria-label="图4.6的永久链接">定位到此图</a></div>
+</figure><figure id="04-21">
+  <a class="art" href="docs/publication/course-reports/figures/04-21.svg" target="_blank" rel="noopener" aria-label="打开图4.7的 SVG 原图"><img src="docs/publication/course-reports/figures/04-21.svg" width="1545" height="833" alt="图4.7：主设定各规则的共同波动" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.7</b>主设定各规则的共同波动</strong><span>预算50、效率0.7。各规则减各自留出期月中位数再并列。正负值互不抵消。21月共同覆盖。规则都在零线上方时，三种规则在该月的代理值均高于各自通常水平。规则间的相对优势见同月配对差。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D19" aria-label="打开图4.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-21" aria-label="图4.7的永久链接">定位到此图</a></div>
+</figure><figure id="04-22">
+  <a class="art" href="docs/publication/course-reports/figures/04-22.svg" target="_blank" rel="noopener" aria-label="打开图4.8的 SVG 原图"><img src="docs/publication/course-reports/figures/04-22.svg" width="1415" height="881" alt="图4.8：三种规则的遗憾值曲线" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图4.8</b>三种规则的遗憾值曲线</strong><span>每月三个差额分别中心化并按全距缩放，再投影到三项正交函数。横轴为函数自变量，曲线相近表示三项差额的组合相似。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D20" aria-label="打开图4.8的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-22" aria-label="图4.8的永久链接">定位到此图</a></div>
+</figure><figure id="04-23">
+  <a class="art" href="docs/publication/course-reports/figures/04-23.svg" target="_blank" rel="noopener" aria-label="打开图5.0的 SVG 原图"><img src="docs/publication/course-reports/figures/04-23.svg" width="2178" height="884" alt="图5.0：数据挖掘实验流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>图5.0</b>数据挖掘实验流程</strong><span>同机与异机对照给出关联量级，固定名额与概率分箱分别检验候选排序和概率估计，最后在同等预算与容量约束下比较规则的回放结果。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=E18" aria-label="打开图5.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#04-23" aria-label="图5.0的永久链接">定位到此图</a></div>
+</figure></div>
+</section><section class="report" id="report-05" aria-labelledby="title-05">
+  <div class="report-intro"><img class="cover" src="docs/publication/course-reports/covers/05-front.jpg" width="1055" height="1491" alt="期末研究报告封面" loading="lazy">
+    <div><div class="serial">第 05 册 · 期末研究与阶段图证</div><h2 id="title-05">航班延误传播与周转缓冲配置</h2>
+      <p class="summary">从机场的累计晚到分钟出发，沿飞机尾号追到下一班。比较同期其他飞机的起飞表现后，再用逐月回测检验审核名单能多覆盖多少延误，最后在相同预算下比较周转时间的分配。</p>
+      <div class="actions"><a href="publication/05.pdf">阅读 PDF</a><a href="reports/05-%E6%9C%9F%E6%9C%AB%E7%A0%94%E7%A9%B6%E6%8A%A5%E5%91%8A.docx">下载 Word</a><a href="workbench.html#report=5">打开交互工作台</a></div>
+    </div></div><details class="phase" id="phase-1"><summary>来源归档与版本核对<span>17 幅图</span></summary><div class="grid"><figure id="final-01-01">
+  <a class="art" href="docs/publication/course-reports/figures/01-01.svg" target="_blank" rel="noopener" aria-label="打开第01册 图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-01.svg" width="1410" height="617" alt="第01册 图1.1：两版档案的月度覆盖" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图1.1</b>两版档案的月度覆盖</strong><span>横轴为航班来源月，竖线标出本次取得并核验文件的月份。上下两行分别对应报告承运人版与营销承运人版。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E02" aria-label="打开第01册 图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-01" aria-label="第01册 图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-02">
+  <a class="art" href="docs/publication/course-reports/figures/01-02.svg" target="_blank" rel="noopener" aria-label="打开第01册 图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-02.svg" width="976" height="879" alt="第01册 图1.2：两类月度归档的载荷分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图1.2</b>两类月度归档的载荷分布</strong><span>每点对应一份ZIP，小提琴形状概括分布，内部箱体标示中位数和四分位数，单位为MiB。报告版包长中位数为24.5 MiB，营销版为31.4 MiB。两版覆盖时段与字段范围不同。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A01" aria-label="打开第01册 图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-02" aria-label="第01册 图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-03">
+  <a class="art" href="docs/publication/course-reports/figures/01-03.svg" target="_blank" rel="noopener" aria-label="打开第01册 图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/01-03.svg" width="1413" height="898" alt="第01册 图1.3：两类月度归档的覆盖" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图1.3</b>两类月度归档的覆盖</strong><span>报告版四个年代区间分别取得27、96、108和117个月，合计348个月。虚线标示营销版105个月的总覆盖量。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E14" aria-label="打开第01册 图1.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-03" aria-label="第01册 图1.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-04">
+  <a class="art" href="docs/publication/course-reports/figures/01-04.svg" target="_blank" rel="noopener" aria-label="打开第01册 图1.4的 SVG 原图"><img src="docs/publication/course-reports/figures/01-04.svg" width="1406" height="836" alt="第01册 图1.4：2025年相同自然月的产品载荷配对" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图1.4</b>2025年相同自然月的产品载荷配对</strong><span>每组连接同月两版ZIP大小，可观察两类档案在相同航季下的尺寸差异。营销版全年包长均高于报告版，差值中位数为4.63 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A05" aria-label="打开第01册 图1.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-04" aria-label="第01册 图1.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-05">
+  <a class="art" href="docs/publication/course-reports/figures/01-05.svg" target="_blank" rel="noopener" aria-label="打开第01册 图1.5的 SVG 原图"><img src="docs/publication/course-reports/figures/01-05.svg" width="1460" height="882" alt="第01册 图1.5：报告版归档的年度尺寸范围" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图1.5</b>报告版归档的年度尺寸范围</strong><span>深色带表示第25—75百分位，浅色带表示年度观测最小值至最大值。1990—1999年不在样本中。最大月度归档出现在2024年7月，为32.8 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D01" aria-label="打开第01册 图1.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-05" aria-label="第01册 图1.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-06">
+  <a class="art" href="docs/publication/course-reports/figures/01-06.svg" target="_blank" rel="noopener" aria-label="打开第01册 图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-06.svg" width="1145" height="923" alt="第01册 图2.1：ZIP与解压后CSV的尺寸关系" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图2.1</b>ZIP与解压后CSV的尺寸关系</strong><span>双轴均以MiB计并采用对数刻度，虚线表示不同解压倍率。453份双尺寸归档的CSV/ZIP倍率中位数为9.30。点位相对参考线的变化显示不同月份的展开比例。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A02" aria-label="打开第01册 图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-06" aria-label="第01册 图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-07">
+  <a class="art" href="docs/publication/course-reports/figures/01-07.svg" target="_blank" rel="noopener" aria-label="打开第01册 图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-07.svg" width="1151" height="746" alt="第01册 图2.2：报告版归档解压倍率分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图2.2</b>报告版归档解压倍率分布</strong><span>倍率按CSV字节数与ZIP字节数之比计算，组距为0.5。348份双尺寸归档的倍率中位数为9.29，第90百分位为14.33。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E01" aria-label="打开第01册 图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-07" aria-label="第01册 图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-08">
+  <a class="art" href="docs/publication/course-reports/figures/01-08.svg" target="_blank" rel="noopener" aria-label="打开第01册 图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/01-08.svg" width="1164" height="929" alt="第01册 图2.3：月度分区的行数、体积与每行存储开销" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图2.3</b>月度分区的行数、体积与每行存储开销</strong><span>点代表报告版分区，颜色表示每行字节数，点面积表示ZIP大小。Parquet每行字节数中位数为13.2。相近行数的分区仍呈现不同体积，显示字段取值与编码结构的影响。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A04" aria-label="打开第01册 图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-08" aria-label="第01册 图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-09">
+  <a class="art" href="docs/publication/course-reports/figures/01-09.svg" target="_blank" rel="noopener" aria-label="打开第01册 图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/01-09.svg" width="1460" height="879" alt="第01册 图2.4：各产品与年代的累计归档空间" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图2.4</b>各产品与年代的累计归档空间</strong><span>柱高为已取得ZIP的容量合计（MiB）。营销版统计覆盖本项目保存的近年档案。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A06" aria-label="打开第01册 图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-09" aria-label="第01册 图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-10">
+  <a class="art" href="docs/publication/course-reports/figures/01-10.svg" target="_blank" rel="noopener" aria-label="打开第01册 图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/01-10.svg" width="1151" height="748" alt="第01册 图2.5：报告版ZIP在月度尺寸分布中的位置" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图2.5</b>报告版ZIP在月度尺寸分布中的位置</strong><span>每点代表一份归档，横轴按2 MiB分箱。348份归档的尺寸中位数为24.5 MiB，第90百分位为29.1 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D02" aria-label="打开第01册 图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-10" aria-label="第01册 图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-11">
+  <a class="art" href="docs/publication/course-reports/figures/01-11.svg" target="_blank" rel="noopener" aria-label="打开第01册 图2.6的 SVG 原图"><img src="docs/publication/course-reports/figures/01-11.svg" width="1142" height="793" alt="第01册 图2.6：ZIP与Parquet长度的相对关系" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图2.6</b>ZIP与Parquet长度的相对关系</strong><span>两轴均以CSV长度为分母，斜线表示列式分区与ZIP的固定倍数。348个月的Parquet/ZIP长度比中位数为0.28。实际查询扫描量还受读取列范围影响。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D03" aria-label="打开第01册 图2.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-11" aria-label="第01册 图2.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-12">
+  <a class="art" href="docs/publication/course-reports/figures/01-12.svg" target="_blank" rel="noopener" aria-label="打开第01册 图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/01-12.svg" width="1177" height="924" alt="第01册 图3.1：2026年9月两版计划键去向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图3.1</b>2026年9月两版计划键去向</strong><span>蓝色表示两版共有的570,265个一对一键，金色表示营销版独有键，报告版独有键另以浅色标示。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=A07" aria-label="打开第01册 图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-12" aria-label="第01册 图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-13">
+  <a class="art" href="docs/publication/course-reports/figures/01-13.svg" target="_blank" rel="noopener" aria-label="打开第01册 图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/01-13.svg" width="448" height="262" alt="第01册 图3.2：两版计划键对账的月度河流" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图3.2</b>两版计划键对账的月度河流</strong><span>中央河层表示一对一记录，外侧河层表示报告版和营销版各自独有的键，厚度以万计。河层反映记录数量，配对率则按报告版行数计算。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=P38" aria-label="打开第01册 图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-13" aria-label="第01册 图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-14">
+  <a class="art" href="docs/publication/course-reports/figures/01-14.svg" target="_blank" rel="noopener" aria-label="打开第01册 图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/01-14.svg" width="1856" height="801" alt="第01册 图3.3：两源执行量对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图3.3</b>两源执行量对照</strong><span>左图比较共同键内的月度差值，约为0.04万至0.11万次。右图比较两源全量，差异明显扩大。两面板分别使用独立纵轴。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=P39" aria-label="打开第01册 图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-14" aria-label="第01册 图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-15">
+  <a class="art" href="docs/publication/course-reports/figures/01-15.svg" target="_blank" rel="noopener" aria-label="打开第01册 图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/01-15.svg" width="1588" height="965" alt="第01册 图3.4：中国机场旅客吞吐量集中度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图3.4</b>中国机场旅客吞吐量集中度</strong><span>柱形表示2025年机场旅客量份额，折线表示累计占比。排名前七的机场合计占30.5%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=S10" aria-label="打开第01册 图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-15" aria-label="第01册 图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-16">
+  <a class="art" href="docs/publication/course-reports/figures/01-16.svg" target="_blank" rel="noopener" aria-label="打开第01册 图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/01-16.svg" width="1193" height="750" alt="第01册 图3.5：105个共同月份的产品包长差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图3.5</b>105个共同月份的产品包长差</strong><span>每条竖线表示同月营销版ZIP减去报告版ZIP，按差值排序。中位差为3.7 MiB。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=D04" aria-label="打开第01册 图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-16" aria-label="第01册 图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-01-17">
+  <a class="art" href="docs/publication/course-reports/figures/01-17.svg" target="_blank" rel="noopener" aria-label="打开第01册 图4.0的 SVG 原图"><img src="docs/publication/course-reports/figures/01-17.svg" width="2209" height="1118" alt="第01册 图4.0：本报告的数据采集与核验流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第01册 图4.0</b>本报告的数据采集与核验流程</strong><span>八类公开来源分别登记并核对文件长度、ZIP内CSV、表头和SHA-256。核验后的来源记录写入data/manifest台账，冻结快照8c153046166b供后续三册实验报告引用。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=1&amp;chart=E15" aria-label="打开第01册 图4.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-01-17" aria-label="第01册 图4.0的永久链接">定位到此图</a></div>
+</figure></div></details><details class="phase" id="phase-2"><summary>预处理规则与样本筛选<span>16 幅图</span></summary><div class="grid"><figure id="final-02-01">
+  <a class="art" href="docs/publication/course-reports/figures/02-01.svg" target="_blank" rel="noopener" aria-label="打开第02册 图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/02-01.svg" width="1385" height="705" alt="第02册 图1.1：从航段报告到长延误样本" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图1.1</b>从航段报告到长延误样本</strong><span>各层以报告总数为100%。2000年以来有效到港168,201,852次，其中1,494,521次晚到至少180分钟。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B02" aria-label="打开第02册 图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-01" aria-label="第02册 图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-02">
+  <a class="art" href="docs/publication/course-reports/figures/02-02.svg" target="_blank" rel="noopener" aria-label="打开第02册 图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-02.svg" width="1145" height="529" alt="第02册 图1.2：航段表的字段类型" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图1.2</b>航段表的字段类型</strong><span>共33个字段，其中字符型和数值型各16个，日期型1个。图中每个字段各计一次。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B07" aria-label="打开第02册 图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-02" aria-label="第02册 图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-03">
+  <a class="art" href="docs/publication/course-reports/figures/02-03.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/02-03.svg" width="1541" height="1453" alt="第02册 图2.1：同机重建字段缺失的月度序列" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.1</b>同机重建字段缺失的月度序列</strong><span>缺尾号峰值在2020-04（28.881%），异常时钟峰值在2012-07（0.000183%），缺到港延误峰值在2018-05（0.057%），缺机场编号在观测期内为0。各项须按列复核。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=P04" aria-label="打开第02册 图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-03" aria-label="第02册 图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-04">
+  <a class="art" href="docs/publication/course-reports/figures/02-04.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-04.svg" width="1773" height="396" alt="第02册 图2.2：从当地时刻到合格周转" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.2</b>从当地时刻到合格周转</strong><span>按服务日和时区还原时刻，核对机场连续性与间隔。连接结果记入周转表，原航段保留在相应的状态分组中。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=E04" aria-label="打开第02册 图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-04" aria-label="第02册 图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-05">
+  <a class="art" href="docs/publication/course-reports/figures/02-05.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/02-05.svg" width="409" height="283" alt="第02册 图2.3：各月尾号缺失情况" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.3</b>各月尾号缺失情况</strong><span>颜色深浅表示月度缺失率的相对高低，灰色表示该月缺少档案。峰值出现在2020年4月，为28.88%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B03" aria-label="打开第02册 图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-05" aria-label="第02册 图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-06">
+  <a class="art" href="docs/publication/course-reports/figures/02-06.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/02-06.svg" width="2099" height="1363" alt="第02册 图2.4：六组质量字段的秩次对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.4</b>六组质量字段的秩次对照</strong><span>每点代表一个报告月，两轴均为异常率的百分位秩。靠近对角线表示该月两项指标的相对排序接近，离对角线越远，两项指标的月度排序相差越大。可先回查远离对角线的月份与字段组合。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B01" aria-label="打开第02册 图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-06" aria-label="第02册 图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-07">
+  <a class="art" href="docs/publication/course-reports/figures/02-07.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/02-07.svg" width="1502" height="833" alt="第02册 图2.5：起飞与到港晚点率的滚动分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.5</b>起飞与到港晚点率的滚动分布</strong><span>每个窗口包含12个连续月份，色带覆盖第10至第90百分位，中心线为中位数。两项比率分别使用起飞和到港结果可观测的航段。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B04" aria-label="打开第02册 图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-07" aria-label="第02册 图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-08">
+  <a class="art" href="docs/publication/course-reports/figures/02-08.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.6的 SVG 原图"><img src="docs/publication/course-reports/figures/02-08.svg" width="1547" height="961" alt="第02册 图2.6：低频异常的月度分档" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.6</b>低频异常的月度分档</strong><span>实心点大小表示月份数，空心点为零个月。缺延误字段有7个月在1–9条档、1个月在100–999条档。状态冲突有5个月在1–9条档。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D05" aria-label="打开第02册 图2.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-08" aria-label="第02册 图2.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-09">
+  <a class="art" href="docs/publication/course-reports/figures/02-09.svg" target="_blank" rel="noopener" aria-label="打开第02册 图2.7的 SVG 原图"><img src="docs/publication/course-reports/figures/02-09.svg" width="1495" height="1140" alt="第02册 图2.7：单月异常频次与环比变化" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图2.7</b>单月异常频次与环比变化</strong><span>横轴为每十万条报告中的异常数，纵轴为较上月的变化。双轴采用对称对数刻度，便于同时辨认零值附近与较大偏离。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D06" aria-label="打开第02册 图2.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-09" aria-label="第02册 图2.7的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-10">
+  <a class="art" href="docs/publication/course-reports/figures/02-10.svg" target="_blank" rel="noopener" aria-label="打开第02册 图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/02-10.svg" width="1978" height="763" alt="第02册 图3.1：天气状态与异机匹配的分流" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图3.1</b>天气状态与异机匹配的分流</strong><span>左图为候选边数（对数轴），不利145,298条、其他观测3,547,948条、未匹配543,066条。右图按组显示异机匹配与未配份额。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B06" aria-label="打开第02册 图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-10" aria-label="第02册 图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-11">
+  <a class="art" href="docs/publication/course-reports/figures/02-11.svg" target="_blank" rel="noopener" aria-label="打开第02册 图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/02-11.svg" width="1462" height="1099" alt="第02册 图3.2：各月短间隔占比与异机配对率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图3.2</b>各月短间隔占比与异机配对率</strong><span>每点代表一个月，按年份着色。两项指标都以当月同机候选数为分母，配对率介于78.0%与82.7%之间。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=B05" aria-label="打开第02册 图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-11" aria-label="第02册 图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-12">
+  <a class="art" href="docs/publication/course-reports/figures/02-12.svg" target="_blank" rel="noopener" aria-label="打开第02册 图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/02-12.svg" width="1445" height="927" alt="第02册 图3.3：月度异机匹配率的年度分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图3.3</b>月度异机匹配率的年度分布</strong><span>每点一个月，纵向错开仅用于缓解重叠。月份等权。数据取自本报告逐月复核表。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=E07" aria-label="打开第02册 图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-12" aria-label="第02册 图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-13">
+  <a class="art" href="docs/publication/course-reports/figures/02-13.svg" target="_blank" rel="noopener" aria-label="打开第02册 图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/02-13.svg" width="442" height="276" alt="第02册 图3.4：机场天气匹配的三种观测状态" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图3.4</b>机场天气匹配的三种观测状态</strong><span>匹配窗口为起飞前90分钟，各机场的三组份额合计为100%。图示机场缺少可用观测的比例介于12.0%与14.1%之间。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=P26" aria-label="打开第02册 图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-13" aria-label="第02册 图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-14">
+  <a class="art" href="docs/publication/course-reports/figures/02-14.svg" target="_blank" rel="noopener" aria-label="打开第02册 图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/02-14.svg" width="1448" height="789" alt="第02册 图3.5：机场月异机配对率的分位数分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图3.5</b>机场月异机配对率的分位数分布</strong><span>纳入同机候选至少100条的6,268个机场月。各月机场等权，圆点标出中位数，最外层色带从第5百分位延伸至第95百分位。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D07" aria-label="打开第02册 图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-14" aria-label="第02册 图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-15">
+  <a class="art" href="docs/publication/course-reports/figures/02-15.svg" target="_blank" rel="noopener" aria-label="打开第02册 图3.6的 SVG 原图"><img src="docs/publication/course-reports/figures/02-15.svg" width="1282" height="836" alt="第02册 图3.6：不同天气组内配对率的周际差异" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图3.6</b>不同天气组内配对率的周际差异</strong><span>横轴为分布两端各去除的比例，纵轴为剩余分布的上下分位差。曲线下降越快，少数极端周对整体跨度的影响越大。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=D08" aria-label="打开第02册 图3.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-15" aria-label="第02册 图3.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-02-16">
+  <a class="art" href="docs/publication/course-reports/figures/02-16.svg" target="_blank" rel="noopener" aria-label="打开第02册 图4.0的 SVG 原图"><img src="docs/publication/course-reports/figures/02-16.svg" width="2115" height="787" alt="第02册 图4.0：预处理后的样本去向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第02册 图4.0</b>预处理后的样本去向</strong><span>第三册从有效到港记录统计延误，第四册在可配周转上比较同机与异机。天气分析沿用配对标记，再按机场观测状态分组。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=2&amp;chart=E16" aria-label="打开第02册 图4.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-02-16" aria-label="第02册 图4.0的永久链接">定位到此图</a></div>
+</figure></div></details><details class="phase" id="phase-3"><summary>月度分布的补充核对<span>30 幅图</span></summary><div class="grid"><figure id="final-03-01">
+  <a class="art" href="docs/publication/course-reports/figures/03-01.svg" target="_blank" rel="noopener" aria-label="打开第03册 图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-01.svg" width="1416" height="837" alt="第03册 图1.1：三个完整年同月表现的对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图1.1</b>三个完整年同月表现的对照</strong><span>以自然月为横轴、有效到港ARR15为纵轴，比较2004、2019、2025年各12个月。晚点高点并不固定在同一月份。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E10" aria-label="打开第03册 图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-01" aria-label="第03册 图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-02">
+  <a class="art" href="docs/publication/course-reports/figures/03-02.svg" target="_blank" rel="noopener" aria-label="打开第03册 图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-02.svg" width="1504" height="837" alt="第03册 图1.2：同月跨年到港晚点的箱体分布" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图1.2</b>同月跨年到港晚点的箱体分布</strong><span>以每月晚点率为一个观测，按时期与自然月分组。各月等权，最后一组包含疫情冲击期。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S02" aria-label="打开第03册 图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-02" aria-label="第03册 图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-03">
+  <a class="art" href="docs/publication/course-reports/figures/03-03.svg" target="_blank" rel="noopener" aria-label="打开第03册 图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-03.svg" width="1326" height="792" alt="第03册 图1.3：感恩节前后各相对日的配对差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图1.3</b>感恩节前后各相对日的配对差</strong><span>各年分别与前后相邻周的同星期日期比较。箱体表示四分位区间，中线为中位数，两端为最小值和最大值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S05" aria-label="打开第03册 图1.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-03" aria-label="第03册 图1.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-04">
+  <a class="art" href="docs/publication/course-reports/figures/03-04.svg" target="_blank" rel="noopener" aria-label="打开第03册 图1.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-04.svg" width="2074" height="878" alt="第03册 图1.4：同月窗口的年度差与构成分解" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图1.4</b>同月窗口的年度差与构成分解</strong><span>原始率差减去标准化率差得到构成差。瀑布图中，同向的两项相加，反向的两项相抵。2025与2026年均取1至9月。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P10" aria-label="打开第03册 图1.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-04" aria-label="第03册 图1.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-05">
+  <a class="art" href="docs/publication/course-reports/figures/03-05.svg" target="_blank" rel="noopener" aria-label="打开第03册 图1.5的 SVG 原图"><img src="docs/publication/course-reports/figures/03-05.svg" width="1532" height="660" alt="第03册 图1.5：年代内的班量与月度风险" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图1.5</b>年代内的班量与月度风险</strong><span>年代内每月格宽为有效到港占比，色深为该月加权晚到率，按1–12月排序。同一行的宽度加总为100%。深而宽的区段会抬高年度加权率。深但窄的月未必主导全年。2020年代只覆盖已经观察到的月份。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D09" aria-label="打开第03册 图1.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-05" aria-label="第03册 图1.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-06">
+  <a class="art" href="docs/publication/course-reports/figures/03-06.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-06.svg" width="1414" height="792" alt="第03册 图2.1：计划起飞小时与到港表现" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.1</b>计划起飞小时与到港表现</strong><span>按当地计划起飞小时分列24个柱，比较相邻时段的变化。应与有分母的星期×小时格网区分解读。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E11" aria-label="打开第03册 图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-06" aria-label="第03册 图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-07">
+  <a class="art" href="docs/publication/course-reports/figures/03-07.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-07.svg" width="1498" height="792" alt="第03册 图2.2：星期与计划时段的到港风险" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.2</b>星期与计划时段的到港风险</strong><span>每格为对应星期与当地计划起飞小时的有效到港ARR15。色阶用于定位高值带。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S04" aria-label="打开第03册 图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-07" aria-label="第03册 图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-08">
+  <a class="art" href="docs/publication/course-reports/figures/03-08.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-08.svg" width="1193" height="1056" alt="第03册 图2.3：2019年与2025年到港延误的分位数对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.3</b>2019年与2025年到港延误的分位数对照</strong><span>横轴为2019年，纵轴为2025年，单位为分钟。对角线上两年分位数相等。第99.9百分位分别为606和752分钟。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E05" aria-label="打开第03册 图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-08" aria-label="第03册 图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-09">
+  <a class="art" href="docs/publication/course-reports/figures/03-09.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-09.svg" width="1459" height="836" alt="第03册 图2.4：到港延误中心与极端尾部的年度分位" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.4</b>到港延误中心与极端尾部的年度分位</strong><span>完整自然年，各分位由该年有效正常到港延误分布计算。2025年第99.9百分位为752分钟，第95百分位为91分钟。只看中位数会漏掉这一差距。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P12" aria-label="打开第03册 图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-09" aria-label="第03册 图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-10">
+  <a class="art" href="docs/publication/course-reports/figures/03-10.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/03-10.svg" width="1327" height="837" alt="第03册 图2.5：到港延误的分位剖面" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.5</b>到港延误的分位剖面</strong><span>横轴将所选分位依次等距排列，纵轴为分钟。中位数附近两条曲线接近，右端逐渐分离。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S03" aria-label="打开第03册 图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-10" aria-label="第03册 图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-11">
+  <a class="art" href="docs/publication/course-reports/figures/03-11.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.6的 SVG 原图"><img src="docs/publication/course-reports/figures/03-11.svg" width="1938" height="790" alt="第03册 图2.6：延误与取消的填报原因" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.6</b>延误与取消的填报原因</strong><span>左图按晚到分钟汇总，前序飞机晚到约占38%，承运人约占32%。右图按取消次数汇总，天气约占35%，承运人约占26%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P13" aria-label="打开第03册 图2.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-11" aria-label="第03册 图2.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-12">
+  <a class="art" href="docs/publication/course-reports/figures/03-12.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.7的 SVG 原图"><img src="docs/publication/course-reports/figures/03-12.svg" width="1411" height="792" alt="第03册 图2.7：晚到航班逐分钟的退出率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.7</b>晚到航班逐分钟的退出率</strong><span>横轴显示15至359分钟。各点分母为延误已达到该分钟的航班数，包含更长的延误。整数分钟附近的波动还可结合填报精度检查。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D10" aria-label="打开第03册 图2.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-12" aria-label="第03册 图2.7的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-13">
+  <a class="art" href="docs/publication/course-reports/figures/03-13.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.8的 SVG 原图"><img src="docs/publication/course-reports/figures/03-13.svg" width="1441" height="792" alt="第03册 图2.8：中心至尾端的分位跨度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.8</b>中心至尾端的分位跨度</strong><span>各层厚度为相邻分位数之差，顶边是P99与P50的距离。2000年以来，最外层P99与P95之差的月度中位数为96分钟。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D11" aria-label="打开第03册 图2.8的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-13" aria-label="第03册 图2.8的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-14">
+  <a class="art" href="docs/publication/course-reports/figures/03-14.svg" target="_blank" rel="noopener" aria-label="打开第03册 图2.9的 SVG 原图"><img src="docs/publication/course-reports/figures/03-14.svg" width="1414" height="836" alt="第03册 图2.9：2025年长延误相对2019年分布的偏离" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图2.9</b>2025年长延误相对2019年分布的偏离</strong><span>用2019年各档份额乘以2025年晚点总数，得到基准频数。柱从基准频数的平方根向下延伸，长度为实际频数的平方根。柱底低于零表示实际更多。晚到至少300分钟的实际次数为36,270，基准约30,797。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D21" aria-label="打开第03册 图2.9的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-14" aria-label="第03册 图2.9的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-15">
+  <a class="art" href="docs/publication/course-reports/figures/03-15.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-15.svg" width="1502" height="1186" alt="第03册 图3.1：高负担机场与机场间集中度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.1</b>高负担机场与机场间集中度</strong><span>2024年1月至2026年9月。上图累计机场按负担从低到高，下图给出前十名的总分钟。DFW的累计晚到为18.30百万分钟，前十机场占36.2%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P14" aria-label="打开第03册 图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-15" aria-label="第03册 图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-16">
+  <a class="art" href="docs/publication/course-reports/figures/03-16.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-16.svg" width="1278" height="928" alt="第03册 图3.2：机场规模与晚点率的二维核密度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.2</b>机场规模与晚点率的二维核密度</strong><span>机场等权，横轴为到港数的常用对数。色阶显示具有相近规模和晚点率的机场在样本中的集中程度。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E09" aria-label="打开第03册 图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-16" aria-label="第03册 图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-17">
+  <a class="art" href="docs/publication/course-reports/figures/03-17.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-17.svg" width="1406" height="880" alt="第03册 图3.3：机场班量四分组的字母值箱" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.3</b>机场班量四分组的字母值箱</strong><span>有效到港至少一万的机场按班量四等分。内至外为25–75、12.5–87.5、6.25–93.75分位，点为中位。机场等权。层叠区间能比较分布的肩部和较远尾部。机场等权时，低班量组中位21.1%，高班量组中位22.0%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E12" aria-label="打开第03册 图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-17" aria-label="第03册 图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-18">
+  <a class="art" href="docs/publication/course-reports/figures/03-18.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/03-18.svg" width="1459" height="1232" alt="第03册 图3.4：总分钟与单位报告行分钟的排名变化" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.4</b>总分钟与单位报告行分钟的排名变化</strong><span>图示同一批总负担靠前机场。右端在有效到港至少一万的机场中排序。同一机场的两侧名次可能相距很远。配置资源时，先明确目标是压低总负担，还是找出按报告行计的异常。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P16" aria-label="打开第03册 图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-18" aria-label="第03册 图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-19">
+  <a class="art" href="docs/publication/course-reports/figures/03-19.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/03-19.svg" width="413" height="224" alt="第03册 图3.5：高频航线的方向弧图" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.5</b>高频航线的方向弧图</strong><span>列出班量最大的22条有向航线。机场按字母排序，蓝弧向右，棕红弧向左。共享端点的弧线显示同一机场涉及的主要方向。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E03" aria-label="打开第03册 图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-19" aria-label="第03册 图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-20">
+  <a class="art" href="docs/publication/course-reports/figures/03-20.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.6的 SVG 原图"><img src="docs/publication/course-reports/figures/03-20.svg" width="1282" height="1248" alt="第03册 图3.6：月度指标的秩相关圆阵" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.6</b>月度指标的秩相关圆阵</strong><span>使用2000年起的完整字段对。圆面积表示Spearman秩相关绝对值，均为正相关（蓝色），主对角为1。缺尾号属于数据生成过程。与运营率相关不表示它造成晚点。圆阵提示哪些月度指标需要分别解释。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E08" aria-label="打开第03册 图3.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-20" aria-label="第03册 图3.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-21">
+  <a class="art" href="docs/publication/course-reports/figures/03-21.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.7的 SVG 原图"><img src="docs/publication/course-reports/figures/03-21.svg" width="1435" height="1249" alt="第03册 图3.7：机场网络的社区布局" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.7</b>机场网络的社区布局</strong><span>取2025年报告量至少250条的航线，按连接关系布置节点。点面积表示PageRank，颜色区分机场群。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S07" aria-label="打开第03册 图3.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-21" aria-label="第03册 图3.7的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-22">
+  <a class="art" href="docs/publication/course-reports/figures/03-22.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.8的 SVG 原图"><img src="docs/publication/course-reports/figures/03-22.svg" width="1519" height="926" alt="第03册 图3.8：流量、风险与两类中心性" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.8</b>流量、风险与两类中心性</strong><span>绘前95个有完整数据的报告量较大节点，每条线为一个机场。轴量纲不共用。机场可以有较高流量但不处于大量最短路径上。联看规模、网络中心性与晚点率比单用任何一个排名稳妥。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S08" aria-label="打开第03册 图3.8的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-22" aria-label="第03册 图3.8的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-23">
+  <a class="art" href="docs/publication/course-reports/figures/03-23.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.9的 SVG 原图"><img src="docs/publication/course-reports/figures/03-23.svg" width="1311" height="1292" alt="第03册 图3.9：机场环上的班量连线" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.9</b>机场环上的班量连线</strong><span>11座机场按字母顺序等距排列，连线宽度表示班量。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=S09" aria-label="打开第03册 图3.9的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-23" aria-label="第03册 图3.9的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-24">
+  <a class="art" href="docs/publication/course-reports/figures/03-24.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.10的 SVG 原图"><img src="docs/publication/course-reports/figures/03-24.svg" width="1498" height="878" alt="第03册 图3.10：高负担机场的累积次序" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.10</b>高负担机场的累积次序</strong><span>柱为各机场晚到分钟，折线为头部15座机场内部的累计占比。前五座贡献50.2%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D12" aria-label="打开第03册 图3.10的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-24" aria-label="第03册 图3.10的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-25">
+  <a class="art" href="docs/publication/course-reports/figures/03-25.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.11的 SVG 原图"><img src="docs/publication/course-reports/figures/03-25.svg" width="1370" height="965" alt="第03册 图3.11：航线班量的秩与长尾" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.11</b>航线班量的秩与长尾</strong><span>2025年有效到港至少100次的有向航线。实点为真实班量。浅线为对数坐标下的描述拟合。5,569条方向航线横跨约2.1个数量级。点云在两侧对拟合线的偏离比单个指数更值得读。右端由纳入门槛截断。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D13" aria-label="打开第03册 图3.11的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-25" aria-label="第03册 图3.11的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-26">
+  <a class="art" href="docs/publication/course-reports/figures/03-26.svg" target="_blank" rel="noopener" aria-label="打开第03册 图3.12的 SVG 原图"><img src="docs/publication/course-reports/figures/03-26.svg" width="1043" height="1190" alt="第03册 图3.12：航线负担的三个维度" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图3.12</b>航线负担的三个维度</strong><span>用班量、ARR15和每报告航段晚到分钟的百分位作权重。各顶点对应一个指标，图心附近的航线三项相对位次接近。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=D14" aria-label="打开第03册 图3.12的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-26" aria-label="第03册 图3.12的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-27">
+  <a class="art" href="docs/publication/course-reports/figures/03-27.svg" target="_blank" rel="noopener" aria-label="打开第03册 图4.1的 SVG 原图"><img src="docs/publication/course-reports/figures/03-27.svg" width="1460" height="965" alt="第03册 图4.1：机场月度运行指标的协方差椭圆" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图4.1</b>机场月度运行指标的协方差椭圆</strong><span>按各机场经验协方差绘制一个标准差的轮廓，中心为均值。DFW、LAX和MIA提供三个参照位置，长轴方向反映两项指标的月度共变。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P41" aria-label="打开第03册 图4.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-27" aria-label="第03册 图4.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-28">
+  <a class="art" href="docs/publication/course-reports/figures/03-28.svg" target="_blank" rel="noopener" aria-label="打开第03册 图4.2的 SVG 原图"><img src="docs/publication/course-reports/figures/03-28.svg" width="1458" height="968" alt="第03册 图4.2：风暴前后各小时的晚起飞率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图4.2</b>风暴前后各小时的晚起飞率</strong><span>镜像两侧分别表示事件与配对时段，从中线向外按相同刻度读数。事件前已经出现的差距作为比较起点。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P42" aria-label="打开第03册 图4.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-28" aria-label="第03册 图4.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-29">
+  <a class="art" href="docs/publication/course-reports/figures/03-29.svg" target="_blank" rel="noopener" aria-label="打开第03册 图4.3的 SVG 原图"><img src="docs/publication/course-reports/figures/03-29.svg" width="1404" height="968" alt="第03册 图4.3：中国主要机场旅客吞吐量的同比增减" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图4.3</b>中国主要机场旅客吞吐量的同比增减</strong><span>取2025年旅客量前十二位机场，计算本年与表列上年的差值。向右表示净增，向左表示净减。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=P43" aria-label="打开第03册 图4.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-29" aria-label="第03册 图4.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-03-30">
+  <a class="art" href="docs/publication/course-reports/figures/03-30.svg" target="_blank" rel="noopener" aria-label="打开第03册 图5.0的 SVG 原图"><img src="docs/publication/course-reports/figures/03-30.svg" width="2199" height="860" alt="第03册 图5.0：统计分析任务流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第03册 图5.0</b>统计分析任务流程</strong><span>由有效到港样本刻画月度周期和长延误，按机场与航线方向定位负担。外部记录提供运行背景，分组表列出各项结果的计算依据。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=3&amp;chart=E17" aria-label="打开第03册 图5.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-03-30" aria-label="第03册 图5.0的永久链接">定位到此图</a></div>
+</figure></div></details><details class="phase" id="phase-4"><summary>排序回放与事后参照<span>23 幅图</span></summary><div class="grid"><figure id="final-04-01">
+  <a class="art" href="docs/publication/course-reports/figures/04-01.svg" target="_blank" rel="noopener" aria-label="打开第04册 图1.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-01.svg" width="1441" height="911" alt="第04册 图1.1：前后序延误档的联合马赛克" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图1.1</b>前后序延误档的联合马赛克</strong><span>列宽表示前序各档占比，格高表示同一档内后序延误的条件比例。前序延误不足15分钟、15至59分钟、至少60分钟的占比分别为81.4%、13.2%、5.4%。对应的后序延误至少60分钟的比例为2.0%、8.4%、77.0%。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P22" aria-label="打开第04册 图1.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-01" aria-label="第04册 图1.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-02">
+  <a class="art" href="docs/publication/course-reports/figures/04-02.svg" target="_blank" rel="noopener" aria-label="打开第04册 图1.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-02.svg" width="2160" height="750" alt="第04册 图1.2：不同计划间隔下的前后序延误" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图1.2</b>不同计划间隔下的前后序延误</strong><span>横纵轴显示0至150分钟，格宽为10分钟，三幅图共用对数色标。颜色表示连接数，红色虚线表示两段延误时长相等。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P24" aria-label="打开第04册 图1.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-02" aria-label="第04册 图1.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-03">
+  <a class="art" href="docs/publication/course-reports/figures/04-03.svg" target="_blank" rel="noopener" aria-label="打开第04册 图1.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-03.svg" width="544" height="236" alt="第04册 图1.3：气象分组的额外关联" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图1.3</b>气象分组的额外关联</strong><span>点表示同机率差减去异机率差，分组依据为观测来源质量和天气状态。各层候选数与配对数见第二册的气象核验表。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P27" aria-label="打开第04册 图1.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-03" aria-label="第04册 图1.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-04">
+  <a class="art" href="docs/publication/course-reports/figures/04-04.svg" target="_blank" rel="noopener" aria-label="打开第04册 图2.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-04.svg" width="1541" height="484" alt="第04册 图2.1：训练窗口、隔离月与时序留出" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图2.1</b>训练窗口、隔离月与时序留出</strong><span>训练标签截至2024年10月，11月和12月作为隔离期，2025年1月起逐月评价。现场试行时还需核实每批历史资料的实际发布日期。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P28" aria-label="打开第04册 图2.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-04" aria-label="第04册 图2.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-05">
+  <a class="art" href="docs/publication/course-reports/figures/04-05.svg" target="_blank" rel="noopener" aria-label="打开第04册 图2.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-05.svg" width="1538" height="1497" alt="第04册 图2.2：同名额逐月覆盖的偏离" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图2.2</b>同名额逐月覆盖的偏离</strong><span>四个面板按规则分别呈现真实百分点偏离，基准为该规则自身留出期的月度覆盖中位数。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P29" aria-label="打开第04册 图2.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-05" aria-label="第04册 图2.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-06">
+  <a class="art" href="docs/publication/course-reports/figures/04-06.svg" target="_blank" rel="noopener" aria-label="打开第04册 图2.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-06.svg" width="459" height="259" alt="第04册 图2.3：固定名额下各规则的逐月名次" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图2.3</b>固定名额下各规则的逐月名次</strong><span>时间留出每月取前10%。按覆盖率由高到低排序，同值取平均名次，月内使用同一组候选。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M01" aria-label="打开第04册 图2.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-06" aria-label="第04册 图2.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-07">
+  <a class="art" href="docs/publication/course-reports/figures/04-07.svg" target="_blank" rel="noopener" aria-label="打开第04册 图2.4的 SVG 原图"><img src="docs/publication/course-reports/figures/04-07.svg" width="1458" height="744" alt="第04册 图2.4：排序增量的累计偏离" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图2.4</b>排序增量的累计偏离</strong><span>将每月增量减去留出期均值后按时间累加。高于均值的月份推高曲线，低于均值的月份压低曲线。中心化使累计终值回到零。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D15" aria-label="打开第04册 图2.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-07" aria-label="第04册 图2.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-08">
+  <a class="art" href="docs/publication/course-reports/figures/04-08.svg" target="_blank" rel="noopener" aria-label="打开第04册 图2.5的 SVG 原图"><img src="docs/publication/course-reports/figures/04-08.svg" width="1415" height="836" alt="第04册 图2.5：增加审核名额后的覆盖斜率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图2.5</b>增加审核名额后的覆盖斜率</strong><span>相邻两档覆盖率之差除以名额占比之差。细线为各月结果，红线为21个月的平均值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D16" aria-label="打开第04册 图2.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-08" aria-label="第04册 图2.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-09">
+  <a class="art" href="docs/publication/course-reports/figures/04-09.svg" target="_blank" rel="noopener" aria-label="打开第04册 图3.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-09.svg" width="1943" height="837" alt="第04册 图3.1：高负担场景的排序与概率校准" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图3.1</b>高负担场景的排序与概率校准</strong><span>时间留出使用训练期确定的高负担阈值。左图虚线表示正类占比，右图对角线表示预测概率与实际频率相等。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P32" aria-label="打开第04册 图3.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-09" aria-label="第04册 图3.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-10">
+  <a class="art" href="docs/publication/course-reports/figures/04-10.svg" target="_blank" rel="noopener" aria-label="打开第04册 图3.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-10.svg" width="1416" height="835" alt="第04册 图3.2：四种留出域的排序表现" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图3.2</b>四种留出域的排序表现</strong><span>分组柱比较三种规则的平均精确率（AP）。纵轴从0.70起。不同域的正类占比可能不同，优先做域内比较。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M03" aria-label="打开第04册 图3.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-10" aria-label="第04册 图3.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-11">
+  <a class="art" href="docs/publication/course-reports/figures/04-11.svg" target="_blank" rel="noopener" aria-label="打开第04册 图3.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-11.svg" width="470" height="262" alt="第04册 图3.3：各留出范围内的相对分钟误差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图3.3</b>各留出范围内的相对分钟误差</strong><span>将组内最大的MAE设为100%，较短的条表示误差较小。跨组比较使用以分钟计的MAE和RMSE原值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=P33" aria-label="打开第04册 图3.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-11" aria-label="第04册 图3.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-12">
+  <a class="art" href="docs/publication/course-reports/figures/04-12.svg" target="_blank" rel="noopener" aria-label="打开第04册 图3.4的 SVG 原图"><img src="docs/publication/course-reports/figures/04-12.svg" width="1410" height="837" alt="第04册 图3.4：各留出范围的误差尾部" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图3.4</b>各留出范围的误差尾部</strong><span>横轴为RMSE与MAE之比，两者单位相消。MAE相近时，比值越大，少数大误差对结果的影响越明显。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=E13" aria-label="打开第04册 图3.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-12" aria-label="第04册 图3.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-13">
+  <a class="art" href="docs/publication/course-reports/figures/04-13.svg" target="_blank" rel="noopener" aria-label="打开第04册 图3.5的 SVG 原图"><img src="docs/publication/course-reports/figures/04-13.svg" width="1503" height="836" alt="第04册 图3.5：当地各时段的分钟预测偏差" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图3.5</b>当地各时段的分钟预测偏差</strong><span>时间留出中按场景汇总梯度提升的预测值减实际值。正值为高估，负值为低估。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M02" aria-label="打开第04册 图3.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-13" aria-label="第04册 图3.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-14">
+  <a class="art" href="docs/publication/course-reports/figures/04-14.svg" target="_blank" rel="noopener" aria-label="打开第04册 图3.6的 SVG 原图"><img src="docs/publication/course-reports/figures/04-14.svg" width="1546" height="836" alt="第04册 图3.6：概率分箱的偏差方向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图3.6</b>概率分箱的偏差方向</strong><span>横轴为箱内平均预测风险，竖线为实测率减预测率。零线上方表示低估，下方表示高估。各规则分别分箱。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D17" aria-label="打开第04册 图3.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-14" aria-label="第04册 图3.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-15">
+  <a class="art" href="docs/publication/course-reports/figures/04-15.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.1的 SVG 原图"><img src="docs/publication/course-reports/figures/04-15.svg" width="1318" height="1045" alt="第04册 图4.1：三规则月度代理构成的三元坐标" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.1</b>三规则月度代理构成的三元坐标</strong><span>每点一个冻结月，固定预算50、效率0.70。将三规则正代理分数除以其和作为坐标。21个冻结月紧密聚集在接近“均匀—风险”一侧的区域，说明这个设定下风险和均匀规则持续贡献了大部分正代理份额。三元位置回答某月哪项规则相对占优，不回答当月总负担或三项策略可否一起实施。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=E06" aria-label="打开第04册 图4.1的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-15" aria-label="第04册 图4.1的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-16">
+  <a class="art" href="docs/publication/course-reports/figures/04-16.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.2的 SVG 原图"><img src="docs/publication/course-reports/figures/04-16.svg" width="399" height="226" alt="第04册 图4.2：风险规则相对均匀规则的预算响应" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.2</b>风险规则相对均匀规则的预算响应</strong><span>3个预算与4个效率组成12个已回放组合。零效率列用于校验公式。统计不确定性以逐点区间为准。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M04" aria-label="打开第04册 图4.2的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-16" aria-label="第04册 图4.2的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-17">
+  <a class="art" href="docs/publication/course-reports/figures/04-17.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.3的 SVG 原图"><img src="docs/publication/course-reports/figures/04-17.svg" width="1359" height="878" alt="第04册 图4.3：吸收效率与预算组合下的代理差额" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.3</b>吸收效率与预算组合下的代理差额</strong><span>红点标出实际回放组合，色块和等值线连接相邻格点，具体数值见表4.1。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M05" aria-label="打开第04册 图4.3的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-17" aria-label="第04册 图4.3的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-18">
+  <a class="art" href="docs/publication/course-reports/figures/04-18.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.4的 SVG 原图"><img src="docs/publication/course-reports/figures/04-18.svg" width="1458" height="837" alt="第04册 图4.4：和事后最优的差额，累积概率" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.4</b>和事后最优的差额，累积概率</strong><span>50分钟／百边、效率0.70。同月三策略最大值作为事后基准。每月等权。零处的阶跃表示当月达到事后最优的频率。向右拖长的尾部表示在部分月份与事后规则差额较大。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=M06" aria-label="打开第04册 图4.4的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-18" aria-label="第04册 图4.4的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-19">
+  <a class="art" href="docs/publication/course-reports/figures/04-19.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.5的 SVG 原图"><img src="docs/publication/course-reports/figures/04-19.svg" width="1499" height="926" alt="第04册 图4.5：月度代理差额的分位数对照" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.5</b>月度代理差额的分位数对照</strong><span>每条点带对应一个正效率预算组合，横轴按理论正态分位排列。用两端点位识别偏斜与极值。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D18" aria-label="打开第04册 图4.5的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-19" aria-label="第04册 图4.5的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-20">
+  <a class="art" href="docs/publication/course-reports/figures/04-20.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.6的 SVG 原图"><img src="docs/publication/course-reports/figures/04-20.svg" width="1416" height="925" alt="第04册 图4.6：配置优势在相邻格点间的变化方向" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.6</b>配置优势在相邻格点间的变化方向</strong><span>每个箭头以实际预算和效率四角格均值为输入。向左表示在该格内增加预算会压低风险减均匀的单位优势。向上表示提高效率会拉大优势。箭头由相邻回放组合的差值计算。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D22" aria-label="打开第04册 图4.6的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-20" aria-label="第04册 图4.6的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-21">
+  <a class="art" href="docs/publication/course-reports/figures/04-21.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.7的 SVG 原图"><img src="docs/publication/course-reports/figures/04-21.svg" width="1545" height="833" alt="第04册 图4.7：主设定各规则的共同波动" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.7</b>主设定各规则的共同波动</strong><span>预算50、效率0.7。各规则减各自留出期月中位数再并列。正负值互不抵消。21月共同覆盖。规则都在零线上方时，三种规则在该月的代理值均高于各自通常水平。规则间的相对优势见同月配对差。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D19" aria-label="打开第04册 图4.7的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-21" aria-label="第04册 图4.7的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-22">
+  <a class="art" href="docs/publication/course-reports/figures/04-22.svg" target="_blank" rel="noopener" aria-label="打开第04册 图4.8的 SVG 原图"><img src="docs/publication/course-reports/figures/04-22.svg" width="1415" height="881" alt="第04册 图4.8：三种规则的遗憾值曲线" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图4.8</b>三种规则的遗憾值曲线</strong><span>每月三个差额分别中心化并按全距缩放，再投影到三项正交函数。横轴为函数自变量，曲线相近表示三项差额的组合相似。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=D20" aria-label="打开第04册 图4.8的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-22" aria-label="第04册 图4.8的永久链接">定位到此图</a></div>
+</figure><figure id="final-04-23">
+  <a class="art" href="docs/publication/course-reports/figures/04-23.svg" target="_blank" rel="noopener" aria-label="打开第04册 图5.0的 SVG 原图"><img src="docs/publication/course-reports/figures/04-23.svg" width="2178" height="884" alt="第04册 图5.0：数据挖掘实验流程" loading="lazy" decoding="async"></a>
+  <figcaption><strong><b>第04册 图5.0</b>数据挖掘实验流程</strong><span>同机与异机对照给出关联量级，固定名额与概率分箱分别检验候选排序和概率估计，最后在同等预算与容量约束下比较规则的回放结果。</span></figcaption>
+  <div class="figure-links"><a class="full" href="workbench.html#atlas=4&amp;chart=E18" aria-label="打开第04册 图5.0的交互图">打开交互图 <span aria-hidden="true">↗</span></a>
+  <a class="full" href="#final-04-23" aria-label="第04册 图5.0的永久链接">定位到此图</a></div>
+</figure></div></details>
+</section></main><footer><div class="wrap"><a href="workbench.html#report=5">进入期末研究交互工作台 →</a></div></footer><script src="assets/final-plates.js"></script></body></html>

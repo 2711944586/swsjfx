@@ -1,0 +1,81 @@
+# Large source archives and row-level warehouse partitions stay local.
+# Frozen analysis outputs, audit manifests, snapshots, and figure inputs are shared.
+/data/*
+/data/raw/
+/data/warehouse/
+/datasets/
+/raw/
+/warehouse/
+/.build/
+/dist/
+/docs/supplements/outline.pdf
+/docs/supplements/航班延误传播与周转缓冲配置.pptx
+/docs/baseline/
+/docs/audit/release-manifest.json
+/docs/audit/*data-removal-receipt.json
+/docs/audit/final-signoff.json
+
+# Data files and archives accidentally placed outside those directories
+*.csv
+!/docs/upgrade/claim_registry.csv
+!/docs/upgrade/figure_registry.csv
+*.tsv
+*.parquet
+*.jsonl
+*.ndjson
+*.feather
+*.arrow
+*.duckdb
+*.db
+*.sqlite*
+*.xlsx
+*.xls
+*.h5
+*.hdf5
+*.zip
+*.7z
+*.gz
+*.bz2
+*.xz
+*.zst
+*.tar
+
+# Shared, reproducible analysis/results assets (raw and warehouse remain excluded).
+!/data/figure-data/
+!/data/figure-data/**
+!/data/manifest/
+!/data/manifest/**
+!/data/research/
+!/data/research/**
+!/data/snapshot/
+!/data/snapshot/**
+# The two restored snapshots are verified byte-for-byte from their checked-in gzip copies.
+/data/snapshot/research.json
+/data/snapshot/scenario-monthly.csv
+!/docs/audit/traceability.csv
+!/docs/audit/traceability.xlsx
+/report-roster.local.json
+/封面封底/
+/05_期末研究报告_源码文件包*/
+
+# Personal course-reference PDF in the workspace root is not a project deliverable.
+/*.pdf
+
+# Local dependencies, credentials, and editing/build files
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.aux
+*.log
+*.out
+*.synctex*
+*.fls
+*.fdb_latexmk
+~$*
+Thumbs.db
+.DS_Store
